@@ -477,7 +477,7 @@ function demoDB(){
   async upload(f){return 'demo/'+f.name},async url(){return null}}
 }
 function supaDB(){
- const sb=window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY);
+ const sb=window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY,{auth:{storageKey:'cs-pusat-laporan-auth',persistSession:true,autoRefreshToken:true}});
  const chk=({data,error})=>{if(error)throw new Error(error.message);return data};
  return{demo:false,sb,
   async session(){const{data}=await sb.auth.getSession();return data.session?data.session.user.email.toLowerCase():null},
