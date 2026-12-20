@@ -666,6 +666,17 @@ body:not(.in) .top{display:none}
  .tg{font-size:20px}
 }
 
+.pst{margin-top:18px;border-top:1px solid rgba(255,255,255,.07);padding-top:6px}
+.pst>summary{list-style:none;cursor:pointer;padding:10px 0;display:flex;justify-content:space-between;gap:12px}
+.pst>summary::-webkit-details-marker{display:none}
+.pst>summary b{display:block;font:600 16px var(--fd);color:var(--ink)}
+.pst>summary small{display:block;font:500 13px/1.45 var(--fd);color:var(--mut);margin-top:2px}
+.pst>summary::after{content:"+";font:400 24px/1 var(--fd);color:var(--mut)}
+.pst[open]>summary::after{content:"–"}
+.pcol{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;padding:0;list-style:none;counter-reset:c}
+.pcol li{counter-increment:c;font:500 13px var(--fd);padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--ink2)}
+.pcol li::before{content:counter(c) ". ";color:var(--red2);font-weight:700}
+.pst code{font:600 13.5px var(--fd);background:rgba(255,255,255,.07);padding:2px 8px;border-radius:6px;white-space:nowrap;word-spacing:.35em}
 </style>
 <div id="dw" class="dw" aria-hidden="true"><div class="dwp" role="dialog" aria-modal="true" aria-label="Detail"><button class="btn alt sm x" data-act="close">Tutup</button><div id="dwb"></div></div></div>
 <div id="toast" role="status"></div>
@@ -1287,6 +1298,7 @@ const FN={
  crm:{t:'CRM',who:'Cindi',f:[['prospek','Prospek',1],['hp_bad','No HP tidak valid',1]]},
  ahass:{t:'SPV AHASS',who:'Distra',f:[['rev','Revenue tanpa LCR',1],['ue','Unit entry tanpa LCR',1],['part','Revenue part',1]]},
  btl:{t:'EPD BTL',who:'Barly'}};
+const PX={atl:'NSK 1 52 130 29 149 1',crm:'NSK 120 150 12 140',ahass:'NSK 85000000 82000000 410 400 30000000 28000000'};
 const TL={atl:{member:'Target member',review:'Target review'},crm:{prospek:'Target prospek',hp_bad:'Nomor dicek'},ahass:{rev:'Bulan lalu (tgl sama)',ue:'Bulan lalu (tgl sama)',part:'Bulan lalu (tgl sama)'}};
 function dataView(){
  const p=S.me.peran,fn=p==='ho'||p==='sup'?S.me.fungsi:S.fn;
@@ -1307,7 +1319,11 @@ function metricView(fn,can){
  const F=FN[fn],rows=S.D.cabang.filter(c=>fn!=='ahass'||c.ahass);
  return`<section class="fhead"><div class="card"><p class="lab">${F.t} · ${esc(F.who)}</p><h1 style="margin:10px 0 8px">Angka minggu <span class="lt">${weekLabel()}</span></h1><p class="note">Isi per cabang atau tempel langsung dari Excel. Warna lampu di rapor dan penjelasan yang wajib diisi PIC dihitung dari sini.</p></div><div class="card"><p class="lab">Terisi</p><div class="kp">${kpi(rows.filter(c=>F.f.some(([k])=>mv(c.id,fn,k))).length,'dari '+rows.length+' cabang',1)}</div></div></section>
  <section class="card"><div class="sh"><h2>Per cabang</h2>${can?`<button class="btn" data-act="savemt" data-id="${fn}">Simpan angka</button>`:''}</div><p class="err" id="mterr"></p><div class="scroll"><table class="tb"><thead><tr><th>Cabang</th>${F.f.map(([k,l,t])=>`<th>${l}</th>${t?`<th>${TL[fn][k]}</th>`:''}`).join('')}<th>Lampu</th></tr></thead><tbody>${rows.map(c=>`<tr><td><b>${esc(c.nama)}</b><small>${c.id}</small></td>${F.f.map(([k,l,t])=>{const m=mv(c.id,fn,k)||{};return`<td>${can?`<input type="number" step="any" inputmode="decimal" data-mt="${c.id}.${k}.nilai" value="${esc(m.nilai??'')}" aria-label="${esc(l)} ${esc(c.nama)}">`:num(m.nilai)}</td>${t?`<td>${can?`<input type="number" step="any" inputmode="decimal" data-mt="${c.id}.${k}.target" value="${esc(m.target??'')}" aria-label="${esc(TL[fn][k])} ${esc(c.nama)}">`:num(m.target)}</td>`:''}`}).join('')}<td><div class="row" style="gap:4px">${Object.entries(M).filter(([,v])=>v.o===fn).map(([k])=>M[k].f(c)).map(x=>`<span class="st ${x.s}">${esc(x.v)}</span>`).join('')}</div></td></tr>`).join('')}</tbody></table></div>
- ${can?`<details style="margin-top:16px"><summary class="lab" style="cursor:pointer">Tempel dari Excel</summary><p class="note">Satu baris per cabang: kode cabang lalu angka sesuai urutan kolom, dipisah tab (salin langsung dari Excel).</p><textarea class="inp ta" id="paste" placeholder="NSK&#9;1&#9;52&#9;130&#9;29&#9;149&#9;1"></textarea><div class="row" style="margin-top:10px"><button class="btn alt sm" data-act="paste" data-id="${fn}">Terapkan</button></div></details>`:''}</section>`;
+ ${can?(()=>{const colL=F.f.flatMap(([k,l,t])=>t?[l,TL[fn][k]]:[l]),ex=PX[fn]||'NSK 1 2 3';return`<details class="pst"><summary><span><b>Isi cepat: tempel dari Excel</b><small>Lebih mudah dari laptop. Di HP, isi saja kotak per cabang di atas.</small></span></summary>
+ <p class="note">Satu baris untuk satu cabang. Awali dengan <b>kode cabang</b>, lalu angkanya dengan urutan ini:</p>
+ <ol class="pcol"><li>Kode cabang</li>${colL.map(l=>`<li>${esc(l)}</li>`).join('')}</ol>
+ <p class="note">Contoh satu baris: <code>${esc(ex)}</code><br>Pemisahnya boleh tab (langsung salin dari Excel), spasi, atau titik koma.</p>
+ <textarea class="inp ta" id="paste" placeholder="${esc(ex)}"></textarea><div class="row" style="margin-top:10px"><button class="btn alt sm" data-act="paste" data-id="${fn}">Terapkan ke tabel</button></div></details>`})():''}</section>`;
 }
 function btlView(can){
  const ev=S.D.events.slice().sort((a,b)=>(a.rencana?1:0)-(b.rencana?1:0)),logs=S.D.logs,agg={};
@@ -1328,7 +1344,7 @@ async function saveMetrics(fn){
 }
 function applyPaste(fn){
  const F=FN[fn],cols=F.f.flatMap(([k,,t])=>t?[[k,'nilai'],[k,'target']]:[[k,'nilai']]);let n=0;
- $id('paste').value.split(/\r?\n/).forEach(line=>{const p=line.split(/\t|;/).map(x=>x.trim());if(!p[0])return;const c=S.D.cabang.find(x=>x.id===p[0].toUpperCase()||(x.alias||[]).some(a=>a.toUpperCase()===p[0].toUpperCase())||x.nama.toUpperCase()===p[0].toUpperCase());if(!c)return;cols.forEach(([k,f],i)=>{const el=document.querySelector(`[data-mt="${c.id}.${k}.${f}"]`),v=(p[i+1]||'').replace(/\./g,'').replace(',','.');if(el&&v!=='')el.value=v});n++});
+ $id('paste').value.split(/\r?\n/).forEach(line=>{const p=(/\t|;/.test(line)?line.split(/\t|;/):line.trim().split(/\s+/)).map(x=>x.trim());if(!p[0])return;const c=S.D.cabang.find(x=>x.id===p[0].toUpperCase()||(x.alias||[]).some(a=>a.toUpperCase()===p[0].toUpperCase())||x.nama.toUpperCase()===p[0].toUpperCase());if(!c)return;cols.forEach(([k,f],i)=>{const el=document.querySelector(`[data-mt="${c.id}.${k}.${f}"]`),v=(p[i+1]||'').replace(/\./g,'').replace(',','.');if(el&&v!=='')el.value=v});n++});
  toast(n?`${n} baris diterapkan. Tekan Simpan angka.`:'Tidak ada baris yang cocok dengan kode cabang.');
 }
 async function saveEvent(id){
