@@ -636,7 +636,8 @@ body:not(.in) .top{display:none}
 </style>
 <style id="tema-motogp">
 /* Halaman masuk "Kejar targetmu": foto MotoGP Honda penuh layar, huruf tegak tebal, kanji 改善 dan cap 必勝. */
-.moto .lbg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(9,10,15,.97) 0%,rgba(9,10,15,.9) 28%,rgba(9,10,15,.42) 56%,rgba(9,10,15,.12) 100%),linear-gradient(0deg,rgba(9,10,15,.9) 0%,rgba(9,10,15,0) 38%),#0B0D13 url("https://framerusercontent.com/images/DLtUn0JTFy9A1vGDVRub1VqiynY.jpg?width=2400&height=1350") right center/cover no-repeat}
+.moto .lbg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 65% at 82% 22%,rgba(228,0,43,.30),rgba(228,0,43,0) 70%),radial-gradient(45% 55% at 100% 95%,rgba(120,28,80,.22),rgba(120,28,80,0) 70%),radial-gradient(40% 40% at 0% 0%,rgba(228,0,43,.10),rgba(228,0,43,0) 70%),linear-gradient(180deg,#10131B 0%,#0A0C11 100%)}
+.moto .lbg::after{content:"";position:absolute;top:18%;bottom:22%;right:4.5%;width:6px;border-radius:6px;background:linear-gradient(180deg,#FF2A4D,#F5B544);box-shadow:0 0 24px 6px rgba(255,42,77,.55),0 0 80px 20px rgba(255,42,77,.25);opacity:.85}
 .login.moto{grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:40px}
 .moto .lpanel{background:none;border:0;border-radius:0;padding:28px 0 24px;gap:28px}
 .moto .pil{background:rgba(14,17,24,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -654,7 +655,8 @@ body:not(.in) .top{display:none}
 .moto .shot .tower{align-self:stretch;width:auto;max-width:600px;margin-left:auto;background:rgba(14,17,24,.62)}
 @media (max-width:860px){
  .login.moto{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}
- .moto .lbg{background:linear-gradient(180deg,rgba(9,10,15,.35) 0%,rgba(9,10,15,.6) 30%,rgba(9,10,15,.86) 55%,rgba(9,10,15,.95) 80%),#0B0D13 url("https://framerusercontent.com/images/DLtUn0JTFy9A1vGDVRub1VqiynY.jpg?width=2400&height=1350") center top/cover no-repeat}
+ .moto .lbg{background:radial-gradient(90% 40% at 80% 6%,rgba(228,0,43,.32),rgba(228,0,43,0) 70%),linear-gradient(180deg,#10131B 0%,#0A0C11 100%)}
+ .moto .lbg::after{display:none}
  .moto .shot{order:-1;min-height:0;padding:26px 0 0;border-radius:0}
  .moto .shot .tower{display:none}
  .kz{margin-right:0}
