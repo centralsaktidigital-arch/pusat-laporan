@@ -626,9 +626,9 @@ function loginView(msg){
   <p class="lead">Angka penjualan masuk sendiri dari dashboard. PIC dan Kapos cukup menulis masalah dan langkahnya, lalu HO yang mengecek.</p>
   ${DB.demo?`<div class="card" style="margin-top:22px"><h3>Coba sebagai</h3><p class="note">Mode demo dengan data asli minggu 14–19 Des 2026.</p><div class="demo">${seed().lap_users.map(u=>`<button data-act="demo" data-id="${u.email}"><b>${esc(first(u.nama))}</b><small>${esc(jab(u)||'Semua cabang')}</small></button>`).join('')}</div></div>`:`<div class="card" style="margin-top:22px;max-width:480px">
    <label class="field"><span>Email kerja</span><input id="lem" type="email" autocomplete="email" inputmode="email" placeholder="nama@email.com"></label>
-   <div id="lcode" style="display:none"><div class="ok" style="margin-top:14px">Email masuk sudah dikirim. Buka email dari <b>Supabase Auth</b>, lalu tekan tombolnya: <b>Confirm email address</b> untuk pertama kali, berikutnya <b>Sign in</b>. Pusat Laporan langsung terbuka dalam keadaan sudah masuk. Cek juga folder Spam.</div><label class="field"><span>Kalau emailnya berisi kode 6 angka, ketik di sini</span><input id="lcd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" style="letter-spacing:.4em;font-size:22px;font-weight:300"></label></div>
+   <div id="lcode" style="display:none"><div class="ok" style="margin-top:14px">Kode masuk sudah dikirim ke email kamu, dari <b>Pusat Laporan Central Sakti</b>. Ketik 8 angkanya di bawah, atau tekan tombol <b>Masuk sekarang</b> di email itu. Kalau belum ada, cek folder Spam.</div><label class="field"><span>Kode dari email</span><input id="lcd" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••••" style="letter-spacing:.4em;font-size:22px;font-weight:300"></label></div>
    <p class="err" id="lerr">${esc(msg||'')}</p>
-   <div class="row" style="margin-top:14px"><button class="btn wide" data-act="sendcode" id="lbtn">Kirim email masuk</button></div>
+   <div class="row" style="margin-top:14px"><button class="btn wide" data-act="sendcode" id="lbtn">Kirim kode masuk</button></div>
    <p class="note">Hanya email yang terdaftar di Pengguna yang bisa membuka data.</p></div>`}
  </div>
  <div class="card tower" aria-label="Peringkat cabang">
@@ -1056,7 +1056,7 @@ async function login(){
  const em=$id('lem').value.trim().toLowerCase(),cd=$id('lcd').value.trim(),err=$id('lerr'),btn=$id('lbtn');err.textContent='';
  if(!/^\S+@\S+\.\S+$/.test(em)){err.textContent='Tulis email yang benar.';return}
  btn.disabled=true;
- try{if($id('lcode').style.display==='none'){await DB.sendCode(em);$id('lcode').style.display='';btn.textContent='Masuk';toast('Email masuk dikirim ke '+em+'.')}else{if(!/^\d{6}$/.test(cd)){err.textContent='Kode terdiri dari 6 angka.';btn.disabled=false;return}await DB.verify(em,cd);await afterAuth(em)}}catch(e){err.textContent=e.message}
+ try{if($id('lcode').style.display==='none'){await DB.sendCode(em);$id('lcode').style.display='';btn.textContent='Masuk';toast('Kode masuk dikirim ke '+em+'.')}else{if(!/^\d{6,8}$/.test(cd)){err.textContent='Kode terdiri dari 8 angka, lihat email kamu.';btn.disabled=false;return}await DB.verify(em,cd);await afterAuth(em)}}catch(e){err.textContent=e.message}
  btn.disabled=false;
 }
 async function afterAuth(email){
