@@ -7,13 +7,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Pusat Laporan Central Sakti</title>
-<meta name="claude:search" content="Aplikasi web laporan mingguan untuk jaringan dealer motor: login email, form laporan PIC dan Kapos dengan angka penjualan otomatis, slider perkiraan, rapor cabang dengan skor 0–10 dan lampu indikator, pemeriksaan berjenjang, tiket, input angka per fungsi, dan pengaturan pengguna. Tampilan gelap premium bergaya panel instrumen dan papan klasemen balap, dengan lampu start, tipografi tebal-tipis, dan aksen merah serta putih.">
+<meta name="claude:search" content="Aplikasi web laporan mingguan untuk jaringan dealer motor: login email, form laporan PIC dan Kapos dengan angka penjualan otomatis, slider perkiraan, rapor cabang dengan skor 0–10 dan lampu indikator, pemeriksaan berjenjang, tiket, input angka per fungsi, dan pengaturan pengguna. Tampilan gelap premium bergaya panel instrumen dan klasemen balap, dengan lampu start, tipografi tebal-tipis, dan aksen merah serta putih.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@200;300;400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tegas, ringkas, bahasa lapangan.
    IDEA: panel instrumen motor premium — speedometer = laju target, lampu indikator = yang perlu perhatian, skor 0–10 = rapor.
-   PICTURE: lampu start balap dan papan klasemen 10 cabang di layar masuk; speedometer dan skor grup di layar pertama rapor.
+   PICTURE: lampu start balap dan klasemen 10 cabang di layar masuk; speedometer dan skor grup di layar pertama rapor.
    COLOUR & TYPE: karbon hitam, merah Honda, putih, cyan hanya untuk angka hidup (tanpa emas, supaya beda dari CSF); Barlow (200 untuk angka besar, 700 untuk judul) + Barlow Condensed untuk label.
    LAYOUT: kartu berlapis dengan satu arah cahaya (kiri atas), kaca hanya untuk header dan penunjuk langkah. */
 :root{color-scheme:dark;--bg:#07090d;--s1:#0c1017;--s2:#111620;--s3:#171d2a;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);--ink:#f3f5f9;--ink2:#c5cddb;--mut:#8b95a7;--faint:#5c6677;--red:#e8243c;--red2:#ff4b61;--gold:#c9d3e2;--gold2:#eef2f8;--cy:#72d8ff;--g:#34d399;--y:#fbbf24;--r:#fb4d68;--n:#5c6677;--fd:'Barlow',system-ui,sans-serif;--fc:'Barlow Condensed','Barlow',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
@@ -621,7 +621,7 @@ function loginView(msg){
  const cabs=seed().lap_cabang;
  app.innerHTML=`<section class="login"><div class="rise">
   <p class="lab">Central Sakti Group · Pusat Laporan</p>
-  <h1>Satu papan <span class="lt">untuk sepuluh cabang.</span></h1>
+  <h1>Sepuluh cabang, <span class="lt">satu laporan.</span></h1>
   <p class="lead">Angka penjualan masuk sendiri dari dashboard. PIC dan Kapos tinggal menulis analisa dan tindakan, HO memeriksa, dan setiap angka merah langsung jadi tiket.</p>
   ${DB.demo?`<div class="card" style="margin-top:22px"><h3>Coba sebagai</h3><p class="note">Mode demo dengan data asli minggu 14–19 Des 2026.</p><div class="demo">${seed().lap_users.map(u=>`<button data-act="demo" data-id="${u.email}"><b>${esc(first(u.nama))}</b><small>${esc(u.jabatan)}</small></button>`).join('')}</div></div>`:`<div class="card" style="margin-top:22px;max-width:480px">
    <label class="field"><span>Email kerja</span><input id="lem" type="email" autocomplete="email" inputmode="email" placeholder="nama@email.com"></label>
