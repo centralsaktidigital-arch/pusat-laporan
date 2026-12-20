@@ -1064,9 +1064,17 @@ async function afterAuth(email){
  if(!S.D.users.find(u=>u.email===email)){await DB.signOut();S.me=null;loginView('Email ini belum terdaftar. Minta Direktur menambahkannya di menu Pengguna.');return}
  S.tab=null;await render(false);
 }
+/* Pustaka Supabase: file sendiri di samping index.html dulu, CDN hanya cadangan (jsDelivr kadang diblokir operator seluler). */
+const SB_SRC=['supabase.js?v=2.120.1','https://unpkg.com/@supabase/supabase-js@2.120.1/dist/umd/supabase.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js'];
+async function loadSupabase(){
+ for(const src of SB_SRC){
+  try{await new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{s.remove();rej()};document.head.appendChild(s)});if(window.supabase&&window.supabase.createClient)return}catch(e){}
+ }
+ throw new Error('Pustaka Supabase gagal dimuat. Muat ulang halaman, atau coba jaringan lain (Wi-Fi atau operator lain).');
+}
 async function boot(){
  if(DEMO){DB=demoDB();loginView();return}
- try{await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js';s.onload=res;s.onerror=()=>rej(new Error('Gagal memuat pustaka Supabase. Cek koneksi internet.'));document.head.appendChild(s)})}catch(e){app.innerHTML=`<section><div class="errbox">${esc(e.message)}</div></section>`;return}
+ try{await loadSupabase()}catch(e){app.innerHTML=`<section><div class="errbox">${esc(e.message)}</div></section>`;return}
  DB=supaDB();const em=await DB.session();if(em)await afterAuth(em);else loginView();
  DB.sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_IN'&&ses&&!S.me)afterAuth(ses.user.email.toLowerCase())});
 }
