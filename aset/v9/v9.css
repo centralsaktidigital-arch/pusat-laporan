@@ -152,9 +152,9 @@ body.v9 .hbc:nth-child(n){animation-delay:calc(var(--i,0)*27ms)}
 .v9nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
 .v9nav button.ar{width:36px;height:36px;border-radius:8px;border:1px solid rgba(160,200,230,.25);background:rgba(16,30,43,.8);color:#fff;font-size:20px;line-height:1;cursor:pointer}
 .v9nav button.ar:disabled{opacity:.35;cursor:default}
-.v9nav .dt{display:flex;gap:8px}
-.v9nav .dt button{width:9px;height:9px;padding:0;border-radius:6px;border:0;background:#3a4b5a;cursor:pointer;transition:width .25s,background .25s}
-.v9nav .dt button.on{width:22px;background:#FF2347;box-shadow:0 0 10px rgba(255,35,71,.6)}
+.v9nav .v9dt{display:flex;gap:8px}
+.v9nav .v9dt button{width:9px;height:9px;padding:0;border-radius:6px;border:0;background:#3a4b5a;cursor:pointer;transition:width .25s,background .25s}
+.v9nav .v9dt button.on{width:22px;background:#FF2347;box-shadow:0 0 10px rgba(255,35,71,.6)}
 .v9nav .ct{font:500 12px "CSM Mono",monospace;color:#8EA0B2;min-width:34px}
 /* login */
 body.v9 .login.moto{grid-template-columns:minmax(0,520px) minmax(0,1fr)!important;gap:0!important;padding:0!important;min-height:100vh;margin:0 calc(50% - 50vw);width:100vw;max-width:none;background:#05080c}
@@ -195,5 +195,6 @@ body.v9 .v9rad u{position:absolute;left:0;top:0;width:18px;height:18px;border-ra
 
 @media(max-width:760px){body.v9 .v9b{padding-right:12px}body.v9 .v9b b{font-size:19px}body.v9 .v9b small{font-size:8px;letter-spacing:.26em;margin-top:4px}}
 
-body.v9 .v9nav .dt button{all:unset;display:block;width:9px!important;height:9px!important;min-width:0!important;min-height:0!important;border-radius:6px!important;background:#3a4b5a!important;cursor:pointer;transition:width .25s,background .25s}
-body.v9 .v9nav .dt button.on{width:22px!important;background:#FF2347!important;box-shadow:0 0 10px rgba(255,35,71,.6)}
+body.v9 .v9nav .v9dt button{all:unset;display:block;width:9px!important;height:9px!important;min-width:0!important;min-height:0!important;border-radius:6px!important;background:#3a4b5a!important;cursor:pointer;transition:width .25s,background .25s}
+body.v9 .v9nav .v9dt button.on{width:22px!important;background:#FF2347!important;box-shadow:0 0 10px rgba(255,35,71,.6)}
+body.v9 .v9b small{display:block!important}

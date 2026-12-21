@@ -103,9 +103,9 @@ function carousel(){
  else if(c.tab==='ahass'){var cols=$$('.tpcol',app);if(cols.length>1){items=[].slice.call(cols[0].children).slice(0,2).concat([cols[1].firstElementChild]).filter(Boolean);anchor=$('.tpw',app)}}
  if(items.length<2||!anchor)return;
  var w=document.createElement('div');w.className='v9car';w.setAttribute('aria-roledescription','carousel');
- w.innerHTML='<div class="v9trk"></div><div class="v9nav"><button class="ar" type="button" aria-label="Kartu sebelumnya">‹</button><div class="dt">'+items.map(function(_,i){return'<button type="button" aria-label="Kartu '+(i+1)+' dari '+items.length+'"></button>'}).join('')+'</div><button class="ar" type="button" aria-label="Kartu berikutnya">›</button><span class="ct">1 / '+items.length+'</span></div>';
+ w.innerHTML='<div class="v9trk"></div><div class="v9nav"><button class="ar" type="button" aria-label="Kartu sebelumnya">‹</button><div class="v9dt">'+items.map(function(_,i){return'<button type="button" aria-label="Kartu '+(i+1)+' dari '+items.length+'"></button>'}).join('')+'</div><button class="ar" type="button" aria-label="Kartu berikutnya">›</button><span class="ct">1 / '+items.length+'</span></div>';
  anchor.parentNode.insertBefore(w,anchor);var trk=w.querySelector('.v9trk');items.forEach(function(it){trk.appendChild(it)});
- var dots=$$('.dt button',w),ar=$$('.ar',w),ct=$('.ct',w),cur=-1;
+ var dots=$$('.v9dt button',w),ar=$$('.ar',w),ct=$('.ct',w),cur=-1;
  var set=function(i){if(i===cur)return;cur=i;dots.forEach(function(d,j){d.classList.toggle('on',j===i);d.setAttribute('aria-current',j===i?'true':'false')});ar[0].disabled=i===0;ar[1].disabled=i===items.length-1;ct.textContent=(i+1)+' / '+items.length};
  var go=function(i){i=Math.max(0,Math.min(items.length-1,i));trk.scrollTo({left:items[i].offsetLeft-trk.offsetLeft-16,behavior:RM?'auto':'smooth'});set(i)};
  trk.addEventListener('scroll',function(){requestAnimationFrame(function(){set(Math.round(trk.scrollLeft/(items[0].offsetWidth+12)))})},{passive:true});
