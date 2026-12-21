@@ -3,7 +3,7 @@
 (function(){
 var ON=/(^|[?&])v9=1/.test(location.search)?true:/(^|[?&])v9=0/.test(location.search)?false:!!window.V9_DEFAULT;
 if(!ON)return;
-document.body.classList.add('v9');
+document.body.classList.add('v9','v10');
 var P={report:'<path d="M7 3h7l5 5v13H5V3z"/><path d="M14 3v5h5M8 11h5M8 17v-3M12 17v-5M16 17v-7"/>',
 sales:'<path d="M3 20h18"/><rect x="4" y="13" width="4" height="5" rx=".6"/><rect x="10" y="8" width="4" height="10" rx=".6"/><rect x="16" y="3" width="4" height="15" rx=".6"/>',
 service:'<path d="M14.4 6.5a5 5 0 0 0-6.6-3.2l3.1 3.1-2.5 2.5L5.3 5.8A5 5 0 0 0 11.9 12l7.1 7.1a1.6 1.6 0 0 0 2.3-2.3L14.4 10"/><path d="m14.6 4.7 4.3-3 3.4 3.4-3 4.2-2.1.4-2.8 2.8M9.4 14.5l-5 5a1.8 1.8 0 0 0 2.5 2.5l5-5"/>',
@@ -18,8 +18,10 @@ pie:'<path d="M11 3a9 9 0 1 0 9 9h-9zM14 2.5V9h6.5A8 8 0 0 0 14 2.5z"/>',
 calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 13h2m4 0h2M8 17h2m4 0h2"/>',
 pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>'};
 var MP={branch:'<circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2v4.3M12 11.5 5.8 17M12 11.5l6.2 5.5"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/>',layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',service:'<path d="M14.4 6.5a5 5 0 0 0-6.6-3.2l3.1 3.1-2.5 2.5L5.3 5.8A5 5 0 0 0 11.9 12l7.1 7.1a1.6 1.6 0 0 0 2.3-2.3L14.4 10"/>',filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>'};
-function mini(n){return'<svg class="v9mi" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(MP[n]||MP.filter)+'</svg>'}
-function ic(n){return'<svg class="cs-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(P[n]||P.report)+'</svg>'}
+var W10={report:'rapor',sales:'penjualan',service:'ahass',checklist:'periksa',database:'data',ticket:'tiket',users:'pengguna',monitor:'penjualan',motor:'stok',detail:'jaringan',pie:'digital',calendar:'kalender',pen:'target',flag:'lapangan',branch:'jaringan',tag:'penjualan',layers:'data',filter:'data'};
+function wimg(n,c){return'<img class="'+c+'" src="aset/v10/ikon/'+n+'.webp?v=1" alt="" aria-hidden="true" width="128" height="128" decoding="async" loading="lazy">'}
+function mini(n){return wimg(W10[n]||'data','v9mi v10i')}
+function ic(n){return wimg(W10[n]||'rapor','cs-icon v10i')}
 var TI={rapor:'report',jual:'sales',ahass:'service',cek:'checklist',data:'database',tiket:'ticket',user:'users',form:'pen',log:'flag'};
 var JI={mon:'monitor',stok:'motor',det:'detail',ana:'pie',kw:'calendar'};
 var BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
