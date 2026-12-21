@@ -41,6 +41,27 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* ---------- Penjualan ---------- */
+.jh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+@media (max-width:900px){.jh{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jh .card{padding:18px}
+.jh b.big{display:block;font:200 clamp(36px,4vw,52px)/1 var(--fd);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:8px 0 6px}
+.jh b.big small{font-size:.4em;font-weight:400;color:var(--mut);letter-spacing:0}
+.jt td.num,.jt th{text-align:right}.jt td:first-child,.jt th:first-child{text-align:left}
+.jt td.kr{color:#ff9fb0;font-weight:600}.jt td.lb{color:#86efc0}
+.jt tfoot td{font-weight:700;border-top:1px solid var(--line2)}
+.jd{display:grid;gap:4px;align-items:end;height:190px;margin-top:16px}
+.jd .c{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;min-width:0;font:500 12px var(--fc);color:var(--mut);text-align:center}
+.jd .c i{display:block;border-radius:5px 5px 1px 1px;background:linear-gradient(180deg,var(--red2),rgba(232,36,60,.3))}
+.jd .c i.g{background:linear-gradient(180deg,#eef2f8,rgba(201,211,226,.35));border-radius:5px 5px 0 0}
+.jd .c i.g+i{border-radius:0 0 1px 1px}
+.jd .c span{color:var(--ink2);font-size:12px}
+.jd .c.today small{color:#fff;font-weight:700}
+.jg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.jl{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 13.5px var(--fc);color:var(--mut);margin-top:6px}
+.jl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--red2)}.jl i.g{background:#eef2f8}
+</style>
 </head>
 <body>
 <style>
@@ -852,9 +873,22 @@ function seed(){
   {id:4,cabang:null,nama:'Branding Soto Gading 1 (collab HSO Jateng)',mulai:'2026-12-11',rencana:false,sumber:'AFA 034-111226 dan 036-151226',ket:'Kaos, gelas, tissue, spanduk',biaya:4055000},
   {id:5,cabang:'YOS',nama:'Pameran bersama Kelurahan Jagalan',mulai:null,rencana:true,sumber:'Rencana BTL',ket:'Minggu depan, tanggal belum ditentukan'},
   {id:6,cabang:'PKL',nama:'Pameran bersama Kecamatan Banjarsari',mulai:null,rencana:true,sumber:'Rencana BTL',ket:'Minggu depan, tanggal belum ditentukan'}];
- return{lap_cabang:cabang,lap_users:users,lap_target:target,lap_sales:[],lap_metric:metric,lap_laporan:laporan,lap_periksa:[],lap_tugas:tugas,lap_tiket:tiket,lap_tiket_log:[],lap_keputusan:keputusan,lap_log:[],lap_event:event};
+ return{lap_cabang:cabang,lap_users:users,lap_target:target,lap_sales:demoSales(),lap_metric:metric,lap_laporan:laporan,lap_periksa:[],lap_tugas:tugas,lap_tiket:tiket,lap_tiket_log:[],lap_keputusan:keputusan,lap_log:[],lap_event:event};
 }
 /* Ringkasan dashboard penjualan 1–20 Des (Daily Sales Monitoring Report) untuk mode demo */
+/* Baris penjualan contoh untuk mode demo, dibentuk dari ringkasan di bawah (angka per cabang sama). */
+function demoSales(){
+ let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,D=DEMO_SALES,rows=[];
+ const pick=a=>{let r=rnd()*sum(a.map(x=>x[1]));for(const x of a){r-=x[1];if(r<=0)return x[0]}return a[0][0]};
+ const TY=D.types.map(t=>[t[0].toUpperCase(),t[1]]),FC=[['',D.cash],...D.finco.map(f=>[f[0],f[1]])];
+ const SM=c=>{const l=D.salesmen.filter(x=>x[1]===c).map(x=>[x[0].toUpperCase(),x[2]]);return l.length?l:[['SALES '+c,1]]};
+ const add=(tg,c,tp,f,sm,q,gc)=>rows.push({tanggal:tg,cabang:c,tipe:tp,bayar:f?'kredit':'cash',finco:f||null,counter:null,salesman:sm,gc:!!gc,qty:q});
+ const tg=(m,d)=>`2026-${m}-${String(d).padStart(2,'0')}`;
+ add(tg(12,3),'PKL','SUPRA X 125 SW','FIF','DANI',70,1);add(tg(12,5),'PKL','SUPRA X 125 SW','FIF','DANI',60,1);
+ Object.entries(D.byCab).forEach(([c,v])=>{const n=v.qty-(c==='PKL'?130:0);for(let i=0;i<n;i++)add(tg(12,1+Math.floor(rnd()*20)),c,pick(TY),pick(FC),pick(SM(c)),1,0);
+  const m=Math.max(0,v.qty-v.d);for(let i=0;i<m;i++)add(tg(11,1+Math.floor(rnd()*20)),c,pick(TY),pick(FC),pick(SM(c)),1,0)});
+ return rows;
+}
 const DEMO_SALES={lastDay:19,dim:31,total:471,prevTotal:270,cash:234,kredit:237,
  byCab:{YOS:{qty:54,gc:0,d:7},PKL:{qty:257,gc:0,d:208},NSK:{qty:56,gc:0,d:-11},MJ9:{qty:23,gc:0,d:-2},WNG:{qty:33,gc:0,d:10},BTR:{qty:18,gc:0,d:-3},PRT:{qty:14,gc:0,d:-13},PRC:{qty:12,gc:0,d:3},TRT:{qty:4,gc:0,d:2}},
  daily:[16,16,86,44,79,11,13,20,14,46,13,14,10,12,14,14,12,14,23],
@@ -922,14 +956,55 @@ const ownerOf=id=>S.D.users.filter(u=>(u.peran==='pic'||u.peran==='kapos')&&(u.c
 const areaName=ids=>ids.length<=2?ids.map(cn).join(' dan '):`${cn(ids[0])} dan ${ids.length-1} pos`;
 const weekLabel=()=>{const a=pd(W()),b=addD(a,5);return`${a.getDate()}–${b.getDate()} ${BLN[b.getMonth()]} ${b.getFullYear()}`};
 
+ICON.jual=SV('<path d="M4 4v16h16"/><path d="M7 15l4-4 3 3 5-6"/>');
+/* =================== Penjualan =================== */
+function jualCab(id){
+ const R=(S.D.sales||[]).filter(r=>r.cabang===id&&r.tanggal>=S.D.month),t=tgt(id),tot=sum(R.map(r=>r.qty)),gcA=sum(R.filter(r=>r.gc).map(r=>r.qty));
+ const gc=Math.min(tot,Math.max(0,gcA+(+t.gc||0))),retail=tot-gc,target=t.target_retail||null,ref=S.D.ref,dd=ref.getDate(),dim=new Date(ref.getFullYear(),ref.getMonth()+1,0).getDate(),sisa=dim-dd;
+ const rata=retail/dd,proj=rata*dim,kurang=target?Math.max(0,target-retail):null,lebih=target?Math.max(0,retail-target):0;
+ const hari=sum(R.filter(r=>r.tanggal===iso(ref)).map(r=>r.qty));
+ const s=!target?'n':proj/target>=.95?'g':proj/target>=.8?'y':'r';
+ return{id,tot,gc,retail,target,pct:target?retail/target:null,kurang,lebih,butuh:kurang?kurang/Math.max(1,sisa):0,hari,rata,proj,s,sisa,dd,dim};
+}
+const JS={g:'Aman',y:'Waspada',r:'Kurang',n:'Tanpa target'};
+function jualView(){
+ const vis=S.D.cabang.filter(c=>c.h1&&myView().includes(c.id)),ids=vis.map(c=>c.id);
+ if(!ids.length)return`<section><p class="empty">Belum ada cabang penjualan untuk akunmu.</p></section>`;
+ if(S.jc&&S.jc!=='all'&&!ids.includes(S.jc))S.jc='all';
+ const sel=S.jc&&S.jc!=='all'?[S.jc]:ids,C=ids.map(jualCab),X=C.filter(x=>sel.includes(x.id)),T0=C[0]||{};
+ const tT=sum(X.map(x=>x.target||0)),tR=sum(X.map(x=>x.retail)),tK=sum(X.map(x=>x.kurang||0)),tB=sum(X.map(x=>x.butuh)),tH=sum(X.map(x=>x.hari)),tG=sum(X.map(x=>x.gc)),tL=sum(X.map(x=>x.lebih)),tP=sum(X.map(x=>x.proj));
+ const mo=BLN[pd(S.D.month).getMonth()],title=sel.length===1?cn(sel[0]):ids.length===S.D.cabang.filter(c=>c.h1).length?'Semua cabang':areaName(ids);
+ const pills=ids.length>1?`<div class="pills">${[['all','Semua'],...vis.map(c=>[c.id,c.nama.replace(/^Pos (Servis )?/,'')])].map(([k,l])=>`<button class="pill ${(S.jc||'all')===k?'on':''}" data-act="jc" data-id="${k}">${esc(l)}</button>`).join('')}</div>`:'';
+ const R=(S.D.sales||[]).filter(r=>sel.includes(r.cabang)&&r.tanggal>=S.D.month),dd=T0.dd||1;
+ const day=Array.from({length:dd},(_,i)=>{const tg=iso(new Date(S.D.ref.getFullYear(),S.D.ref.getMonth(),i+1)),rs=R.filter(r=>r.tanggal===tg);return{g:sum(rs.filter(r=>r.gc).map(r=>r.qty)),a:sum(rs.map(r=>r.qty))}}),mx=Math.max(1,...day.map(d=>d.a));
+ const ag=(key,f)=>{const o={};R.filter(f||(()=>1)).forEach(r=>{const k=key(r);if(!k)return;o[k]=(o[k]||0)+(+r.qty||0)});return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+ const cash=sum(R.filter(r=>r.bayar==='cash').map(r=>r.qty)),kre=sum(R.filter(r=>r.bayar==='kredit').map(r=>r.qty)),fin=ag(r=>r.bayar==='kredit'?(r.finco||'Lainnya'):null),typ=ag(r=>r.tipe).slice(0,12);
+ const smO={};R.forEach(r=>{if(!r.salesman)return;const k=r.salesman+'|'+r.cabang,o=smO[k]=smO[k]||{n:r.salesman,c:r.cabang,q:0,g:0};o.q+=+r.qty||0;if(r.gc)o.g+=+r.qty||0});const sms=Object.values(smO).sort((a,b)=>b.q-a.q).slice(0,15);
+ const bars=(L,tot)=>L.length?L.map(([k,v])=>`<div class="sl"><span>${esc(k)}</span><div class="bar"><i style="width:${v/Math.max(1,L[0][1])*100}%"></i></div><b class="num">${num(v)}</b></div>`).join(''):'<p class="empty">Belum ada data.</p>';
+ const row=x=>`<tr><td><b>${esc(cn(x.id))}</b><small>${x.id}</small></td><td class="num" data-l="Target">${x.target?num(x.target):'—'}</td><td class="num" data-l="Terjual">${num(x.tot)}</td><td class="num" data-l="GC">${num(x.gc)}</td><td class="num" data-l="Retail">${num(x.retail)}</td><td class="num" data-l="Persen">${x.pct==null?'—':Math.round(x.pct*100)+'%'}</td><td class="num ${x.kurang?'kr':x.lebih?'lb':''}" data-l="Kekurangan">${x.target==null?'—':x.kurang?num(x.kurang):x.lebih?'lebih '+num(x.lebih):'0'}</td><td class="num" data-l="Butuh per hari">${x.kurang?dec(x.butuh):'—'}</td><td class="num" data-l="Hari ini">${num(x.hari)}</td><td class="num" data-l="Rata-rata per hari">${dec(x.rata)}</td><td class="num" data-l="Perkiraan akhir bulan">${num(Math.round(x.proj))}</td><td data-l="Status"><span class="st ${x.s}">${JS[x.s]}</span></td></tr>`;
+ return`${pills}<section class="jh">
+  <div class="card"><p class="lab">Retail ${esc(title)} · 1–${dd} ${mo}</p><b class="big num">${num(tR)}<small> / ${num(tT)}</small></b><p class="note">${tT?Math.round(tR/tT*100)+'% dari target':'Target belum diisi'}${tG?` · ${num(tG)} unit GC tidak dihitung`:''}</p></div>
+  <div class="card"><p class="lab">Kekurangan</p><b class="big num">${num(tK)}<small> unit</small></b><p class="note">Dihitung per cabang${tL?`. Lebih ${num(tL)} unit tidak menutup cabang lain`:''}.</p></div>
+  <div class="card"><p class="lab">Butuh per hari</p><b class="big num">${dec(tB)}<small> unit</small></b><p class="note">Sisa ${T0.sisa} hari setelah hari ini.</p></div>
+  <div class="card"><p class="lab">Jualan hari ini</p><b class="big num">${num(tH)}<small> unit</small></b><p class="note">Perkiraan akhir bulan ${num(Math.round(tP))} unit.</p></div>
+ </section>
+ <section class="card"><div class="sh"><div><h2>Per cabang</h2><p class="note">Retail = terjual dikurangi GC. Perkiraan memakai rata-rata per hari sampai hari ini. Hijau aman, kuning waspada, merah kurang.</p></div></div><div class="scroll"><table class="tb mtb jt"><thead><tr><th>Cabang</th><th>Target</th><th>Terjual</th><th>GC</th><th>Retail</th><th>%</th><th>Kekurangan</th><th>Butuh/hari</th><th>Hari ini</th><th>Rata/hari</th><th>Perkiraan</th><th>Status</th></tr></thead><tbody>${C.filter(x=>sel.includes(x.id)).map(row).join('')}</tbody>${X.length>1?`<tfoot><tr><td><b>Total</b></td><td class="num" data-l="Target">${num(tT)}</td><td class="num" data-l="Terjual">${num(sum(X.map(x=>x.tot)))}</td><td class="num" data-l="GC">${num(tG)}</td><td class="num" data-l="Retail">${num(tR)}</td><td class="num" data-l="Persen">${tT?Math.round(tR/tT*100)+'%':'—'}</td><td class="num kr" data-l="Kekurangan">${num(tK)}</td><td class="num" data-l="Butuh per hari">${dec(tB)}</td><td class="num" data-l="Hari ini">${num(tH)}</td><td class="num" data-l="Rata-rata per hari">${dec(sum(X.map(x=>x.rata)))}</td><td class="num" data-l="Perkiraan akhir bulan">${num(Math.round(tP))}</td><td data-l="Status"></td></tr></tfoot>`:''}</table></div></section>
+ <section class="card"><h2>Penjualan harian</h2><p class="jl"><span><i></i>retail</span><span><i class="g"></i>GC</span></p><div class="jd" style="grid-template-columns:repeat(${dd},minmax(0,1fr))" role="img" aria-label="Penjualan harian">${day.map((d,i)=>`<div class="c ${i===dd-1?'today':''}"><span>${d.a||''}</span>${d.g?`<i class="g" style="height:${d.g/mx*150}px"></i>`:''}<i style="height:${(d.a-d.g)/mx*150}px"></i><small>${i+1}</small></div>`).join('')}</div></section>
+ <section class="jg">
+  <div class="card"><h2>Cash dan kredit</h2><div class="kp">${kpi(num(cash),'cash',1)}${kpi(num(kre),'kredit · '+Math.round(kre/Math.max(1,cash+kre)*100)+'%')}</div><h3 style="margin-top:8px">Leasing</h3>${bars(fin)}</div>
+  <div class="card"><h2>Per tipe</h2>${bars(typ)}</div>
+ </section>
+ <section class="card"><h2>Per salesman</h2><div class="scroll"><table class="tb"><thead><tr><th>Nama</th><th>Cabang</th><th>Unit</th><th>GC</th></tr></thead><tbody>${sms.map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(cn(x.c))}</td><td class="num"><b>${num(x.q)}</b></td><td class="num">${x.g?num(x.g):'—'}</td></tr>`).join('')||'<tr><td colspan="4">Belum ada data.</td></tr>'}</tbody></table></div></section>`;
+}
+
 async function load(){
  const w=W(),we=WEND(),ref=pd(we)>TODAY?TODAY:pd(we),mS=new Date(ref.getFullYear(),ref.getMonth(),1),pS=new Date(ref.getFullYear(),ref.getMonth()-1,1);
  const q=(t,f)=>DB.all(t,f);
  const [cabang,users,target,sales,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events]=await Promise.all([q('lap_cabang'),q('lap_users'),q('lap_target',{eq:{bulan:iso(mS)}}),q('lap_sales',{gte:{tanggal:iso(pS)},lte:{tanggal:iso(ref)}}),q('lap_metric',{eq:{minggu:w}}),q('lap_laporan',{eq:{minggu:w}}),q('lap_periksa'),q('lap_tugas'),q('lap_tiket'),q('lap_tiket_log'),q('lap_keputusan'),q('lap_log',{gte:{at:w},lte:{at:we+'T23:59:59'}}),q('lap_event')]);
  cabang.sort((a,b)=>a.urut-b.urut);
  const met={};metric.forEach(m=>{((met[m.cabang]=met[m.cabang]||{})[m.fungsi]=met[m.cabang][m.fungsi]||{})[m.kunci]=m});
- const sal=DB.demo?DEMO_SALES:salesSum(sales,ref,mS,cabang);
- S.D={cabang,users,target,met,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events,sal,ref,month:iso(mS)};
+ const sal=salesSum(sales,ref,mS,cabang);
+ S.D={cabang,users,target,met,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events,sal,sales,ref,month:iso(mS)};
  S.me=users.find(u=>u.email===S.me.email)||S.me;
 }
 function salesSum(rows,ref,mS,cabang){
@@ -951,7 +1026,7 @@ const rt=r=>r>=.9?'g':r>=.7?'y':'r';
 const PACE=()=>S.D.sal.lastDay/S.D.sal.dim;
 const mv=(c,f,k)=>((S.D.met[c]||{})[f]||{})[k];
 const tgt=c=>S.D.target.find(x=>x.cabang===c)||{};
-function h1Of(id){const s=S.D.sal.byCab[id];if(!s)return null;const t=tgt(id),gc=(s.gc||0)+(+t.gc||0),retail=s.qty-gc;return{tot:s.qty,gc,s:retail,t:t.target_retail||null,d:s.d,pr:retail/S.D.sal.lastDay*S.D.sal.dim}}
+function h1Of(id){const s=S.D.sal.byCab[id];if(!s)return null;const t=tgt(id),gc=Math.min(s.qty,Math.max(0,(s.gc||0)+(+t.gc||0))),retail=s.qty-gc;return{tot:s.qty,gc,s:retail,t:t.target_retail||null,d:s.d,pr:retail/S.D.sal.lastDay*S.D.sal.dim}}
 const lapOf=id=>{const os=ownerOf(id);if(!os.length)return null;const o=os[0];return{o,l:S.D.laporan.find(l=>l.email===o.email)}};
 const M={
  lap:{h:'Laporan',sub:'minggu ini',o:'',src:'Pusat Laporan',f:c=>{const x=lapOf(c.id);if(!x)return{v:'—',s:'x'};const st=x.l?x.l.status:null;const m={draft:['Draft','y'],kirim:['Masuk','g','belum dicek'],dicek_pic:['Dicek PIC','g','tunggu Owner'],ok:['OK Owner','g'],revisi:['Revisi','r']};const v=st?m[st]:['Belum masuk','r'];return{v:v[0],s:v[1],u:v[2]||nm(x.o.email),d:`${x.o.nama} (${x.o.jabatan}).`}}},
@@ -1004,6 +1079,7 @@ function tabs(){
  const p=S.me.peran,T=[];
  if(p==='pic'||p==='kapos')T.push(['form','Laporan','form'],['log','Kegiatan','log']);
  T.push(['rapor','Rapor','rapor']);
+ if(p==='dir'||p==='pic'||p==='kapos'||S.me.fungsi==='sales')T.push(['jual','Penjualan','jual']);
  if(p==='dir'||(p==='pic'&&S.D.users.some(u=>u.atasan===S.me.email)))T.push(['cek','Periksa','cek']);
  if(p==='dir'||p==='ho'||(p==='sup'&&FN[S.me.fungsi]))T.push(['data','Data','data']);
  T.push(['tiket','Tiket','tiket']);
@@ -1024,7 +1100,7 @@ function shell(){
 async function render(re){
  if(re){try{await load()}catch(e){app.innerHTML=`<section><div class="errbox"><b>Gagal memuat data.</b><br>${esc(e.message)}</div></section>`;return}}
  shell();document.body.classList.toggle('fm',S.tab==='form');
- const V={rapor,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView};
+ const V={rapor,jual:jualView,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView};
  app.innerHTML=V[S.tab]();tint(app);
  spin();countUp();
 }
@@ -1105,7 +1181,7 @@ function rapor(){
  const targetCard=`<div class="card tcard"><p class="lab">Perkiraan akhir bulan</p>${tt?`<div class="trow"><b>${num(Math.round(pr))} dari ${num(tt)} unit</b><em class="${tc}">${pct}%</em></div><div class="tbar"><i class="${tc}" style="width:${Math.min(100,pct)}%"></i></div><p class="note">${pct>=100?'Perkiraan sudah tembus target.':`Butuh ${num(Math.ceil(left?need/left:need))} unit per hari supaya tembus target.`}</p>`:'<p class="note">Target bulan ini belum diisi HO.</p>'}</div>`;
  const wk=(()=>{const h=new Date().getHours();return h<11?'pagi':h<15?'siang':h<18?'sore':'malam'})();
  const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
- const rinci=open=>`<details class="card rinci" ${open?'open':''} ontoggle="S.rinci=this.open"><summary><span><b>Rincian nilai per bagian</b><small>Tabel lengkap tiap cabang. Ketuk cabang untuk asal angkanya.</small></span>${chev}</summary><div class="rin"><div class="sh"><div>${legend()}</div>${sortSeg()}</div>${matrix(rows)}</div></details>`;
+ const rinci=open=>`<details class="card rinci" ${open?'open':''} data-rinci><summary><span><b>Rincian nilai per bagian</b><small>Tabel lengkap tiap cabang. Ketuk cabang untuk asal angkanya.</small></span>${chev}</summary><div class="rin"><div class="sh"><div>${legend()}</div>${sortSeg()}</div>${matrix(rows)}</div></details>`;
  if(own){
   return`<section class="greet"><p class="lab">Rapor wilayah · Minggu ${weekLabel()}</p><h1><span class="lt">Halo ${esc(first(S.me.nama))},</span><br>${esc(areaName(rows.map(c=>c.id)))}.</h1><p class="note">Angka merah dan kuning muncul di Laporan dan wajib ditanggapi.</p></section>
   <section class="dash"><div class="col">${targetCard}</div><div class="col">${rankCard}</div></section>
@@ -1403,7 +1479,7 @@ function dataView(){
 function salesView(can){
  const s=S.D.sal,mx=Math.max(1,...s.daily),mt=s.types&&s.types[0]?s.types[0][1]:1,rows=S.D.cabang.filter(c=>c.h1);
  return`<section class="fhead"><div class="card"><p class="lab">Dashboard penjualan · 1–${s.lastDay} ${BLN[pd(S.D.month).getMonth()]}</p>${bn(s.total,'unit')}<h2 style="margin:14px 0 4px">Angka masuk sendiri, <span class="lt">PIC tidak mengetik ulang.</span></h2><p class="note">${s.prevTotal?`${s.total>=s.prevTotal?'Naik':'Turun'} ${Math.abs(Math.round(gr(s.prevTotal,s.total)))}% dari periode sama bulan lalu.`:''}</p></div><div class="card"><p class="lab">Cara bayar</p><div class="kp">${kpi(num(s.cash),'cash',1)}${kpi(num(s.kredit),`kredit · ${Math.round(s.kredit/Math.max(1,s.total)*100)}%`)}</div>${s.finco&&s.finco[0]?`<p class="note">${esc(s.finco[0][0])} memegang ${Math.round(s.finco[0][1]/Math.max(1,s.kredit)*100)}% kredit · ${(s.finco||[]).map(f=>`${esc(f[0])} ${f[1]}`).join(' · ')}</p>`:''}</div></section>
- <section class="card"><div class="sh"><div><h2>Target retail dan GC</h2><p class="note">Diisi HO sekali sebulan. Unit GC (group customer) tidak dihitung di rapor; kalau sumber data sudah menandai GC, kolom ini cukup 0.${can?'':' Hanya Owner dan Riski yang bisa mengubah.'}</p></div>${can?'<button class="btn" data-act="savetg">Simpan target</button>':''}</div><p class="err" id="tgerr"></p><div class="scroll"><table class="tb mtb"><thead><tr><th>Cabang</th><th>Terjual</th><th>vs bln lalu</th><th>Target retail</th><th>Unit GC</th><th>Retail</th><th>Proyeksi akhir bulan</th></tr></thead><tbody>${rows.map(c=>{const a=h1Of(c.id)||{tot:0,gc:0,s:0,d:0,pr:0},t=tgt(c.id);return`<tr><td><b>${esc(c.nama)}</b></td><td class="num" data-l="Terjual">${num(a.tot)}</td><td class="num ${a.d<0?'bad':'okc'}" data-l="vs bulan lalu">${a.d>0?'+':''}${a.d||0}</td><td data-l="Target retail">${can?`<input type="number" min="0" inputmode="numeric" data-tg="${c.id}.target_retail" value="${esc(t.target_retail??'')}" aria-label="Target ${esc(c.nama)}">`:num(t.target_retail)}</td><td data-l="Unit GC">${can?`<input type="number" min="0" inputmode="numeric" data-tg="${c.id}.gc" value="${esc(t.gc||'')}" aria-label="GC ${esc(c.nama)}">`:num(t.gc)}</td><td class="num" data-l="Retail">${num(a.s)}</td><td class="num" data-l="Proyeksi akhir bulan">${a.t?`${Math.round(a.pr)} dari ${a.t} (${Math.round(a.pr/a.t*100)}%)`:'—'}</td></tr>`}).join('')}</tbody></table></div></section>
+ <section class="card"><div class="sh"><div><h2>Target retail dan GC</h2><p class="note">Target diisi sekali sebulan. GC ditandai otomatis: 5 unit atau lebih di hari yang sama, oleh salesman yang sama, untuk tipe yang sama. Kalau tanda otomatis salah, isi koreksi: angka minus untuk mengurangi GC (misalnya langganan perorangan), angka plus untuk menambah.${can?'':' Hanya Owner dan Riski yang bisa mengubah.'}</p></div>${can?'<button class="btn" data-act="savetg">Simpan target</button>':''}</div><p class="err" id="tgerr"></p><div class="scroll"><table class="tb mtb"><thead><tr><th>Cabang</th><th>Terjual</th><th>vs bln lalu</th><th>Target retail</th><th>Koreksi GC (+/−)</th><th>Retail</th><th>Proyeksi akhir bulan</th></tr></thead><tbody>${rows.map(c=>{const a=h1Of(c.id)||{tot:0,gc:0,s:0,d:0,pr:0},t=tgt(c.id);return`<tr><td><b>${esc(c.nama)}</b></td><td class="num" data-l="Terjual">${num(a.tot)}</td><td class="num ${a.d<0?'bad':'okc'}" data-l="vs bulan lalu">${a.d>0?'+':''}${a.d||0}</td><td data-l="Target retail">${can?`<input type="number" min="0" inputmode="numeric" data-tg="${c.id}.target_retail" value="${esc(t.target_retail??'')}" aria-label="Target ${esc(c.nama)}">`:num(t.target_retail)}</td><td data-l="Koreksi GC (+/−)">${can?`<input type="number" step="1" inputmode="numeric" data-tg="${c.id}.gc" value="${esc(t.gc||'')}" placeholder="0" aria-label="Koreksi GC ${esc(c.nama)}">`:num(t.gc)}</td><td class="num" data-l="Retail">${num(a.s)}</td><td class="num" data-l="Proyeksi akhir bulan">${a.t?`${Math.round(a.pr)} dari ${a.t} (${Math.round(a.pr/a.t*100)}%)`:'—'}</td></tr>`}).join('')}</tbody></table></div></section>
  <section class="card"><h2>Penjualan harian</h2>${(s.gcDays||[]).length?`<p class="note">Batang putih: hari dengan penjualan GC${DB.demo?', GC Pakel tanggal 3 dan 5':''}.</p>`:''}<div class="days" style="grid-template-columns:repeat(${s.daily.length},minmax(0,1fr))">${s.daily.map((v,i)=>`<div class="dy ${(s.gcDays||[]).includes(i)?'gc':''}"><span>${v}</span><i style="height:${v/mx*100}%"></i><small>${i+1}</small></div>`).join('')}</div></section>
  <section class="card"><h2>Per tipe</h2>${(s.types||[]).map(t=>`<div class="sl"><span>${esc(t[0])}</span><div class="bar"><i style="width:${t[1]/mt*100}%"></i></div><b class="num">${t[1]}</b></div>`).join('')||'<p class="empty">Belum ada data.</p>'}</section>
  <section class="card"><h2>Per orang</h2><div class="g2" style="gap:24px">${[['Sales counter',s.counters],['Salesman',s.salesmen]].map(([h,L])=>`<div><h3 style="margin-top:12px">${h}</h3><div class="scroll"><table class="tb"><thead><tr><th>Nama</th><th>Cabang</th><th>Unit</th><th>vs lalu</th></tr></thead><tbody>${(L||[]).map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(cn(x[1])||x[1])}</td><td class="num"><b>${x[2]}</b></td><td class="num ${x[3]<0?'bad':''}">${x[3]==null?'—':(x[3]>0?'+':'')+x[3]}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}</div></section>`;
@@ -1513,7 +1589,8 @@ app.addEventListener('change',async e=>{
  if(el.dataset.xl&&el.files.length){await xlUp(el.dataset.xl,el.files[0]);el.value='';return}
  if(el.dataset.file&&el.files.length){const k=el.dataset.file;if(k==='log'){draft().log.foto=el.files[0];return}const i=+k.split('.')[1],x=draft().pri[i];try{for(const f of el.files)x.bukti=[...(x.bukti||[]),await DB.upload(f)];$id('fl-pri-'+i).textContent=x.bukti.map(b=>b.split('/').pop()).join(', ');refreshSteps()}catch(er){toast('Gagal unggah: '+er.message)}}
 });
-document.addEventListener('change',e=>{if(e.target.id==='demoRole'){S.me={email:e.target.value};S.tab=null;S.tf='buka';closeDw();DB.demoLogin(e.target.value).then(()=>render(true));scrollTo(0,0)}});
+document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.matches&&t.matches('details[data-rinci]'))S.rinci=t.open},true);
+document.addEventListener('change',e=>{if(e.target.id==='demoRole'){S.me={email:e.target.value};S.tab=null;S.jc='all';S.tf='buka';closeDw();DB.demoLogin(e.target.value).then(()=>render(true));scrollTo(0,0)}});
 document.addEventListener('click',async e=>{
  if(e.target.id==='dw'){closeDw();return}
  if(!e.target.closest('.who')){const m=$id('avm');if(m&&!m.hidden){m.hidden=true;const v=document.querySelector('.av');if(v)v.setAttribute('aria-expanded','false')}}
@@ -1527,11 +1604,12 @@ document.addEventListener('click',async e=>{
   case'jump':{const t=$id(id);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});break}
   case'sort':S.sort=id;await render(false);break;
   case'seg':{const i=id.lastIndexOf('|'),k=id.slice(0,i),v=id.slice(i+1);setP(draft(),k,v);b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});refreshSteps();break}
-  case'demo':await DB.demoLogin(id);S.me={email:id};S.tab=null;await render(true);scrollTo(0,0);break;
+  case'demo':await DB.demoLogin(id);S.me={email:id};S.tab=null;S.jc='all';await render(true);scrollTo(0,0);break;
   case'logout':await DB.signOut();S.fstep=1;S.me=null;S.D=null;S.dr={};loginView();break;
   case'sendcode':await login();break;
   case'replay':startTower();break;
   case'fn':S.fn=id;await render(false);break;
+  case'jc':S.jc=id;await render(false);break;
   case'tf':S.tf=id;await render(false);break;
   case'kep':{const[k,v]=id.split('|'),n=$id('kn-'+k);try{await DB.update('lap_keputusan',{id:+k},{status:v,catatan:n?n.value.trim()||null:null,oleh:S.me.email,at:new Date().toISOString()});await render(true);toast('Keputusan tercatat.')}catch(er){toast(er.message)}break}
   case'addpri':draft().pri.push({id:null,jenis:'prioritas',judul:'',langkah:'',siapa:'',target:'',hasil:'',status:'jalan',bukti:[],cabang:S.me.cabang[0]});await render(false);break;
@@ -1571,7 +1649,7 @@ async function afterAuth(email){
  S.me={email};
  try{await load()}catch(e){loginView('Gagal memuat: '+e.message);return}
  if(!S.D.users.find(u=>u.email===email)){await DB.signOut();S.me=null;loginView('Email ini belum terdaftar. Minta Owner menambahkannya di menu Pengguna.');return}
- S.tab=null;await render(false);
+ S.tab=null;S.jc='all';await render(false);
 }
 /* Pustaka Supabase: file sendiri di samping index.html dulu, CDN hanya cadangan (jsDelivr kadang diblokir operator seluler). */
 const SB_SRC=['supabase.js?v=2.120.1','https://unpkg.com/@supabase/supabase-js@2.120.1/dist/umd/supabase.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js'];
