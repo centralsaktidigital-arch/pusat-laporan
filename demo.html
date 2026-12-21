@@ -949,7 +949,7 @@ body::before,body::after{display:none!important}
 .tpx.rp th:nth-child(3){width:66px}.tpx.rp th:nth-child(4){width:60px}
 .tpx td{padding:6px 3px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
 .tpx td:first-child{color:var(--faint);text-align:left;font-size:11px}
-.tpx .nmx{text-align:left;position:relative;white-space:normal;overflow-wrap:anywhere;line-height:1.25;color:var(--ink2);font-weight:600;font-size:11.5px}
+.tpx .nmx{text-align:left;position:relative;white-space:normal;overflow-wrap:break-word;word-break:normal;hyphens:none;line-height:1.25;color:var(--ink2);font-weight:600;font-size:11.5px}
 .tpx .nmx span:last-child{position:relative}
 .tpx .bx{position:absolute;left:0;top:4px;bottom:4px;border-radius:3px;background:rgba(228,0,43,.08)}
 .tpx td b{color:var(--ink);font-weight:800}
@@ -1328,7 +1328,7 @@ function tpDay(day){const n=day.length,W=360,H=160,pt=16,pb=20,mx=Math.max(1,...
   if(d.a)s+=`<text class="t-val" style="font-size:${fs}px" x="${x+gw/2}" y="${H-pb-h-3}">${d.a}</text>`;
   if(i%5===0||i===n-1)s+=`<text class="t-ax" x="${x+gw/2}" y="${H-5}">${i+1}</text>`});return s+'</svg>'}
 function tpCard(title,rows,prev,opt){opt=opt||{};const F=opt.fmt||num,tot=sum(rows.map(r=>r.q)),pt=prev?sum(Object.values(prev)):null,L=rows.slice(0,opt.n||10),rest=rows.length-L.length,mx=Math.max(1,...L.map(r=>r.q));
- return`<section class="card tpc${opt.wide?' tpwide':''}"><h3>${esc(title)}</h3>${opt.msg?`<p class="note">${opt.msg}</p>`:`<table class="tpx${opt.fmt?' rp':''}"><thead><tr><th></th><th>${esc(opt.h||'Nama')}</th><th>${esc(opt.uh||'Unit')}</th><th>Δ</th></tr></thead><tbody>${L.map((r,i)=>`<tr><td>${i+1}</td><td class="nmx" title="${esc(r.k)}"><span class="bx" style="width:${(r.q/mx*100).toFixed(0)}%"></span><span>${esc(r.k)}</span></td><td class="num"><b>${F(r.q)}</b></td><td class="num">${prev?mdl(r.q,prev[r.k]||0,opt.fmt):'—'}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada data.</td></tr>'}</tbody><tfoot><tr><td></td><td>${esc(opt.tl||'Total')}${rest>0?` <small>+${num(rest)} lainnya</small>`:''}</td><td class="num"><b>${F(tot)}</b></td><td class="num">${prev?mdl(tot,pt,opt.fmt):''}</td></tr></tfoot></table>`}</section>`}
+ return`<section class="card tpc${opt.wide?' tpwide':''}"><h3>${esc(title)}</h3>${opt.msg?`<p class="note">${opt.msg}</p>`:`<table class="tpx${opt.fmt&&!opt.sm?' rp':''}"><thead><tr><th></th><th>${esc(opt.h||'Nama')}</th><th>${esc(opt.uh||'Unit')}</th><th>Δ</th></tr></thead><tbody>${L.map((r,i)=>`<tr><td>${i+1}</td><td class="nmx" title="${esc(r.k)}"><span class="bx" style="width:${(r.q/mx*100).toFixed(0)}%"></span><span>${esc(r.k)}</span></td><td class="num"><b>${F(r.q)}</b></td><td class="num">${prev?mdl(r.q,prev[r.k]||0,opt.fmt):'—'}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada data.</td></tr>'}</tbody><tfoot><tr><td></td><td>${esc(opt.tl||'Total')}${rest>0?` <small>+${num(rest)} lainnya</small>`:''}</td><td class="num"><b>${F(tot)}</b></td><td class="num">${prev?mdl(tot,pt,opt.fmt):''}</td></tr></tfoot></table>`}</section>`}
 function tpTbl(title,rows,prev,opt){return`<div class="tpt">${tpCard(title,rows,prev,opt)}</div>`}
 function tpStk(day,lab){const n=day.length,W=360,H=160,pt=16,pb=20,mx=Math.max(1,...day.map(d=>d.a))*1.12,gw=W/n,hh=H-pt-pb,fs=n>24?7.5:9;let s=`<svg class="tpg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(lab)}">`;
  day.forEach((d,i)=>{const h=hh*d.a/mx,hb=hh*d.b/mx,x=i*gw,w=Math.max(1,gw-2.4);s+=`<rect class="f-mut" x="${x+1.2}" y="${H-pb-h}" width="${w}" height="${h-hb}" rx="2"/><rect class="f-acc" x="${x+1.2}" y="${H-pb-hb}" width="${w}" height="${hb}" rx="2"/><rect fill="transparent" x="${x}" y="${pt}" width="${gw}" height="${hh}"><title>${i+1}: ${num(d.a)}${d.t?' '+d.t:''}</title></rect>`;
@@ -1622,8 +1622,8 @@ function ahassView(){
  const tb=(x,m,cl)=>`<span class="tbar ${cl||''}"><i style="width:${m?Math.min(100,x/m*100):0}%"></i></span>`;
  const pl=g.plab?`<span class="note">vs ${g.plab}</span>`:'';
  const last=(A.trx||[]).reduce((m,r)=>r.tanggal>m?r.tanggal:m,''),unk=ho?[...new Set(T.filter(r=>!r.cabang).map(r=>(r.sub?r.sub.toUpperCase()+' ':'')+r.pos))]:[];
- const rv=Array.from({length:g.days},(_,i)=>{const tg=iso(new Date(g.y,g.m,i+1)),rs=R.filter(r=>r.tanggal===tg),j=v(rs,'jasa'),p=v(rs,'part');return{a:j+p,b:j,l:j+p?dec((j+p)/1e6,1):'',t:'('+jt(j+p)+')'}});
- const tp3=(l,x,c,k)=>`<div class="${k||''}"><span>${l}</span><b class="num">${x}</b>${c||''}</div>`;
+ const rv=Array.from({length:g.days},(_,i)=>{const tg=iso(new Date(g.y,g.m,i+1)),rs=R.filter(r=>r.tanggal===tg),j=v(rs,'jasa'),p=v(rs,'part');return{a:j+p,b:j,l:j+p?Math.round((j+p)/1e6):'',t:'('+jt(j+p)+')'}});
+ const tp3=(l,x,c,k)=>`<div class="${k||''}"><span>${l}</span><b class="num">${x}</b>${c||''}</div>`,jm=n=>dec(n/1e6,1);
  return`${filt}${tpWrap(`
  <div class="tpcol">
   <section class="card"><div class="tph"><h3>Unit Entry Servis</h3>${chip(ue,pue)}</div><div class="tpbig num">${num(ue)}<small>unit</small></div><p class="tpsub">${g.lab}${g.plab?` vs ${g.plab}`:''}</p>
@@ -1638,14 +1638,14 @@ function ahassView(){
  </div>
  <div class="tpcol">
   <section class="card"><div class="tph"><h3>Unit Entry Harian</h3><div class="tplg"><span><i class="k"></i>CSM</span><span><i class="m"></i>Non CSM</span></div></div>${tpStk(day.map(d=>({a:d.u,b:d.c})),'Unit entry per hari')}</section>
-  <section class="card"><div class="tph"><h3>Pendapatan Harian</h3><div class="tplg"><span><i class="k"></i>Jasa</span><span><i class="m"></i>Part</span></div></div>${tpStk(rv,'Pendapatan per hari, juta rupiah')}<p class="note" style="margin:4px 0 0;font-size:11.5px">Angka di atas batang dalam juta rupiah.</p></section>
+  <section class="card"><div class="tph"><h3>Pendapatan Harian</h3><div class="tplg"><span><i class="k"></i>Jasa</span><span><i class="m"></i>Part</span></div></div>${tpStk(rv,'Pendapatan per hari, juta rupiah')}<p class="note" style="margin:4px 0 0;font-size:11.5px">Angka di atas batang dalam juta rupiah, dibulatkan.</p></section>
  </div>
  ${tpTbl('Per Bengkel',BK,PBK,{h:'Bengkel',uh:'UE'})}
  ${tpTbl('Per Mekanik',MK,PMK,{h:'Mekanik',uh:'UE',n:10})}
  ${tpTbl('Per SA',SA,PSA,{h:'SA',uh:'UE',n:10})}
  ${tpTbl('Per Tipe Motor',MD,PMD,{h:'Tipe',uh:'UE',n:10})}
- ${tpTbl('Jasa per Kelompok',JK,PJK,{h:'Kelompok',uh:'Rp',fmt:jt,n:10})}
- ${tpTbl('Part per Kelompok',PK,PPK,{h:'Kelompok',uh:'Rp',fmt:jt,n:10})}`)}
+ ${tpTbl('Jasa per Kelompok',JK,PJK,{h:'Kelompok',uh:'Rp jt',fmt:jm,n:10,sm:1})}
+ ${tpTbl('Part per Kelompok',PK,PPK,{h:'Kelompok',uh:'Rp jt',fmt:jm,n:10,sm:1})}`)}
  <p class="note jnote">UE = unit entry servis (transaksi servis, tidak termasuk beli part saja). Δ = selisih dengan ${g.plab||'periode lalu'}. Data dari program Cakra, ditarik tiap malam, tanpa nama, HP, dan nopol konsumen.${unk.length?` Kode bengkel ${unk.map(esc).join(', ')} belum dipasangkan ke cabang.`:''}</p>`;
 }
 async function ahXl(){
