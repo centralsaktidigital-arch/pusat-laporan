@@ -2303,7 +2303,7 @@ async function saveKv(){
 /* daftar telepon acak untuk CRM dan Customer Service */
 const hsh=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const CEK=[['benar','Benar, ditemui sales','g'],['tidak_kenal','Tidak merasa ditemui','r'],['salah','Nomor salah atau mati','r'],['tak_angkat','Tidak diangkat','y']];
-function telPick(){const by={};(S.D.prospek||[]).forEach(x=>(by[x.log_id]=by[x.log_id]||[]).push(x));return Object.values(by).flatMap(a=>a.slice().sort((p,q)=>hsh('cs'+p.id)-hsh('cs'+q.id)).slice(0,Math.min(3,Math.max(2,Math.ceil(a.length/3)))))}
+function telPick(){const by={};(S.D.prospek||[]).forEach(x=>(by[x.log_id]=by[x.log_id]||[]).push(x));return Object.values(by).flatMap(a=>{const k=Math.min(3,Math.max(2,Math.ceil(a.length/3))),r=a.slice().sort((p,q)=>hsh('cs'+p.id)-hsh('cs'+q.id)),pick=r.slice(0,k);a.forEach(z=>{if(z.cek_hasil&&!pick.includes(z))pick.push(z)});return pick})}
 function telView(){
  const L=telPick(),todo=L.filter(x=>!x.cek_hasil||x.cek_hasil==='tak_angkat'),done=L.filter(x=>x.cek_hasil&&x.cek_hasil!=='tak_angkat');
  const per={};L.forEach(x=>{const o=(per[x.oleh]=per[x.oleh]||{n:0,ok:0,bad:0});if(x.cek_hasil==='benar'){o.n++;o.ok++}else if(x.cek_hasil==='tidak_kenal'||x.cek_hasil==='salah'){o.n++;o.bad++}});
