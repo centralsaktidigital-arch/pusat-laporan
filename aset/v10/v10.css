@@ -100,3 +100,8 @@ body.v10 .tpx .nmx{font-size:10.5px!important;letter-spacing:-.02em!important}
 body.v10 #app table th,body.v10 #app table td{overflow:visible!important;text-overflow:clip!important}
 body.v10 .tp3>div>span:first-child{overflow-wrap:anywhere}
 @media(max-width:440px){body.v10 #app table th,body.v10 #app table td{padding-left:5px!important;padding-right:5px!important}}
+body.v10 .minis .led b,body.v10 .led b,body.v10 .led small{white-space:normal!important;overflow-wrap:break-word}
+body.v10 .minis .led i{overflow-wrap:break-word}
+@media(max-width:400px){body.v10 .minis .led{padding:7px 8px 7px 22px}body.v10 .minis .led b{font-size:15px}}
+body.v10 .fb-t small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+body.v10 .tp3>div>span:first-child{white-space:normal!important}
