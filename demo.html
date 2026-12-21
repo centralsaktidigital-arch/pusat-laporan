@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Aplikasi web laporan mingguan untuk jaringan dealer motor: login email, form laporan PIC dan Kapos dengan angka penjualan otomatis, slider perkiraan, rapor cabang dengan skor 0–10 dan lampu indikator, pemeriksaan berjenjang, tiket, input angka per fungsi, dan pengaturan pengguna. Tampilan gelap premium bergaya panel instrumen dan klasemen balap, dengan lampu start, tipografi tebal-tipis, dan aksen merah serta putih.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Playfair+Display:ital,wght@1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=Space+Grotesk:wght@500;700&family=Playfair+Display:ital,wght@1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&text=%E6%94%B9%E5%96%84&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E5%BF%85%E5%8B%9D&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tegas, ringkas, bahasa lapangan.
@@ -200,6 +200,122 @@ table.mt{width:100%;border-collapse:collapse;font:500 13px var(--fc);font-varian
 }
 
 .ah2 .dtop{flex-direction:column;flex-wrap:nowrap;gap:8px}.ah2 .dss{width:100%;flex:none;border-top:1px solid var(--line);padding-top:10px}.ah2 .ds b{font-size:20px}
+
+/* ===== Tema ruang komando merah-cyan ===== */
+:root{color-scheme:dark;--bg:#0a0f15;--s1:#111a23;--s2:#16212c;--s3:#0e161f;--line:rgba(120,200,230,.12);--line2:rgba(120,200,230,.22);--ink:#eef6fa;--ink2:#c5d3dc;--mut:#8b9ba8;--faint:#5f6f7c;--red:#e4002b;--red2:#ff2e4d;--cy:#4fd1e8;--g:#4ee3a5;--y:#f6b73c;--r:#ff5468;--cash:#4fd1e8;--kre:#ff2e4d;--acc:#ff2e4d;--fh:'Barlow Condensed','Plus Jakarta Sans',sans-serif;--fn:'Space Grotesk','Plus Jakarta Sans',sans-serif}
+body{background:radial-gradient(1200px 600px at 70% -10%,rgba(79,209,232,.07),transparent 60%),linear-gradient(135deg,transparent 0 49.6%,rgba(255,255,255,.012) 49.6% 50.4%,transparent 50.4%) 0 0/22px 22px,var(--bg)}
+.card{background:linear-gradient(180deg,rgba(22,33,44,.92),rgba(13,21,29,.92));border:1px solid var(--line2)}
+.jtab .pill{font:700 15px var(--fh);letter-spacing:.03em;text-transform:uppercase;border-radius:3px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);background:#121c26;border:1px solid var(--line2);color:var(--ink2);padding:9px 16px}
+.jtab .pill.on{background:linear-gradient(180deg,#ff3a57,#d9002a);color:#fff;border-color:transparent;box-shadow:0 6px 20px -8px rgba(255,46,77,.8)}
+.jf{background:rgba(10,15,21,.92)}
+.jfs{background:#0e161f;border:1px solid var(--line2);border-radius:4px}
+.jfs span{font:700 12px var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.jrs{color:var(--red2)}
+/* hero */
+.hhero{position:relative;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:18px;margin:14px 0 4px;padding:18px 22px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(90deg,rgba(14,22,30,.9),rgba(14,22,30,.4));overflow:hidden}
+.hhero::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;background:var(--red2);box-shadow:0 0 12px var(--red2)}
+.hcr{font:500 11px var(--fn);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.hhero h1{font:italic 700 clamp(30px,4.6vw,50px)/.95 var(--fh);text-transform:uppercase;letter-spacing:.01em;margin:6px 0;color:#fff}
+.hsub{font-size:13px;color:var(--ink2)}
+.hrad{width:170px;height:170px}.hrad svg{width:100%;height:100%;overflow:visible}
+.hsw{transform-origin:120px 120px;animation:hspin 4s linear infinite}
+@keyframes hspin{to{transform:rotate(360deg)}}
+.hb{animation:hbl 2.4s ease-in-out infinite}.hb.r{fill:#ff2e4d;filter:drop-shadow(0 0 5px #ff2e4d)}.hb.c{fill:#8fefff;animation-delay:.8s}
+@keyframes hbl{50%{opacity:.25}}
+.hdt{border:1px solid var(--line2);border-radius:6px;padding:12px 16px;background:rgba(10,15,21,.7)}
+.hdt b{display:block;font:700 20px var(--fh);letter-spacing:.04em;text-transform:uppercase;color:#fff}.hdt span{font:12px var(--fn);color:var(--mut)}
+/* kanvas */
+.hwrap{margin-top:14px}
+.hcv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.hpg{display:contents}
+.hdots{display:none}
+.hc{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(22,33,44,.95),rgba(12,19,26,.95));border:1px solid var(--line2);border-radius:8px;padding:0 16px 14px;overflow:hidden;animation:hin .5s cubic-bezier(.2,.7,.2,1) both}
+.hc::before{content:"";position:absolute;left:24px;top:0;width:40px;height:3px;background:var(--red2);box-shadow:0 0 10px var(--red2)}
+.hc::after{content:"";position:absolute;right:6px;bottom:6px;width:12px;height:12px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+@keyframes hin{from{opacity:0;transform:translateY(10px)}}
+.hch{display:flex;align-items:center;gap:10px;margin:0 -16px 12px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+.hch h2{font:700 21px var(--fh);letter-spacing:.04em;text-transform:uppercase;color:#fff;margin:0;flex:1}
+.hmtd{font:500 11px var(--fn);color:var(--mut);letter-spacing:.1em}
+.hbig{font:600 12px var(--fn);color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:5px 9px;background:#0e161f}
+.hcl{cursor:pointer;transition:border-color .2s,transform .2s}.hcl:hover{border-color:rgba(79,209,232,.45);transform:translateY(-2px)}
+.hk{font:700 13px var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.hbn{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0}
+.hbn b{font:700 clamp(54px,6vw,72px)/1 var(--fn);color:#fff;letter-spacing:-.03em}
+.hbn span{font:700 15px var(--fh);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.hup,.hdn,.heq{font:700 15px var(--fn);white-space:nowrap}.hup{color:var(--g)}.hdn{color:var(--r)}.heq{color:var(--mut)}
+.hnote{font-size:13px;color:var(--mut);margin-bottom:10px}
+.htg{border-top:1px solid var(--line);padding-top:10px}.htg>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink2)}.htg b{font:700 17px var(--fn);color:#fff}
+.hpb{height:8px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}.hpb i{display:block;height:100%;background:linear-gradient(90deg,#c4002a,var(--red2));border-radius:4px;box-shadow:0 0 10px rgba(255,46,77,.6)}
+.h3{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hst{padding:10px 8px;border-right:1px solid var(--line)}.hst:last-child{border:0}
+.hst span{display:block;font:700 12px var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.hst b{font:700 22px var(--fn);color:#fff}.hst.c b{color:var(--cy)}.hst.k b{color:var(--red2)}
+.hsec{margin-top:6px}.hsh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 10px}
+.hsh h3{font:600 14px var(--fd);color:#fff;margin:0}
+.hlg{font-size:12px;color:var(--ink2);white-space:nowrap}.hlg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px}
+.hlg i.c{background:var(--cy)}.hlg i.k{background:var(--red2)}.hlg i.g{background:#56636f}.hlg i.y{background:var(--y)}
+.hyr{display:grid;grid-template-columns:40px 1fr 52px;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.hyr span{font-weight:600;color:var(--ink2)}.hyr b{font:500 12px var(--fn);color:var(--red2);text-align:right}
+.hsb{display:flex;height:12px;border-radius:2px;overflow:hidden;background:#0e161f}.hsb i.c{background:var(--cy)}.hsb i.k{background:var(--red2)}
+.htd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.hyd{text-align:right}.hyd span{display:block;font-size:13px;color:var(--ink2)}.hyd b{display:block;font:700 26px var(--fn);color:#fff}
+.hdns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hdn{margin:0;text-align:center}.hdn svg{width:min(130px,100%)}
+.hdc{fill:#0d141b;stroke:var(--cy);stroke-width:13}.hdk{fill:none;stroke:var(--red2);stroke-width:13;transition:stroke-dasharray 1.2s}
+.hdv{font:700 17px var(--fn);fill:#fff;text-anchor:middle}.hdl{font:600 9px var(--fd);fill:var(--ink2);text-anchor:middle}
+.hdn figcaption{font:600 13px var(--fd);color:var(--ink2);margin-top:4px}
+.hbars{display:flex;align-items:stretch;gap:3px;height:130px;padding-top:6px;background:linear-gradient(transparent 49.5%,var(--line) 50%,transparent 50.5%)}
+.hbc{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.hbp{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.hbp i{flex:1;max-width:14px;border-radius:2px 2px 0 0;min-height:1px;animation:hgr .9s cubic-bezier(.2,.7,.2,1) both;transform-origin:bottom}
+.hbp i.k{background:linear-gradient(180deg,#ff4d66,#c8102e)}.hbp i.g{background:#56636f}.hbp i.y{background:linear-gradient(180deg,#ffc95a,#d98a00)}
+@keyframes hgr{from{transform:scaleY(0)}}
+.hbc span{font:500 10px var(--fn);color:var(--mut);margin-top:4px;height:12px}
+.hday{height:100px}.hday .hbp i{max-width:9px}
+.hrow{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink2);padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:6px}
+.htb{width:100%;border-collapse:collapse;font-size:14px}
+.htb th{font:600 12px var(--fd);color:var(--ink2);text-align:left;padding:8px;background:rgba(255,255,255,.04)}
+.htb td{padding:9px 8px;border-bottom:1px solid var(--line);color:var(--ink)}
+.htb .num{text-align:right;font-family:var(--fn)}.htb td.num{font-weight:700}
+.hno{color:var(--mut);width:34px;font-family:var(--fn)}
+.hnm{position:relative}.hnm span:last-child{position:relative;padding-left:7px}
+.hbx{position:absolute;left:8px;top:6px;bottom:6px;border-radius:3px;background:linear-gradient(90deg,rgba(79,209,232,.24),rgba(79,209,232,.04))}
+.hft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;font-size:13px;color:var(--ink2)}.hft b{font:700 20px var(--fn);color:#fff}
+.hmsg{color:var(--mut);font-size:14px;padding:14px 4px;line-height:1.5}
+/* popup */
+.hmod{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px}
+.hmbk{position:absolute;inset:0;background:rgba(4,8,12,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .22s}
+.hmbx{position:relative;width:min(760px,100%);max-height:86vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#16222d,#0e161e);border:1px solid rgba(79,209,232,.3);border-radius:12px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.8);transform:translateY(18px) scale(.97);opacity:0;transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .22s}
+.hmbx::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red2);box-shadow:0 0 14px var(--red2)}
+.hmod.on .hmbk{opacity:1}.hmod.on .hmbx{transform:none;opacity:1}
+.hmbx header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:18px 22px;border-bottom:1px solid var(--line)}
+.hmbx h2{font:700 30px var(--fh);letter-spacing:.04em;text-transform:uppercase;margin:0;color:#fff}.hmbx header p{font-size:12px;color:var(--mut)}
+.hx{width:42px;height:42px;flex:none;border-radius:8px;border:1px solid rgba(79,209,232,.6);background:#0e161f;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.hmsc{overflow:auto;padding:10px 22px;overscroll-behavior:contain}
+.hmbx footer{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}.hmbx footer b{font:700 22px var(--fn);color:#fff}
+.hbig2 thead th{position:sticky;top:-10px;background:#1a2733;z-index:1}
+body.hlock{overflow:hidden}
+/* menu bawah */
+.tabmore{display:none}
+@media (max-width:860px){
+ #tabsBot .tab.xtra{display:none}
+ #tabsBot .tabmore{display:flex}
+ .msheet{position:fixed;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:45;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-radius:14px;background:#111a23;border:1px solid var(--line2);box-shadow:0 20px 40px -10px rgba(0,0,0,.8);animation:hin .2s both}
+ .msheet .tab{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 4px;border-radius:10px;background:#0e161f;border:1px solid var(--line);color:var(--ink2);font:600 12.5px var(--fd)}
+ .msheet .tab.on{border-color:var(--red2);color:#fff}
+}
+/* HP */
+@media (max-width:760px){
+ .hhero{grid-template-columns:1fr auto;padding:14px 16px}.hdt{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:8px 12px}.hdt b{font-size:16px}.hcr,.hsub{display:none}
+ .hrad{width:104px;height:104px}.hhero h1{font-size:28px}
+ .hcv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;margin:0 -12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.hcv::-webkit-scrollbar{display:none}
+ .hpg{display:flex;flex-direction:column;gap:12px;flex:0 0 100%;padding:0 12px;scroll-snap-align:start}
+ .hdots{display:flex;justify-content:center;gap:8px;margin:12px 0 4px}.hdots i{width:7px;height:7px;border-radius:50%;background:#33414d;transition:.2s}.hdots i.on{background:var(--red2);width:9px;height:9px;box-shadow:0 0 8px var(--red2)}
+ .hbig{display:none}.hst b{font-size:20px}
+ .hmod{align-items:end;padding:0}.hmbx{max-height:88vh;border-radius:16px 16px 0 0}.hmbx h2{font-size:24px}
+ .jtab{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.jtab .pill{flex:none;font-size:14px;padding:8px 12px}
+}
+@media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1314,7 +1430,7 @@ function jualFilter(){
 function jualView(){
  const vis=jualVis();if(!vis.length)return`<section><p class="empty">Belum ada cabang penjualan untuk akunmu.</p></section>`;
  const p=S.jp||'mon',body={mon:jMon,stok:jStok,det:jDet,ana:jAna,kw:jKw}[p]();
- return`${jualFilter()}${S.JD&&S.JD.err?`<section><div class="errbox"><b>Ringkasan belum bisa dimuat.</b><br>${esc(S.JD.err)}</div></section>`:''}${body}`;
+ return`${hHero()}${jualFilter()}${S.JD&&S.JD.err?`<section><div class="errbox"><b>Ringkasan belum bisa dimuat.</b><br>${esc(S.JD.err)}</div></section>`:''}${body}`;
 }
 
 /* 1. Monitoring harian */
@@ -1352,57 +1468,80 @@ function tpStk(day,lab){const n=day.length,W=360,H=160,pt=16,pb=20,mx=Math.max(1
   if(d.a)s+=`<text class="t-val" style="font-size:${fs}px" x="${x+gw/2}" y="${H-pb-h-3}">${d.l||d.a}</text>`;
   if(i%5===0||i===n-1)s+=`<text class="t-ax" x="${x+gw/2}" y="${H-5}">${i+1}</text>`});return s+'</svg>'}
 function tpWrap(inner){return`<div class="tpw"><div class="tpcv">${inner}</div></div><div class="tpdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>`}
+/* ===== Monitoring Daily gaya ruang komando (merah-cyan) ===== */
+const HCAB={PKL:'PAKEL',MJ9:'MJS',PRT:'PWT',TRT:'TIRTO',PRC:'PRACI'};
+const hcab=id=>HCAB[id]||id;
+const hpct=(a,b,d)=>b?dec(a/b*100,d==null?1:d).replace(/,0$/,'')+'%':'—';
+function hchg(a,b){if(!b)return a?'<span class="hup">▲ baru</span>':'';const p=Math.round((a-b)/b*100);return`<span class="${p>0?'hup':p<0?'hdn':'heq'}">${p>0?'▲':p<0?'▼':'='} ${Math.abs(p)}%</span>`}
+function hd(a,b){const d=a-(b||0);return`<span class="${d>0?'hup':d<0?'hdn':'heq'}">${d>0?'▲':d<0?'▼':'='}${d?num(Math.abs(d)):''}</span>`}
+function hRadar(){return`<div class="hrad" aria-hidden="true"><svg viewBox="0 0 240 240"><defs><radialGradient id="hrg"><stop offset="0" stop-color="#4fd1e8" stop-opacity=".18"/><stop offset="1" stop-color="#4fd1e8" stop-opacity="0"/></radialGradient><linearGradient id="hsw" x1="0" x2="1"><stop offset="0" stop-color="#4fd1e8" stop-opacity="0"/><stop offset="1" stop-color="#4fd1e8" stop-opacity=".55"/></linearGradient></defs>
+ <circle cx="120" cy="120" r="112" fill="url(#hrg)" stroke="rgba(79,209,232,.35)"/><circle cx="120" cy="120" r="80" fill="none" stroke="rgba(79,209,232,.22)"/><circle cx="120" cy="120" r="46" fill="none" stroke="rgba(79,209,232,.22)"/>
+ <line x1="8" y1="120" x2="232" y2="120" stroke="rgba(79,209,232,.2)"/><line x1="120" y1="8" x2="120" y2="232" stroke="rgba(79,209,232,.2)"/>
+ <circle cx="120" cy="120" r="116" fill="none" stroke="#ff2e4d" stroke-width="5" stroke-dasharray="3 5" stroke-dashoffset="0" opacity=".85" pathLength="400" style="stroke-dasharray:2 4 2 4 2 4 2 4 0 400"/>
+ <g class="hsw"><path d="M120 120 L120 8 A112 112 0 0 1 199 41 Z" fill="url(#hsw)"/><line x1="120" y1="120" x2="199" y2="41" stroke="#8fefff" stroke-width="2"/></g>
+ <circle class="hb r" cx="70" cy="64" r="5"/><circle class="hb c" cx="150" cy="58" r="3.5"/><circle class="hb c" cx="172" cy="104" r="3.5"/><circle class="hb r" cx="160" cy="166" r="5"/><circle class="hb c" cx="84" cy="150" r="3.5"/><circle class="hb c" cx="124" cy="182" r="3"/><circle cx="120" cy="120" r="5" fill="#8fefff"/></svg></div>`}
+function hHero(){const ref=S.D.ref,mo=BLN[ref.getMonth()],tab=(JP.find(x=>x[0]===(S.jp||'mon'))||JP[0])[1];
+ const BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][ref.getMonth()];
+ return`<section class="hhero"><div class="hhl"><p class="hcr">Penjualan / ${esc(tab)}</p><h1>Daily Sales<br>Monitoring Report</h1><p class="hsub">Performa penjualan jaringan Central Sakti · Solo–Wonogiri</p></div>${hRadar()}<div class="hdt"><b>${BL} ${ref.getFullYear()}</b><span>1–${ref.getDate()} ${mo} ${ref.getFullYear()}</span></div></section>`}
+// Kartu daftar: 5 teratas + lainnya; popup berisi semua.
+function hList(key,title,rows,prev,opt){opt=opt||{};S.HP=S.HP||{};const tot=sum(rows.map(r=>r.q));
+ S.HP[key]={t:title,rows,prev,tot,tl:opt.tl,h:opt.h,msg:opt.msg};
+ const top=rows.slice(0,5),rest=rows.slice(5),rq=sum(rest.map(r=>r.q)),rp=sum(rest.map(r=>(prev||{})[r.k]||0)),mx=Math.max(1,...rows.map(r=>r.q));
+ const tr=(n,k,q,d)=>`<tr><td class="hno">${String(n).padStart(2,'0')}</td><td class="hnm"><span class="hbx" style="width:${(q/mx*100).toFixed(0)}%"></span><span>${esc(k)}</span></td><td class="num">${num(q)}</td><td class="num">${d}</td></tr>`;
+ const body=opt.msg?`<p class="hmsg">${opt.msg}</p>`:`<table class="htb"><thead><tr><th>No</th><th>${esc(opt.h||'Nama')}</th><th class="num">Unit</th><th class="num">Δ</th></tr></thead><tbody>${top.map((r,i)=>tr(i+1,r.k,r.q,prev?hd(r.q,prev[r.k]):'—')).join('')}${rest.length?tr(6,`Lainnya (${rest.length})`,rq,prev?hd(rq,rp):'—'):''}${rows.length?'':'<tr><td colspan="4" class="hmsg">Belum ada data.</td></tr>'}</tbody></table>`;
+ return`<article class="hc hcl" data-act="hpop" data-id="${key}" tabindex="0" role="button" aria-label="Buka ${esc(title)}"><header class="hch"><h2>${esc(title)}</h2><span class="hmtd">MTD</span><span class="hbig" aria-hidden="true">⤢ Perbesar</span></header>${body}<footer class="hft"><span>${num(rows.length)} kategori · ${esc(opt.tl||'Total')}</span><b class="num">${num(tot)}</b></footer></article>`}
+function hPop(key){const p=(S.HP||{})[key];if(!p)return;const mx=Math.max(1,...p.rows.map(r=>r.q)),ref=S.D.ref;
+ const m=document.createElement('div');m.className='hmod';m.innerHTML=`<div class="hmbk" data-act="hpx"></div><div class="hmbx" role="dialog" aria-modal="true" aria-label="${esc(p.t)}"><header><div><h2>${esc(p.t)}</h2><p>1–${ref.getDate()} ${BLN[ref.getMonth()]} ${ref.getFullYear()} · Δ dibanding 1–${ref.getDate()} ${BLN[(ref.getMonth()+11)%12]}</p></div><button class="hx" data-act="hpx" aria-label="Tutup">×</button></header>
+ <div class="hmsc">${p.msg?`<p class="hmsg">${p.msg}</p>`:`<table class="htb hbig2"><thead><tr><th>No</th><th>${esc(p.h||'Nama')}</th><th class="num">Unit</th><th class="num">Pangsa</th><th class="num">Δ</th></tr></thead><tbody>${p.rows.map((r,i)=>`<tr><td class="hno">${String(i+1).padStart(2,'0')}</td><td class="hnm"><span class="hbx" style="width:${(r.q/mx*100).toFixed(0)}%"></span><span>${esc(r.k)}</span></td><td class="num"><b>${num(r.q)}</b></td><td class="num">${hpct(r.q,p.tot)}</td><td class="num">${p.prev?hd(r.q,p.prev[r.k]):'—'}</td></tr>`).join('')}</tbody></table>`}</div>
+ <footer><span>${num(p.rows.length)} kategori · ${esc(p.tl||'Total')}</span><b class="num">${num(p.tot)}</b></footer></div>`;
+ document.body.appendChild(m);document.body.classList.add('hlock');requestAnimationFrame(()=>m.classList.add('on'));m.querySelector('.hx').focus();
+ const esc_=e=>{if(e.key==='Escape')hPopX()};m._k=esc_;document.addEventListener('keydown',esc_)}
+function hPopX(){const m=document.querySelector('.hmod');if(!m)return;document.removeEventListener('keydown',m._k);m.classList.remove('on');document.body.classList.remove('hlock');setTimeout(()=>m.remove(),220)}
+function hDots(el){const w=el.clientWidth||1,i=Math.round(el.scrollLeft/w),d=el.parentNode.querySelectorAll('.hdots i');d.forEach((x,j)=>x.classList.toggle('on',j===i))}
+function hDonut(k,t,lab){const p=t?k/t:0,r=44,c=2*Math.PI*r;return`<figure class="hdn"><svg viewBox="0 0 110 110" role="img" aria-label="${esc(lab)}: kredit ${hpct(k,t)}"><circle cx="55" cy="55" r="${r}" class="hdc"/><circle cx="55" cy="55" r="${r}" class="hdk" stroke-dasharray="${(p*c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 55 55)"/><text x="55" y="56" class="hdv">${hpct(k,t)}</text><text x="55" y="71" class="hdl">Kredit</text></svg><figcaption>${esc(lab)}</figcaption></figure>`}
 function jMon(){
- const f=JF(),sel=jualSel(),ids=jualVis().map(c=>c.id),C=ids.map(jualCab),X=C.filter(x=>sel.includes(x.id)),T0=C[0]||{},dd=T0.dd||1,ref=S.D.ref;
+ const f=JF(),sel=jualSel(),ids=jualVis().map(c=>c.id),C=ids.map(jualCab),X=C.filter(x=>sel.includes(x.id)),ref=S.D.ref,dd=ref.getDate(),y=ref.getFullYear(),mi=ref.getMonth();
  const fit=r=>(!f.seri||seriOf(r.tipe)===f.seri)&&(!f.fin||(f.fin==='CASH'?r.bayar==='cash':fincoG(r.finco)===f.fin));
- const mS=S.D.month,pS=iso(new Date(ref.getFullYear(),ref.getMonth()-1,1)),pE=iso(new Date(ref.getFullYear(),ref.getMonth()-1,dd));
+ const mS=S.D.month,pS=iso(new Date(y,mi-1,1)),pE=iso(new Date(y,mi-1,Math.min(dd,new Date(y,mi,0).getDate())));
  const A=(S.D.sales||[]).filter(r=>sel.includes(r.cabang)&&fit(r)),R=A.filter(r=>r.tanggal>=mS&&r.tanggal<=iso(ref)),P=A.filter(r=>r.tanggal>=pS&&r.tanggal<=pE);
- const q=L=>sum(L.map(r=>r.qty)),cash=q(R.filter(r=>r.bayar==='cash')),kre=q(R.filter(r=>r.bayar==='kredit')),tot=cash+kre,ptot=q(P),pcash=q(P.filter(r=>r.bayar==='cash')),pkre=q(P.filter(r=>r.bayar==='kredit'));
- const tdy=iso(ref),yst=iso(addD(ref,-1)),Rt=R.filter(r=>r.tanggal===tdy),Ry=A.filter(r=>r.tanggal===yst),tq=q(Rt),tc=q(Rt.filter(r=>r.bayar==='cash')),tk=tq-tc,yq=q(Ry);
- const tT=sum(X.map(x=>x.target||0)),tR=sum(X.map(x=>x.retail)),tG=sum(X.map(x=>x.gc)),tK=sum(X.map(x=>x.kurang||0)),tB=sum(X.map(x=>x.butuh)),tP=sum(X.map(x=>x.proj));
- const tS=!tT?'n':tP/tT>=.95?'g':tP/tT>=.8?'y':'r';
- const mo=BLN[ref.getMonth()],pmo=BLN[(ref.getMonth()+11)%12],y=ref.getFullYear(),yb=(S.JD.yb||[]),yc=yb.filter(r=>+r.tahun===y),ycash=sum(yc.filter(r=>r.bayar==='cash').map(r=>r.qty)),ykre=sum(yc.filter(r=>r.bayar==='kredit').map(r=>r.qty));
- const day=Array.from({length:dd},(_,i)=>{const tg=iso(new Date(y,ref.getMonth(),i+1)),rs=R.filter(r=>r.tanggal===tg);return{g:q(rs.filter(r=>r.gc)),c:q(rs.filter(r=>r.bayar==='cash')),a:q(rs)}}),mx=Math.max(1,...day.map(d=>d.a));
- const mb=S.JD.mb||[],mv=(yy,m,b)=>sum(mb.filter(r=>r.bulan===`${yy}-${String(m).padStart(2,'0')}`&&(!b||r.bayar===b)).map(r=>r.qty)),mm=Math.max(1,...Array.from({length:12},(_,i)=>Math.max(mv(y,i+1),mv(y-1,i+1))));
- const yrs=[...new Set(yb.map(r=>+r.tahun))].sort((a,b)=>b-a);
- const pb=(p,s)=>`<span class="pbar ${s}"><i style="width:${Math.min(100,Math.max(0,p*100)).toFixed(1)}%"></i></span>`;
- const row=x=>`<tr><td><b>${esc(cn(x.id))}</b></td><td class="num" data-l="Target">${x.target?num(x.target):'—'}</td><td class="num" data-l="Terjual">${num(x.tot)}</td><td class="num" data-l="GC">${num(x.gc)}</td><td class="num" data-l="Retail"><b>${num(x.retail)}</b></td><td class="num pc" data-l="% target">${x.pct==null?'—':`<span class="pv">${Math.round(x.pct*100)}%</span>${pb(x.pct,x.s)}`}</td><td class="num ${x.kurang?'kr':x.lebih?'jlb':''}" data-l="Kurang">${x.target==null?'—':x.kurang?num(x.kurang):x.lebih?'+'+num(x.lebih):'0'}</td><td class="num" data-l="Butuh/hari">${x.kurang?dec(x.butuh):'—'}</td><td class="num" data-l="Hari ini">${num(x.hari)}</td><td class="num" data-l="Rata/hari">${dec(x.rata)}</td><td class="num" data-l="Perkiraan">${num(Math.round(x.proj))}</td><td data-l="Status"><span class="st ${x.s}"><i></i>${JS[x.s]}</span></td></tr>`;
- const dl=DEALER.map(([n,s,cs])=>cs.every(x=>sel.includes(x))?{k:n.replace(/^Dealer /,''),q:q(R.filter(r=>cs.includes(r.cabang))),p:q(P.filter(r=>cs.includes(r.cabang)))}:null).filter(Boolean).sort((a,b)=>b.q-a.q);
- const fk=r=>r.bayar==='kredit'?fincoG(r.finco):null,LK=toRows(agg(R,fk)),PK=agg(P,fk);
- const CB=toRows(agg(R,r=>shortCab(r.cabang))),PC=agg(P,r=>shortCab(r.cabang));
- const lab=(t,ic)=>`<p class="lab">${MI(ic)}${t}</p>`;
- const st=(l,v,c)=>`<div class="ds"><small>${l}</small><b class="num">${v}</b>${c||''}</div>`;
- const tb=(v,m,cl)=>`<span class="tbar ${cl||''}"><i style="width:${m?Math.min(100,v/m*100):0}%"></i></span>`;
- const ycq=q(Ry.filter(r=>r.bayar==='cash')),ykq=yq-ycq,ma=Array.from({length:12},(_,i)=>mv(y,i+1)),mbv=Array.from({length:12},(_,i)=>mv(y-1,i+1));
- const tp3=(l,v,c,k)=>`<div class="${k||''}"><span>${l}</span><b class="num">${v}</b>${c||''}</div>`;
- const tps=(c,k,cl,kl)=>{const t=c+k;return t?`<div class="tpbar num">${c?`<span class="c" style="width:${c/t*100}%">${cl} ${num(c)} · ${Math.round(c/t*100)}%</span>`:''}${k?`<span class="k" style="width:${k/t*100}%">${kl} ${num(k)} · ${Math.round(k/t*100)}%</span>`:''}</div>`:`<div class="tpbar"><span style="color:var(--mut)">Belum ada penjualan hari ini</span></div>`};
- const hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][ref.getDay()];
- return`${tpWrap(`
- <div class="tpcol">
-  <section class="card"><div class="tph"><h3>Total Penjualan</h3>${chip(tot,ptot)}</div><div class="tpbig num">${num(tot)}<small>unit</small></div><p class="tpsub">1–${dd} ${mo} vs 1–${dd} ${pmo}${tT?`<br>Retail ${num(tR)} dari target ${num(tT)} (${Math.round(tR/tT*100)}%)`:''}</p>
-   <div class="tp3">${tp3('Cash',num(cash),chip(cash,pcash))}${tp3('Kredit',num(kre),chip(kre,pkre),'k')}${tp3('Share kredit',pc1(kre,tot),chipPt(tot?kre/tot:0,ptot?pkre/ptot:null))}</div></section>
-  <section class="card"><div class="tph"><h3>Share Cash &amp; Kredit</h3><div class="tplg"><span><i class="c"></i>Cash</span><span><i class="k"></i>Kredit</span></div></div>${tpStack(yb,yrs)}</section>
- </div>
- <div class="tpcol">
-  <section class="card"><div class="tph"><h3>Sales Today</h3><span class="tpsub" style="margin:0">${hari} ${ref.getDate()} ${mo}</span></div>
-   <div class="tp3" style="border:0;margin:0;padding:0">${tp3('Hari ini',num(tq),`<span class="note">kemarin ${num(yq)}</span>`)}${tp3('Cash',num(tc),`<span class="note">kemarin ${num(ycq)}</span>`)}${tp3('Kredit',num(tk),`<span class="note">kemarin ${num(ykq)}</span>`,'k')}</div>${tps(tc,tk,'Cash','Kredit')}</section>
-  <section class="card"><div class="tph"><h3>Credit Contribution</h3><div class="tplg"><span><i class="c"></i>Cash</span><span><i class="k"></i>Kredit</span></div></div><div class="tpds">${tpDonut(kre,tot,'Bulan ini')}${ycash+ykre?tpDonut(ykre,ycash+ykre,'Tahun '+y):''}</div></section>
- </div>
- <div class="tpcol">
-  <section class="card"><div class="tph"><h3>Trend Sales Performa</h3><div class="tplg"><span><i class="k"></i>${y}</span><span><i class="m"></i>${y-1}</span></div></div>${tpMonth(ma,mbv,y)}</section>
-  <section class="card"><div class="tph"><h3>Trend Penjualan Harian</h3><div class="tplg"><span><i class="k"></i>Ada GC</span></div></div>${tpDay(day)}</section>
- </div>
- ${dl.length?tpTbl('Per Dealer',dl,Object.fromEntries(dl.map(d=>[d.k,d.p])),{h:'Dealer'}):''}
- ${tpTbl('Per Cabang',CB,PC,{h:'Cabang'})}
- ${tpTbl('Per Leasing',LK,PK,{h:'Leasing',tl:'Total kredit'})}
- ${tpTbl('Per Tipe',toRows(agg(R,r=>r.tipe)),agg(P,r=>r.tipe),{h:'Tipe',n:10})}
- ${tpTbl('Sales Counter',[],null,{msg:'Pembagian sales counter dan salesman butuh sheet Data SDM.'})}
- ${tpTbl('Salesman',toRows(agg(R,r=>r.salesman||null)),agg(P,r=>r.salesman||null),{h:'Nama',n:10})}`)}
- <p class="note jn">Δ = selisih dengan tanggal 1–${dd} ${pmo}. Pangsa leasing dihitung dari total kredit.</p>
- ${fold('Target per cabang',`Retail ${num(tR)} dari target ${num(tT)} · ${X.length} cabang`,`<p class="note">Retail = terjual dikurangi GC. Kekurangan dihitung per cabang, lebih di satu cabang tidak menutup cabang lain.</p><div class="scroll"><table class="tb mtb jt"><thead><tr><th>Cabang</th><th>Target</th><th>Terjual</th><th>GC</th><th>Retail</th><th>% target</th><th>Kurang</th><th>Butuh/hari</th><th>Hari ini</th><th>Rata/hari</th><th>Perkiraan</th><th>Status</th></tr></thead><tbody>${X.map(row).join('')}</tbody>${X.length>1?`<tfoot><tr><td><b>Total</b></td><td class="num" data-l="Target">${num(tT)}</td><td class="num" data-l="Terjual">${num(sum(X.map(x=>x.tot)))}</td><td class="num" data-l="GC">${num(tG)}</td><td class="num" data-l="Retail"><b>${num(tR)}</b></td><td class="num pc" data-l="% target">${tT?`<span class="pv">${Math.round(tR/tT*100)}%</span>${pb(tR/tT,tS)}`:'—'}</td><td class="num kr" data-l="Kurang">${num(tK)}</td><td class="num" data-l="Butuh/hari">${dec(tB)}</td><td class="num" data-l="Hari ini">${num(sum(X.map(x=>x.hari)))}</td><td class="num" data-l="Rata/hari">${dec(sum(X.map(x=>x.rata)))}</td><td class="num" data-l="Perkiraan">${num(Math.round(tP))}</td><td data-l="Status"><span class="st ${tS}"><i></i>${JS[tS]}</span></td></tr></tfoot>`:''}</table></div>`,'fz')}
- ${fold(`Penjualan harian · ${mo} ${y}`,'Cash dan kredit per tanggal, tanggal bergaris ada GC',`<div class="jd" style="grid-template-columns:repeat(${dd},minmax(0,1fr))" role="img" aria-label="Penjualan harian">${day.map((d,i)=>`<div class="c ${i===dd-1?'today':''} ${d.g?'gc':''}"><span>${d.a||''}</span><i class="k" style="height:${(d.a-d.c)/mx*150}px"></i><i class="cs" style="height:${d.c/mx*150}px"></i><small>${i+1}</small></div>`).join('')}</div>`,'fz')}
- ${cabLeasing(R,sel,'fz')}
- ${salesTbl(R,P,'fz')}`;
+ const q=L=>sum(L.map(r=>r.qty)),cash=q(R.filter(r=>r.bayar==='cash')),kre=q(R.filter(r=>r.bayar==='kredit')),tot=cash+kre,ptot=q(P);
+ const tdy=iso(ref),yst=iso(addD(ref,-1)),Rt=R.filter(r=>r.tanggal===tdy),tq=q(Rt),tc=q(Rt.filter(r=>r.bayar==='cash')),tk=tq-tc,yq=q(A.filter(r=>r.tanggal===yst));
+ const tT=sum(X.map(x=>x.target||0)),tR=sum(X.map(x=>x.retail));
+ const yb=S.JD.yb||[],yrs=[...new Set(yb.map(r=>+r.tahun))].filter(v=>v>=2022).sort((a,b)=>b-a);
+ const yv=(yy,b)=>sum(yb.filter(r=>+r.tahun===yy&&(!b||r.bayar===b)).map(r=>r.qty));
+ const ycash=yv(y,'cash'),ykre=yv(y,'kredit');
+ const mb=S.JD.mb||[],mv=(yy,m)=>sum(mb.filter(r=>r.bulan&&String(r.bulan).slice(0,7)===`${yy}-${String(m).padStart(2,'0')}`).map(r=>r.qty));
+ const ma=Array.from({length:12},(_,i)=>i===mi?tot:mv(y,i+1)),mb2=Array.from({length:12},(_,i)=>mv(y-1,i+1)),mmx=Math.max(1,...ma,...mb2);
+ const ytd=sum(ma.slice(0,mi+1)),pytd=sum(mb2.slice(0,mi))+(mb2[mi]?Math.round(mb2[mi]*dd/new Date(y-1,mi+1,0).getDate()):0);
+ const dim=new Date(y,mi+1,0).getDate(),day=Array.from({length:dim},(_,i)=>{const tg=iso(new Date(y,mi,i+1)),rs=R.filter(r=>r.tanggal===tg);return{a:q(rs),g:q(rs.filter(r=>r.gc))}}),dmx=Math.max(1,...day.map(d=>d.a)),gcd=day.filter(d=>d.g).length;
+ const stat=(l,v,c)=>`<div class="hst ${c||''}"><span>${l}</span><b class="num">${v}</b></div>`;
+ // kartu daftar
+ const DLN={'Dealer Yos Sudarso':'Central Sakti Yos','Dealer Nusukan':'Central Sakti Nusukan','Dealer Wonogiri':'Central Sakti Wonogiri'};
+ const dl=DEALER.map(([n,s,cs])=>{const r=R.filter(x=>cs.includes(x.cabang)),p=P.filter(x=>cs.includes(x.cabang));return r.length||p.length?{k:DLN[n]||n,q:q(r),p:q(p)}:null}).filter(Boolean).sort((a,b)=>b.q-a.q);
+ const dlP={};dl.forEach(x=>dlP[x.k]=x.p);
+ const by=(L,kf)=>toRows(agg(L,kf)),pm=(L,kf)=>agg(L,kf);
+ const kc=r=>hcab(r.cabang),kl=r=>r.bayar==='kredit'?fincoG(r.finco):null,kt=r=>seriOf(r.tipe),ks=r=>r.salesman?String(r.salesman).trim()+' · '+hcab(r.cabang):null,kn=r=>r.counter?r.counter:null;
+ const ctr=by(R,kn);
+ const bars=yrs.map(yy=>{const c=yv(yy,'cash'),k=yv(yy,'kredit'),t=c+k;return t?`<div class="hyr"><span class="num">${yy}</span><div class="hsb" title="${yy}: cash ${num(c)} (${hpct(c,t)}), kredit ${num(k)} (${hpct(k,t)})"><i class="c" style="width:${(c/t*100).toFixed(1)}%"></i><i class="k" style="width:${(k/t*100).toFixed(1)}%"></i></div><b class="num">${hpct(k,t)}</b></div>`:''}).join('');
+ const pg=(cls,inner)=>`<div class="hpg ${cls||''}">${inner}</div>`;
+ const pages=[
+ pg('',`<article class="hc"><header class="hch"><h2>Total Penjualan</h2></header><p class="hk">Bulan ini</p><div class="hbn"><b class="num">${num(tot)}</b><span>unit</span>${hchg(tot,ptot)}</div><p class="hnote">vs bulan lalu (1–${dd} ${BLN[(mi+11)%12]}: ${num(ptot)} unit)</p>
+  ${tT?`<div class="htg"><div><span>Retail vs target</span><b class="num">${num(tR)} / ${num(tT)} unit</b></div><div class="hpb"><i style="width:${Math.min(100,tR/tT*100).toFixed(1)}%"></i></div></div>`:''}
+  <div class="h3">${stat('Cash',num(cash),'c')}${stat('Kredit',num(kre),'k')}${stat('Share kredit',hpct(kre,tot))}</div>
+  <div class="hsec"><div class="hsh"><h3>Share Cash &amp; Kredit</h3><span class="hlg"><i class="c"></i>Cash <i class="k"></i>Kredit</span></div>${bars||'<p class="hmsg">Riwayat belum masuk.</p>'}</div></article>`),
+ pg('',`<article class="hc"><header class="hch"><h2>Sales Today</h2></header><div class="htd"><div><p class="hk">${ref.getDate()} ${['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][mi]} ${y}</p><div class="hbn"><b class="num">${num(tq)}</b><span>unit</span></div></div><div class="hyd"><span>Kemarin</span><b class="num">${num(yq)}</b>${hchg(tq,yq)}</div></div>
+  <div class="h3">${stat('Cash',num(tc),'c')}${stat('Kredit',num(tk),'k')}${stat('Share kredit',hpct(tk,tq))}</div>
+  <div class="hsec"><div class="hsh"><h3>Credit Contribution</h3><span class="hlg"><i class="c"></i>Cash <i class="k"></i>Kredit</span></div><div class="hdns">${hDonut(kre,tot,'Bulan ini')}${hDonut(ykre,ycash+ykre,'Tahun ini ('+y+')')}</div></div></article>`),
+ pg('',`<article class="hc"><header class="hch"><h2>Trend Sales Performa</h2></header><div class="hsh"><h3>Penjualan per bulan</h3><span class="hlg"><i class="k"></i>${y} <i class="g"></i>${y-1}</span></div>
+  <div class="hbars" role="img" aria-label="Penjualan per bulan ${y} dan ${y-1}">${ma.map((v,i)=>`<div class="hbc" title="${BLN[i]}: ${y} ${num(v)} / ${y-1} ${num(mb2[i])}"><div class="hbp"><i class="k" style="height:${(v/mmx*100).toFixed(1)}%"></i><i class="g" style="height:${(mb2[i]/mmx*100).toFixed(1)}%"></i></div><span>${BLN[i]}</span></div>`).join('')}</div>
+  <div class="hrow"><span>Jan–${BLN[mi]} ${y} · ${num(ytd)} unit</span>${hchg(ytd,pytd)}</div>
+  <div class="hsec"><div class="hsh"><h3>Trend Penjualan Harian</h3><span class="hlg"><i class="k"></i>Retail <i class="y"></i>Ada GC</span></div>
+  <div class="hbars hday" role="img" aria-label="Penjualan harian">${day.map((d,i)=>`<div class="hbc" title="${i+1} ${BLN[mi]}: ${num(d.a)} unit${d.g?' (GC '+num(d.g)+')':''}"><div class="hbp"><i class="${d.g?'y':'k'}" style="height:${(d.a/dmx*100).toFixed(1)}%"></i></div><span>${(i===0||(i+1)%4===1||i===dim-1)?i+1:''}</span></div>`).join('')}</div>
+  <div class="hrow"><span>${['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][mi]} · tanggal 1–${dim}</span><span>GC: ${gcd} hari</span></div></div></article>`),
+ pg('h2c',hList('dealer','Per Dealer',dl.map(x=>({k:x.k,q:x.q})),dlP,{h:'Dealer'})+hList('cabang','Per Cabang',by(R,kc),pm(P,kc),{h:'Cabang'})),
+ pg('h2c',hList('leasing','Per Leasing',by(R,kl),pm(P,kl),{h:'Leasing',tl:'Total kredit'})+hList('tipe','Per Tipe',by(R,kt),pm(P,kt),{h:'Tipe'})),
+ pg('h2c',hList('counter','Sales Counter',ctr,pm(P,kn),{h:'Counter',msg:ctr.length?null:'Data counter belum terpisah di Cakra. Akan terisi setelah sheet Data SDM disambungkan.'})+hList('sales','Salesman',by(R,ks),pm(P,ks),{h:'Salesman'}))];
+ return`<div class="hwrap"><div class="hcv" onscroll="hDots(this)">${pages.join('')}</div><div class="hdots" aria-hidden="true">${pages.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>`;
 }
 
 /* 2. Stok */
@@ -1601,7 +1740,11 @@ function shell(){
  const T=tabs();if(!T.some(t=>t[0]===S.tab))S.tab=T[0][0];
  const open=S.D.tiket.filter(t=>t.ke===S.me.email&&t.status!=='selesai').length,cek=pendingCek().length;
  const h=T.map(([k,l,i])=>`<button class="tab ${S.tab===k?'on':''}" data-act="tab" data-id="${k}" ${S.tab===k?'aria-current="page"':''}>${ICON[i]}<span>${l}</span>${k==='tiket'&&open?`<span class="cnt">${open}</span>`:''}${k==='cek'&&cek?`<span class="cnt">${cek}</span>`:''}</button>`).join('');
- $('#tabsTop').innerHTML=h;$('#tabsBot').innerHTML=h;
+ $('#tabsTop').innerHTML=h;
+ {const B=T.length>5?T.slice(0,4):T,M=T.length>5?T.slice(4):[],bt=([k,l,i],x)=>`<button class="tab ${x||''} ${S.tab===k?'on':''}" data-act="tab" data-id="${k}">${ICON[i]}<span>${l}</span>${k==='tiket'&&open?`<span class="cnt">${open}</span>`:''}${k==='cek'&&cek?`<span class="cnt">${cek}</span>`:''}</button>`;
+ S.MORE=M.map(t=>bt(t)).join('');const mOn=M.some(t=>t[0]===S.tab);
+ $('#tabsBot').innerHTML=B.map(t=>bt(t)).join('')+(M.length?`<button class="tab tabmore ${mOn?'on':''}" data-act="more" aria-label="Menu lainnya"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg><span>${mOn?esc((M.find(t=>t[0]===S.tab)||[])[1]):'Lainnya'}</span></button>`:'');
+ const ms=document.querySelector('.msheet');if(ms)ms.remove();}
  $('#sub').textContent=`Minggu ${weekLabel()}${DB.demo?' · demo':''}`;
  const tl=T.find(t=>t[0]===S.tab);$('#ttl').textContent=tl?tl[1]:'Pusat Laporan';
  const ini=(S.me.peran==='dir'?'Owner':first(S.me.nama)||nm(S.me.email)||'?').trim().charAt(0).toUpperCase();
@@ -2305,6 +2448,9 @@ document.addEventListener('click',async e=>{
   case'replay':startTower();break;
   case'fn':S.fn=id;await render(false);break;
   case'jc':S.jc=id;await render(false);break;
+  case'hpop':hPop(id);break;
+  case'hpx':hPopX();break;
+  case'more':{const x=document.querySelector('.msheet');if(x){x.remove();break}const m=document.createElement('div');m.className='msheet';m.innerHTML=S.MORE||'';document.body.appendChild(m);break}
   case'jp':S.jp=id;await render(false);scrollTo(0,0);break;
   case'ahxl':await ahXl();break;
   case'jreset':S.jc='all';S.jf=null;await render(false);break;
