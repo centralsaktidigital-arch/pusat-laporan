@@ -215,3 +215,5 @@ body.v9 .card>.lab,body.v9 .card .lab{font-weight:600!important;letter-spacing:.
 body.v9 .card:before,body.v9 .hc:before,body.v9 .tpc:before{left:22px!important;width:52px!important}
 body.v9 .v9cr{font-weight:600!important;color:#DCE6EF!important}
 body.v9 .v9per small{color:#C9D5E1!important;font-weight:500}
+body.v9.in .brand>div,body.v9 .top .brand>div{display:none!important}
+body.v9 .top .brand{gap:0!important}
