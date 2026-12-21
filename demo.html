@@ -955,6 +955,8 @@ body::before,body::after{display:none!important}
 .tpx td b{color:var(--ink);font-weight:800}
 .tpx tfoot td{font-weight:700;color:var(--ink)}
 .tpx .jdl{font-size:11px}
+.tpx.tcx th:first-child{width:auto;text-align:left}.tpx.tcx th:nth-child(n+2){width:46px}.tpx.tcx td:first-child{color:var(--ink2);font-size:11.5px}.tpx.tcx .z{color:var(--faint)}
+.tpx.tfx th:first-child{width:74px}.tpx.tfx th:nth-child(n+2){width:auto;font-size:9.5px;overflow:hidden;text-overflow:ellipsis}
 .tpdots{display:none;justify-content:center;gap:6px;margin:10px 0 2px}
 .tpdots i{width:6px;height:6px;border-radius:3px;background:var(--line2);transition:width .2s}.tpdots i.on{width:18px;background:var(--red)}
 @media (max-width:760px){
@@ -1428,21 +1430,36 @@ function jDet(){
  const cabRows=sel.map(c=>({c,cs:sum(cb.filter(r=>r.cabang===c&&r.bayar==='cash').map(r=>r.qty)),kr:sum(cb.filter(r=>r.cabang===c&&r.bayar==='kredit').map(r=>r.qty))})).map(x=>({...x,t:x.cs+x.kr})).filter(x=>x.t||pc[x.c]).sort((a,b)=>b.t-a.t);
  const fk=r=>r.bayar==='kredit'?fincoG(r.finco):null;
  const pl=P?`${ymLbl(p.prev[0])}${p.prev[0]!==p.prev[1]?' – '+ymLbl(p.prev[1]):''}`:'';
- return`<section class="jh j3">
-  <div class="card"><p class="lab">${MI('data')}${esc(p.label)} · ${ymLbl(p.d0)}${p.d0!==p.d1?' – '+ymLbl(p.d1):''}</p><b class="big num">${num(tot)}<small> unit</small></b><p class="cl">${P?chip(tot,ptot)+` <span class="note">vs ${esc(pl)}</span>`:'<span class="note">Tanpa pembanding</span>'}</p></div>
-  <div class="card"><p class="lab">${MI('periksa')}Cash</p><b class="big num">${num(cash)}</b><p class="cl">${P?chip(cash,pcash):''} <span class="note">${pc1(cash,tot)} dari total</span></p></div>
-  <div class="card"><p class="lab">${MI('rapor')}Kredit</p><b class="big num">${num(kre)}</b><p class="cl">${P?chip(kre,pkre):''} <span class="note">${pc1(kre,tot)} dari total</span></p></div>
- </section>
- ${listTbl('Cabang',cabRows.map(x=>({k:cn(x.c),q:x.t})),P?Object.fromEntries(Object.entries(pc).map(([k,v])=>[cn(k),v])):null,r=>r.k,{h:'Cabang',n:20})}
- ${cabLeasing(C[5],sel)}
- <div class="jcol">
-  ${leasingCard(cash,kre,toRows(agg(C[5],fk)),P?agg(P[5],fk):null,pcash,pkre)}
-  ${listTbl('Kota / kabupaten',toRows(agg(C[1],nk('kota'))),pm(1,nk('kota')),r=>r.k,{h:'Kota'})}
-  ${listTbl('Kecamatan',toRows(agg(C[2],nk('kec'))),pm(2,nk('kec')),r=>r.k,{h:'Kecamatan'})}
-  ${listTbl('Kelurahan / desa',toRows(agg(C[3],nk('desa'))),pm(3,nk('desa')),r=>r.k,{h:'Kelurahan'})}
-  ${listTbl('Tipe varian',toRows(agg(C[4],nk('tipe'))),pm(4,nk('tipe')),r=>r.k,{h:'Tipe'})}
+ const per=`${ymLbl(p.d0)}${p.d0!==p.d1?' – '+ymLbl(p.d1):''}`;
+ const tp3=(l,v,c,k)=>`<div class="${k||''}"><span>${l}</span><b class="num">${v}</b>${c||''}</div>`;
+ const F5=C[5]||[],FT={};F5.forEach(r=>{if(r.bayar==='kredit'){const f=fincoG(r.finco);FT[f]=(FT[f]||0)+(+r.qty||0)}});
+ const top=Object.entries(FT).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),fc=top.slice(0,4),oth=top.length>4,FC=[...fc,...(oth?['~']:[])];
+ const fv=(c,f)=>sum(F5.filter(r=>r.cabang===c&&r.bayar==='kredit'&&(f==='~'?!fc.includes(fincoG(r.finco)):fincoG(r.finco)===f)).map(r=>r.qty));
+ const fRows=sel.map(c=>({c,v:FC.map(f=>fv(c,f))})).map(r=>({...r,t:sum(r.v)})).filter(r=>r.t).sort((a,b)=>b.t-a.t);
+ const z=v=>v?num(v):'<span class="z">·</span>';
+ const cxT=`<table class="tpx tcx"><thead><tr><th>Cabang</th><th>Cash</th><th>Kredit</th><th>Total</th></tr></thead><tbody>${cabRows.map(x=>`<tr><td class="nmx">${esc(shortCab(x.c))}</td><td class="num">${z(x.cs)}</td><td class="num">${z(x.kr)}</td><td class="num"><b>${num(x.t)}</b></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada data.</td></tr>'}</tbody><tfoot><tr><td>Total</td><td class="num">${num(cash)}</td><td class="num">${num(kre)}</td><td class="num"><b>${num(tot)}</b></td></tr></tfoot></table>`;
+ const fxT=fRows.length?`<table class="tpx tcx tfx"><thead><tr><th>Cabang</th>${FC.map(f=>`<th title="${esc(f==='~'?'Lainnya':f)}">${esc(f==='~'?'Lain':f)}</th>`).join('')}</tr></thead><tbody>${fRows.map(r=>`<tr><td class="nmx">${esc(shortCab(r.c))}</td>${r.v.map(v=>`<td class="num">${z(v)}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><td>Total</td>${FC.map(f=>`<td class="num">${num(f==='~'?sum(top.slice(4).map(k=>FT[k])):FT[f])}</td>`).join('')}</tr></tfoot></table>`:'<p class="empty">Belum ada penjualan kredit.</p>';
+ const dl=DEALER.map(([n,s,cs])=>cs.every(x=>sel.includes(x))?{k:n.replace(/^Dealer /,''),q:sum(cb.filter(r=>cs.includes(r.cabang)).map(r=>r.qty)),p:P?sum(P[0].filter(r=>cs.includes(r.cabang)).map(r=>r.qty)):0}:null).filter(Boolean).sort((a,b)=>b.q-a.q);
+ return`${tpWrap(`
+ <div class="tpcol">
+  <section class="card"><div class="tph"><h3>Total Penjualan</h3>${P?chip(tot,ptot):''}</div><div class="tpbig num">${num(tot)}<small>unit</small></div><p class="tpsub">${esc(p.label)} · ${per}${P?` vs ${esc(pl)}`:''}</p>
+   <div class="tp3">${tp3('Cash',num(cash),P?chip(cash,pcash):'')}${tp3('Kredit',num(kre),P?chip(kre,pkre):'','k')}${tp3('Share kredit',pc1(kre,tot),P?chipPt(tot?kre/tot:0,ptot?pkre/ptot:null):'')}</div></section>
+  <section class="card"><h3>Cash &amp; Kredit per Cabang</h3>${cxT}</section>
  </div>
- <p class="note jn">Pembanding: ${P?esc(pl):'tidak ada'}. Data wilayah dihitung per bulan dan tidak memuat nama, nomor HP, alamat atau nomor polisi konsumen.</p>`;
+ <div class="tpcol">
+  <section class="card"><div class="tph"><h3>Credit Contribution</h3><div class="tplg"><span><i class="c"></i>Cash</span><span><i class="k"></i>Kredit</span></div></div><div class="tpds">${tpDonut(kre,tot,p.label)}${P&&ptot?tpDonut(pkre,ptot,'Periode lalu'):''}</div></section>
+  <section class="card"><h3>Kredit per Cabang &amp; Leasing</h3>${fxT}</section>
+ </div>
+ <div class="tpcol">
+  ${tpCard('Per Leasing',toRows(agg(F5,fk)),P?agg(P[5],fk):null,{h:'Leasing',tl:'Total kredit',n:12})}
+ </div>
+ ${tpTbl('Kota / Kabupaten',toRows(agg(C[1],nk('kota'))),pm(1,nk('kota')),{h:'Kota',n:12})}
+ ${tpTbl('Kecamatan',toRows(agg(C[2],nk('kec'))),pm(2,nk('kec')),{h:'Kecamatan',n:12})}
+ ${tpTbl('Kelurahan / Desa',toRows(agg(C[3],nk('desa'))),pm(3,nk('desa')),{h:'Kelurahan',n:12})}
+ ${tpTbl('Tipe Varian',toRows(agg(C[4],nk('tipe'))),pm(4,nk('tipe')),{h:'Tipe',n:12})}
+ ${tpTbl('Per Cabang',cabRows.map(x=>({k:shortCab(x.c),q:x.t})),P?Object.fromEntries(Object.entries(pc).map(([k,v])=>[shortCab(k),v])):null,{h:'Cabang'})}
+ ${dl.length?tpTbl('Per Dealer',dl,P?Object.fromEntries(dl.map(d=>[d.k,d.p])):null,{h:'Dealer'}):''}`)}
+ <p class="note jn">Pembanding: ${P?esc(pl):'tidak ada'}. Δ = selisih dengan periode pembanding. Data wilayah dihitung per bulan dan tidak memuat nama, nomor HP, alamat atau nomor polisi konsumen.</p>`;
 }
 
 /* 4. Analisa */
