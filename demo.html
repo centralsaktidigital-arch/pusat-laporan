@@ -1096,6 +1096,7 @@ body::before,body::after{display:none!important}
 .tpx td b{color:#fff}
 </style>
 <style id="kaca">
+.ahcov{margin:12px 0 4px;border-color:rgba(245,181,68,.45)!important}.ahcov p{margin:0;font-size:14px;line-height:1.5;color:var(--ink2)}.ahcov b{color:#F5B544}
 /* Pop-up kaca: latar tembus pandang buram + bayangan lembut */
 .hmbk,.dw{background:rgba(6,9,13,.38);backdrop-filter:blur(6px) saturate(120%);-webkit-backdrop-filter:blur(6px) saturate(120%)}
 .hmbx,.dwp{background:linear-gradient(180deg,rgba(46,52,62,.58),rgba(24,28,34,.62));backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 70px -12px rgba(0,0,0,.7),0 10px 24px -8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
@@ -1792,8 +1793,12 @@ function ahassView(){
  const inSel=r=>r.cabang?sel.includes(r.cabang):(ho&&(!S.ac||S.ac==='all'));
  const T=(A.trx||[]).filter(inSel),I=(A.item||[]).filter(inSel);
  const inR=(r,a,b)=>r.tanggal>=a&&r.tanggal<=b;
- const R=T.filter(r=>inR(r,g.d0,g.d1)),P=g.prev?T.filter(r=>inR(r,g.prev[0],g.prev[1])):null;
- const RI=I.filter(r=>inR(r,g.d0,g.d1)),PI=g.prev?I.filter(r=>inR(r,g.prev[0],g.prev[1])):null;
+ const R=T.filter(r=>inR(r,g.d0,g.d1)),P0=g.prev?T.filter(r=>inR(r,g.prev[0],g.prev[1])):null,P=P0&&P0.length?P0:null;
+ const RI=I.filter(r=>inR(r,g.d0,g.d1)),PI=P?I.filter(r=>inR(r,g.prev[0],g.prev[1])):null;
+ /* cakupan data: tanggal pertama tiap bengkel; kalau ada yang mulai setelah awal periode, angkanya belum lengkap */
+ const fst={};R.forEach(r=>{const k=bk(r);if(!fst[k]||r.tanggal<fst[k])fst[k]=r.tanggal});
+ const telat=Object.entries(fst).filter(([k,d])=>d>g.d0).sort((a,b)=>b[1].localeCompare(a[1]));
+ const cov=telat.length?telat[0][1]:null,effD=cov?Math.round((new Date(g.d1)-new Date(cov))/864e5)+1:g.days;
  const S_=L=>L.filter(r=>r.trx==='SERVICE'),n=L=>sum(L.map(r=>+r.n_trx||0)),v=(L,k)=>sum(L.map(r=>+r[k]||0));
  const ue=n(S_(R)),pue=P?n(S_(P)):null,dsp=n(R.filter(r=>r.trx==='DSP')),pdsp=P?n(P.filter(r=>r.trx==='DSP')):null;
  const js=v(R,'jasa'),pt=v(R,'part'),tot=js+pt,pjs=P?v(P,'jasa'):null,ppt=P?v(P,'part'):null,ptot=P?pjs+ppt:null;
@@ -1820,12 +1825,14 @@ function ahassView(){
  const last=(A.trx||[]).reduce((m,r)=>r.tanggal>m?r.tanggal:m,''),unk=ho?[...new Set(T.filter(r=>!r.cabang).map(r=>(r.sub?r.sub.toUpperCase()+' ':'')+r.pos))]:[];
  const rv=Array.from({length:g.days},(_,i)=>{const tg=iso(new Date(g.y,g.m,i+1)),rs=R.filter(r=>r.tanggal===tg),j=v(rs,'jasa'),p=v(rs,'part');return{a:j+p,b:j,l:j+p?Math.round((j+p)/1e6):'',t:'('+jt(j+p)+')'}});
  const tp3=(l,x,c,k)=>`<div class="${k||''}"><span>${l}</span><b class="num">${x}</b>${c||''}</div>`,jm=n=>dec(n/1e6,1);
- return`${filt}${tpWrap(`
+ const fdd=d=>{const x=new Date(d);return x.getDate()+' '+BLN[x.getMonth()].slice(0,3)};
+ const covNote=(cov||(g.prev&&!P))?`<section class="card ahcov"><p><b>Data AHASS belum lengkap.</b> ${cov?`Data ${telat.map(([k,d])=>`${esc(k)} baru masuk mulai ${fdd(d)}`).join(', ')}. Tanggal sebelumnya sedang ditarik dari Cakra bertahap tiap malam, karena Cakra hanya mengizinkan satu tarikan tiap 30 menit.`:''} ${g.prev&&!P?'Data bulan lalu belum masuk, jadi perbandingan dengan bulan lalu belum ditampilkan.':''}</p></section>`:'';
+ return`${filt}${covNote}${tpWrap(`
  <div class="tpcol">
   <section class="card"><div class="tph"><h3>Unit Entry Servis</h3>${chip(ue,pue)}</div><div class="tpbig num">${num(ue)}<small>unit</small></div><p class="tpsub">${g.lab}${g.plab?` vs ${g.plab}`:''}</p>
    <div class="tp3">${tp3('Motor CSM',num(csm),`<span class="note">${pc1(csm,ue)}</span>`)}${tp3('Non CSM',num(non),`<span class="note">${pc1(non,ue)}</span>`,'k')}${tp3('DSP (part langsung)',num(dsp),chip(dsp,pdsp))}</div></section>
-  <section class="card"><div class="tph"><h3>Rata-rata per Hari</h3></div><div class="tpbig num">${dec(ue/Math.max(1,g.days),1)}<small>unit</small></div>
-   <div class="tp3">${tp3('Hari tersibuk',num(Math.max(0,...day.map(d=>d.u))))}${tp3('Pendapatan/hari',jt(tot/Math.max(1,g.days)))}${tp3('Data sampai',last?fd(last):'—')}</div></section>
+  <section class="card"><div class="tph"><h3>Rata-rata per Hari</h3></div><div class="tpbig num">${dec(ue/Math.max(1,effD),1)}<small>unit</small></div>${cov?`<p class="tpsub">dihitung dari ${effD} hari yang datanya sudah masuk</p>`:''}
+   <div class="tp3">${tp3('Hari tersibuk',num(Math.max(0,...day.map(d=>d.u))))}${tp3('Pendapatan/hari',jt(tot/Math.max(1,effD)))}${tp3('Data sampai',last?fd(last):'—')}</div></section>
  </div>
  <div class="tpcol">
   <section class="card"><div class="tph"><h3>Pendapatan</h3>${chipF(tot,ptot,jt)}</div><div class="tpbig num">${jt(tot)}</div><p class="tpsub">${g.lab}${g.plab?` vs ${g.plab}`:''}</p>
