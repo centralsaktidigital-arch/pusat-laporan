@@ -612,6 +612,7 @@ h3{font-weight:600;letter-spacing:-.005em}
 .av{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:#1E2330;color:#fff;font:700 16px var(--fd);cursor:pointer;display:grid;place-items:center}
 .av:hover{border-color:rgba(255,255,255,.3)}
 .who{position:relative}
+.pinf{margin:10px 0;text-align:left}.pinf summary{cursor:pointer;font:600 13.5px var(--fd);color:var(--ink2);padding:6px 0}.pinf .field{margin-top:8px}.pinf .err{min-height:0;margin:6px 0}
 .avm{position:absolute;right:0;top:calc(100% + 10px);width:250px;padding:16px;border-radius:18px;background:#1A1F2A;border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 48px -12px #000;z-index:60}
 .avm[hidden]{display:none}
 .avm b{display:block;font:600 16px var(--fd)}
@@ -992,7 +993,7 @@ function demoDB(){
  return{demo:true,
   async session(){return me},
   async demoLogin(e){me=e;return e},
-  async sendCode(){throw new Error('Mode demo')},async verify(){throw new Error('Mode demo')},async waKirim(){throw new Error('Mode demo')},async waCek(){throw new Error('Mode demo')},
+  async sendCode(){throw new Error('Mode demo')},async verify(){throw new Error('Mode demo')},async pinMasuk(){throw new Error('Mode demo')},async pinAtur(){throw new Error('Mode demo')},
   async signOut(){me=null},
   async all(t,f){return cp((T[t]||[]).filter(r=>match(r,f)))},
   async insert(t,row){const r={...row};if(r.id==null)r.id=t==='lap_laporan'?'L'+(++nid):++nid;(T[t]=T[t]||[]).push(r);return cp(r)},
@@ -1009,8 +1010,9 @@ function supaDB(){
   async sendCode(email){chk(await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}}))},
   async verify(email,token){chk(await sb.auth.verifyOtp({email,token,type:'email'}))},
   async wa(body){const r=await fetch(CONFIG.SUPABASE_URL+'/functions/v1/lap-masuk-wa',{method:'POST',headers:{'Content-Type':'application/json',apikey:CONFIG.SUPABASE_ANON_KEY},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.pesan||'Belum bisa masuk lewat WhatsApp.');return j},
-  async waKirim(hp){return this.wa({aksi:'kirim',hp})},
-  async waCek(hp,kode){const j=await this.wa({aksi:'cek',hp,kode});let e=(await sb.auth.verifyOtp({token_hash:j.token_hash,type:'email'})).error;if(e)e=(await sb.auth.verifyOtp({token_hash:j.token_hash,type:'magiclink'})).error;if(e)throw new Error(e.message);return String(j.email).toLowerCase()},
+  async tokenMasuk(j){let e=(await sb.auth.verifyOtp({token_hash:j.token_hash,type:'email'})).error;if(e)e=(await sb.auth.verifyOtp({token_hash:j.token_hash,type:'magiclink'})).error;if(e)throw new Error(e.message);return String(j.email).toLowerCase()},
+  async pinMasuk(hp,pin,baru){const j=await this.wa({aksi:baru?'pin_buat':'pin',hp,pin});if(j.perlu_buat)return{perlu_buat:true,pesan:j.pesan};return this.tokenMasuk(j)},
+  async pinAtur(hp,pin){const{data}=await sb.auth.getSession();const t=data.session&&data.session.access_token;if(!t)throw new Error('Masuk dulu dengan email.');const r=await fetch(CONFIG.SUPABASE_URL+'/functions/v1/lap-masuk-wa',{method:'POST',headers:{'Content-Type':'application/json',apikey:CONFIG.SUPABASE_ANON_KEY,Authorization:'Bearer '+t},body:JSON.stringify({aksi:'pin_atur',hp,pin})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.pesan||'PIN belum tersimpan.');return j},
   async signOut(){await sb.auth.signOut()},
   async all(t,f){let out=[],from=0;for(;;){let q=sb.from(t).select('*').range(from,from+999);for(const[k,v]of Object.entries((f||{}).eq||{}))q=q.eq(k,v);for(const[k,v]of Object.entries((f||{}).gte||{}))q=q.gte(k,v);for(const[k,v]of Object.entries((f||{}).lte||{}))q=q.lte(k,v);const d=chk(await q);out=out.concat(d);if(d.length<1000)break;from+=1000}return out},
   async insert(t,row){return chk(await sb.from(t).insert(row).select().single())},
@@ -1391,7 +1393,7 @@ function shell(){
  $('#sub').textContent=`Minggu ${weekLabel()}${DB.demo?' · demo':''}`;
  const tl=T.find(t=>t[0]===S.tab);$('#ttl').textContent=tl?tl[1]:'Pusat Laporan';
  const ini=(S.me.peran==='dir'?'Owner':first(S.me.nama)||nm(S.me.email)||'?').trim().charAt(0).toUpperCase();
- $('#who').innerHTML=`${DB.demo?`<select class="inp" id="demoRole" aria-label="Ganti peran demo" style="min-height:40px;padding:6px 12px;max-width:40vw;font:600 14px var(--fd)">${S.D.users.map(u=>`<option value="${u.email}" ${u.email===S.me.email?'selected':''}>${esc(nm(u.email))}${jab(u)?' · '+esc(jab(u)):''}</option>`).join('')}</select>`:''}<button class="av" data-act="avm" aria-label="Akun ${S.me.peran==='dir'?'Owner':esc(nm(S.me.email))}" aria-expanded="false">${esc(ini)}</button><div class="avm" id="avm" hidden><b>${S.me.peran==='dir'?'Owner':esc(nm(S.me.email))}</b><small>${S.me.peran!=='dir'&&jab(S.me)?esc(jab(S.me))+' · ':''}${esc(S.me.email)}</small><button class="btn alt sm wide" data-act="logout">${MI('keluar')}Keluar</button></div>`;
+ $('#who').innerHTML=`${DB.demo?`<select class="inp" id="demoRole" aria-label="Ganti peran demo" style="min-height:40px;padding:6px 12px;max-width:40vw;font:600 14px var(--fd)">${S.D.users.map(u=>`<option value="${u.email}" ${u.email===S.me.email?'selected':''}>${esc(nm(u.email))}${jab(u)?' · '+esc(jab(u)):''}</option>`).join('')}</select>`:''}<button class="av" data-act="avm" aria-label="Akun ${S.me.peran==='dir'?'Owner':esc(nm(S.me.email))}" aria-expanded="false">${esc(ini)}</button><div class="avm" id="avm" hidden><b>${S.me.peran==='dir'?'Owner':esc(nm(S.me.email))}</b><small>${S.me.peran!=='dir'&&jab(S.me)?esc(jab(S.me))+' · ':''}${esc(S.me.email)}</small>${!DB.demo&&S.me.peran==='dir'&&S.me.wa?`<details class="pinf"><summary>Ganti PIN owner</summary><input type="hidden" id="pnh" value="${esc(String(S.me.wa).split(/[,;\/]/)[0].trim())}"><label class="field"><span>PIN baru (6 angka)</span><input class="inp" id="pn1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label><label class="field"><span>Ulangi PIN</span><input class="inp" id="pn2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label><p class="err" id="pnerr"></p><button class="btn sm wide" data-act="pinset">Simpan PIN</button></details>`:''}<button class="btn alt sm wide" data-act="logout">${MI('keluar')}Keluar</button></div>`;
 }
 async function render(re){
  if(re){S.JR={};try{await load()}catch(e){app.innerHTML=`<section><div class="errbox"><b>Gagal memuat data.</b><br>${esc(e.message)}</div></section>`;return}}
@@ -1414,8 +1416,8 @@ function loginView(msg){
   <div class="kjw"><h1 class="kj">Kejar <span>targetmu.</span></h1><p class="tg">Sedikit lebih baik, setiap hari.</p><p class="kq">— Kaizen · melius quotidie</p></div>
   <p class="lead">Satu cabang naik, semua ikut naik. Tulis kendala dan langkahmu tiap minggu, HO bantu kejar targetnya.</p>
   ${DB.demo?`<div class="card lcard"><h3>Coba sebagai</h3><p class="note">Mode demo dengan data asli minggu 14–19 Des 2026.</p><div class="demo">${seed().lap_users.map(u=>`<button data-act="demo" data-id="${u.email}"><b>${esc(first(u.nama))}</b><small>${esc(jab(u)||'Semua cabang')}</small></button>`).join('')}</div></div>`:`<div class="card lcard">
-   <label class="field"><span>Email kantor</span><span class="iw">${MAIL}<input id="lem" type="text" autocomplete="username" inputmode="email" placeholder="nama@gmail.com"></span></label><p class="note sm" style="margin:6px 0 0">Owner bisa juga menulis nomor WhatsApp, kode dikirim lewat WA.</p>
-   <div id="lcode" style="display:none"><div class="ok" id="lmsg" style="margin-top:14px">Kode masuk sudah dikirim ke email kamu, dari <b>Pusat Laporan Central Sakti</b>. Ketik 8 angkanya di bawah, atau tekan tombol <b>Masuk sekarang</b> di email itu. Kalau belum ada, cek folder Spam.</div><label class="field"><span>Kode dari email</span><input id="lcd" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••••" style="letter-spacing:.4em;font-size:22px;font-weight:300"></label></div>
+   <label class="field"><span>Email kantor</span><span class="iw">${MAIL}<input id="lem" type="text" autocomplete="username" inputmode="email" placeholder="nama@gmail.com"></span></label><div id="lpinw" style="display:none"><label class="field" style="margin-top:12px"><span>PIN</span><input id="lpin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="••••••" style="letter-spacing:.4em;font-size:22px;font-weight:300"></label><div id="lpin2w" style="display:none"><div class="ok" style="margin-top:12px">PIN owner belum pernah dibuat. Ketik PIN yang sama sekali lagi untuk menyimpannya. Setelah itu PIN ini berlaku untuk semua nomor owner.</div><label class="field"><span>Ulangi PIN</span><input id="lpin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="••••••" style="letter-spacing:.4em;font-size:22px;font-weight:300"></label></div></div>
+   <div id="lcode" style="display:none"><div class="ok" style="margin-top:14px">Kode masuk sudah dikirim ke email kamu, dari <b>Pusat Laporan Central Sakti</b>. Ketik 8 angkanya di bawah, atau tekan tombol <b>Masuk sekarang</b> di email itu. Kalau belum ada, cek folder Spam.</div><label class="field"><span>Kode dari email</span><input id="lcd" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••••" style="letter-spacing:.4em;font-size:22px;font-weight:300"></label></div>
    <p class="err" id="lerr">${esc(msg||'')}</p>
    <button class="btn wide" data-act="sendcode" id="lbtn"><span id="lbt">Kirim email masuk</span>${ARR}</button>
    <p class="note">Tautan masuk dikirim ke email kamu. Tidak perlu kata sandi.</p></div>`}
@@ -1879,6 +1881,7 @@ const getP=(o,path)=>path.split('.').reduce((t,k)=>t==null?t:t[k],o);
 function syncAng(id,v){setTimeout(()=>tint($id('calc-'+id)),0);const d=draft();d.ang[id].f=v;const sv=$id('sv-'+id);if(sv)sv.firstChild.nodeValue=v===''?'—':num(v);const r=document.querySelector(`[data-rng="${id}"]`);if(r&&v!==''){r.value=v;r.style.setProperty('--p',(v/r.max*100)+'%')}const n=document.querySelector(`[data-k="ang.${id}.f"]`);if(n){if(document.activeElement!==n)n.value=v;if(n.closest('.fcv'))n.style.width=FW(v)}const c=$id('calc-'+id);if(c)c.innerHTML=calc(id)}
 app.addEventListener('input',e=>{
  const el=e.target,k=el.dataset.k;
+ if(el.id==='lem'){loginMode();return}
  if(el.dataset.rng){syncAng(el.dataset.rng,el.value);refreshSteps();return}
  if(k&&S.me){setP(draft(),k,el.value);const w=app.querySelector(`[data-w="${k}"]`);if(w)w.textContent=vg(el.value);const q=app.querySelector(`[data-q="${k}"]`);if(q){const l=qLevel(el.value);q.dataset.l=l;q.querySelector('span').textContent=QL[l]||'Belum diisi'}const m=/^ang\.(\w+)\.f$/.exec(k);if(m)syncAng(m[1],el.value);const t=/^tugas\.(\d+)\.batas$/.exec(k);if(t){const x=$id('tb-'+t[1]);if(x)x.textContent=el.value?'':'Pilih tanggal pasti.'}refreshSteps()}
 });
@@ -1904,6 +1907,7 @@ document.addEventListener('click',async e=>{
   case'sort':S.sort=id;await render(false);break;
   case'seg':{const i=id.lastIndexOf('|'),k=id.slice(0,i),v=id.slice(i+1);setP(draft(),k,v);b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});refreshSteps();break}
   case'demo':await DB.demoLogin(id);S.me={email:id};S.tab=null;S.jc='all';await render(true);scrollTo(0,0);break;
+  case'pinset':{const h=$id('pnh').value,a1=$id('pn1').value.trim(),a2=$id('pn2').value.trim(),er=$id('pnerr');er.textContent='';if(!/^\d{6}$/.test(a1)){er.textContent='PIN harus 6 angka.';break}if(a1!==a2){er.textContent='Kedua PIN belum sama.';break}b.disabled=true;try{await DB.pinAtur(h,a1);$id('pn1').value='';$id('pn2').value='';toast('PIN owner sudah diganti.')}catch(x){er.textContent=x.message}b.disabled=false;break}
   case'logout':await DB.signOut();S.fstep=1;S.me=null;S.D=null;S.dr={};loginView();break;
   case'sendcode':await login();break;
   case'replay':startTower();break;
@@ -1939,20 +1943,19 @@ document.addEventListener('click',async e=>{
   case'saveu':await saveUser(id);break;
  }
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDw();if(e.key==='Enter'&&e.target.matches('[data-act="cab"]'))openCab(e.target.dataset.id)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDw();if(e.key==='Enter'&&(e.target.id==='lpin'||e.target.id==='lpin2'||e.target.id==='lcd'||e.target.id==='lem')&&$id('lbtn')){e.preventDefault();login();return}if(e.key==='Enter'&&e.target.matches('[data-act="cab"]'))openCab(e.target.dataset.id)});
 
 /* =================== Masuk =================== */
+const isHpIn=v=>/^\+?[\d\s-]{9,16}$/.test(String(v||'').trim());
+function loginMode(){const hp=isHpIn($id('lem').value),w=$id('lpinw');if(!w)return;w.style.display=hp?'':'none';if(hp)$id('lcode').style.display='none';$id('lbt').textContent=hp?'Masuk':($id('lcode').style.display==='none'?'Kirim email masuk':'Masuk')}
 async function login(){
  const raw=$id('lem').value.trim(),em=raw.toLowerCase(),cd=$id('lcd').value.trim(),err=$id('lerr'),btn=$id('lbtn');err.textContent='';
- const isHp=/^\+?[\d\s-]{9,16}$/.test(raw);
- if(!isHp&&!/^\S+@\S+\.\S+$/.test(em)){err.textContent='Tulis email yang benar, atau nomor WhatsApp untuk owner.';return}
+ const isHp=isHpIn(raw);
+ if(!isHp&&!/^\S+@\S+\.\S+$/.test(em)){err.textContent='Tulis email yang benar.';return}
  btn.disabled=true;
- try{if($id('lcode').style.display==='none'){
-   if(isHp){const j=await DB.waKirim(raw);$id('lmsg').innerHTML='Kalau nomor ini terdaftar sebagai owner, kode 6 angka sudah dikirim lewat <b>WhatsApp</b>. Berlaku 5 menit.';$id('lcd').maxLength=6;$id('lcd').placeholder='••••••';$id('lcode').querySelector('.field span').textContent='Kode dari WhatsApp';toast(j.pesan||'Kode dikirim lewat WhatsApp.')}
-   else{await DB.sendCode(em);toast('Kode masuk dikirim ke '+em+'.')}
-   $id('lcode').style.display='';$id('lbt').textContent='Masuk'}
-  else if(isHp){if(!/^\d{6}$/.test(cd)){err.textContent='Kode terdiri dari 6 angka, lihat WhatsApp kamu.';btn.disabled=false;return}const e2=await DB.waCek(raw,cd);await afterAuth(e2)}
-  else{if(!/^\d{6,8}$/.test(cd)){err.textContent='Kode terdiri dari 8 angka, lihat email kamu.';btn.disabled=false;return}await DB.verify(em,cd);await afterAuth(em)}}catch(e){err.textContent=e.message}
+ try{if(isHp){const pin=$id('lpin').value.trim(),w2=$id('lpin2w').style.display!=='none';if(!/^\d{6}$/.test(pin)){err.textContent='PIN terdiri dari 6 angka.';btn.disabled=false;return}if(w2&&$id('lpin2').value.trim()!==pin){err.textContent='Kedua PIN belum sama.';btn.disabled=false;return}const r=await DB.pinMasuk(raw,pin,w2);if(r&&r.perlu_buat){$id('lpin2w').style.display='';$id('lbt').textContent='Simpan PIN dan masuk';$id('lpin2').focus();btn.disabled=false;return}$id('lpin').value='';if($id('lpin2'))$id('lpin2').value='';await afterAuth(r)}
+  else if($id('lcode').style.display==='none'){await DB.sendCode(em);$id('lcode').style.display='';$id('lbt').textContent='Masuk';toast('Kode masuk dikirim ke '+em+'.')}
+  else{if(!/^\d{6,8}$/.test(cd)){err.textContent='Kode terdiri dari 8 angka, lihat email kamu.';btn.disabled=false;return}await DB.verify(em,cd);await afterAuth(em)}}catch(e){err.textContent=e.message;if($id('lpin'))$id('lpin').value='';if($id('lpin2'))$id('lpin2').value=''}
  btn.disabled=false;
 }
 async function afterAuth(email){
