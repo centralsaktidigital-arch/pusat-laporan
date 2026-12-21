@@ -198,3 +198,20 @@ body.v9 .v9rad u{position:absolute;left:0;top:0;width:18px;height:18px;border-ra
 body.v9 .v9nav .v9dt button{all:unset;display:block;width:9px!important;height:9px!important;min-width:0!important;min-height:0!important;border-radius:6px!important;background:#3a4b5a!important;cursor:pointer;transition:width .25s,background .25s}
 body.v9 .v9nav .v9dt button.on{width:22px!important;background:#FF2347!important;box-shadow:0 0 10px rgba(255,35,71,.6)}
 body.v9 .v9b small{display:block!important}
+
+/* rapi rata kiri + highlight (masukan Benz 22 Des) */
+body.v9 .v9b{transform:none!important;border-right:0!important;position:relative;padding:0 22px 0 0!important;align-items:flex-start}
+body.v9 .v9b>*{transform:none!important;margin-left:0!important;text-indent:0}
+body.v9 .v9b:after{content:"";position:absolute;right:6px;top:2px;bottom:2px;width:3px;border-radius:2px;background:linear-gradient(180deg,#FF4A66,#C8001F);transform:skewX(-14deg);box-shadow:0 0 12px rgba(255,42,77,.55)}
+body.v9 .v9b b{font-weight:700;text-shadow:0 0 18px rgba(120,190,255,.18)}
+body.v9 .v9b small{font-weight:600!important;color:#AFC0CF!important;letter-spacing:.3em!important}
+body.v9 .v9b small:before{content:"";display:inline-block;width:6px;height:6px;margin:0 7px 1px 0;border-radius:50%;background:#FF2A4D;box-shadow:0 0 8px #FF2A4D;vertical-align:middle}
+@media(max-width:760px){body.v9 .v9b b{font-size:23px!important}body.v9 .v9b small{font-size:9.5px!important;margin-top:5px!important}}
+body.v9 .greet .lab{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--v9m)!important;letter-spacing:.08em!important;color:#DCE6EF;padding:5px 12px 5px 10px;border-left:3px solid #FF2A4D;background:linear-gradient(90deg,rgba(255,42,77,.14),transparent);border-radius:0 6px 6px 0}
+body.v9 .greet h1{font-size:clamp(34px,8vw,52px)!important;line-height:1.02!important;margin-top:12px!important}
+body.v9 .greet h1 .lt{color:#9FB2C3}
+body.v9 .greet h1{color:#fff;text-shadow:0 0 26px rgba(255,42,77,.28)}
+body.v9 .card>.lab,body.v9 .card .lab{font-weight:600!important;letter-spacing:.1em!important;text-transform:uppercase;font-size:12px!important;color:#AFC0CF!important}
+body.v9 .card:before,body.v9 .hc:before,body.v9 .tpc:before{left:22px!important;width:52px!important}
+body.v9 .v9cr{font-weight:600!important;color:#DCE6EF!important}
+body.v9 .v9per small{color:#C9D5E1!important;font-weight:500}
