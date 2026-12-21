@@ -32,7 +32,7 @@ function icons(){
 }
 /* menu bawah: semua menu utama tampil (maks 7), tanpa "Lainnya" */
 function bottom(){var top=$$('#tabsTop .tab[data-id]'),bot=$('#tabsBot');if(!bot||!top.length||top.length>7)return;
- if(bot.dataset.v9n===String(top.length)+'|'+top.map(function(t){return t.dataset.id+(t.classList.contains('on')?'*':'')}).join())return;
+ if(bot.children.length===top.length&&bot.dataset.v9n===String(top.length)+'|'+top.map(function(t){return t.dataset.id+(t.classList.contains('on')?'*':'')}).join())return;
  bot.innerHTML=top.map(function(t){return t.outerHTML}).join('');bot.dataset.v9n=String(top.length)+'|'+top.map(function(t){return t.dataset.id+(t.classList.contains('on')?'*':'')}).join();var ms=$('.msheet');if(ms)ms.remove()}
 var PING=[[71.36,49.45,0,'#ff3155'],[12.38,53.04,.35],[22.84,48.1,.75],[35.36,44.6,1.15],[45.26,51.1,1.55],[54.24,53.87,1.95],[58.33,37.43,2.35],[82.68,37.7,2.75],[88.58,43.5,3.15],[95.76,50.8,3.55]];
 function hero(){
