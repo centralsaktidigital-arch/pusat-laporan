@@ -105,19 +105,19 @@ svg.lc{width:100%;height:auto;margin-top:14px}svg.lc .gl{stroke:rgba(255,255,255
 .jt th,.jt td{padding:9px 8px;font-size:14.5px}.jt th{font-size:13px}
 .jt td.pc{min-width:96px}.jt td.pc .pv{display:block}.jt td.pc .pbar{margin:4px 0 0;height:5px}
 .jt .st{white-space:nowrap}
-.jcol{columns:3 330px;column-gap:16px}.jcol>section.card{display:inline-block;width:100%;break-inside:avoid;margin:0 0 16px}
+.jcol{columns:2 460px;column-gap:16px}.jcol>section.card{display:inline-block;width:100%;break-inside:avoid;margin:0 0 16px}
 section.card.jfd{margin-top:16px}.jcol>section.card.jfd{margin-top:0}
 .jfd details>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .jfd details>summary::-webkit-details-marker{display:none}
 .jfd details>summary h2{margin:0}.jfd details>summary small{display:block;font:500 13px/1.45 var(--fd);color:var(--mut);margin-top:3px}
 .jfd details>summary::after{content:"+";font:400 24px/1 var(--fd);color:var(--mut);flex:none}.jfd details[open]>summary::after{content:"–"}
 .jfd details[open]>summary{margin-bottom:12px}
-.jls{table-layout:auto}.jls tbody tr{background:linear-gradient(90deg,rgba(255,42,77,.14) var(--w,0%),transparent var(--w,0%)) no-repeat}
+.jls{table-layout:auto}.jls tbody tr{background:linear-gradient(90deg,rgba(255,42,77,.11) var(--w,0%),transparent var(--w,0%)) no-repeat}
 .jls tbody tr:hover td{background:transparent}.jls td,.jls th{padding:8px 9px}
 .jls th.c0,.jls td.c0{width:34px;padding-right:2px}.jls td.c0 .nm{display:none}
 .rk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:700 12px var(--fc);color:var(--mut);background:rgba(255,255,255,.05)}
 .rk.g1{background:linear-gradient(180deg,#F8D46B,#C9971E);color:#2a1d00}.rk.g2{background:linear-gradient(180deg,#E9EDF3,#9EA7B5);color:#1b1f27}.rk.g3{background:linear-gradient(180deg,#E3A77A,#9C5B2E);color:#2a1306}
-.jls tfoot td{font-weight:700;border-top:1px solid var(--line2)}.jls tfoot tr.tk td{border-top:1px solid var(--line2)}.jls td small{display:inline;color:var(--mut);font-weight:500}
+.jls tfoot td{font-weight:700;border-top:1px solid var(--line2)}.jls tfoot tr.jtk td{border-top:1px solid var(--line2)}.jls td small{display:inline;color:var(--mut);font-weight:500}
 .lsum{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 10px;font-size:15px}.lsum .lc i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--kre)}.lsum .lc i.cs{background:var(--cash)}
 .jcl td.z{color:rgba(255,255,255,.18)}.jcl th.num,.jcl td.num{text-align:right}
 .jd .c u,.jl u{text-decoration:underline}
@@ -1123,7 +1123,7 @@ function listTbl(title,rows,prevMap,key,opt){opt=opt||{};const L=rows.slice(0,op
 // Leasing: cash dipisah, pangsa dari total kredit.
 function leasingCard(cash,kre,rowsK,prevK,pcash,pkre){const L=rowsK,tot=cash+kre;
  const tb=`<p class="lsum"><span class="lc"><i class="cs"></i>Cash <b>${num(cash)}</b> unit</span><span class="lc"><i></i>Kredit <b>${num(kre)}</b> unit (${pc1(kre,tot)})</span></p><div class="scroll"><table class="tb jx jls mtb"><thead><tr><th class="c0">#</th><th>Leasing</th><th class="num">Unit</th><th class="num">Pangsa kredit</th><th class="num">vs periode lalu</th></tr></thead><tbody>${L.map((r,i)=>{const sh=kre?r.q/kre*100:0;return`<tr style="--w:${sh.toFixed(1)}%"><td class="c0">${rk(i)}<b class="nm">${esc(r.k)}</b></td><td class="dk"><b>${esc(r.k)}</b></td><td class="num" data-l="Unit"><b>${num(r.q)}</b></td><td class="num" data-l="Pangsa kredit">${dec(sh,1)}%</td><td class="num" data-l="vs periode lalu">${prevK?dlt(r.q,prevK[r.k]||0):'—'}</td></tr>`}).join('')||'<tr><td colspan="5">Belum ada penjualan kredit.</td></tr>'}</tbody>
- <tfoot><tr class="tk"><td class="c0"><b class="nm">Total kredit</b></td><td class="dk"><b>Total kredit</b></td><td class="num" data-l="Unit"><b>${num(kre)}</b></td><td class="num" data-l="Pangsa kredit">100%</td><td class="num" data-l="vs periode lalu">${pkre!=null?dlt(kre,pkre):'—'}</td></tr>
+ <tfoot><tr class="jtk"><td class="c0"><b class="nm">Total kredit</b></td><td class="dk"><b>Total kredit</b></td><td class="num" data-l="Unit"><b>${num(kre)}</b></td><td class="num" data-l="Pangsa kredit">100%</td><td class="num" data-l="vs periode lalu">${pkre!=null?dlt(kre,pkre):'—'}</td></tr>
  <tr><td class="c0"><b class="nm">Total cash + kredit</b></td><td class="dk"><b>Total cash + kredit</b><small>cash ${num(cash)}</small></td><td class="num" data-l="Unit"><b>${num(tot)}</b></td><td class="num" data-l="Kredit dari total">${pc1(kre,tot)}</td><td class="num" data-l="vs periode lalu">${pkre!=null?dlt(tot,pkre+pcash):'—'}</td></tr></tfoot></table></div>`;
  return fold('Per leasing',`Cash ${num(cash)} · kredit ${num(kre)} (${pc1(kre,tot)})`,tb,'jls-c')}
 // Cabang x leasing.
@@ -1183,7 +1183,7 @@ function jMon(){
  const fk=r=>r.bayar==='kredit'?fincoG(r.finco):null,LK=toRows(agg(R,fk)),PK=agg(P,fk);
  const lab=(t,ic)=>`<p class="lab">${MI(ic)}${t}</p>`;
  return`<section class="jh">
-  <div class="card">${lab(`Total penjualan · 1–${dd} ${mo}`,'data')}<b class="big num">${num(tot)}<small> unit</small></b><p class="cl">${chip(tot,ptot)} <span class="note">vs 1–${dd} ${BLN[(ref.getMonth()+11)%12]}</span></p>${spark(sp)}<p class="note">14 hari terakhir · cash ${num(cash)}, kredit ${num(kre)} (${pc1(kre,tot)})</p></div>
+  <div class="card">${lab(`Total penjualan · 1–${dd} ${mo}`,'data')}<b class="big num">${num(tot)}<small> unit</small></b><p class="cl">${chip(tot,ptot)} <span class="note">vs 1–${dd} ${BLN[(ref.getMonth()+11)%12]}</span></p><p class="note">Cash ${num(cash)} · kredit ${num(kre)} (${pc1(kre,tot)})</p>${spark(sp)}<p class="note sm">Grafik: 14 hari terakhir</p></div>
   <div class="card">${lab('Retail dari target','lencana')}<b class="big num">${num(tR)}<small> / ${num(tT)}</small></b>${tT?pb(tR/tT,tS):''}<p class="note">${tT?`<b class="tint-${tS}">${Math.round(tR/tT*100)}%</b> dari target`:'Target belum diisi'}${tG?` · GC ${num(tG)} unit dihitung terpisah`:''}${f.seri||f.fin?' · target memakai semua tipe dan leasing':''}</p></div>
   <div class="card">${lab('Penjualan hari ini','jam')}<b class="big num">${num(q(Rt))}<small> unit</small></b><p class="cl">${chip(q(Rt),q(Ry))} <span class="note">vs kemarin (${num(q(Ry))})</span></p><p class="note">Cash ${num(q(Rt.filter(r=>r.bayar==='cash')))} · kredit ${num(q(Rt.filter(r=>r.bayar==='kredit')))}</p></div>
   <div class="card">${lab('Perkiraan akhir bulan','petir')}<b class="big num">${num(Math.round(tP))}<small> unit</small></b>${tT?pb(tP/tT,tS):''}<p class="note">Kekurangan ${num(tK)} unit · butuh ${dec(tB)} per hari selama ${T0.sisa} hari lagi</p></div>
