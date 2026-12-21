@@ -77,7 +77,7 @@ function dialog(s,lab,btn,upd){
 /* perbesar: kartu yang berisi tabel (selain kartu Monitoring yang sudah punya popup) */
 function perbesar(){
  $$('#app .card,#app .tpc').forEach(function(c){
-  if(c.dataset.v9p||c.closest('.v9m')||c.classList.contains('hc'))return;var t=c.querySelector('table');if(!t||c.querySelector('.card table'))return;
+  if(c.dataset.v9p||c.closest('.v9m')||c.classList.contains('hc'))return;var t=c.querySelector('table');if(!t||t.closest('.card,.tpc')!==c)return;
   if(t.querySelectorAll('tbody tr').length<3)return;c.dataset.v9p=1;
   var h=c.querySelector('h2,h3'),title=h?h.textContent.trim():'Tabel';
   var b=document.createElement('button');b.type='button';b.className='v9pb';b.textContent='Perbesar';b.setAttribute('aria-label','Perbesar '+title);

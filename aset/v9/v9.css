@@ -194,3 +194,6 @@ body.v9 .v9rad u{position:absolute;left:0;top:0;width:18px;height:18px;border-ra
 @media (prefers-reduced-motion:reduce){body.v9 *,.v9dlg *,.v9m *{animation:none!important;transition:none!important}}
 
 @media(max-width:760px){body.v9 .v9b{padding-right:12px}body.v9 .v9b b{font-size:19px}body.v9 .v9b small{font-size:8px;letter-spacing:.26em;margin-top:4px}}
+
+body.v9 .v9nav .dt button{all:unset;display:block;width:9px!important;height:9px!important;min-width:0!important;min-height:0!important;border-radius:6px!important;background:#3a4b5a!important;cursor:pointer;transition:width .25s,background .25s}
+body.v9 .v9nav .dt button.on{width:22px!important;background:#FF2347!important;box-shadow:0 0 10px rgba(255,35,71,.6)}
