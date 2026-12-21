@@ -13,7 +13,7 @@
 <meta property="og:description" content="Laporan mingguan PIC dan Kapos. Sedikit lebih baik, setiap hari.">
 <meta property="og:image" content="https://centralsaktidigital-arch.github.io/pusat-laporan/aset/pratinjau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Aplikasi web laporan mingguan untuk jaringan dealer motor: login email, form laporan PIC dan Kapos dengan angka penjualan otomatis, slider perkiraan, rapor cabang dengan skor 0–10 dan lampu indikator, pemeriksaan berjenjang, tiket, input angka per fungsi, dan pengaturan pengguna. Tampilan gelap premium bergaya panel instrumen dan klasemen balap, dengan lampu start, tipografi tebal-tipis, dan aksen merah serta putih.">
+<meta name="claude:search" content="Aplikasi web laporan mingguan untuk jaringan dealer motor: login email, form laporan PIC dan Kapos dengan angka penjualan otomatis, slider perkiraan, rapor cabang dengan skor 0–10 dan lampu indikator, halaman penjualan lima bagian (monitoring harian, stok, detail wilayah, analisa per tahun, per kuartal) dengan target, leasing per cabang dan perkiraan akhir bulan, pemeriksaan berjenjang, tiket, input angka per fungsi, dan pengaturan pengguna. Tampilan gelap premium bergaya panel instrumen dan klasemen balap, dengan lampu start, tipografi tebal-tipis, dan aksen merah serta putih.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=Space+Grotesk:wght@500;700&family=Playfair+Display:ital,wght@1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&text=%E6%94%B9%E5%96%84&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E5%BF%85%E5%8B%9D&display=swap" rel="stylesheet">
@@ -505,9 +505,9 @@ section{margin:26px 0 40px}
 .boxes h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .boxes h3 b{font:200 40px/1 var(--fd);letter-spacing:-.03em;color:color-mix(in srgb,var(--s) 70%,#fff)}
 .sum ul{padding-left:20px;margin:10px 0 0}.sum li{margin:10px 0;max-width:80ch;color:var(--ink2)}.sum li b{color:var(--ink);font-weight:600}
-.dw{position:fixed;inset:0;background:rgba(3,4,7,.66);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;z-index:60;justify-content:flex-end}
-.dw.on{display:flex}
-.dwp{width:min(620px,100%);height:100%;overflow:auto;padding:22px 22px 120px;background:linear-gradient(180deg,#10151f,#090c12);border-left:1px solid var(--line2);box-shadow:-40px 0 80px -30px #000;animation:slide .35s var(--ease)}
+.dw{position:fixed;inset:0;background:rgba(4,8,12,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;z-index:60;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));opacity:0;transition:opacity .22s ease}
+.dw.on{display:flex}.dw.in{opacity:1}
+.dwp{width:min(620px,100%);height:auto;max-height:min(84vh,820px);overflow:auto;overscroll-behavior:contain;padding:20px 20px 24px;background:linear-gradient(180deg,#16222d,#0e161e);border:1px solid var(--line2);border-radius:12px;box-shadow:0 40px 80px -20px rgba(0,0,0,.8);opacity:0;transform:translateY(18px) scale(.97);transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .22s}.dw.in .dwp{opacity:1;transform:none}
 @keyframes slide{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
 .dwp .x{float:right;margin-left:12px}
 .dl{display:grid;gap:8px;margin:16px 0}
@@ -2031,8 +2031,9 @@ function openCab(id){
  <h3 style="margin-top:18px">Tiket terbuka</h3>${tk.length?tk.map(t=>`<p class="lg"><b>${esc(t.judul)}</b><br><small class="note">${who(t.dari)} → ${who(t.ke)} · ${dueTxt(t.batas)[0]}</small></p>`).join(''):'<p class="empty">Tidak ada.</p>'}`;
  openDw();
 }
-function openDw(){tint($id('dwb'));$id('dw').classList.add('on');$id('dw').setAttribute('aria-hidden','false');$('#dw .x').focus()}
-function closeDw(){$id('dw').classList.remove('on');$id('dw').setAttribute('aria-hidden','true')}
+let dwT=0;
+function openDw(){clearTimeout(dwT);tint($id('dwb'));const d=$id('dw');d.classList.add('on');d.setAttribute('aria-hidden','false');const pp=$('#dw .dwp');if(pp)pp.scrollTop=0;void d.offsetWidth;requestAnimationFrame(()=>d.classList.add('in'));$('#dw .x').focus({preventScroll:true})}
+function closeDw(){const d=$id('dw');if(!d.classList.contains('on'))return;d.classList.remove('in');d.setAttribute('aria-hidden','true');clearTimeout(dwT);if(RM)d.classList.remove('on');else dwT=setTimeout(()=>{if(!d.classList.contains('in'))d.classList.remove('on')},240)}
 
 /* =================== Form laporan PIC/Kapos =================== */
 const VG=[[/pasar\s*(lagi\s*)?sepi/i,'“Pasar sepi” belum cukup. Tulis angka walk-in minggu ini vs minggu lalu dan apa yang dicek.'],[/sudah\s*briefing/i,'“Sudah briefing” belum cukup. Tulis apa yang berubah dan hasilnya.'],[/stok\s*kosong/i,'“Stok kosong” belum cukup. Tulis tipe apa, berapa calon pembeli menunggu, sudah cek ke siapa.'],[/leasing\s*reject/i,'“Leasing reject” belum cukup. Isi bagian kredit ditolak.'],[/sudah\s*dicek/i,'“Sudah dicek” belum cukup. Tulis apa yang dicek dan hasilnya.'],[/secepatnya|semaksimal\s*mungkin/i,'Ganti dengan tanggal atau angka yang pasti.']];
