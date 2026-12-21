@@ -928,10 +928,10 @@ body::before,body::after{display:none!important}
 .tpbig{font:800 44px/1 var(--fd);letter-spacing:-.03em;color:var(--ink)}.tpbig small{font:600 14px var(--fd);color:var(--mut);margin-left:4px;letter-spacing:0}
 .tpsub{font:500 12px/1.4 var(--fd);color:var(--mut);margin-top:6px}
 .tp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.tp3 span{display:block;font:500 12px var(--fd);color:var(--mut)}
+.tp3>div>span:first-child{display:block;font:500 12px var(--fd);color:var(--mut)}.tp3 .note{display:block;font-size:11.5px}
 .tp3 b{display:block;font:800 21px/1.15 var(--fd);color:var(--ink);margin:3px 0 2px;white-space:nowrap}
 .tp3 .k b{color:var(--kre)}
-.tp3 .chip{font-size:11px}
+.tp3 .chip{font-size:11px;display:inline-flex;width:auto;padding:2px 7px}
 .tpbar{display:flex;height:26px;border-radius:7px;overflow:hidden;margin-top:12px;font:700 11.5px var(--fd);background:var(--s3)}
 .tpbar span{display:flex;align-items:center;padding:0 9px;white-space:nowrap;color:#fff;min-width:0;overflow:hidden}
 .tpbar .c{background:var(--cash)}.tpbar .k{background:var(--kre);justify-content:flex-end}
@@ -945,10 +945,10 @@ body::before,body::after{display:none!important}
 .l-grid{stroke:var(--line);stroke-width:1}
 .tpx{width:100%;border-collapse:collapse;font:500 12px var(--fd);table-layout:fixed}
 .tpx th{font:600 10.5px var(--fd);color:var(--mut);text-align:right;padding:0 3px 6px;white-space:nowrap}
-.tpx th:first-child{width:16px}.tpx th:nth-child(2){text-align:left}.tpx th:nth-child(3){width:42px}.tpx th:nth-child(4){width:46px}
+.tpx th:first-child{width:16px}.tpx th:nth-child(2){text-align:left}.tpx th:nth-child(3){width:38px}.tpx th:nth-child(4){width:44px}
 .tpx td{padding:6px 3px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
 .tpx td:first-child{color:var(--faint);text-align:left;font-size:11px}
-.tpx .nmx{text-align:left;position:relative;overflow:hidden;text-overflow:ellipsis;color:var(--ink2);font-weight:600}
+.tpx .nmx{text-align:left;position:relative;white-space:normal;overflow-wrap:anywhere;line-height:1.25;color:var(--ink2);font-weight:600;font-size:11.5px}
 .tpx .nmx span:last-child{position:relative}
 .tpx .bx{position:absolute;left:0;top:4px;bottom:4px;border-radius:3px;background:rgba(228,0,43,.08)}
 .tpx td b{color:var(--ink);font-weight:800}
