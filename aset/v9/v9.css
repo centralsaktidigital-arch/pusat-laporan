@@ -285,3 +285,6 @@ body.v9 #app>section+section{margin-top:16px}
 body.v9 .v9sel b{text-transform:none!important;letter-spacing:0!important;font:600 15px var(--fd,Arial)!important}
 body.v9 .v9sel small{display:flex;align-items:center;gap:5px;font-weight:600!important;color:#AFC0CF!important}
 body.v9 .v9mi{width:12px;height:12px;color:#FF4A66;filter:drop-shadow(0 0 4px rgba(255,35,71,.6))}
+body.v9 .kp{grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr))!important}
+body.v9 .kp>*{border-radius:8px!important;background:linear-gradient(160deg,rgba(32,91,255,.08),rgba(7,13,20,.6))!important;border:1px solid rgba(124,199,227,.18)!important}
+body.v9 .kp b,body.v9 .kp .num{font-family:var(--v9n)!important}
