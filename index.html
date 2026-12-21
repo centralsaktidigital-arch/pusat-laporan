@@ -1317,6 +1317,8 @@ const who=e=>e==='sistem'?'Sistem (cek otomatis)':(U(e)?`${esc(nm(e))}${jab(U(e)
 const CB=id=>S.D.cabang.find(c=>c.id===id);
 const cn=id=>CB(id)?CB(id).nama:(id||'Grup');
 const isHO=()=>['dir','ho','sup'].includes(S.me.peran);
+/* EPD, CRM, HRD dan GA: AHASS hanya jumlah unit entry, tanpa rupiah (database yang mengunci) */
+const ahUE=()=>!!S.me&&['ho','sup'].includes(S.me.peran)&&['atl','btl','crm','hrd','sales'].includes(S.me.fungsi);
 const myView=()=>isHO()?S.D.cabang.map(c=>c.id):[...new Set([...(S.me.cabang||[]),...(S.me.lihat||[])])];
 const ownerOf=id=>S.D.users.filter(u=>(u.peran==='pic'||u.peran==='kapos')&&(u.cabang||[]).includes(id));
 const areaName=ids=>ids.length<=2?ids.map(cn).join(' dan '):`${cn(ids[0])} dan ${ids.length-1} pos`;
@@ -1749,7 +1751,7 @@ function tabs(){
  if(p==='pic'||p==='kapos')T.push(['form','Laporan','form'],['log','Kegiatan','log']);
  T.push(['rapor','Rapor','rapor']);
  if(p==='dir'||p==='pic'||p==='kapos'||S.me.fungsi==='sales')T.push(['jual','Penjualan','jual']);
- if((p==='dir'||p==='pic'||p==='kapos'||S.me.fungsi==='ahass')&&ahVis().length)T.push(['ahass','AHASS','ahass']);
+ if((p==='dir'||p==='pic'||p==='kapos'||S.me.fungsi==='ahass'||ahUE())&&ahVis().length)T.push(['ahass','AHASS','ahass']);
  if(p==='dir'||(p==='pic'&&S.D.users.some(u=>u.atasan===S.me.email)))T.push(['cek','Periksa','cek']);
  if(p==='dir'||p==='ho'||(p==='sup'&&FN[S.me.fungsi]))T.push(['data','Data','data']);
  T.push(['tiket','Tiket','tiket']);
@@ -1778,7 +1780,9 @@ const ahVis=()=>{const v=myView();return S.D.cabang.filter(c=>c.ahass&&v.include
 async function ahPrep(){
  const ref=S.D.ref,d0=iso(new Date(ref.getFullYear(),ref.getMonth()-1,1)),d1=iso(ref),k=d0+'|'+d1;
  if(S.AH&&S.AH.k===k)return;
- try{const[trx,item,pos]=await Promise.all([DB.all('lap_ahass_trx',{gte:{tanggal:d0},lte:{tanggal:d1}}),DB.all('lap_ahass_item',{gte:{tanggal:d0},lte:{tanggal:d1}}),DB.all('lap_ahass_pos').catch(()=>[])]);
+ try{if(ahUE()){const[t0,pos]=await Promise.all([DB.demo?DB.all('lap_ahass_trx',{gte:{tanggal:d0},lte:{tanggal:d1}}):DB.rpc('lap_ahass_ue',{p_dari:d0,p_sampai:d1}),DB.all('lap_ahass_pos').catch(()=>[])]);
+   const trx=(t0||[]).map(r=>{const{jasa,part,...o}=r;return o});S.AH={k,trx,item:[],pos,ue:1};return}
+  const[trx,item,pos]=await Promise.all([DB.all('lap_ahass_trx',{gte:{tanggal:d0},lte:{tanggal:d1}}),DB.all('lap_ahass_item',{gte:{tanggal:d0},lte:{tanggal:d1}}),DB.all('lap_ahass_pos').catch(()=>[])]);
   S.AH={k,trx,item,pos}}catch(e){S.AH={k,err:e.message,trx:[],item:[],pos:[]}}
 }
 function ahRange(){const f=AHF(),ref=S.D.ref,y=ref.getFullYear(),m=ref.getMonth(),dd=ref.getDate();
@@ -1806,7 +1810,7 @@ function ahassView(){
  const js=v(R,'jasa'),pt=v(R,'part'),tot=js+pt,pjs=P?v(P,'jasa'):null,ppt=P?v(P,'part'):null,ptot=P?pjs+ppt:null;
  const csm=n(S_(R).filter(r=>/^CSM$/i.test(r.asal||''))),non=ue-csm;
  const sel2=(k,val,opts,lab)=>`<label class="jfs"><span>${lab}</span><select data-ah="${k}">${opts.map(([a,b])=>`<option value="${esc(a)}" ${String(val)===String(a)?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
- const filt=`<div class="jf"><div class="jfr">${vis.length>1?sel2('cab',S.ac||'all',[['all','Semua bengkel'],...vis.map(c=>[c.id,shortCab(c.id)])],'Bengkel'):''}${sel2('per',f.per,[['ini','Bulan ini'],['lalu','Bulan lalu']],'Periode')}<button class="jrs" data-act="ahxl">Unduh data Excel</button></div></div>`;
+ const filt=`<div class="jf"><div class="jfr">${vis.length>1?sel2('cab',S.ac||'all',[['all','Semua bengkel'],...vis.map(c=>[c.id,shortCab(c.id)])],'Bengkel'):''}${sel2('per',f.per,[['ini','Bulan ini'],['lalu','Bulan lalu']],'Periode')}${A.ue?'':'<button class="jrs" data-act="ahxl">Unduh data Excel</button>'}</div></div>`;
  if(A.err)return`${filt}<section><div class="errbox"><b>Data AHASS belum bisa dimuat.</b><br>${esc(A.err)}</div></section>`;
  if(!(A.trx||[]).length)return`${filt}<section class="card"><h2>Data AHASS</h2><p class="note">Data AHASS ditarik otomatis dari program Cakra setiap malam, karena server Cakra hanya mengizinkan satu tarikan tiap 30 menit. Tarikan pertama sedang berjalan.</p></section>`;
  const day=Array.from({length:g.days},(_,i)=>{const tg=iso(new Date(g.y,g.m,i+1)),rs=S_(R).filter(r=>r.tanggal===tg);return{u:n(rs),c:n(rs.filter(r=>/^CSM$/i.test(r.asal||'')))}}),mx=Math.max(1,...day.map(d=>d.u));
@@ -1834,26 +1838,26 @@ function ahassView(){
   <section class="card"><div class="tph"><h3>Unit Entry Servis</h3>${chip(ue,pue)}</div><div class="tpbig num">${num(ue)}<small>unit</small></div><p class="tpsub">${g.lab}${g.plab&&P?` vs ${g.plab}`:''}</p>
    <div class="tp3">${tp3('Motor CSM',num(csm),`<span class="note">${pc1(csm,ue)}</span>`)}${tp3('Non CSM',num(non),`<span class="note">${pc1(non,ue)}</span>`,'k')}${tp3('DSP (part langsung)',num(dsp),chip(dsp,pdsp))}</div></section>
   <section class="card"><div class="tph"><h3>Rata-rata per Hari</h3></div><div class="tpbig num">${dec(ue/Math.max(1,effD),1)}<small>unit</small></div>${cov?`<p class="tpsub">dihitung dari ${effD} hari yang datanya sudah masuk</p>`:''}
-   <div class="tp3">${tp3('Hari tersibuk',num(Math.max(0,...day.map(d=>d.u))))}${tp3('Pendapatan/hari',jt(tot/Math.max(1,effD)))}${tp3('Data sampai',last?fd(last):'—')}</div></section>
+   <div class="tp3">${tp3('Hari tersibuk',num(Math.max(0,...day.map(d=>d.u))))}${A.ue?'':tp3('Pendapatan/hari',jt(tot/Math.max(1,effD)))}${tp3('Data sampai',last?fd(last):'—')}</div></section>
  </div>
  <div class="tpcol">
-  <section class="card"><div class="tph"><h3>Pendapatan</h3>${chipF(tot,ptot,jt)}</div><div class="tpbig num">${jt(tot)}</div><p class="tpsub">${g.lab}${g.plab&&P?` vs ${g.plab}`:''}</p>
+${A.ue?tpCard('Per Bengkel',BK,PBK,{h:'Bengkel',uh:'UE'}):`  <section class="card"><div class="tph"><h3>Pendapatan</h3>${chipF(tot,ptot,jt)}</div><div class="tpbig num">${jt(tot)}</div><p class="tpsub">${g.lab}${g.plab&&P?` vs ${g.plab}`:''}</p>
    <div class="tp3">${tp3('Jasa',jt(js),chipF(js,pjs,jt))}${tp3('Part',jt(pt),chipF(pt,ppt,jt),'k')}${tp3('Rata-rata/unit',ue?jt(tot/ue):'—')}</div></section>
-  ${tpCard('Pendapatan per Bengkel',RV,PRV,{h:'Bengkel',uh:'Rp',fmt:jt})}
+  ${tpCard('Pendapatan per Bengkel',RV,PRV,{h:'Bengkel',uh:'Rp',fmt:jt})}`}
  </div>
  <div class="tpcol">
   <section class="card"><div class="tph"><h3>Unit Entry Harian</h3><div class="tplg"><span><i class="k"></i>CSM</span><span><i class="m"></i>Non CSM</span></div></div>${tpStk(day.map(d=>({a:d.u,b:d.c})),'Unit entry per hari')}</section>
-  <section class="card"><div class="tph"><h3>Pendapatan Harian</h3><div class="tplg"><span><i class="k"></i>Jasa</span><span><i class="m"></i>Part</span></div></div>${tpStk(rv,'Pendapatan per hari, juta rupiah')}<p class="note" style="margin:4px 0 0;font-size:11.5px">Angka di atas batang dalam juta rupiah, dibulatkan.</p></section>
+${A.ue?'':`  <section class="card"><div class="tph"><h3>Pendapatan Harian</h3><div class="tplg"><span><i class="k"></i>Jasa</span><span><i class="m"></i>Part</span></div></div>${tpStk(rv,'Pendapatan per hari, juta rupiah')}<p class="note" style="margin:4px 0 0;font-size:11.5px">Angka di atas batang dalam juta rupiah, dibulatkan.</p></section>`}
  </div>
- ${tpTbl('Per Bengkel',BK,PBK,{h:'Bengkel',uh:'UE'})}
+ ${A.ue?'':tpTbl('Per Bengkel',BK,PBK,{h:'Bengkel',uh:'UE'})}
  ${tpTbl('Per Mekanik',MK,PMK,{h:'Mekanik',uh:'UE',n:10})}
  ${tpTbl('Per SA',SA,PSA,{h:'SA',uh:'UE',n:10})}
  ${tpTbl('Per Tipe Motor',MD,PMD,{h:'Tipe',uh:'UE',n:10})}
- ${tpTbl('Jasa per Kelompok',JK,PJK,{h:'Kelompok',uh:'Rp jt',fmt:jm,n:10,sm:1})}
- ${tpTbl('Part per Kelompok',PK,PPK,{h:'Kelompok',uh:'Rp jt',fmt:jm,n:10,sm:1})}`)}
- <p class="note jnote">UE = unit entry servis (transaksi servis, tidak termasuk DSP, yaitu penjualan part langsung dari kasir tanpa jasa). Δ = selisih dengan ${g.plab||'periode lalu'}. Data dari program Cakra, ditarik tiap malam, tanpa nama, HP, dan nopol konsumen.${unk.length?` Kode bengkel ${unk.map(esc).join(', ')} belum dipasangkan ke cabang.`:''}</p>`;
+ ${A.ue?'':tpTbl('Jasa per Kelompok',JK,PJK,{h:'Kelompok',uh:'Rp jt',fmt:jm,n:10,sm:1})}
+ ${A.ue?'':tpTbl('Part per Kelompok',PK,PPK,{h:'Kelompok',uh:'Rp jt',fmt:jm,n:10,sm:1})}`)}
+ <p class="note jnote">UE = unit entry servis (transaksi servis, tidak termasuk DSP, yaitu penjualan part langsung dari kasir tanpa jasa). Δ = selisih dengan ${g.plab||'periode lalu'}. Data dari program Cakra, ditarik tiap malam, tanpa nama, HP, dan nopol konsumen.${A.ue?' Akun ini hanya melihat jumlah unit entry, tanpa angka rupiah.':''}${unk.length?` Kode bengkel ${unk.map(esc).join(', ')} belum dipasangkan ke cabang.`:''}</p>`;
 }
-async function ahXl(){
+async function ahXl(){if(S.AH&&S.AH.ue)return;
  try{const w=await needXL('w'),A=S.AH||{},g=ahRange(),vis=ahVis().map(c=>c.id),sel=S.ac&&S.ac!=='all'?[S.ac]:vis,ho=isHO();
   const R=(A.trx||[]).filter(r=>(r.cabang?sel.includes(r.cabang):ho)&&r.tanggal>=g.d0&&r.tanggal<=g.d1).sort((a,b)=>a.tanggal<b.tanggal?-1:a.tanggal>b.tanggal?1:0);
   const H=c=>({value:c,fontWeight:'bold',backgroundColor:'#F2163F',color:'#FFFFFF',textColor:'#FFFFFF'});
