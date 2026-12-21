@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contoh desain Monitoring Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gap:12px}
+/* A: Malam Merah */
+body.A{--bg:#0B0E14;--card:#151A23;--card2:#1B212C;--line:rgba(255,255,255,.07);--ink:#F4F5F7;--ink2:#C3C9D4;--mut:#8A93A3;--acc:#FF2A4D;--acc2:#E4002B;--cash:#C9CED8;--kre:#FF2A4D;--up:#3DD68C;--dn:#FF5A6A;--hd:'Anton',sans-serif;--tx:'Plus Jakarta Sans',sans-serif;--hdT:none;--hdS:.04em;--chip:rgba(255,42,77,.12)}
+/* B: Taplink rapi */
+body.B{--bg:#1C1F24;--card:#2A2E35;--card2:#32373F;--line:rgba(255,255,255,.08);--ink:#FFFFFF;--ink2:#D5D9E0;--mut:#9EA5B1;--acc:#2FD15A;--acc2:#1FA845;--cash:#2E5BFF;--kre:#2FD15A;--up:#2FD15A;--dn:#FF5A5F;--hd:'Barlow Condensed',sans-serif;--tx:'Inter',sans-serif;--hdT:uppercase;--hdS:.06em;--chip:rgba(47,209,90,.12)}
+/* C: Terang */
+body.C{--bg:#EEF0F4;--card:#FFFFFF;--card2:#F6F7F9;--line:#E4E7EC;--ink:#101828;--ink2:#344054;--mut:#667085;--acc:#E4002B;--acc2:#C20025;--cash:#475467;--kre:#E4002B;--up:#079455;--dn:#D92D20;--hd:'Plus Jakarta Sans',sans-serif;--tx:'Plus Jakarta Sans',sans-serif;--hdT:none;--hdS:0;--chip:rgba(228,0,43,.08)}
+body{background:var(--bg);color:var(--ink);font-family:var(--tx);font-size:13px;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--acc2);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.ttl{line-height:1.1}.ttl b{display:block;font-family:var(--hd);text-transform:var(--hdT);letter-spacing:var(--hdS);font-size:17px;font-weight:700}
+.ttl small{color:var(--mut);font-size:11px}
+.per{margin-left:auto;font-size:12px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.tabs{display:flex;gap:4px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:9px 10px 10px;font-size:12.5px;color:var(--mut);font-weight:600;border-bottom:2px solid transparent;text-decoration:none;white-space:nowrap}
+.tabs a.on{color:var(--ink);border-color:var(--acc)}
+.wrapx{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 12px;scrollbar-width:none}
+.wrapx::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+.cv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);padding:12px;width:100%;max-width:1320px;margin:0 auto}
+.col{grid-column:span 2;display:flex;flex-direction:column;gap:var(--gap);scroll-snap-align:start;min-width:0}
+.tbw{grid-column:span 1;scroll-snap-align:start;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+body.B .card{border-radius:10px}
+body.C .card{box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.h h3{font-family:var(--hd);text-transform:var(--hdT);letter-spacing:var(--hdS);font-weight:700;font-size:15px;color:var(--ink)}
+body.A .h h3{font-weight:400;font-size:16px}
+body.B .h h3{background:var(--card2);padding:3px 10px;border-radius:6px;font-size:15px}
+.h .lg{display:flex;gap:10px;font-size:11px;color:var(--mut);white-space:nowrap}
+.lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.big{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.big small{font-size:14px;font-weight:600;color:var(--mut);margin-left:4px;letter-spacing:0}
+.lab{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+body.C .lab{text-transform:none;letter-spacing:0;font-size:12px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.chip.up{background:color-mix(in srgb,var(--up) 14%,transparent)}.chip.dn{background:color-mix(in srgb,var(--dn) 14%,transparent)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.row3 b{display:block;font-size:20px;font-weight:800;margin:3px 0 2px;white-space:nowrap}
+.row3 .cs b{color:var(--cash)}.row3 .kr b{color:var(--kre)}
+body.C .row3 .cs b{color:var(--ink)}
+.sub{font-size:11.5px;color:var(--mut)}
+.split{height:26px;border-radius:7px;overflow:hidden;display:flex;margin-top:12px;font-size:11.5px;font-weight:700}
+.split span{display:flex;align-items:center;padding:0 9px;white-space:nowrap}
+.split .c{background:var(--cash);color:#0B0E14}.split .k{background:var(--kre);color:#fff;justify-content:flex-end}
+body.B .split .c{color:#fff}body.B .split .k{color:#0B1A10}body.C .split .c{color:#fff}
+.today{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
+.today b{display:block;font-size:30px;font-weight:800;line-height:1.1;margin-top:2px}
+.today .y{font-size:11.5px;color:var(--mut);margin-top:4px;white-space:nowrap}
+.today .cs b{color:var(--cash)}.today .kr b{color:var(--kre)}body.C .today .cs b{color:var(--ink)}
+.donuts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;text-align:center}
+.donuts .dl{font-size:12px;color:var(--ink2);font-weight:600;margin-top:4px}
+svg text{font-family:var(--tx)}
+.tb{width:100%;border-collapse:collapse;font-size:12px}
+.tb th{font-size:10.5px;color:var(--mut);font-weight:600;text-align:right;padding:0 4px 7px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+body.C .tb th{text-transform:none;letter-spacing:0;font-size:11.5px}
+.tb th:nth-child(2),.tb td:nth-child(2){text-align:left}
+.tb td{padding:7px 4px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+.tb td:first-child{color:var(--mut);width:18px;text-align:left;font-size:11px}
+.tb td:nth-child(2){color:var(--ink2);font-weight:600;overflow:hidden;text-overflow:ellipsis;max-width:0;width:100%}
+.tb td:nth-child(3){font-weight:800;color:var(--ink)}
+.tb td.d{font-size:11.5px;font-weight:700}
+.tb tfoot td{border-top:1px solid var(--line2,var(--line));font-weight:800;color:var(--ink)}
+.tb tfoot td:nth-child(2){color:var(--ink)}
+.bari{position:relative}.bari:before{content:"";position:absolute;left:0;top:3px;bottom:3px;border-radius:3px;background:var(--chip);width:var(--w)}
+.dots{display:none;justify-content:center;gap:6px;padding:4px 0 10px}
+.dots i{width:6px;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on{width:18px;background:var(--acc)}
+.foot{color:var(--mut);font-size:11px;text-align:center;padding:4px 0 18px}
+@media (max-width:760px){
+ .cv{width:calc(300vw - 48px);max-width:none;grid-template-columns:repeat(6,calc(50vw - 18px));padding:12px}
+ .dots{display:flex}
+ .big{font-size:40px}
+}
+</style></head>
+<body class="A">
+<header class="top"><div class="bar"><div class="logo">CS</div><div class="ttl"><b id="tt">Monitoring Daily</b><small>Central Sakti Motor · data contoh</small></div><div class="per">1–21 Des 2026 ▾</div></div>
+<nav class="tabs"><a class="on">Monitoring Daily</a><a>Stok</a><a>Detail Sales</a><a>Analisa Sales</a><a>Trend per Kuartal</a></nav></header>
+<div class="wrapx" id="wx"><div class="cv">
+ <div class="col">
+  <section class="card"><div class="h"><h3>Total Penjualan</h3><span class="chip up num">▲ 18,4%</span></div>
+   <div class="big num">512<small>unit</small></div><div class="sub" style="margin-top:6px">vs 1–21 Nov 2026 · target 580 (88%)</div>
+   <div class="row3"><div class="cs"><span class="lab">Cash</span><b class="num">251</b><span class="up sub num">▲ 9,6%</span></div><div class="kr"><span class="lab">Kredit</span><b class="num">261</b><span class="up sub num">▲ 28,1%</span></div><div><span class="lab">Share kredit</span><b class="num">51,0%</b><span class="up sub num">▲ 4,2%</span></div></div>
+  </section>
+  <section class="card"><div class="h"><h3>Share Cash &amp; Kredit</h3><div class="lg"><span><i style="background:var(--cash)"></i>Cash</span><span><i style="background:var(--kre)"></i>Kredit</span></div></div><div id="g1"></div></section>
+ </div>
+ <div class="col">
+  <section class="card"><div class="h"><h3>Sales Today</h3><span class="sub">Senin 21 Des</span></div>
+   <div class="today"><div><span class="lab">Hari ini</span><b class="num">11</b><div class="y num">Kemarin 14 · <span class="dn">▼ 21%</span></div></div><div class="cs"><span class="lab">Cash</span><b class="num">6</b><div class="y num">Kemarin 8</div></div><div class="kr"><span class="lab">Kredit</span><b class="num">5</b><div class="y num">Kemarin 6</div></div></div>
+   <div class="split num"><span class="c" style="width:55%">Cash 6 · 55%</span><span class="k" style="width:45%">Kredit 5 · 45%</span></div>
+  </section>
+  <section class="card"><div class="h"><h3>Credit Contribution</h3></div><div class="donuts"><div><div id="d1"></div><div class="dl">Bulan ini</div></div><div><div id="d2"></div><div class="dl">Tahun ini</div></div></div></section>
+ </div>
+ <div class="col">
+  <section class="card"><div class="h"><h3>Trend Sales Performa</h3><div class="lg"><span><i style="background:var(--acc)"></i>2026</span><span><i style="background:var(--mut);opacity:.5"></i>2025</span></div></div><div id="g2"></div></section>
+  <section class="card"><div class="h"><h3>Trend Penjualan Harian</h3><div class="lg"><span><i style="background:var(--acc)"></i>Ada GC</span></div></div><div id="g3"></div></section>
+ </div>
+ <div class="tbw"><section class="card"><div class="h"><h3>Per Dealer</h3></div><table class="tb" id="t1"></table></section></div>
+ <div class="tbw"><section class="card"><div class="h"><h3>Per Cabang</h3></div><table class="tb" id="t2"></table></section></div>
+ <div class="tbw"><section class="card"><div class="h"><h3>Per Leasing</h3></div><table class="tb" id="t3"></table></section></div>
+ <div class="tbw"><section class="card"><div class="h"><h3>Per Tipe</h3></div><table class="tb" id="t4"></table></section></div>
+ <div class="tbw"><section class="card"><div class="h"><h3>Sales Counter</h3></div><table class="tb" id="t5"></table></section></div>
+ <div class="tbw"><section class="card"><div class="h"><h3>Salesman</h3></div><table class="tb" id="t6"></table></section></div>
+</div></div>
+<div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+<p class="foot">Contoh tampilan. Semua angka di sini contoh, bukan angka asli.</p>
+<script>
+const q=new URLSearchParams(location.search);document.body.className=q.get('s')||'A';
+const cs=getComputedStyle(document.body),V=n=>cs.getPropertyValue(n).trim();
+const f=n=>n.toLocaleString('id-ID');
+function stack100(el,data){const W=360,H=170,pl=4,pb=20,bw=(W-pl)/data.length;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Share cash dan kredit per tahun">`;
+ data.forEach((d,i)=>{const x=pl+i*bw+4,w=bw-8,h=H-pb-6,ch=h*d[1]/100;
+  s+=`<rect x="${x}" y="6" width="${w}" height="${h-ch}" rx="3" fill="${V('--kre')}"/><rect x="${x}" y="${6+h-ch}" width="${w}" height="${ch}" rx="3" fill="${V('--cash')}"/>`;
+  s+=`<text x="${x+w/2}" y="${6+(h-ch)/2+4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${document.body.className==='B'?'#0B1A10':'#fff'}">${Math.round(100-d[1])}%</text>`;
+  s+=`<text x="${x+w/2}" y="${6+h-ch/2+4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${document.body.className==='A'?'#0B0E14':'#fff'}">${Math.round(d[1])}%</text>`;
+  s+=`<text x="${x+w/2}" y="${H-5}" text-anchor="middle" font-size="11" fill="${V('--mut')}">${d[0]}</text>`});
+ el.innerHTML=s+'</svg>'}
+function donut(el,k,label){const r=46,c=2*Math.PI*r,kk=c*k/100;el.innerHTML=`<svg viewBox="0 0 120 120" width="128" style="max-width:100%" role="img" aria-label="${label} kredit ${k}%"><circle cx="60" cy="60" r="${r}" fill="none" stroke="${V('--cash')}" stroke-width="16" opacity=".9"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${V('--kre')}" stroke-width="16" stroke-dasharray="${kk} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-size="19" font-weight="800" fill="${V('--ink')}">${String(k).replace('.',',')}%</text><text x="60" y="75" text-anchor="middle" font-size="10" fill="${V('--mut')}">kredit</text></svg>`}
+function bars2(el,a,b,lbl){const W=360,H=170,pt=18,pb=20,mx=Math.max(...a,...b)*1.15,n=a.length,gw=W/n;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Penjualan bulanan">`;
+ [0,.5,1].forEach(t=>{const y=pt+(H-pt-pb)*(1-t);s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="${V('--line')}"/>`});
+ a.forEach((v,i)=>{const x=i*gw,bh=(H-pt-pb)*(b[i]/mx),ah=(H-pt-pb)*((v||0)/mx);
+  s+=`<rect x="${x+3}" y="${H-pb-bh}" width="${gw/2-3}" height="${bh}" rx="2" fill="${V('--mut')}" opacity=".45"/>`;
+  if(v!=null){s+=`<rect x="${x+gw/2}" y="${H-pb-ah}" width="${gw/2-3}" height="${ah}" rx="2" fill="${V('--acc')}"/><text x="${x+gw*0.75-1}" y="${H-pb-ah-4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${V('--ink2')}">${v}</text>`}
+  s+=`<text x="${x+gw/2}" y="${H-5}" text-anchor="middle" font-size="10.5" fill="${V('--mut')}">${lbl[i]}</text>`});
+ el.innerHTML=s+'</svg>'}
+function daily(el,d,gc){const W=360,H=150,pt=16,pb=20,mx=Math.max(...d)*1.15,gw=W/d.length;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Penjualan harian">`;
+ d.forEach((v,i)=>{const h=(H-pt-pb)*v/mx,x=i*gw;s+=`<rect x="${x+1.5}" y="${H-pb-h}" width="${gw-3}" height="${h}" rx="2" fill="${gc.includes(i+1)?V('--acc'):V('--mut')}" opacity="${gc.includes(i+1)?1:.55}"/>`;
+  if(v>=Math.max(...d)*.5||gc.includes(i+1))s+=`<text x="${x+gw/2}" y="${H-pb-h-4}" text-anchor="middle" font-size="9" font-weight="700" fill="${V('--ink2')}">${v}</text>`;
+  if((i+1)%5===1||i===d.length-1)s+=`<text x="${x+gw/2}" y="${H-5}" text-anchor="middle" font-size="10" fill="${V('--mut')}">${i+1}</text>`});
+ el.innerHTML=s+'</svg>'}
+function tbl(id,head,rows,tot){const mx=Math.max(...rows.map(r=>r[1]));const el=document.getElementById(id);
+ el.innerHTML=`<thead><tr><th></th><th>${head}</th><th>Unit</th><th>Δ</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td class="bari" style="--w:${Math.round(r[1]/mx*100)}%" title="${r[0]}">${r[0]}</td><td class="num">${f(r[1])}</td><td class="d num ${r[2]>0?'up':r[2]<0?'dn':''}">${r[2]>0?'▲ '+r[2]:r[2]<0?'▼ '+(-r[2]):'0'}</td></tr>`).join('')}</tbody><tfoot><tr><td></td><td>Total</td><td class="num">${f(tot[0])}</td><td class="d num up">▲ ${tot[1]}</td></tr></tfoot>`}
+stack100(document.getElementById('g1'),[[2019,58],[2020,66],[2021,69],[2022,74],[2023,68],[2024,63],[2025,61],[2026,59]]);
+donut(document.getElementById('d1'),51,'Bulan ini');donut(document.getElementById('d2'),38.2,'Tahun ini');
+bars2(document.getElementById('g2'),[455,432,410,468,447,421,479,488,415,470,433,512],[402,388,410,396,421,377,430,445,412,438,410,399],['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']);
+daily(document.getElementById('g3'),[18,21,64,19,58,14,12,17,22,25,19,23,21,24,26,22,20,25,23,19,11],[3,5]);
+tbl('t1','Dealer',[['CSG YOS',301,42],['CSG WNG',112,8],['CSG NSK',99,-6]],[512,44]);
+tbl('t2','Cabang',[['Pakel',214,31],['Yos Sudarso',87,11],['Nusukan',71,-4],['Wonogiri',49,6],['Mojosongo',28,-2],['Baturetno',23,3],['Purwantoro',18,-1],['Pracimantoro',14,2],['Tirtomoyo',8,0]],[512,44]);
+tbl('t3','Leasing',[['FIF',198,24],['OTO',31,3],['ADIRA',19,4],['BCAF',13,-2]],[261,29]);
+tbl('t4','Tipe',[['Beat CBS',118,14],['Supra X 125',96,22],['Vario 125 ISS',61,-3],['Revo Fit',52,9],['PCX160 CBS',38,-5],['Scoopy',33,4],['Beat Deluxe',27,-6],['Stylo 160',19,2]],[512,44]);
+tbl('t5','Counter',[['Arini',48,12],['Dewi',41,9],['Sari',37,-4],['Tika',33,6],['Rina',29,-2]],[188,21]);
+tbl('t6','Salesman',[['Agus',39,11],['Bayu',34,8],['Joko',30,-3],['Eko',27,5],['Heri',22,-6]],[152,15]);
+const wx=document.getElementById('wx'),dots=[...document.querySelectorAll('#dots i')];
+wx.addEventListener('scroll',()=>{const i=Math.round(wx.scrollLeft/(wx.clientWidth-24));dots.forEach((d,j)=>d.classList.toggle('on',j===Math.min(2,i)))},{passive:true});
+</script></body></html>
