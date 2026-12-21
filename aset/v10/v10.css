@@ -111,8 +111,8 @@ body.v10 .dwp .v10bar .x{pointer-events:auto;position:static;float:none;margin:0
 body.v10 .dwp .v10bar:before{content:"";position:absolute;inset:0;background:#172534;border-bottom:1px solid rgba(143,178,213,.18);box-shadow:0 8px 14px -6px rgba(0,0,0,.55);border-radius:18px 18px 0 0;z-index:-1}
 body.v10 #dwb{padding-top:10px}
 body.v10 .dwp .v10bar{justify-content:space-between;align-items:center;padding:10px 10px 6px 16px}
-body.v10 .v10bt{font:700 13px var(--v9m,monospace);letter-spacing:.22em;color:#ACBBCB;text-transform:uppercase}
-body.v10 .v10bt:before{content:"";display:inline-block;width:3px;height:14px;margin-right:9px;vertical-align:-2px;background:#2458F7;box-shadow:0 0 8px #2458F7}
+body.v10 .v10bt{font:700 19px/1.1 var(--v9d,inherit);letter-spacing:.04em;color:#F1F5FA;text-transform:uppercase}
+body.v10 .v10bt:before{content:"";display:inline-block;width:3px;height:18px;margin-right:9px;vertical-align:-2px;background:#2458F7;box-shadow:0 0 8px #2458F7}
 /* kanvas dengan bukti */
 body.v10 .kvph img{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:12px;border:1px solid rgba(143,178,213,.25)}
 body.v10 .kvph .note{margin:8px 0}
