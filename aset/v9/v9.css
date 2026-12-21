@@ -9,7 +9,7 @@ body.v9{--obs:#070D14;--pnl:#101E2B;--cash:#205BFF;--kre:#FF2347;--amb:#FFB23A;-
 body.v9 .num,body.v9 .tpbig,body.v9 .hbn b,body.v9 .tp3 b{font-family:var(--v9n);font-variant-numeric:tabular-nums}
 /* header */
 body.v9 .top{background:linear-gradient(118deg,rgba(17,29,37,.93),rgba(6,10,15,.88))!important;border-bottom:1px solid rgba(155,210,230,.16)!important;box-shadow:0 5px 30px rgba(0,0,0,.35)!important}
-body.v9 .brand .mark,body.v9 .brand>div{display:none}
+body.v9 .brand .mark,body.v9 .brand>div,body.v9 .brand>div *{display:none!important}
 body.v9 .v9b{display:flex;flex-direction:column;line-height:1;padding-right:18px;border-right:2px solid var(--kre);transform:skewX(-8deg)}
 body.v9 .v9b>*{transform:skewX(8deg)}
 body.v9 .v9b b{font:700 26px/1 var(--v9n);letter-spacing:.01em;color:#F5F9FC;white-space:nowrap}
@@ -192,3 +192,5 @@ body.v9 .v9rad u{position:absolute;left:0;top:0;width:18px;height:18px;border-ra
  body.v9 .login h1.kj{font-size:52px!important}
 }
 @media (prefers-reduced-motion:reduce){body.v9 *,.v9dlg *,.v9m *{animation:none!important;transition:none!important}}
+
+@media(max-width:760px){body.v9 .v9b{padding-right:12px}body.v9 .v9b b{font-size:19px}body.v9 .v9b small{font-size:8px;letter-spacing:.26em;margin-top:4px}}
