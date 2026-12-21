@@ -187,6 +187,7 @@ table.mt{width:100%;border-collapse:collapse;font:500 13px var(--fc);font-varian
 .dtb.d2c{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:760px){.dtb.d2c{grid-template-columns:minmax(0,1fr)}}
 .jdash .jm.dm .c small{font-size:10px}
+.ah2 .dtop{flex-direction:column;flex-wrap:nowrap;gap:8px}.ah2 .dss{width:100%;flex:none;border-top:1px solid var(--line);padding-top:10px}.ah2 .ds b{font-size:20px}
 </style>
 </head>
 <body>
@@ -1511,7 +1512,7 @@ function ahassView(){
  const last=(A.trx||[]).reduce((m,r)=>r.tanggal>m?r.tanggal:m,''),unk=ho?[...new Set(T.filter(r=>!r.cabang).map(r=>r.pos))]:[];
  return`${filt}<section class="jdash">
  <div class="card d1">${lab(`Unit entry servis · ${g.lab}`,'jam')}<div class="dtop"><div><b class="big num">${num(ue)}<small> unit</small></b><p class="cl">${chip(ue,pue)} ${pl}</p></div><div class="dss">${st('Motor CSM',num(csm),`<span class="note">${pc1(csm,ue)}</span>${tb(csm,ue||1)}`)}${st('Non CSM',num(non),`<span class="note">${pc1(non,ue)}</span>${tb(non,ue||1,'c')}`)}${st('Beli part saja',num(dsp),chip(dsp,pdsp))}</div></div></div>
- <div class="card d2">${lab('Pendapatan','data')}<div class="dtop"><div><b class="big num">${jt(tot)}</b><p class="cl">${chipF(tot,ptot,jt)} ${pl}</p></div><div class="dss">${st('Jasa',jt(js),chipF(js,pjs,jt))}${st('Part',jt(pt),chipF(pt,ppt,jt))}${st('Rata-rata per unit',ue?jt(tot/ue):'—','')}</div></div></div>
+ <div class="card d2 ah2">${lab('Pendapatan','data')}<div class="dtop"><div><b class="big num">${jt(tot)}</b><p class="cl">${chipF(tot,ptot,jt)} ${pl}</p></div><div class="dss">${st('Jasa',jt(js),chipF(js,pjs,jt))}${st('Part',jt(pt),chipF(pt,ppt,jt))}${st('Rata-rata per unit',ue?jt(tot/ue):'—','')}</div></div></div>
  <div class="card d4">${lab('Rata-rata per hari','lencana')}<b class="big num">${dec(ue/Math.max(1,g.days),1)}<small> unit</small></b><div class="dss d4s">${st('Hari tersibuk',num(Math.max(0,...day.map(d=>d.u))),'')}${st('Data sampai',last?fd(last):'—','')}</div></div>
  <div class="card d5"><h3>Unit entry harian <span class="jl"><span><i></i>CSM</span><span><i class="p"></i>Non CSM</span></span></h3><div class="jm dm" role="img" aria-label="Unit entry per hari">${day.map((d,i)=>`<div class="c"><span>${d.u||''}</span><div class="pr"><i class="p" style="height:${(d.u-d.c)/mx*96}px" title="Non CSM: ${num(d.u-d.c)}"></i><i style="height:${d.c/mx*96}px" title="CSM: ${num(d.c)}"></i></div><small>${i+1}</small></div>`).join('')}</div></div>
 ${miniTbl('Jasa per kelompok',JK,PJK,{h:'Kelompok',uh:'Rp',fmt:jt,n:8,cls:'d6'})}
