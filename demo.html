@@ -49,7 +49,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .jh b.big{display:block;font:200 clamp(36px,4vw,52px)/1 var(--fd);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:8px 0 6px}
 .jh b.big small{font-size:.4em;font-weight:400;color:var(--mut);letter-spacing:0}
 .jt td.num,.jt th{text-align:right}.jt td:first-child,.jt th:first-child{text-align:left}
-.jt td.kr{color:#ff9fb0;font-weight:600}.jt td.lb{color:#86efc0}
+.jt td.kr{color:#ff9fb0;font-weight:600}.jt td.jlb{color:#86efc0}
 .jt tfoot td{font-weight:700;border-top:1px solid var(--line2)}
 .jd{display:grid;gap:4px;align-items:end;height:190px;margin-top:16px}
 .jd .c{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;min-width:0;font:500 12px var(--fc);color:var(--mut);text-align:center}
@@ -1178,7 +1178,7 @@ function jMon(){
  const mb=S.JD.mb||[],mv=(yy,m,b)=>sum(mb.filter(r=>r.bulan===`${yy}-${String(m).padStart(2,'0')}`&&(!b||r.bayar===b)).map(r=>r.qty)),mm=Math.max(1,...Array.from({length:12},(_,i)=>Math.max(mv(y,i+1),mv(y-1,i+1))));
  const yrs=[...new Set(yb.map(r=>+r.tahun))].sort();
  const pb=(p,s)=>`<span class="pbar ${s}"><i style="width:${Math.min(100,Math.max(0,p*100)).toFixed(1)}%"></i></span>`;
- const row=x=>`<tr><td><b>${esc(cn(x.id))}</b></td><td class="num" data-l="Target">${x.target?num(x.target):'—'}</td><td class="num" data-l="Terjual">${num(x.tot)}</td><td class="num" data-l="GC">${num(x.gc)}</td><td class="num" data-l="Retail"><b>${num(x.retail)}</b></td><td class="num pc" data-l="Persen">${x.pct==null?'—':`<span class="pv">${Math.round(x.pct*100)}%</span>${pb(x.pct,x.s)}`}</td><td class="num ${x.kurang?'kr':x.lebih?'lb':''}" data-l="Kekurangan">${x.target==null?'—':x.kurang?num(x.kurang):x.lebih?'+'+num(x.lebih):'0'}</td><td class="num" data-l="Butuh per hari">${x.kurang?dec(x.butuh):'—'}</td><td class="num" data-l="Hari ini">${num(x.hari)}</td><td class="num" data-l="Rata-rata per hari">${dec(x.rata)}</td><td class="num" data-l="Perkiraan akhir bulan">${num(Math.round(x.proj))}</td><td data-l="Status"><span class="st ${x.s}"><i></i>${JS[x.s]}</span></td></tr>`;
+ const row=x=>`<tr><td><b>${esc(cn(x.id))}</b></td><td class="num" data-l="Target">${x.target?num(x.target):'—'}</td><td class="num" data-l="Terjual">${num(x.tot)}</td><td class="num" data-l="GC">${num(x.gc)}</td><td class="num" data-l="Retail"><b>${num(x.retail)}</b></td><td class="num pc" data-l="Persen">${x.pct==null?'—':`<span class="pv">${Math.round(x.pct*100)}%</span>${pb(x.pct,x.s)}`}</td><td class="num ${x.kurang?'kr':x.lebih?'jlb':''}" data-l="Kekurangan">${x.target==null?'—':x.kurang?num(x.kurang):x.lebih?'+'+num(x.lebih):'0'}</td><td class="num" data-l="Butuh per hari">${x.kurang?dec(x.butuh):'—'}</td><td class="num" data-l="Hari ini">${num(x.hari)}</td><td class="num" data-l="Rata-rata per hari">${dec(x.rata)}</td><td class="num" data-l="Perkiraan akhir bulan">${num(Math.round(x.proj))}</td><td data-l="Status"><span class="st ${x.s}"><i></i>${JS[x.s]}</span></td></tr>`;
  const dl=DEALER.map(([n,s,cs])=>cs.every(x=>sel.includes(x))?{k:n,s,q:q(R.filter(r=>cs.includes(r.cabang))),p:q(P.filter(r=>cs.includes(r.cabang)))}:null).filter(Boolean).sort((a,b)=>b.q-a.q);
  const fk=r=>r.bayar==='kredit'?fincoG(r.finco):null,LK=toRows(agg(R,fk)),PK=agg(P,fk);
  const lab=(t,ic)=>`<p class="lab">${MI(ic)}${t}</p>`;
