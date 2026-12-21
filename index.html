@@ -2093,7 +2093,7 @@ function dataView(){
  const pills=p==='dir'?`<div class="pills" style="margin-top:22px">${Object.entries(FN).map(([k,v])=>`<button class="pill ${fn===k?'on':''}" data-act="fn" data-id="${k}">${v.t} · ${v.who}</button>`).join('')}</div>`:'';
  if(!FN[fn])return`<section><p class="empty">Tidak ada data fungsi untuk peranmu.</p></section>`;
  const can=p==='dir'||S.me.fungsi===fn;
- return pills+(fn==='sales'?salesView(can):fn==='btl'?btlView(can):metricView(fn,can)+(fn==='crm'?waView(can):''));
+ return pills+(fn==='sales'?salesView(can):fn==='btl'?btlView(can):(fn==='crm'?waView(can):'')+metricView(fn,can));
 }
 function salesView(can){
  const s=S.D.sal,mx=Math.max(1,...s.daily),mt=s.types&&s.types[0]?s.types[0][1]:1,rows=S.D.cabang.filter(c=>c.h1);
