@@ -992,7 +992,7 @@ function demoDB(){
  return{demo:true,
   async session(){return me},
   async demoLogin(e){me=e;return e},
-  async sendCode(){throw new Error('Mode demo')},async verify(){throw new Error('Mode demo')},
+  async sendCode(){throw new Error('Mode demo')},async verify(){throw new Error('Mode demo')},async waKirim(){throw new Error('Mode demo')},async waCek(){throw new Error('Mode demo')},
   async signOut(){me=null},
   async all(t,f){return cp((T[t]||[]).filter(r=>match(r,f)))},
   async insert(t,row){const r={...row};if(r.id==null)r.id=t==='lap_laporan'?'L'+(++nid):++nid;(T[t]=T[t]||[]).push(r);return cp(r)},
@@ -1008,6 +1008,9 @@ function supaDB(){
   async session(){const{data}=await sb.auth.getSession();return data.session?data.session.user.email.toLowerCase():null},
   async sendCode(email){chk(await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}}))},
   async verify(email,token){chk(await sb.auth.verifyOtp({email,token,type:'email'}))},
+  async wa(body){const r=await fetch(CONFIG.SUPABASE_URL+'/functions/v1/lap-masuk-wa',{method:'POST',headers:{'Content-Type':'application/json',apikey:CONFIG.SUPABASE_ANON_KEY},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.pesan||'Belum bisa masuk lewat WhatsApp.');return j},
+  async waKirim(hp){return this.wa({aksi:'kirim',hp})},
+  async waCek(hp,kode){const j=await this.wa({aksi:'cek',hp,kode});let e=(await sb.auth.verifyOtp({token_hash:j.token_hash,type:'email'})).error;if(e)e=(await sb.auth.verifyOtp({token_hash:j.token_hash,type:'magiclink'})).error;if(e)throw new Error(e.message);return String(j.email).toLowerCase()},
   async signOut(){await sb.auth.signOut()},
   async all(t,f){let out=[],from=0;for(;;){let q=sb.from(t).select('*').range(from,from+999);for(const[k,v]of Object.entries((f||{}).eq||{}))q=q.eq(k,v);for(const[k,v]of Object.entries((f||{}).gte||{}))q=q.gte(k,v);for(const[k,v]of Object.entries((f||{}).lte||{}))q=q.lte(k,v);const d=chk(await q);out=out.concat(d);if(d.length<1000)break;from+=1000}return out},
   async insert(t,row){return chk(await sb.from(t).insert(row).select().single())},
@@ -1064,6 +1067,7 @@ const ymAdd=(s,n)=>ym(new Date(+s.slice(0,4),+s.slice(5,7)-1+n,1));
 const ymEnd=s=>iso(new Date(+s.slice(0,4),+s.slice(5,7),0));
 const ymLbl=s=>BLN[+s.slice(5,7)-1]+' '+s.slice(0,4);
 const pc1=(a,b)=>b?dec(a/b*100,1)+'%':'—';
+const waNo=v=>{let h=String(v||'').split(/[,;\/]/)[0].replace(/\D/g,'');if(h.startsWith('0'))h='62'+h.slice(1);else if(h.startsWith('8'))h='62'+h;return h};
 const shortCab=id=>cn(id).replace(/^Pos (Servis )?/,'');
 function dlt(a,b){if(b==null)return'';const d=a-b;if(!a&&!b)return'<span class="jdl">—</span>';const p=b?Math.round(Math.abs(d)/b*100):null;return`<span class="jdl ${d>0?'up':d<0?'dn':''}">${d>0?'▲':d<0?'▼':'='} ${num(Math.abs(d))}${p!=null?` (${p||'<1'}%)`:''}</span>`}
 const JF=()=>S.jf||(S.jf={seri:'',fin:'',per:'thn',thn:TODAY.getFullYear(),thA:TODAY.getFullYear(),warna:'',st:'',lok:''});
@@ -1410,8 +1414,8 @@ function loginView(msg){
   <div class="kjw"><h1 class="kj">Kejar <span>targetmu.</span></h1><p class="tg">Sedikit lebih baik, setiap hari.</p><p class="kq">— Kaizen · melius quotidie</p></div>
   <p class="lead">Satu cabang naik, semua ikut naik. Tulis kendala dan langkahmu tiap minggu, HO bantu kejar targetnya.</p>
   ${DB.demo?`<div class="card lcard"><h3>Coba sebagai</h3><p class="note">Mode demo dengan data asli minggu 14–19 Des 2026.</p><div class="demo">${seed().lap_users.map(u=>`<button data-act="demo" data-id="${u.email}"><b>${esc(first(u.nama))}</b><small>${esc(jab(u)||'Semua cabang')}</small></button>`).join('')}</div></div>`:`<div class="card lcard">
-   <label class="field"><span>Email kantor</span><span class="iw">${MAIL}<input id="lem" type="email" autocomplete="email" inputmode="email" placeholder="nama@gmail.com"></span></label>
-   <div id="lcode" style="display:none"><div class="ok" style="margin-top:14px">Kode masuk sudah dikirim ke email kamu, dari <b>Pusat Laporan Central Sakti</b>. Ketik 8 angkanya di bawah, atau tekan tombol <b>Masuk sekarang</b> di email itu. Kalau belum ada, cek folder Spam.</div><label class="field"><span>Kode dari email</span><input id="lcd" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••••" style="letter-spacing:.4em;font-size:22px;font-weight:300"></label></div>
+   <label class="field"><span>Email kantor</span><span class="iw">${MAIL}<input id="lem" type="text" autocomplete="username" inputmode="email" placeholder="nama@gmail.com"></span></label><p class="note sm" style="margin:6px 0 0">Owner bisa juga menulis nomor WhatsApp, kode dikirim lewat WA.</p>
+   <div id="lcode" style="display:none"><div class="ok" id="lmsg" style="margin-top:14px">Kode masuk sudah dikirim ke email kamu, dari <b>Pusat Laporan Central Sakti</b>. Ketik 8 angkanya di bawah, atau tekan tombol <b>Masuk sekarang</b> di email itu. Kalau belum ada, cek folder Spam.</div><label class="field"><span>Kode dari email</span><input id="lcd" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••••" style="letter-spacing:.4em;font-size:22px;font-weight:300"></label></div>
    <p class="err" id="lerr">${esc(msg||'')}</p>
    <button class="btn wide" data-act="sendcode" id="lbtn"><span id="lbt">Kirim email masuk</span>${ARR}</button>
    <p class="note">Tautan masuk dikirim ke email kamu. Tidak perlu kata sandi.</p></div>`}
@@ -1507,7 +1511,7 @@ function rapor(){
  <section class="dash"><div class="col">${salesCard}${targetCard}${att}</div><div class="col">${rankCard}</div></section>
  ${rinci(!!S.rinci)}
  <section><div class="boxes">
-  <div class="card y" id="bx1"><h3>Belum lapor atau revisi <b class="num">${late.length}</b></h3><ul>${late.map(x=>`<li><b>${esc(x.u.nama)} · ${esc((x.u.cabang||[]).map(cn).join(', '))}</b><small>${x.l?x.l.status==='revisi'?'Diminta revisi':'Masih draft':'Belum ada laporan minggu ini'}</small><div class="row"><a class="btn alt sm" target="_blank" rel="noopener" href="https://wa.me/${esc((x.u.wa||'').replace(/\D/g,''))}?text=${encodeURIComponent(`Pak ${nm(x.u.email)}, laporan mingguan ${(x.u.cabang||[]).map(cn).join(', ')} belum masuk. Mohon diisi di Pusat Laporan sebelum Minggu 21.00. Terima kasih.`)}">Ingatkan lewat WA</a></div></li>`).join('')||'<li>Semua laporan sudah masuk.</li>'}</ul></div>
+  <div class="card y" id="bx1"><h3>Belum lapor atau revisi <b class="num">${late.length}</b></h3><ul>${late.map(x=>`<li><b>${esc(x.u.nama)} · ${esc((x.u.cabang||[]).map(cn).join(', '))}</b><small>${x.l?x.l.status==='revisi'?'Diminta revisi':'Masih draft':'Belum ada laporan minggu ini'}</small><div class="row"><a class="btn alt sm" target="_blank" rel="noopener" href="https://wa.me/${esc(waNo(x.u.wa))}?text=${encodeURIComponent(`Pak ${nm(x.u.email)}, laporan mingguan ${(x.u.cabang||[]).map(cn).join(', ')} belum masuk. Mohon diisi di Pusat Laporan sebelum Minggu 21.00. Terima kasih.`)}">Ingatkan lewat WA</a></div></li>`).join('')||'<li>Semua laporan sudah masuk.</li>'}</ul></div>
   <div class="card r" id="bx2"><h3>Merah di banyak laporan <b class="num">${hot.length}</b></h3><ul>${hot.map(x=>`<li data-act="cab" data-id="${x.c.id}"><b>${esc(x.c.nama)} · ${x.r.length} merah · nilai ${dec(skorOf(x.c))}</b><small>${x.r.map(y=>M[y.k].h).join(', ')}</small></li>`).join('')||'<li>Tidak ada.</li>'}</ul></div>
   <div class="card au" id="bx3"><h3>Perlu keputusan <b class="num">${kp.length}</b></h3><ul>${S.D.kep.slice(0,8).map(k=>`<li><b>${esc(k.judul)}</b><small>${esc(k.isi||'')}</small><small>Dari ${who(k.dari)} · ${esc(k.sumber||'')}</small>${k.status==='tunggu'?(S.me.peran==='dir'?`<input class="inp" id="kn-${k.id}" placeholder="Catatan (opsional)" aria-label="Catatan keputusan" style="margin-top:6px"><div class="row" style="margin-top:6px"><button class="btn sm" data-act="kep" data-id="${k.id}|setuju">Setujui</button><button class="btn alt sm" data-act="kep" data-id="${k.id}|tolak">Tolak</button><button class="btn alt sm" data-act="kep" data-id="${k.id}|data">Minta data</button></div>`:'<small>Menunggu Owner.</small>'):`<div class="row">${st(k.status)}<small>${esc(k.catatan||'')}</small></div>`}</li>`).join('')||'<li>Tidak ada.</li>'}</ul></div>
  </div></section>
@@ -1729,7 +1733,7 @@ function tiketView(){
 }
 function tcard(t){
  const me=S.me.email,[dt,dc]=t.status==='selesai'?['Selesai','']:dueTxt(t.batas),lg=S.D.tlog.filter(x=>x.tiket_id===t.id),act=t.ke===me&&t.status!=='selesai',own=t.dari===me&&t.status!=='selesai';
- return`<article class="card tk"><div class="hd">${st(t.status)}<span class="due ${dc}">${t.batas?fd(t.batas)+' · ':''}${dt}</span></div><h3>${esc(t.judul)}</h3><p class="meta">${who(t.dari)} → ${who(t.ke)}${t.cabang?' · '+esc(cn(t.cabang)):''}</p>${t.isi&&t.isi!==t.judul?`<p style="color:var(--ink2)">${esc(t.isi)}</p>`:''}<p class="note">Sumber: ${esc(t.sumber||'—')}</p>${lg.map(l=>`<p class="lg"><b>${esc(nm(l.oleh))}:</b> ${esc(l.isi)}</p>`).join('')}${act||own?`<label class="field"><span>${act?'Tindakan atau jawaban':'Tambahkan catatan'}</span><textarea class="inp ta" id="ta-${t.id}" placeholder="Apa yang sudah dilakukan"></textarea></label><p class="err" id="te-${t.id}"></p><div class="row">${act&&t.status==='buka'?`<button class="btn alt sm" data-act="tkp" data-id="${t.id}">Sedang diproses</button>`:''}${act?`<button class="btn sm" data-act="tks" data-id="${t.id}">Selesai</button>`:`<button class="btn alt sm" data-act="tkn" data-id="${t.id}">Kirim catatan</button>`}</div>`:''}${S.me.peran==='dir'&&t.status!=='selesai'&&U(t.ke)?`<div class="row"><a class="btn alt sm" target="_blank" rel="noopener" href="https://wa.me/${esc((U(t.ke).wa||'').replace(/\D/g,''))}?text=${encodeURIComponent(`Tiket "${t.judul}" (batas ${fd(t.batas)}) belum selesai. Mohon dicek di Pusat Laporan.`)}">Ingatkan ${esc(nm(t.ke))} lewat WA</a></div>`:''}</article>`;
+ return`<article class="card tk"><div class="hd">${st(t.status)}<span class="due ${dc}">${t.batas?fd(t.batas)+' · ':''}${dt}</span></div><h3>${esc(t.judul)}</h3><p class="meta">${who(t.dari)} → ${who(t.ke)}${t.cabang?' · '+esc(cn(t.cabang)):''}</p>${t.isi&&t.isi!==t.judul?`<p style="color:var(--ink2)">${esc(t.isi)}</p>`:''}<p class="note">Sumber: ${esc(t.sumber||'—')}</p>${lg.map(l=>`<p class="lg"><b>${esc(nm(l.oleh))}:</b> ${esc(l.isi)}</p>`).join('')}${act||own?`<label class="field"><span>${act?'Tindakan atau jawaban':'Tambahkan catatan'}</span><textarea class="inp ta" id="ta-${t.id}" placeholder="Apa yang sudah dilakukan"></textarea></label><p class="err" id="te-${t.id}"></p><div class="row">${act&&t.status==='buka'?`<button class="btn alt sm" data-act="tkp" data-id="${t.id}">Sedang diproses</button>`:''}${act?`<button class="btn sm" data-act="tks" data-id="${t.id}">Selesai</button>`:`<button class="btn alt sm" data-act="tkn" data-id="${t.id}">Kirim catatan</button>`}</div>`:''}${S.me.peran==='dir'&&t.status!=='selesai'&&U(t.ke)?`<div class="row"><a class="btn alt sm" target="_blank" rel="noopener" href="https://wa.me/${esc(waNo(U(t.ke).wa))}?text=${encodeURIComponent(`Tiket "${t.judul}" (batas ${fd(t.batas)}) belum selesai. Mohon dicek di Pusat Laporan.`)}">Ingatkan ${esc(nm(t.ke))} lewat WA</a></div>`:''}</article>`;
 }
 async function tkAct(a,id){
  const t=S.D.tiket.find(x=>String(x.id)===String(id)),x=($id('ta-'+id)||{}).value||'';
@@ -1939,10 +1943,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDw();if(e.key==
 
 /* =================== Masuk =================== */
 async function login(){
- const em=$id('lem').value.trim().toLowerCase(),cd=$id('lcd').value.trim(),err=$id('lerr'),btn=$id('lbtn');err.textContent='';
- if(!/^\S+@\S+\.\S+$/.test(em)){err.textContent='Tulis email yang benar.';return}
+ const raw=$id('lem').value.trim(),em=raw.toLowerCase(),cd=$id('lcd').value.trim(),err=$id('lerr'),btn=$id('lbtn');err.textContent='';
+ const isHp=/^\+?[\d\s-]{9,16}$/.test(raw);
+ if(!isHp&&!/^\S+@\S+\.\S+$/.test(em)){err.textContent='Tulis email yang benar, atau nomor WhatsApp untuk owner.';return}
  btn.disabled=true;
- try{if($id('lcode').style.display==='none'){await DB.sendCode(em);$id('lcode').style.display='';$id('lbt').textContent='Masuk';toast('Kode masuk dikirim ke '+em+'.')}else{if(!/^\d{6,8}$/.test(cd)){err.textContent='Kode terdiri dari 8 angka, lihat email kamu.';btn.disabled=false;return}await DB.verify(em,cd);await afterAuth(em)}}catch(e){err.textContent=e.message}
+ try{if($id('lcode').style.display==='none'){
+   if(isHp){const j=await DB.waKirim(raw);$id('lmsg').innerHTML='Kalau nomor ini terdaftar sebagai owner, kode 6 angka sudah dikirim lewat <b>WhatsApp</b>. Berlaku 5 menit.';$id('lcd').maxLength=6;$id('lcd').placeholder='••••••';$id('lcode').querySelector('.field span').textContent='Kode dari WhatsApp';toast(j.pesan||'Kode dikirim lewat WhatsApp.')}
+   else{await DB.sendCode(em);toast('Kode masuk dikirim ke '+em+'.')}
+   $id('lcode').style.display='';$id('lbt').textContent='Masuk'}
+  else if(isHp){if(!/^\d{6}$/.test(cd)){err.textContent='Kode terdiri dari 6 angka, lihat WhatsApp kamu.';btn.disabled=false;return}const e2=await DB.waCek(raw,cd);await afterAuth(e2)}
+  else{if(!/^\d{6,8}$/.test(cd)){err.textContent='Kode terdiri dari 8 angka, lihat email kamu.';btn.disabled=false;return}await DB.verify(em,cd);await afterAuth(em)}}catch(e){err.textContent=e.message}
  btn.disabled=false;
 }
 async function afterAuth(email){
