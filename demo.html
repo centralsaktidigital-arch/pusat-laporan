@@ -85,7 +85,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .bb{position:relative;display:inline-block;min-width:52px;padding:1px 6px;border-radius:5px;background:linear-gradient(90deg,rgba(255,42,77,.32) var(--w),transparent var(--w));font-variant-numeric:tabular-nums}
 .jn{margin:14px 4px 0}
 .jst th,.jst td{padding:7px 9px;font-size:14px}.jst td.num,.jst th.num{text-align:right}.jst td.z{color:rgba(255,255,255,.18)}.jst th.xc{color:var(--y)}
-.jst .sgh td{background:rgba(255,255,255,.035);border-top:1px solid var(--line2)}.sgb{background:none;border:0;color:var(--ink);font:700 14.5px var(--fd);cursor:pointer;padding:4px 0;min-height:36px}
+.jst tr.nv td{border-top:1px solid var(--line2)}.jst tfoot td{border-top:2px solid var(--line2);font-weight:700}.jst .sgh td{background:rgba(255,255,255,.035);border-top:1px solid var(--line2)}.sgb{background:none;border:0;color:var(--ink);font:700 14.5px var(--fd);cursor:pointer;padding:4px 0;min-height:36px}
 .warn{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:6px;background:rgba(255,90,106,.16);color:#ff9fb0;font:600 11px var(--fc)}
 .pills.sm{margin:0}.pills.sm .pill{min-height:38px;padding:6px 12px;font-size:14px}
 svg.lc{width:100%;height:auto;margin-top:14px}svg.lc .gl{stroke:rgba(255,255,255,.08)}svg.lc .ax{fill:var(--mut);font:500 11px var(--fc)}
@@ -1012,7 +1012,8 @@ function demoSales(){
 function demoStok(){
  let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,TY=DEMO_SALES.types.map(t=>t[0].toUpperCase()),W=['BLACK','WHITE','RED','BROWN','GREY'],rows=[];
  const N={YOS:62,PKL:30,NSK:47,MJ9:11,WNG:24,BTR:5,PRT:10,PRC:2,TRT:3};
- Object.entries(N).forEach(([c,n])=>{for(let i=0;i<n;i++){const age=Math.floor(rnd()*rnd()*120);rows.push({cabang:c,lokasi:'SHOWROOM',tipe:TY[Math.floor(rnd()*rnd()*TY.length)],warna:W[Math.floor(rnd()*W.length)],thn:2026,tgl_masuk:iso(new Date(2026,11,20-age)),qty:1})}});
+ Object.entries(N).forEach(([c,n])=>{for(let i=0;i<n;i++){const age=Math.floor(rnd()*rnd()*120);const ti=Math.floor(rnd()*rnd()*TY.length);rows.push({cabang:c,lokasi:'SHOWROOM',tipe:TY[ti],kode_tipe:'M'+'JKLMNPQRS'[ti%9]+(2+ti%3)+'A',warna:W[Math.floor(rnd()*W.length)],thn:2026,tgl_masuk:iso(new Date(2026,11,20-age)),qty:1})}});
+ rows.push({cabang:'YOS',lokasi:'SAMILUWES',tipe:TY[0],kode_tipe:'MJ2A',warna:'BLACK',thn:2026,tgl_masuk:'2026-12-10',qty:2},{cabang:'NSK',lokasi:'DONI MARCEL MOTOR',tipe:TY[1],kode_tipe:'MK3A',warna:'BLACK',thn:2026,tgl_masuk:'2026-12-12',qty:1});
  return rows;
 }
 const DEMO_SALES={lastDay:19,dim:31,total:471,prevTotal:270,cash:234,kredit:237,
@@ -1112,7 +1113,7 @@ const pc1=(a,b)=>b?dec(a/b*100,1)+'%':'—';
 const waNo=v=>{let h=String(v||'').split(/[,;\/]/)[0].replace(/\D/g,'');if(h.startsWith('0'))h='62'+h.slice(1);else if(h.startsWith('8'))h='62'+h;return h};
 const shortCab=id=>cn(id).replace(/^Pos (Servis )?/,'');
 function dlt(a,b){if(b==null)return'';const d=a-b;if(!a&&!b)return'<span class="jdl">—</span>';const p=b?Math.round(Math.abs(d)/b*100):null;return`<span class="jdl ${d>0?'up':d<0?'dn':''}">${d>0?'▲':d<0?'▼':'='} ${num(Math.abs(d))}${p!=null?` (${p||'<1'}%)`:''}</span>`}
-const JF=()=>S.jf||(S.jf={seri:'',fin:'',per:'thn',thn:TODAY.getFullYear(),thA:TODAY.getFullYear(),warna:'',st:'',lok:''});
+const JF=()=>S.jf||(S.jf={seri:'',fin:'',per:'thn',thn:TODAY.getFullYear(),thA:TODAY.getFullYear(),warna:'',st:'',lok:'',kd:''});
 
 /* --- data ringkasan per bulan (server: lap_ringkas, demo: dihitung di sini) --- */
 function demoBulan(){
@@ -1202,7 +1203,7 @@ function jualFilter(){
  const f=JF(),vis=jualVis(),SR=[...new Set([...(S.D.sales||[]).map(r=>seriOf(r.tipe)),...(S.D.stok||[]).map(r=>seriOf(r.tipe))])].sort(),FN=['CASH',...new Set((S.D.sales||[]).filter(r=>r.finco).map(r=>fincoG(r.finco)))];
  const sel=(k,v,opts,lab)=>`<label class="jfs"><span>${lab}</span><select data-jf="${k}">${opts.map(([a,b])=>`<option value="${esc(a)}" ${String(v)===String(a)?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
  const y=S.D.ref.getFullYear(),yrs=[];for(let i=y;i>=2022;i--)yrs.push([i,String(i)]);
- const on=f.seri||f.fin||(S.jc&&S.jc!=='all')||(S.jp==='det'&&f.per!=='thn');
+ const on=f.seri||f.fin||(S.jp==='stok'&&(f.kd||f.warna||f.st))||(S.jc&&S.jc!=='all')||(S.jp==='det'&&f.per!=='thn');
  return`<div class="jf"><nav class="jtab" aria-label="Bagian penjualan">${JP.map(([k,l])=>`<button class="pill ${(S.jp||'mon')===k?'on':''}" data-act="jp" data-id="${k}">${l}</button>`).join('')}</nav>
  <div class="jfr">${vis.length>1?sel('cab',S.jc||'all',[['all','Semua cabang'],...vis.map(c=>[c.id,shortCab(c.id)])],'Cabang'):''}${sel('seri',f.seri,[['','Semua tipe'],...SR.map(s=>[s,s])],'Tipe')}${S.jp!=='stok'?sel('fin',f.fin,[['','Semua leasing'],...FN.map(s=>[s,s])],'Leasing'):''}
  ${S.jp==='det'?sel('per',f.per,[['ini','Bulan ini'],['lalu','Bulan lalu'],['3b','3 bulan terakhir'],['thn','Tahun ini'],['thl','Tahun lalu'],['all','Sejak Jan 2022']],'Periode'):''}
@@ -1267,23 +1268,29 @@ function jMon(){
 /* 2. Stok */
 function jStok(){
  const f=JF(),sel=jualSel(),ref=S.D.ref,U=x=>String(x||'').toUpperCase().trim();
- const isX=r=>r.lokasi&&!/showroom/i.test(r.lokasi)&&!/CSM/i.test(r.lokasi);
- const xl=r=>/MARCEL/i.test(r.lokasi)?'Marcel':/SAMILUWES|SMLUWES/i.test(r.lokasi)?'Samiluwes':r.lokasi.replace(/\b\w+/g,w=>w[0]+w.slice(1).toLowerCase());
- let K=(S.D.stok||[]).filter(r=>sel.includes(r.cabang)&&(!f.seri||seriOf(r.tipe)===f.seri)&&(!f.warna||U(r.warna)===f.warna)&&(!f.st||String(r.thn)===String(f.st)));
- const colC=sel.filter(c=>K.some(r=>r.cabang===c&&!isX(r))),colX=[...new Set(K.filter(isX).map(xl))].sort(),cols=[...colC.map(c=>['c',c,shortCab(c)]),...colX.map(x=>['x',x,x])];
+ const ck=r=>{const l=U(r.lokasi);if(/MARCEL/.test(l))return'x:MARCEL';if(/SAMILUWES|SMLUWES/.test(l))return'x:SMLUWES';if(l&&!/SHOWROOM/.test(l)&&!/CSM/.test(l))return'x:'+l;return r.cabang};
+ const PAR={'x:SMLUWES':'YOS','x:MARCEL':'NSK'};
+ const ORD=[['YOS','YOS'],['NSK','NSK'],['PKL','PAKEL'],['WNG','WNG'],['MJ9','MJS'],['PRT','PWT'],['BTR','BTR'],['TRT','TIRTO'],['x:SMLUWES','SMLUWES'],['PRC','PRC'],['x:MARCEL','MARCEL']];
+ const base=(S.D.stok||[]).filter(r=>sel.includes(r.cabang)&&(!f.seri||seriOf(r.tipe)===f.seri));
+ const K=base.filter(r=>(!f.kd||U(r.kode_tipe)===f.kd)&&(!f.warna||U(r.warna)===f.warna)&&(!f.st||String(r.thn)===String(f.st)));
+ const extra=[...new Set(K.map(ck).filter(k=>k.startsWith('x:')&&!PAR[k]))].sort();
+ const cols=[...ORD.filter(([k])=>PAR[k]?sel.includes(PAR[k]):sel.includes(k)),...sel.filter(c=>!ORD.some(([k])=>k===c)).map(c=>[c,shortCab(c).toUpperCase()]),...extra.map(k=>[k,k.slice(2)])];
  const d30=iso(addD(ref,-29)),L30=agg((S.D.sales||[]).filter(r=>sel.includes(r.cabang)&&r.tanggal>=d30&&r.tanggal<=iso(ref)),r=>U(r.tipe));
- const G={};K.forEach(r=>{const s=seriOf(r.tipe),k=[U(r.tipe),r.kode_tipe||'',U(r.warna),r.thn||''].join('|'),g=G[s]=G[s]||{};const o=g[k]=g[k]||{t:r.tipe,kd:r.kode_tipe,w:U(r.warna),y:r.thn,c:{}};const ck=isX(r)?'x:'+xl(r):'c:'+r.cabang;o.c[ck]=(o.c[ck]||0)+(+r.qty||0)});
- const tot=o=>sum(colC.map(c=>o.c['c:'+c]||0)),cell=v=>v?`<td class="num"><b>${num(v)}</b></td>`:`<td class="num z">·</td>`;
- const groups=Object.entries(G).map(([s,g])=>({s,L:Object.values(g).sort((a,b)=>tot(b)-tot(a)||String(a.t).localeCompare(b.t))})).map(x=>({...x,n:sum(x.L.map(tot))})).sort((a,b)=>b.n-a.n);
- const WN=[...new Set((S.D.stok||[]).map(r=>U(r.warna)).filter(Boolean))].sort(),TH=[...new Set((S.D.stok||[]).map(r=>r.thn).filter(Boolean))].sort().reverse();
- const all=sum(K.filter(r=>!isX(r)).map(r=>r.qty)),allX=sum(K.filter(isX).map(r=>r.qty));
- const tipeStok={};K.forEach(r=>{if(!isX(r))tipeStok[U(r.tipe)]=(tipeStok[U(r.tipe)]||0)+(+r.qty||0)});
- const habis=Object.entries(L30).filter(([k,v])=>v>=3&&!tipeStok[k]&&(!f.seri||seriOf(k)===f.seri)).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ const G={};K.forEach(r=>{const s=seriOf(r.tipe),k=[U(r.tipe),U(r.kode_tipe),U(r.warna),r.thn||''].join('|'),g=G[s]=G[s]||{};const o=g[k]=g[k]||{t:U(r.tipe),kd:U(r.kode_tipe),w:U(r.warna),y:r.thn,c:{}};const c=ck(r);o.c[c]=(o.c[c]||0)+(+r.qty||0)});
+ const tot=o=>sum(Object.values(o.c)),cell=v=>v?`<td class="num"><b>${num(v)}</b></td>`:`<td class="num z">·</td>`;
+ const groups=Object.entries(G).map(([s,g])=>{const L=Object.values(g),vt={};L.forEach(o=>{vt[o.t]=(vt[o.t]||0)+tot(o)});L.sort((a,b)=>vt[b.t]-vt[a.t]||a.t.localeCompare(b.t)||a.kd.localeCompare(b.kd)||tot(b)-tot(a)||a.w.localeCompare(b.w));return{s,L,n:sum(L.map(tot))}}).sort((a,b)=>b.n-a.n);
+ const KD=[...new Set(base.map(r=>U(r.kode_tipe)).filter(Boolean))].sort(),WN=[...new Set(base.map(r=>U(r.warna)).filter(Boolean))].sort(),TH=[...new Set(base.map(r=>r.thn).filter(Boolean))].sort().reverse();
+ const all=sum(K.map(r=>+r.qty||0)),colSum=k=>sum(K.filter(r=>ck(r)===k).map(r=>+r.qty||0));
+ const tipeStok={};K.forEach(r=>{tipeStok[U(r.tipe)]=(tipeStok[U(r.tipe)]||0)+(+r.qty||0)});
+ const habis=f.kd||f.warna||f.st?[]:Object.entries(L30).filter(([k,v])=>v>=3&&!tipeStok[k]&&(!f.seri||seriOf(k)===f.seri)).sort((a,b)=>b[1]-a[1]).slice(0,8);
  const sl=(k,v,opts,lab)=>`<label class="jfs"><span>${lab}</span><select data-jf="${k}">${opts.map(([a,b])=>`<option value="${esc(a)}" ${String(v)===String(a)?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
- return`<section class="card"><div class="sh"><div><h2>Stok unit</h2><p class="note">Stok saat ini di showroom dan pos: <b>${num(all)} unit</b>${allX?`. Samiluwes dan Marcel (${num(allX)} unit) bukan cabang, jadi dipisah dan tidak masuk total`:''}. "Laku 30 hari" = terjual 30 hari terakhir. Tanda merah = stok kurang dari jualan seminggu.</p></div><div class="jfr">${sl('warna',f.warna,[['','Semua warna'],...WN.map(w=>[w,w])],'Warna')}${sl('st',f.st,[['','Semua tahun'],...TH.map(t=>[t,String(t)])],'Tahun')}</div></div>
- ${groups.length?`<div class="scroll"><table class="tb jst"><thead><tr><th>Tipe varian</th><th>Kode</th><th>Warna</th><th>Tahun</th>${cols.map(c=>`<th class="num ${c[0]==='x'?'xc':''}">${esc(c[2])}</th>`).join('')}<th class="num">Total</th><th class="num">Laku 30 hari</th></tr></thead>
- ${groups.map(g=>{const lk=sum([...new Set(g.L.map(o=>U(o.t)))].map(t=>L30[t]||0));return`<tbody class="sg"><tr class="sgh"><td colspan="4"><button class="sgb" data-act="sg" data-id="${esc(g.s)}" aria-expanded="${!(S.sgc||{})[g.s]}">${(S.sgc||{})[g.s]?'▸':'▾'} ${esc(g.s)}</button></td>${cols.map(c=>{const v=sum(g.L.map(o=>o.c[c[0]+':'+c[1]]||0));return v?`<td class="num"><b>${num(v)}</b></td>`:'<td class="num z">·</td>'}).join('')}<td class="num"><b>${num(g.n)}</b></td><td class="num">${num(lk)}</td></tr>
- ${(S.sgc||{})[g.s]?'':g.L.map(o=>{const t=tot(o),l=L30[U(o.t)]||0,low=l>0&&t<l/30*7;return`<tr><td class="w2">${esc(o.t||'—')}</td><td>${esc(o.kd||'')}</td><td>${esc(o.w||'')}</td><td>${o.y||''}</td>${cols.map(c=>cell(o.c[c[0]+':'+c[1]]||0)).join('')}<td class="num ${low?'kr':''}"><b>${num(t)}</b>${low?' <span class="warn" title="Stok kurang dari jualan seminggu">menipis</span>':''}</td><td class="num">${l?num(l):'—'}</td></tr>`}).join('')}</tbody>`}).join('')}</table></div>`:'<p class="empty">Tidak ada stok untuk pilihan ini.</p>'}
+ const row=(o,prev)=>{const t=tot(o),l=L30[o.t]||0,low=l>0&&t<l/30*7,sameV=prev&&prev.t===o.t,sameK=sameV&&prev.kd===o.kd;
+  return`<tr${sameV?'':' class="nv"'}><td class="w2">${sameV?'':esc(o.t||'—')}</td><td>${sameK?'':esc(o.kd||'')}</td><td>${esc(o.w||'')}</td><td>${o.y||''}</td>${cols.map(c=>cell(o.c[c[0]]||0)).join('')}<td class="num ${low?'kr':''}"><b>${num(t)}</b>${low?' <span class="warn" title="Stok kurang dari jualan seminggu">menipis</span>':''}</td><td class="num">${l?num(l):'—'}</td></tr>`};
+ return`<section class="card"><div class="sh"><div><h2>Stok unit</h2><p class="note">Stok sekarang: <b>${num(all)} unit</b>, sudah termasuk Samiluwes dan Marcel. Laku 30 hari = terjual 30 hari terakhir. Tanda merah = stok kurang dari jualan seminggu.</p></div><div class="jfr">${sl('kd',f.kd||'',[['','Semua kode'],...KD.map(w=>[w,w])],'Kode tipe')}${sl('warna',f.warna,[['','Semua warna'],...WN.map(w=>[w,w])],'Warna')}${sl('st',f.st,[['','Semua tahun'],...TH.map(t=>[t,String(t)])],'Tahun')}</div></div>
+ ${groups.length?`<div class="scroll"><table class="tb jst"><thead><tr><th>Varian</th><th>Kode</th><th>Warna</th><th>Tahun</th>${cols.map(c=>`<th class="num">${esc(c[1])}</th>`).join('')}<th class="num">Total</th><th class="num">Laku 30 hari</th></tr></thead>
+ ${groups.map(g=>{const lk=sum([...new Set(g.L.map(o=>o.t))].map(t=>L30[t]||0)),shut=(S.sgc||{})[g.s];return`<tbody class="sg"><tr class="sgh"><td colspan="4"><button class="sgb" data-act="sg" data-id="${esc(g.s)}" aria-expanded="${!shut}">${shut?'▸':'▾'} ${esc(g.s)}</button></td>${cols.map(c=>{const v=sum(g.L.map(o=>o.c[c[0]]||0));return v?`<td class="num"><b>${num(v)}</b></td>`:'<td class="num z">·</td>'}).join('')}<td class="num"><b>${num(g.n)}</b></td><td class="num">${num(lk)}</td></tr>
+ ${shut?'':g.L.map((o,i)=>row(o,g.L[i-1])).join('')}</tbody>`}).join('')}
+ <tfoot><tr class="jtot"><td colspan="4"><b>Total</b></td>${cols.map(c=>cell(colSum(c[0]))).join('')}<td class="num"><b>${num(all)}</b></td><td class="num">${num(sum([...new Set(groups.flatMap(g=>g.L.map(o=>o.t)))].map(t=>L30[t]||0)))}</td></tr></tfoot></table></div>`:'<p class="empty">Tidak ada stok untuk pilihan ini.</p>'}
  ${habis.length?`<p class="note" style="margin-top:12px">Laku 30 hari terakhir tapi stoknya habis: ${habis.map(([k,v])=>`${esc(k)} (${num(v)} terjual)`).join(', ')}.</p>`:''}</section>`;
 }
 
@@ -1933,7 +1940,7 @@ app.addEventListener('input',e=>{
 });
 app.addEventListener('change',async e=>{
  const el=e.target;
- if(el.dataset.jf){const k=el.dataset.jf;if(k==='cab')S.jc=el.value;else JF()[k]=/^(thn|thA)$/.test(k)?+el.value:el.value;await render(false);return}
+ if(el.dataset.jf){const k=el.dataset.jf;if(k==='cab')S.jc=el.value;else{JF()[k]=/^(thn|thA)$/.test(k)?+el.value:el.value;if(k==='seri')JF().kd=''}await render(false);return}
  if(el.dataset.xl&&el.files.length){await xlUp(el.dataset.xl,el.files[0]);el.value='';return}
  if(el.dataset.file&&el.files.length){const k=el.dataset.file;if(k==='log'){draft().log.foto=el.files[0];return}const i=+k.split('.')[1],x=draft().pri[i];try{for(const f of el.files)x.bukti=[...(x.bukti||[]),await DB.upload(f)];$id('fl-pri-'+i).textContent=x.bukti.map(b=>b.split('/').pop()).join(', ');refreshSteps()}catch(er){toast('Gagal unggah: '+er.message)}}
 });
