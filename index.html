@@ -1182,9 +1182,9 @@ const ICON={
 /* =================== Data demo (minggu 14–19 Desember 2026) =================== */
 /* Contoh kanvas untuk halaman uji. Nama dan nomor sengaja contoh, bukan data asli. */
 function demoLog(){return[
- {id:9001,at:'2026-12-15T09:40:00',oleh:'danu@demo.id',cabang:'MJ9',jenis:'Kanvassing',lokasi:'Pasar Mojosongo',kontak:24,db:5,prospek:5,test_ride:1,spk:1,foto:'demo/kanvas1.jpg',lat:-7.5354,lng:110.8402,akurasi:12,foto_at:'2026-12-15T09:38:00'},
- {id:9002,at:'2026-12-17T15:10:00',oleh:'adit@demo.id',cabang:'NSK',jenis:'Pameran',lokasi:'Depan Indomaret Nusukan',kontak:31,db:6,prospek:6,test_ride:2,spk:0,foto:'demo/kanvas2.jpg',lat:-7.5469,lng:110.8243,akurasi:9,foto_at:'2026-12-17T15:06:00'},
- {id:9003,at:'2026-12-18T10:05:00',oleh:'danu@demo.id',cabang:'MJ9',jenis:'Kanvassing',lokasi:'Perumahan Plesungan',kontak:12,db:3,prospek:3,test_ride:0,spk:0,foto:'demo/kanvas3.jpg',lat:-7.5221,lng:110.8466,akurasi:15,foto_at:'2026-12-18T10:01:00'}]}
+ {id:9001,at:'2026-12-15T09:40:00',oleh:'danu@demo.id',cabang:'MJ9',jenis:'Kanvassing',lokasi:'Pasar Mojosongo',kontak:24,db:5,prospek:5,test_ride:2,spk:1,foto:'demo/kanvas1.jpg',lat:-7.5354,lng:110.8402,akurasi:12,foto_at:'2026-12-15T09:38:00'},
+ {id:9002,at:'2026-12-17T15:10:00',oleh:'adit@demo.id',cabang:'NSK',jenis:'Pameran',lokasi:'Depan Indomaret Nusukan',kontak:31,db:6,prospek:6,test_ride:4,spk:2,foto:'demo/kanvas2.jpg',lat:-7.5469,lng:110.8243,akurasi:9,foto_at:'2026-12-17T15:06:00'},
+ {id:9003,at:'2026-12-18T10:05:00',oleh:'danu@demo.id',cabang:'MJ9',jenis:'Kanvassing',lokasi:'Perumahan Plesungan',kontak:12,db:3,prospek:3,test_ride:1,spk:1,foto:'demo/kanvas3.jpg',lat:-7.5221,lng:110.8466,akurasi:15,foto_at:'2026-12-18T10:01:00'}]}
 function demoPros(){const N=['Contoh Andi','Contoh Budi','Contoh Citra','Contoh Dedi','Contoh Eka','Contoh Fajar','Contoh Gita','Contoh Hadi','Contoh Indah','Contoh Joko','Contoh Kiki','Contoh Lina','Contoh Maya','Contoh Nanda'],M=['BEAT','VARIO 125','SCOOPY','PCX 160','REVO'],ST=['Prospek','Hot','Test ride','SPK'];
  const L=[[9001,'MJ9','danu@demo.id',5],[9002,'NSK','adit@demo.id',6],[9003,'MJ9','danu@demo.id',3]],o=[];let n=0;
  L.forEach(([lg,c,e,k])=>{for(let i=0;i<k;i++){o.push({id:9100+n,log_id:lg,cabang:c,oleh:e,nama:N[n%N.length],hp:'0812000000'+String(10+n),minat:M[n%M.length],status:ST[(n*3)%4],cek_hasil:n===1?'benar':n===7?'tidak_kenal':null,cek_oleh:n===1||n===7?'cindi@demo.id':null,cek_at:n===1?'2026-12-16T10:00:00':n===7?'2026-12-18T09:20:00':null});n++}});return o}
