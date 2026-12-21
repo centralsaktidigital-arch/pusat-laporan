@@ -87,3 +87,9 @@ body.v10 .v10e{margin:0;padding:12px 14px;border-radius:12px;border:1px solid rg
 @media(prefers-reduced-motion:reduce){body.v10 *{animation:none!important;transition:none!important}}
 body.v10 .v10top .sk{flex:none;min-width:86px}
 body.v10 .sk{min-width:86px}
+/* audit 360-430px */
+body.v10 .ai b{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+body.v10 .tp3 b{white-space:normal!important;font-size:clamp(17px,5vw,25px)!important;overflow-wrap:anywhere}
+@media(max-width:440px){body.v10 .tp3{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.v10 .tp3>div:nth-child(3):last-child{grid-column:1/-1}}
+@media(max-width:420px){body.v10 .v10ti .v10ct{flex:1 1 calc(100% - 52px)}}
+body.v10 .jt th,body.v10 .jt td{overflow-wrap:normal}
