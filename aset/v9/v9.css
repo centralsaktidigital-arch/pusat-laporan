@@ -288,3 +288,8 @@ body.v9 .v9mi{width:12px;height:12px;color:#FF4A66;filter:drop-shadow(0 0 4px rg
 body.v9 .kp{grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr))!important}
 body.v9 .kp>*{border-radius:8px!important;background:linear-gradient(160deg,rgba(32,91,255,.08),rgba(7,13,20,.6))!important;border:1px solid rgba(124,199,227,.18)!important}
 body.v9 .kp b,body.v9 .kp .num{font-family:var(--v9n)!important}
+
+body.v9 .pills .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #353e46!important;background:linear-gradient(160deg,#1a2229,#0a1014)!important;color:#dbe3e9!important;padding:9px 16px!important;border-radius:0!important;font:700 16px var(--v9d)!important;text-transform:uppercase;letter-spacing:.035em;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+body.v9 .pills .pill.on{color:#fff!important;background:linear-gradient(120deg,#ff304e,#b72138)!important;border-color:#fb5570!important;box-shadow:0 0 18px rgba(255,48,78,.3)}
+body.v9 .pills.sm .pill{font-size:13.5px!important;padding:7px 12px!important}
+body.v9 .pills{gap:8px!important}
