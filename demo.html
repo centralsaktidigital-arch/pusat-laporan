@@ -187,6 +187,18 @@ table.mt{width:100%;border-collapse:collapse;font:500 13px var(--fc);font-varian
 .dtb.d2c{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:760px){.dtb.d2c{grid-template-columns:minmax(0,1fr)}}
 .jdash .jm.dm .c small{font-size:10px}
+.gsw{display:contents}.gsd{display:none}
+@media (max-width:760px){
+.gs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:10px!important;margin-left:-20px!important;margin-right:-20px!important;padding:0 20px 2px!important;scroll-padding:0 20px;scrollbar-width:none;align-items:flex-start;grid-template-columns:none!important}
+.gs::-webkit-scrollbar{display:none}
+.gs>*{flex:0 0 86%!important;width:86%;max-width:none!important;min-width:0;scroll-snap-align:start;grid-column:auto!important;margin-top:0!important;margin-bottom:0!important}
+.gsd{display:flex;justify-content:center;gap:6px;margin:10px 0 6px}
+.gsd i{width:6px;height:6px;border-radius:3px;background:var(--line2);transition:width .2s var(--ease),background .2s;cursor:pointer}
+.gsd i.on{width:18px;background:var(--red2)}
+.gs .dss{grid-template-columns:repeat(auto-fit,minmax(86px,1fr))!important}
+.gs .ds b{font-size:clamp(15px,4.8vw,19px)}
+}
+
 .ah2 .dtop{flex-direction:column;flex-wrap:nowrap;gap:8px}.ah2 .dss{width:100%;flex:none;border-top:1px solid var(--line);padding-top:10px}.ah2 .ds b{font-size:20px}
 </style>
 </head>
@@ -1544,6 +1556,18 @@ function demoAhass(){
  return{trx,item,pos:P.map(([pos,cabang])=>({pos,cabang}))};
 }
 
+
+const GS_SEL='.jdash,.dtb,.fhead,.boxes,.rin .cards,.card>.g2,.gsw';
+function gsInit(){if(!(window.matchMedia&&matchMedia('(max-width:760px)').matches))return;
+ document.querySelectorAll(GS_SEL).forEach(el=>{const kids=[...el.children].filter(c=>!c.classList.contains('gsd'));if(kids.length<2)return;
+  if(!el.classList.contains('gs'))el.classList.add('gs');
+  let d=el.nextElementSibling;if(!d||!d.classList.contains('gsd')){d=document.createElement('div');d.className='gsd';d.setAttribute('aria-hidden','true');el.after(d)}
+  if(d.childElementCount!==kids.length){d.innerHTML='<i></i>'.repeat(kids.length);[...d.children].forEach((x,j)=>x.onclick=()=>el.scrollTo({left:kids[j].offsetLeft-20,behavior:'smooth'}))}
+  const upd=()=>{const w=(kids[0].offsetWidth||1)+10,i=Math.min(kids.length-1,Math.round(el.scrollLeft/w));[...d.children].forEach((x,j)=>x.classList.toggle('on',j===i))};
+  if(!el._gs){el._gs=1;el.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true})}upd()})}
+let gsT=0;function gsLater(){cancelAnimationFrame(gsT);gsT=requestAnimationFrame(gsInit)}
+(()=>{const m=document.getElementById('app')||document.body;new MutationObserver(gsLater).observe(m,{childList:true,subtree:true});gsLater()})();
+window.addEventListener('resize',gsLater);
 async function render(re){
  if(re){S.JR={};try{await load()}catch(e){app.innerHTML=`<section><div class="errbox"><b>Gagal memuat data.</b><br>${esc(e.message)}</div></section>`;return}}
  shell();document.body.classList.toggle('fm',S.tab==='form');
@@ -1660,7 +1684,7 @@ function rapor(){
  if(!its.length)its.push(ai('bx1','zero',I3('lencana'),'Semua beres','Semua sudah lapor dan tidak ada usulan menunggu'));
  const att=`<div class="sec"><h2>${p==='dir'?'Perlu Bapak lihat':'Perlu dilihat'}</h2><div class="card att"><div class="alist">${its.join('')}</div></div></div>`;
  return`<section class="greet"><p class="lab">Minggu ${weekLabel()}</p><h1><span class="lt">Selamat ${wk},</span><br>${esc(p==='dir'?(S.me.nama||'Owner'):first(S.me.nama))}.</h1></section>
- <section class="dash"><div class="col">${salesCard}${targetCard}${att}</div><div class="col">${rankCard}</div></section>
+ <section class="dash"><div class="col"><div class="gsw">${salesCard}${targetCard}</div>${att}</div><div class="col">${rankCard}</div></section>
  ${rinci(!!S.rinci)}
  <section><div class="boxes">
   <div class="card y" id="bx1"><h3>Belum lapor atau revisi <b class="num">${late.length}</b></h3><ul>${late.map(x=>`<li><b>${esc(x.u.nama)} · ${esc((x.u.cabang||[]).map(cn).join(', '))}</b><small>${x.l?x.l.status==='revisi'?'Diminta revisi':'Masih draft':'Belum ada laporan minggu ini'}</small><div class="row"><a class="btn alt sm" target="_blank" rel="noopener" href="https://wa.me/${esc(waNo(x.u.wa))}?text=${encodeURIComponent(`Pak ${nm(x.u.email)}, laporan mingguan ${(x.u.cabang||[]).map(cn).join(', ')} belum masuk. Mohon diisi di Pusat Laporan sebelum Minggu 21.00. Terima kasih.`)}">Ingatkan lewat WA</a></div></li>`).join('')||'<li>Semua laporan sudah masuk.</li>'}</ul></div>
