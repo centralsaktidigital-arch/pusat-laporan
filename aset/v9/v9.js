@@ -31,7 +31,7 @@ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=function(){ret
 
 function brand(){var b=$('.top .brand');if(b&&!$('.v9b',b))b.insertAdjacentHTML('beforeend','<span class="v9b"><b>CENTRAL SAKTI</b><small>PUSAT LAPORAN</small></span>')}
 function icons(){
- $$('#tabsTop .tab[data-id],#tabsBot .tab[data-id],.msheet .tab[data-id]').forEach(function(t){var n=TI[t.dataset.id];if(!n||t.dataset.v9i)return;var s=t.querySelector('svg');if(s)s.outerHTML=ic(n);else t.insertAdjacentHTML('afterbegin',ic(n));t.dataset.v9i=1});
+ $$('#tabsTop .tab[data-id],#tabsBot .tab[data-id],.msheet .tab[data-id]').forEach(function(t){var n=TI[t.dataset.id];if(!n||t.dataset.v9i)return;var s=t.querySelector('svg,img.mi');if(s)s.outerHTML=ic(n);else t.insertAdjacentHTML('afterbegin',ic(n));t.dataset.v9i=1});
  $$('.jtab .pill[data-id]').forEach(function(t){var n=JI[t.dataset.id];if(!n||t.dataset.v9i)return;t.insertAdjacentHTML('afterbegin',ic(n));t.dataset.v9i=1});
 }
 /* menu bawah: semua menu utama tampil (maks 7), tanpa "Lainnya" */
