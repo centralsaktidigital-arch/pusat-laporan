@@ -317,7 +317,7 @@ body.hlock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
-<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=14">
+<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=15">
 <style id="fcn">
 .fcn .fcbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 0 6px;overflow:visible}
 .fcn .fcbar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#C8001F,#FF2A4D);box-shadow:0 0 14px rgba(255,42,77,.45);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:fcgrow .9s cubic-bezier(.2,.8,.2,1) both}
@@ -1161,7 +1161,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const jam=()=>new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
 const dueTxt=s=>{const d=pd(s);if(!d)return['Tanpa tanggal','r'];const t=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate());const n=Math.round((d-t)/864e5);return n<0?[`Terlambat ${-n} hari`,'r']:n===0?['Hari ini','y']:[`${n} hari lagi`,'']};
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),4200)}
-const V10=/demo\.html$/.test(location.pathname)?!/[?&]v9=0/.test(location.search):/[?&]v9=1/.test(location.search);
+const V10=!/[?&]v9=0/.test(location.search);
 const W10M={rapor:'rapor',laporan:'target',kegiatan:'lapangan',periksa:'periksa',tiket:'tiket',data:'data',pengguna:'pengguna',palu:'keputusan',petir:'peringatan',jam:'kalender',dokumen:'data',lencana:'selesai',peringatan:'peringatan',jual:'penjualan',ahass:'ahass',stok:'stok',kredit:'kredit',sdm:'sdm',digital:'digital',jaringan:'jaringan',target:'target',terlambat:'terlambat',selesai:'selesai',kalender:'kalender',lapangan:'lapangan',keputusan:'keputusan'};
 const W10=(n,c)=>`<img class="${c} v10i" src="aset/v10/ikon/${W10M[n]||n}.webp?v=1" alt="" aria-hidden="true" width="128" height="128" decoding="async">`;
 const MI=n=>V10&&W10M[n]?W10(n,'mi'):`<svg class="mi" viewBox="0 0 24 24" aria-hidden="true" style="--m:url(aset/ikon/${n}.png)"><rect width="24" height="24" fill="currentColor"/></svg>`,I3=n=>V10?W10(n,'i3'):`<img class="i3" src="aset/ikon/3d-${n}.png" alt="" width="40" height="40">`;
@@ -2166,7 +2166,7 @@ function calc(id){
 const FCNEW=()=>/demo\.html$/.test(location.pathname)||/[?&]v9=1/.test(location.search);
 const needWhy=id=>{const a=h1Of(id);return a&&a.t&&a.pr<a.t*.95};
 /* halaman uji: cabang yang sudah di atas target tetap ditanya langkahnya */
-const needAsk=id=>{const a=h1Of(id);return needWhy(id)||!!(V10&&a&&a.t)};
+const needAsk=id=>{const a=h1Of(id);return needWhy(id)||!!(V10&&a)};
 function slider(id){
  const a=h1Of(id),d=draft().ang[id],mx=Math.max(10,Math.round(Math.max(a&&a.t?a.t*1.35:0,a?a.pr*1.6:0,+d.f||0)));
  const v=d.f===''||d.f==null?Math.round(a?a.pr:0):+d.f,p=v/mx*100;
@@ -2189,7 +2189,7 @@ function fcCard(id,multi){
  ${FCNEW()?`<div class="fct fcn"><div class="fcbar" data-fcb="${id}" data-mx="${mx}" style="--p:${Math.min(100,v/mx*100)}%" role="img" aria-label="Perkiraan ${num(v)} dari ${t?'target '+num(t):num(mx)} unit"><i></i>${t?`<b class="tick" style="left:${tp}%"></b>`:''}</div></div>`:`<div class="fct"><input class="rng" type="range" min="0" max="${mx}" step="1" value="${Math.min(v,mx)}" data-rng="${id}" style="--p:${Math.min(100,v/mx*100)}%" aria-label="Geser perkiraan akhir bulan ${esc(cn(id))}">${t?`<i class="tick" style="left:${tp}%"></i>`:''}</div>`}
  <div class="fcl"><span style="left:0">0</span><span style="${t?(tp>82?`right:${100-tp}%`:`left:${tp}%;transform:translateX(-50%)`):'right:0'}">${t?`Target ${num(t)}`:num(mx)}</span></div>
  ${FCNEW()?`<div class="fcst"><button type="button" class="fcb" data-act="fcstep" data-id="${id}" data-d="-5" aria-label="Kurangi 5 unit">−5</button><button type="button" class="fcb" data-act="fcstep" data-id="${id}" data-d="-1" aria-label="Kurangi 1 unit">−</button><button type="button" class="fcb" data-act="fcstep" data-id="${id}" data-d="1" aria-label="Tambah 1 unit">+</button><button type="button" class="fcb" data-act="fcstep" data-id="${id}" data-d="5" aria-label="Tambah 5 unit">+5</button></div>`:''}<p class="note" id="calc-${id}">${calc(id)}</p></div>
- ${needAsk(id)?`<h3 class="fq">${needWhy(id)?'Supaya tembus target, apa langkahmu minggu depan?':'Sudah di atas target. Apa langkahmu supaya tetap naik minggu depan?'}${multi?` <span class="lt">${esc(cn(id))}</span>`:''}</h3><label class="field fqf"><textarea data-k="ang.${id}.alasan" aria-label="Langkah mengejar target ${esc(cn(id))}" placeholder="${esc(needWhy(id)?`Contoh: pameran di pasar dekat ${cn(id)} hari Sabtu, telepon 20 prospek dari daftar bulan lalu.`:`Contoh: jaga 2 unit per hari di ${cn(id)}, follow-up 15 prospek hot, live TikTok 3 kali.`)}">${esc(d.alasan||'')}</textarea></label>${qMeter(`ang.${id}.alasan`,d.alasan)}<p class="warn" data-w="ang.${id}.alasan">${esc(vg(d.alasan))}</p>`:''}`;
+ ${needAsk(id)?`<h3 class="fq">${needWhy(id)?'Supaya tembus target, apa langkahmu minggu depan?':(h1Of(id)||{}).t?'Sudah di atas target. Apa langkahmu supaya tetap naik minggu depan?':'Apa langkahmu supaya penjualan naik minggu depan?'}${multi?` <span class="lt">${esc(cn(id))}</span>`:''}</h3><label class="field fqf"><textarea data-k="ang.${id}.alasan" aria-label="Langkah mengejar target ${esc(cn(id))}" placeholder="${esc(needWhy(id)?`Contoh: pameran di pasar dekat ${cn(id)} hari Sabtu, telepon 20 prospek dari daftar bulan lalu.`:`Contoh: jaga 2 unit per hari di ${cn(id)}, follow-up 15 prospek hot, live TikTok 3 kali.`)}">${esc(d.alasan||'')}</textarea></label>${qMeter(`ang.${id}.alasan`,d.alasan)}<p class="warn" data-w="ang.${id}.alasan">${esc(vg(d.alasan))}</p>`:''}`;
 }
 function formView(){
  const d=draft(),me=S.me,h1=(me.cabang||[]).filter(id=>CB(id)&&CB(id).h1),it=hoItems(),l=S.D.laporan.find(x=>x.email===me.email),rev=l&&l.status==='revisi'?S.D.periksa.filter(p=>p.laporan_id===l.id).slice(-1)[0]:null;
@@ -2217,7 +2217,7 @@ function formView(){
 }
 function validate(){
  const d=draft(),e=[],P=(s,m)=>e.push({s,m}),chk=(s,t,l)=>{const m=vg(t);if(m)P(s,`${l}: ${m}`)};
- Object.entries(d.ang).forEach(([id,a])=>{if(a.f===''||a.f==null)P(1,`${cn(id)}: perkiraan akhir bulan belum diisi`);if(needAsk(id)&&(a.alasan||'').trim().length<10)P(1,needWhy(id)?`${cn(id)}: masih di bawah target, tulis langkah mengejarnya`:`${cn(id)}: sudah di atas target, tulis langkah supaya tetap naik`);chk(1,a.alasan,cn(id))});
+ Object.entries(d.ang).forEach(([id,a])=>{if(a.f===''||a.f==null)P(1,`${cn(id)}: perkiraan akhir bulan belum diisi`);if(needAsk(id)&&(a.alasan||'').trim().length<10)P(1,needWhy(id)?`${cn(id)}: masih di bawah target, tulis langkah mengejarnya`:`${cn(id)}: tulis langkah minggu depan`);chk(1,a.alasan,cn(id))});
  hoItems().forEach(([id,k,m])=>{const v=(((d.ho[id]||{})[k])||'').trim();if(m.s==='r'&&v.length<10)P(2,`${cn(id)} · ${M[k].h}: angka merah, tulis langkahmu`);chk(2,v,`${cn(id)} · ${M[k].h}`)});
  const used=d.pri.filter(x=>(x.judul+x.langkah+x.hasil).trim());if(!used.length)P(3,'Isi minimal satu masalah utama');
  d.pri.forEach((x,i)=>{if(!(x.judul+x.langkah+x.hasil).trim())return;if(!x.judul.trim()||!x.langkah.trim())P(3,`Masalah ${i+1}: isi masalah dan langkahnya`);['judul','langkah','hasil'].forEach(k=>chk(3,x[k],`Masalah ${i+1}`));if(x.status==='selesai'&&!(x.bukti||[]).length)P(3,`Masalah ${i+1}: status selesai butuh bukti foto`)});
@@ -2702,7 +2702,7 @@ async function boot(){
 boot();
 }
 </script>
-<script>window.V9_DEFAULT=/demo\.html$/.test(location.pathname)</script>
-<script src="aset/v9/v9.js?v=15"></script>
+<script>window.V9_DEFAULT=true</script>
+<script src="aset/v9/v9.js?v=16"></script>
 </body>
 </html>
