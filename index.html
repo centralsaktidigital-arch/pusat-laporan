@@ -1826,16 +1826,16 @@ function ahassView(){
  const rv=Array.from({length:g.days},(_,i)=>{const tg=iso(new Date(g.y,g.m,i+1)),rs=R.filter(r=>r.tanggal===tg),j=v(rs,'jasa'),p=v(rs,'part');return{a:j+p,b:j,l:j+p?Math.round((j+p)/1e6):'',t:'('+jt(j+p)+')'}});
  const tp3=(l,x,c,k)=>`<div class="${k||''}"><span>${l}</span><b class="num">${x}</b>${c||''}</div>`,jm=n=>dec(n/1e6,1);
  const fdd=d=>{const x=new Date(d);return x.getDate()+' '+BLN[x.getMonth()].slice(0,3)};
- const covNote=(cov||(g.prev&&!P))?`<section class="card ahcov"><p><b>Data AHASS belum lengkap.</b> ${cov?`Data ${telat.map(([k,d])=>`${esc(k)} baru masuk mulai ${fdd(d)}`).join(', ')}. Tanggal sebelumnya sedang ditarik dari Cakra bertahap tiap malam, karena Cakra hanya mengizinkan satu tarikan tiap 30 menit.`:''} ${g.prev&&!P?'Data bulan lalu belum masuk, jadi perbandingan dengan bulan lalu belum ditampilkan.':''}</p></section>`:'';
+ const covNote=(cov||(g.prev&&!P))?`<section class="card ahcov"><p><b>Data AHASS belum lengkap.</b> ${cov?`Data ${Object.entries(telat.reduce((o,[k,d])=>((o[d]=o[d]||[]).push(k),o),{})).sort((a,b)=>b[0].localeCompare(a[0])).map(([d,ks])=>`${ks.map(esc).join(', ')} baru masuk mulai ${fdd(d)}`).join('; ')}. Tanggal sebelumnya sedang ditarik dari Cakra bertahap tiap malam, karena Cakra hanya mengizinkan satu tarikan tiap 30 menit.`:''} ${g.prev&&!P?'Data bulan lalu belum masuk, jadi perbandingan dengan bulan lalu belum ditampilkan.':''}</p></section>`:'';
  return`${filt}${covNote}${tpWrap(`
  <div class="tpcol">
-  <section class="card"><div class="tph"><h3>Unit Entry Servis</h3>${chip(ue,pue)}</div><div class="tpbig num">${num(ue)}<small>unit</small></div><p class="tpsub">${g.lab}${g.plab?` vs ${g.plab}`:''}</p>
+  <section class="card"><div class="tph"><h3>Unit Entry Servis</h3>${chip(ue,pue)}</div><div class="tpbig num">${num(ue)}<small>unit</small></div><p class="tpsub">${g.lab}${g.plab&&P?` vs ${g.plab}`:''}</p>
    <div class="tp3">${tp3('Motor CSM',num(csm),`<span class="note">${pc1(csm,ue)}</span>`)}${tp3('Non CSM',num(non),`<span class="note">${pc1(non,ue)}</span>`,'k')}${tp3('DSP (part langsung)',num(dsp),chip(dsp,pdsp))}</div></section>
   <section class="card"><div class="tph"><h3>Rata-rata per Hari</h3></div><div class="tpbig num">${dec(ue/Math.max(1,effD),1)}<small>unit</small></div>${cov?`<p class="tpsub">dihitung dari ${effD} hari yang datanya sudah masuk</p>`:''}
    <div class="tp3">${tp3('Hari tersibuk',num(Math.max(0,...day.map(d=>d.u))))}${tp3('Pendapatan/hari',jt(tot/Math.max(1,effD)))}${tp3('Data sampai',last?fd(last):'—')}</div></section>
  </div>
  <div class="tpcol">
-  <section class="card"><div class="tph"><h3>Pendapatan</h3>${chipF(tot,ptot,jt)}</div><div class="tpbig num">${jt(tot)}</div><p class="tpsub">${g.lab}${g.plab?` vs ${g.plab}`:''}</p>
+  <section class="card"><div class="tph"><h3>Pendapatan</h3>${chipF(tot,ptot,jt)}</div><div class="tpbig num">${jt(tot)}</div><p class="tpsub">${g.lab}${g.plab&&P?` vs ${g.plab}`:''}</p>
    <div class="tp3">${tp3('Jasa',jt(js),chipF(js,pjs,jt))}${tp3('Part',jt(pt),chipF(pt,ppt,jt),'k')}${tp3('Rata-rata/unit',ue?jt(tot/ue):'—')}</div></section>
   ${tpCard('Pendapatan per Bengkel',RV,PRV,{h:'Bengkel',uh:'Rp',fmt:jt})}
  </div>
