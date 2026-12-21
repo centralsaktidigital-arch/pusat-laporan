@@ -112,7 +112,10 @@ function carousel(){
  dots.forEach(function(d,j){d.onclick=function(){go(j)}});ar[0].onclick=function(){go(cur-1)};ar[1].onclick=function(){go(cur+1)};set(0);
 }
 function login(){var s=$('.login .shot');if(s&&!$('.v9rad',s))s.insertAdjacentHTML('beforeend','<div class="v9rad" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><u></u></div>')}
-function apply(){try{brand();icons();bottom();hero();selects();perbesar();carousel();login()}catch(e){console.warn('v9',e)}}
+/* ganti tanda bintang teks dengan ikon */
+function stars(){var w=document.createTreeWalker(document.getElementById('app')||document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.nodeValue.indexOf('\u2605')>=0&&!(n.parentNode.closest&&n.parentNode.closest('option,select,textarea,input'))?1:3}}),L=[],n;while(n=w.nextNode())L.push(n);
+ L.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split('\u2605').forEach(function(x,i){if(i){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','v9star');s.setAttribute('aria-label','bintang');s.innerHTML='<path fill="currentColor" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/>';f.appendChild(s)}if(x)f.appendChild(document.createTextNode(x))});t.parentNode.replaceChild(f,t)})}
+function apply(){try{stars();brand();icons();bottom();hero();selects();perbesar();carousel();login()}catch(e){console.warn('v9',e)}}
 window.v9Apply=apply;
 var T=0;new MutationObserver(function(){cancelAnimationFrame(T);T=requestAnimationFrame(apply)}).observe(document.body,{childList:true,subtree:true});
 addEventListener('resize',function(){cancelAnimationFrame(T);T=requestAnimationFrame(apply)});
