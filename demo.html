@@ -184,6 +184,9 @@ table.mt{width:100%;border-collapse:collapse;font:500 13px var(--fc);font-varian
 .tb.jst th{font-size:12.5px;position:sticky;top:0;background:var(--card,#141820)}
 .tb.jst .sgh td{padding-top:3px;padding-bottom:3px}.tb.jst .sgb{min-height:30px;font-size:14px}
 .tb.jst .warn{font-size:11px;padding:1px 5px}.tb.jst td.w2{white-space:normal;min-width:150px;max-width:220px}
+.dtb.d2c{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.dtb.d2c{grid-template-columns:minmax(0,1fr)}}
+.jdash .jm.dm .c small{font-size:10px}
 </style>
 </head>
 <body>
@@ -997,7 +1000,7 @@ function seed(){
   {id:4,cabang:null,nama:'Branding Soto Gading 1 (collab HSO Jateng)',mulai:'2026-12-11',rencana:false,sumber:'AFA 034-111226 dan 036-151226',ket:'Kaos, gelas, tissue, spanduk',biaya:4055000},
   {id:5,cabang:'YOS',nama:'Pameran bersama Kelurahan Jagalan',mulai:null,rencana:true,sumber:'Rencana BTL',ket:'Minggu depan, tanggal belum ditentukan'},
   {id:6,cabang:'PKL',nama:'Pameran bersama Kecamatan Banjarsari',mulai:null,rencana:true,sumber:'Rencana BTL',ket:'Minggu depan, tanggal belum ditentukan'}];
- return{lap_cabang:cabang,lap_users:users,lap_target:target,lap_sales:demoSales(),lap_stok:demoStok(),lap_metric:metric,lap_laporan:laporan,lap_periksa:[],lap_tugas:tugas,lap_tiket:tiket,lap_tiket_log:[],lap_keputusan:keputusan,lap_log:[],lap_event:event};
+ return{lap_cabang:cabang,lap_users:users,lap_target:target,lap_sales:demoSales(),lap_stok:demoStok(),...(()=>{const a=demoAhass();return{lap_ahass_trx:a.trx,lap_ahass_item:a.item,lap_ahass_pos:a.pos}})(),lap_metric:metric,lap_laporan:laporan,lap_periksa:[],lap_tugas:tugas,lap_tiket:tiket,lap_tiket_log:[],lap_keputusan:keputusan,lap_log:[],lap_event:event};
 }
 /* Ringkasan dashboard penjualan 1–20 Des (Daily Sales Monitoring Report) untuk mode demo */
 /* Baris penjualan contoh untuk mode demo, dibentuk dari ringkasan di bawah (angka per cabang sama). */
@@ -1177,7 +1180,7 @@ function fold(title,sub,inner,cls){return`<section class="card jfd ${cls||''}"><
 function spark(v){const W=160,H=38,mx=Math.max(1,...v),X=i=>v.length>1?i*W/(v.length-1):0,Y=x=>H-3-(H-8)*x/mx;return`<svg class="spk14" viewBox="0 0 ${W} ${H}" role="img" aria-label="Penjualan 14 hari terakhir"><polyline points="${v.map((x,i)=>X(i)+','+Y(x)).join(' ')}" fill="none" stroke="var(--red2)" stroke-width="2"/><circle cx="${X(v.length-1)}" cy="${Y(v[v.length-1])}" r="3" fill="var(--red2)"/></svg>`}
 // Tabel daftar: peringkat, pangsa, total + perubahan, batang tipis di belakang baris.
 function listTbl(title,rows,prevMap,key,opt){opt=opt||{};const L=rows.slice(0,opt.n||15),tot=sum(rows.map(r=>r.q)),ptot=prevMap?sum(Object.values(prevMap)):null,rest=rows.length-L.length;
- const tb=`<div class="scroll"><table class="tb jx jls mtb"><thead><tr><th class="c0">#</th><th>${esc(opt.h||'Nama')}</th>${opt.c?'<th>Cabang</th>':''}<th class="num">Unit</th><th class="num">${esc(opt.ph||'Pangsa')}</th><th class="num">vs periode lalu</th></tr></thead><tbody>${L.map((r,i)=>{const sh=tot?r.q/tot*100:0;return`<tr style="--w:${sh.toFixed(1)}%"><td class="c0">${rk(i)}<b class="nm">${esc(r.k||'(kosong)')}</b></td><td class="w2 dk">${esc(r.k||'(kosong)')}</td>${opt.c?`<td data-l="Cabang">${esc(shortCab(r.c))}</td>`:''}<td class="num" data-l="Unit"><b>${num(r.q)}</b></td><td class="num" data-l="${esc(opt.ph||'Pangsa')}">${dec(sh,1)}%</td><td class="num" data-l="vs lalu">${prevMap?dlt(r.q,prevMap[key(r)]||0):'—'}</td></tr>`}).join('')||`<tr><td colspan="6">Belum ada data.</td></tr>`}</tbody>
+ const tb=`<div class="scroll"><table class="tb jx jls mtb"><thead><tr><th class="c0">#</th><th>${esc(opt.h||'Nama')}</th>${opt.c?'<th>Cabang</th>':''}<th class="num">${esc(opt.uh||'Unit')}</th><th class="num">${esc(opt.ph||'Pangsa')}</th><th class="num">vs periode lalu</th></tr></thead><tbody>${L.map((r,i)=>{const sh=tot?r.q/tot*100:0;return`<tr style="--w:${sh.toFixed(1)}%"><td class="c0">${rk(i)}<b class="nm">${esc(r.k||'(kosong)')}</b></td><td class="w2 dk">${esc(r.k||'(kosong)')}</td>${opt.c?`<td data-l="Cabang">${esc(shortCab(r.c))}</td>`:''}<td class="num" data-l="Unit"><b>${num(r.q)}</b></td><td class="num" data-l="${esc(opt.ph||'Pangsa')}">${dec(sh,1)}%</td><td class="num" data-l="vs lalu">${prevMap?dlt(r.q,prevMap[key(r)]||0):'—'}</td></tr>`}).join('')||`<tr><td colspan="6">Belum ada data.</td></tr>`}</tbody>
  ${rows.length?`<tfoot><tr><td class="c0"><b class="nm">Total</b></td><td class="dk"><b>Total</b>${rest>0?` <small>termasuk ${num(rest)} lainnya</small>`:''}</td>${opt.c?'<td></td>':''}<td class="num" data-l="Unit"><b>${num(tot)}</b></td><td class="num" data-l="Pangsa">100%</td><td class="num" data-l="vs lalu">${prevMap?dlt(tot,ptot):'—'}</td></tr></tfoot>`:''}</table></div>`;
  return opt.raw?tb:fold(title,opt.sub||`${num(rows.length)} ${esc((opt.h||'baris').toLowerCase())} · total ${num(tot)} unit`,tb,opt.cls)}
 // Leasing: cash dipisah, pangsa dari total kredit.
@@ -1225,11 +1228,12 @@ function jualView(){
 /* 1. Monitoring harian */
 // Dasbor ringkas, susunan seperti Looker Studio.
 function chipPt(a,b){if(b==null||isNaN(b))return'';const d=(a-b)*100;return`<span class="chip ${d>0.05?'up':d<-0.05?'dn':''}">${d>0.05?'▲':d<-0.05?'▼':'='} ${dec(Math.abs(d),1)} poin</span>`}
-function mdl(a,b){if(b==null)return'<span class="jdl">—</span>';const d=a-b;return`<span class="jdl ${d>0?'up':d<0?'dn':''}">${d>0?'▲':d<0?'▼':'='} ${num(Math.abs(d))}</span>`}
+function mdl(a,b,fm){if(b==null)return'<span class="jdl">—</span>';const d=a-b;return`<span class="jdl ${d>0?'up':d<0?'dn':''}">${d>0?'▲':d<0?'▼':'='} ${(fm||num)(Math.abs(d))}</span>`}
 function donut(k,t,lab){const p=t?k/t:0,r=34,c=2*Math.PI*r;return`<figure class="dn"><svg viewBox="0 0 90 90" role="img" aria-label="${esc(lab)}: kredit ${pc1(k,t)}"><circle cx="45" cy="45" r="${r}" class="dc"/><circle cx="45" cy="45" r="${r}" class="dk" stroke-dasharray="${(p*c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 45 45)"/><text x="45" y="43" class="dv">${pc1(k,t)}</text><text x="45" y="57" class="dl2">kredit</text></svg><figcaption>${esc(lab)}</figcaption></figure>`}
 // Tabel kecil: # nama unit Δ, baris total.
 function miniTbl(title,rows,prev,opt){opt=opt||{};const tot=sum(rows.map(r=>r.q)),pt=prev?sum(Object.values(prev)):null,L=rows.slice(0,opt.n||10),rest=rows.length-L.length;
- return`<section class="card mtc"><h3>${esc(title)}</h3><table class="mt"><thead><tr><th class="c0">#</th><th>${esc(opt.h||'Nama')}</th><th class="num">Unit</th><th class="num">${esc(opt.ph||'Pangsa')}</th><th class="num">Δ</th></tr></thead><tbody>${L.map((r,i)=>`<tr style="--w:${tot?(r.q/tot*100).toFixed(1):0}%"><td class="c0">${rk(i)}</td><td class="nm">${esc(r.k)}</td><td class="num"><b>${num(r.q)}</b></td><td class="num">${pc1(r.q,opt.base||tot)}</td><td class="num">${prev?mdl(r.q,prev[r.k]||0):'—'}</td></tr>`).join('')||`<tr><td colspan="5" class="empty">Belum ada data.</td></tr>`}</tbody><tfoot>${opt.foot||''}<tr><td></td><td>${esc(opt.tl||'Total')}${rest>0?` <small>+${num(rest)} lainnya</small>`:''}</td><td class="num"><b>${num(tot)}</b></td><td class="num">${opt.base?pc1(tot,opt.base):'100%'}</td><td class="num">${prev?mdl(tot,pt):'—'}</td></tr>${opt.foot2||''}</tfoot></table></section>`}
+ const F=opt.fmt||num;
+ return`<section class="card mtc ${opt.cls||''}"><h3>${esc(title)}</h3><table class="mt"><thead><tr><th class="c0">#</th><th>${esc(opt.h||'Nama')}</th><th class="num">Unit</th><th class="num">${esc(opt.ph||'Pangsa')}</th><th class="num">Δ</th></tr></thead><tbody>${L.map((r,i)=>`<tr style="--w:${tot?(r.q/tot*100).toFixed(1):0}%"><td class="c0">${rk(i)}</td><td class="nm">${esc(r.k)}</td><td class="num"><b>${F(r.q)}</b></td><td class="num">${pc1(r.q,opt.base||tot)}</td><td class="num">${prev?mdl(r.q,prev[r.k]||0,opt.fmt):'—'}</td></tr>`).join('')||`<tr><td colspan="5" class="empty">Belum ada data.</td></tr>`}</tbody><tfoot>${opt.foot||''}<tr><td></td><td>${esc(opt.tl||'Total')}${rest>0?` <small>+${num(rest)} lainnya</small>`:''}</td><td class="num"><b>${F(tot)}</b></td><td class="num">${opt.base?pc1(tot,opt.base):'100%'}</td><td class="num">${prev?mdl(tot,pt,opt.fmt):'—'}</td></tr>${opt.foot2||''}</tfoot></table></section>`}
 function jMon(){
  const f=JF(),sel=jualSel(),ids=jualVis().map(c=>c.id),C=ids.map(jualCab),X=C.filter(x=>sel.includes(x.id)),T0=C[0]||{},dd=T0.dd||1,ref=S.D.ref;
  const fit=r=>(!f.seri||seriOf(r.tipe)===f.seri)&&(!f.fin||(f.fin==='CASH'?r.bayar==='cash':fincoG(r.finco)===f.fin));
@@ -1437,6 +1441,7 @@ function tabs(){
  if(p==='pic'||p==='kapos')T.push(['form','Laporan','form'],['log','Kegiatan','log']);
  T.push(['rapor','Rapor','rapor']);
  if(p==='dir'||p==='pic'||p==='kapos'||S.me.fungsi==='sales')T.push(['jual','Penjualan','jual']);
+ if((p==='dir'||p==='pic'||p==='kapos'||S.me.fungsi==='ahass')&&ahVis().length)T.push(['ahass','AHASS','ahass']);
  if(p==='dir'||(p==='pic'&&S.D.users.some(u=>u.atasan===S.me.email)))T.push(['cek','Periksa','cek']);
  if(p==='dir'||p==='ho'||(p==='sup'&&FN[S.me.fungsi]))T.push(['data','Data','data']);
  T.push(['tiket','Tiket','tiket']);
@@ -1454,12 +1459,97 @@ function shell(){
  const ini=(S.me.peran==='dir'?'Owner':first(S.me.nama)||nm(S.me.email)||'?').trim().charAt(0).toUpperCase();
  $('#who').innerHTML=`${DB.demo?`<select class="inp" id="demoRole" aria-label="Ganti peran demo" style="min-height:40px;padding:6px 12px;max-width:40vw;font:600 14px var(--fd)">${S.D.users.map(u=>`<option value="${u.email}" ${u.email===S.me.email?'selected':''}>${esc(nm(u.email))}${jab(u)?' · '+esc(jab(u)):''}</option>`).join('')}</select>`:''}<button class="av" data-act="avm" aria-label="Akun ${S.me.peran==='dir'?'Owner':esc(nm(S.me.email))}" aria-expanded="false">${esc(ini)}</button><div class="avm" id="avm" hidden><b>${S.me.peran==='dir'?'Owner':esc(nm(S.me.email))}</b><small>${S.me.peran!=='dir'&&jab(S.me)?esc(jab(S.me))+' · ':''}${esc(S.me.email)}</small>${!DB.demo&&S.me.peran==='dir'&&S.me.wa?`<details class="pinf"><summary>Ganti PIN owner</summary><input type="hidden" id="pnh" value="${esc(String(S.me.wa).split(/[,;\/]/)[0].trim())}"><label class="field"><span>PIN baru (6–8 angka)</span><input class="inp" id="pn1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label><label class="field"><span>Ulangi PIN</span><input class="inp" id="pn2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label><p class="err" id="pnerr"></p><button class="btn sm wide" data-act="pinset">Simpan PIN</button></details>`:''}<button class="btn alt sm wide" data-act="logout">${MI('keluar')}Keluar</button></div>`;
 }
+/* =================== AHASS (dari API Cakra, hanya angka gabungan) =================== */
+ICON.ahass=SV('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/>');
+const AHF=()=>S.af||(S.af={per:'ini'});
+const ahVis=()=>{const v=myView();return S.D.cabang.filter(c=>c.ahass&&v.includes(c.id))};
+async function ahPrep(){
+ const ref=S.D.ref,d0=iso(new Date(ref.getFullYear(),ref.getMonth()-1,1)),d1=iso(ref),k=d0+'|'+d1;
+ if(S.AH&&S.AH.k===k)return;
+ try{const[trx,item,pos]=await Promise.all([DB.all('lap_ahass_trx',{gte:{tanggal:d0},lte:{tanggal:d1}}),DB.all('lap_ahass_item',{gte:{tanggal:d0},lte:{tanggal:d1}}),DB.all('lap_ahass_pos').catch(()=>[])]);
+  S.AH={k,trx,item,pos}}catch(e){S.AH={k,err:e.message,trx:[],item:[],pos:[]}}
+}
+function ahRange(){const f=AHF(),ref=S.D.ref,y=ref.getFullYear(),m=ref.getMonth(),dd=ref.getDate();
+ if(f.per==='lalu'){const e=new Date(y,m,0).getDate();return{d0:iso(new Date(y,m-1,1)),d1:iso(new Date(y,m-1,e)),lab:`1–${e} ${BLN[(m+11)%12]}`,days:e,y:m?y:y-1,m:(m+11)%12,prev:null}}
+ return{d0:iso(new Date(y,m,1)),d1:iso(ref),lab:`1–${dd} ${BLN[m]}`,days:dd,y,m,prev:[iso(new Date(y,m-1,1)),iso(new Date(y,m-1,Math.min(dd,new Date(y,m,0).getDate())))],plab:`1–${dd} ${BLN[(m+11)%12]}`}}
+const ahJt=x=>'Rp'+(Math.abs(x)>=1e6?dec(x/1e6,1)+' jt':num(Math.round(x)));
+function chipF(a,b,fm){if(b==null)return'';const d=a-b,p=b?Math.round(Math.abs(d)/b*100):null;return`<span class="chip ${d>0?'up':d<0?'dn':''}">${d>0?'▲':d<0?'▼':'='} ${fm(Math.abs(d))}${p!=null?` · ${p||'<1'}%`:''}</span>`}
+function ahassView(){
+ const jt=ahJt;
+ const A=S.AH||{trx:[],item:[],pos:[]},vis=ahVis(),f=AHF(),g=ahRange(),own=vis.map(c=>c.id),ho=isHO();
+ const sel=S.ac&&S.ac!=='all'&&own.includes(S.ac)?[S.ac]:own;
+ const PN={};(A.pos||[]).forEach(p=>{PN[p.pos]=p});
+ const bk=r=>r.cabang?shortCab(r.cabang):(PN[r.pos]&&PN[r.pos].nama)||('Kode '+r.pos);
+ const inSel=r=>r.cabang?sel.includes(r.cabang):(ho&&(!S.ac||S.ac==='all'));
+ const T=(A.trx||[]).filter(inSel),I=(A.item||[]).filter(inSel);
+ const inR=(r,a,b)=>r.tanggal>=a&&r.tanggal<=b;
+ const R=T.filter(r=>inR(r,g.d0,g.d1)),P=g.prev?T.filter(r=>inR(r,g.prev[0],g.prev[1])):null;
+ const RI=I.filter(r=>inR(r,g.d0,g.d1)),PI=g.prev?I.filter(r=>inR(r,g.prev[0],g.prev[1])):null;
+ const S_=L=>L.filter(r=>r.trx==='SERVICE'),n=L=>sum(L.map(r=>+r.n_trx||0)),v=(L,k)=>sum(L.map(r=>+r[k]||0));
+ const ue=n(S_(R)),pue=P?n(S_(P)):null,dsp=n(R.filter(r=>r.trx==='DSP')),pdsp=P?n(P.filter(r=>r.trx==='DSP')):null;
+ const js=v(R,'jasa'),pt=v(R,'part'),tot=js+pt,pjs=P?v(P,'jasa'):null,ppt=P?v(P,'part'):null,ptot=P?pjs+ppt:null;
+ const csm=n(S_(R).filter(r=>/^CSM$/i.test(r.asal||''))),non=ue-csm;
+ const sel2=(k,val,opts,lab)=>`<label class="jfs"><span>${lab}</span><select data-ah="${k}">${opts.map(([a,b])=>`<option value="${esc(a)}" ${String(val)===String(a)?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
+ const filt=`<div class="jf"><div class="jfr">${vis.length>1?sel2('cab',S.ac||'all',[['all','Semua bengkel'],...vis.map(c=>[c.id,shortCab(c.id)])],'Bengkel'):''}${sel2('per',f.per,[['ini','Bulan ini'],['lalu','Bulan lalu']],'Periode')}<button class="jrs" data-act="ahxl">Unduh data Excel</button></div></div>`;
+ if(A.err)return`${filt}<section><div class="errbox"><b>Data AHASS belum bisa dimuat.</b><br>${esc(A.err)}</div></section>`;
+ if(!(A.trx||[]).length)return`${filt}<section class="card"><h2>Data AHASS</h2><p class="note">Data AHASS ditarik otomatis dari program Cakra setiap malam, karena server Cakra hanya mengizinkan satu tarikan tiap 30 menit. Tarikan pertama sedang berjalan.</p></section>`;
+ const day=Array.from({length:g.days},(_,i)=>{const tg=iso(new Date(g.y,g.m,i+1)),rs=S_(R).filter(r=>r.tanggal===tg);return{u:n(rs),c:n(rs.filter(r=>/^CSM$/i.test(r.asal||'')))}}),mx=Math.max(1,...day.map(d=>d.u));
+ const grp=(L,kf,vf)=>{const o={};L.forEach(r=>{const k=kf(r);if(k==null||k==='')return;o[k]=(o[k]||0)+vf(r)});return o};
+ const rows=o=>Object.entries(o).map(([k,q])=>({k,q})).sort((a,b)=>b.q-a.q);
+ const uf=r=>r.trx==='SERVICE'?(+r.n_trx||0):0;
+ const BK=rows(grp(R,bk,uf)),PBK=P?grp(P,bk,uf):null;
+ const MK=rows(grp(R,r=>r.mekanik,uf)),PMK=P?grp(P,r=>r.mekanik,uf):null;
+ const SA=rows(grp(R,r=>r.sa,uf)),PSA=P?grp(P,r=>r.sa,uf):null;
+ const MD=rows(grp(R,r=>r.model,uf)),PMD=P?grp(P,r=>r.model,uf):null;
+ const JK=rows(grp(RI.filter(r=>r.grup==='JASA'),r=>r.kelompok||'Lainnya',r=>+r.total||0)),PJK=PI?grp(PI.filter(r=>r.grup==='JASA'),r=>r.kelompok||'Lainnya',r=>+r.total||0):null;
+ const PK=rows(grp(RI.filter(r=>r.grup==='PART'),r=>r.kelompok||'Lainnya',r=>+r.total||0)),PPK=PI?grp(PI.filter(r=>r.grup==='PART'),r=>r.kelompok||'Lainnya',r=>+r.total||0):null;
+ const RV=rows(grp(R,bk,r=>(+r.jasa||0)+(+r.part||0))),PRV=P?grp(P,bk,r=>(+r.jasa||0)+(+r.part||0)):null;
+ const lab=(t,ic)=>`<p class="lab">${MI(ic)}${t}</p>`,st=(l,x,c)=>`<div class="ds"><small>${l}</small><b class="num">${x}</b>${c||''}</div>`;
+ 
+ const tb=(x,m,cl)=>`<span class="tbar ${cl||''}"><i style="width:${m?Math.min(100,x/m*100):0}%"></i></span>`;
+ const pl=g.plab?`<span class="note">vs ${g.plab}</span>`:'';
+ const last=(A.trx||[]).reduce((m,r)=>r.tanggal>m?r.tanggal:m,''),unk=ho?[...new Set(T.filter(r=>!r.cabang).map(r=>r.pos))]:[];
+ return`${filt}<section class="jdash">
+ <div class="card d1">${lab(`Unit entry servis · ${g.lab}`,'jam')}<div class="dtop"><div><b class="big num">${num(ue)}<small> unit</small></b><p class="cl">${chip(ue,pue)} ${pl}</p></div><div class="dss">${st('Motor CSM',num(csm),`<span class="note">${pc1(csm,ue)}</span>${tb(csm,ue||1)}`)}${st('Non CSM',num(non),`<span class="note">${pc1(non,ue)}</span>${tb(non,ue||1,'c')}`)}${st('Beli part saja',num(dsp),chip(dsp,pdsp))}</div></div></div>
+ <div class="card d2">${lab('Pendapatan','data')}<div class="dtop"><div><b class="big num">${jt(tot)}</b><p class="cl">${chipF(tot,ptot,jt)} ${pl}</p></div><div class="dss">${st('Jasa',jt(js),chipF(js,pjs,jt))}${st('Part',jt(pt),chipF(pt,ppt,jt))}${st('Rata-rata per unit',ue?jt(tot/ue):'—','')}</div></div></div>
+ <div class="card d4">${lab('Rata-rata per hari','lencana')}<b class="big num">${dec(ue/Math.max(1,g.days),1)}<small> unit</small></b><div class="dss d4s">${st('Hari tersibuk',num(Math.max(0,...day.map(d=>d.u))),'')}${st('Data sampai',last?fd(last):'—','')}</div></div>
+ <div class="card d5"><h3>Unit entry harian <span class="jl"><span><i></i>CSM</span><span><i class="p"></i>Non CSM</span></span></h3><div class="jm dm" role="img" aria-label="Unit entry per hari">${day.map((d,i)=>`<div class="c"><span>${d.u||''}</span><div class="pr"><i class="p" style="height:${(d.u-d.c)/mx*96}px" title="Non CSM: ${num(d.u-d.c)}"></i><i style="height:${d.c/mx*96}px" title="CSM: ${num(d.c)}"></i></div><small>${i+1}</small></div>`).join('')}</div></div>
+${miniTbl('Jasa per kelompok',JK,PJK,{h:'Kelompok',uh:'Rp',fmt:jt,n:8,cls:'d6'})}
+ </section>
+ <section class="dtb">${miniTbl('Per bengkel',BK,PBK,{h:'Bengkel',uh:'UE'})}${miniTbl('Per mekanik',MK,PMK,{h:'Mekanik',uh:'UE',n:10})}${miniTbl('Per SA',SA,PSA,{h:'SA',uh:'UE',n:10})}${miniTbl('Per tipe motor',MD,PMD,{h:'Tipe',uh:'UE',n:10})}</section>
+ <section class="dtb d2c">${miniTbl('Pendapatan per bengkel',RV,PRV,{h:'Bengkel',uh:'Rp',fmt:jt})}${miniTbl('Part per kelompok',PK,PPK,{h:'Kelompok',uh:'Rp',fmt:jt,n:10})}</section>
+ <p class="note jnote">UE = unit entry servis (transaksi servis, tidak termasuk beli part saja). Δ = selisih dengan ${g.plab||'periode lalu'}. Data dari program Cakra, ditarik tiap malam, tanpa nama, HP, dan nopol konsumen.${unk.length?` Kode bengkel ${unk.map(esc).join(', ')} belum dipasangkan ke cabang.`:''}</p>`;
+}
+async function ahXl(){
+ try{const w=await needXL('w'),A=S.AH||{},g=ahRange(),vis=ahVis().map(c=>c.id),sel=S.ac&&S.ac!=='all'?[S.ac]:vis,ho=isHO();
+  const R=(A.trx||[]).filter(r=>(r.cabang?sel.includes(r.cabang):ho)&&r.tanggal>=g.d0&&r.tanggal<=g.d1).sort((a,b)=>a.tanggal<b.tanggal?-1:a.tanggal>b.tanggal?1:0);
+  const H=c=>({value:c,fontWeight:'bold',backgroundColor:'#F2163F',color:'#FFFFFF',textColor:'#FFFFFF'});
+  const data=[['Tanggal','Bengkel','Kode bengkel','Jenis','Asal motor','Tipe motor','Mekanik','SA','Jumlah transaksi','Jasa (Rp)','Part (Rp)'].map(H),
+   ...R.map(r=>[{value:r.tanggal},{value:r.cabang?cn(r.cabang):''},{value:r.pos},{value:r.trx==='DSP'?'Beli part saja':'Servis'},{value:r.asal||''},{value:r.model||''},{value:r.mekanik||''},{value:r.sa||''},{value:+r.n_trx||0,type:Number},{value:+r.jasa||0,type:Number},{value:+r.part||0,type:Number}])];
+  const name=`Pusat-Laporan-AHASS-${g.d0}-sd-${g.d1}.xlsx`,opt={columns:[{width:12},{width:20},{width:12},{width:14},{width:12},{width:22},{width:18},{width:18},{width:12},{width:14},{width:14}],sheet:'AHASS',stickyRowsCount:1};
+  const out=w(data,opt);if(out&&typeof out.toFile==='function')await out.toFile(name);else await w(data,{...opt,fileName:name});
+  toast(`Data AHASS ${g.lab} terunduh.`)}catch(e){toast('Gagal membuat Excel: '+e.message)}
+}
+function demoAhass(){
+ let sd=29;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const P=[['01597','YOS'],['01597K','KRA'],['15770','PKL'],['06861','NSK'],['06861M','MJ9'],['06860','WNG'],['06860B','BTR'],['06860P','PRT']];
+ const MK=['Agus','Bambang','Dedi','Eko','Fajar','Heri','Joko','Rudi','Slamet','Wawan'],SA=['Sari','Tika','Rina','Dewi'],MD=['BEAT','VARIO 125','SCOOPY','SUPRA X 125','PCX 160','REVO','GENIO'],JG=['ASS','KPB','LR','HR','CLAIM'],PG=['OLI','BAN','AKI','KAMPAS','BUSI','V-BELT'];
+ const trx=[],item=[],ref=new Date(2026,11,20);
+ for(let back=0;back<51;back++){const dt=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate()-back),tg=iso(dt);if(dt.getDay()===0&&rnd()<.6)continue;
+  P.forEach(([pos,cab],pi)=>{const N=Math.round((pi<4?18:9)*(0.7+rnd()*0.6));for(let i=0;i<N;i++){const dsp=rnd()<.12,j=dsp?0:Math.round((35+rnd()*90))*1000,p=Math.round((dsp?40:10)+rnd()*160)*1000;
+   trx.push({sub:'demo',tanggal:tg,pos,cabang:cab,trx:dsp?'DSP':'SERVICE',asal:rnd()<.62?'CSM':'NON CSM',model:MD[Math.floor(rnd()*rnd()*MD.length)],mekanik:dsp?'':MK[(pi*2+Math.floor(rnd()*3))%MK.length],sa:SA[pi%SA.length],n_trx:1,jasa:j,part:p});
+   if(j)item.push({tanggal:tg,pos,cabang:cab,trx:'SERVICE',grup:'JASA',kelompok:JG[Math.floor(rnd()*rnd()*JG.length)],qty:1,total:j});
+   item.push({tanggal:tg,pos,cabang:cab,trx:dsp?'DSP':'SERVICE',grup:'PART',kelompok:PG[Math.floor(rnd()*rnd()*PG.length)],qty:1,total:p})}})}
+ return{trx,item,pos:P.map(([pos,cabang])=>({pos,cabang}))};
+}
+
 async function render(re){
  if(re){S.JR={};try{await load()}catch(e){app.innerHTML=`<section><div class="errbox"><b>Gagal memuat data.</b><br>${esc(e.message)}</div></section>`;return}}
  shell();document.body.classList.toggle('fm',S.tab==='form');
  document.documentElement.style.setProperty('--toph',(($('.top')||{}).offsetHeight||64)+'px');
  if(S.tab==='jual')await jualPrep();
- const V={rapor,jual:jualView,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView};
+ if(re)S.AH=null;if(S.tab==='ahass')await ahPrep();
+ const V={rapor,ahass:ahassView,jual:jualView,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView};
  app.innerHTML=V[S.tab]();tint(app);
  spin();countUp();
 }
@@ -1946,6 +2036,7 @@ app.addEventListener('input',e=>{
 });
 app.addEventListener('change',async e=>{
  const el=e.target;
+ if(el.dataset.ah){const k=el.dataset.ah;if(k==='cab')S.ac=el.value;else AHF()[k]=el.value;await render(false);return}
  if(el.dataset.jf){const k=el.dataset.jf;if(k==='cab')S.jc=el.value;else{JF()[k]=/^(thn|thA)$/.test(k)?+el.value:el.value;if(k==='seri')JF().kd=''}await render(false);return}
  if(el.dataset.xl&&el.files.length){await xlUp(el.dataset.xl,el.files[0]);el.value='';return}
  if(el.dataset.file&&el.files.length){const k=el.dataset.file;if(k==='log'){draft().log.foto=el.files[0];return}const i=+k.split('.')[1],x=draft().pri[i];try{for(const f of el.files)x.bukti=[...(x.bukti||[]),await DB.upload(f)];$id('fl-pri-'+i).textContent=x.bukti.map(b=>b.split('/').pop()).join(', ');refreshSteps()}catch(er){toast('Gagal unggah: '+er.message)}}
@@ -1967,12 +2058,13 @@ document.addEventListener('click',async e=>{
   case'seg':{const i=id.lastIndexOf('|'),k=id.slice(0,i),v=id.slice(i+1);setP(draft(),k,v);b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});refreshSteps();break}
   case'demo':await DB.demoLogin(id);S.me={email:id};S.tab=null;S.jc='all';await render(true);scrollTo(0,0);break;
   case'pinset':{const h=$id('pnh').value,a1=$id('pn1').value.trim(),a2=$id('pn2').value.trim(),er=$id('pnerr');er.textContent='';if(!/^\d{6,8}$/.test(a1)){er.textContent='PIN harus 6 sampai 8 angka.';break}if(a1!==a2){er.textContent='Kedua PIN belum sama.';break}b.disabled=true;try{await DB.pinAtur(h,a1);$id('pn1').value='';$id('pn2').value='';toast('PIN owner sudah diganti.')}catch(x){er.textContent=x.message}b.disabled=false;break}
-  case'logout':await DB.signOut();S.fstep=1;S.me=null;S.D=null;S.dr={};loginView();break;
+  case'logout':await DB.signOut();S.fstep=1;S.me=null;S.D=null;S.dr={};S.ac=null;S.AH=null;S.jc='all';loginView();break;
   case'sendcode':await login();break;
   case'replay':startTower();break;
   case'fn':S.fn=id;await render(false);break;
   case'jc':S.jc=id;await render(false);break;
   case'jp':S.jp=id;await render(false);scrollTo(0,0);break;
+  case'ahxl':await ahXl();break;
   case'jreset':S.jc='all';S.jf=null;await render(false);break;
   case'thA':JF().thA=+id;await render(false);break;
   case'thn':JF().thn=+id;await render(false);break;
