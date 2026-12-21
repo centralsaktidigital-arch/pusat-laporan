@@ -317,7 +317,7 @@ body.hlock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
-<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=10">
+<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=11">
 <style id="fcn">
 .fcn .fcbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 0 6px;overflow:visible}
 .fcn .fcbar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#C8001F,#FF2A4D);box-shadow:0 0 14px rgba(255,42,77,.45);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:fcgrow .9s cubic-bezier(.2,.8,.2,1) both}
@@ -1180,6 +1180,14 @@ const ICON={
 };
 
 /* =================== Data demo (minggu 14–19 Desember 2026) =================== */
+/* Contoh kanvas untuk halaman uji. Nama dan nomor sengaja contoh, bukan data asli. */
+function demoLog(){return[
+ {id:9001,at:'2026-12-15T09:40:00',oleh:'danu@demo.id',cabang:'MJ9',jenis:'Kanvassing',lokasi:'Pasar Mojosongo',kontak:24,db:5,prospek:5,test_ride:1,spk:1,foto:'demo/kanvas1.jpg',lat:-7.5354,lng:110.8402,akurasi:12,foto_at:'2026-12-15T09:38:00'},
+ {id:9002,at:'2026-12-17T15:10:00',oleh:'adit@demo.id',cabang:'NSK',jenis:'Pameran',lokasi:'Depan Indomaret Nusukan',kontak:31,db:6,prospek:6,test_ride:2,spk:0,foto:'demo/kanvas2.jpg',lat:-7.5469,lng:110.8243,akurasi:9,foto_at:'2026-12-17T15:06:00'},
+ {id:9003,at:'2026-12-18T10:05:00',oleh:'danu@demo.id',cabang:'MJ9',jenis:'Kanvassing',lokasi:'Perumahan Plesungan',kontak:12,db:3,prospek:3,test_ride:0,spk:0,foto:'demo/kanvas3.jpg',lat:-7.5221,lng:110.8466,akurasi:15,foto_at:'2026-12-18T10:01:00'}]}
+function demoPros(){const N=['Contoh Andi','Contoh Budi','Contoh Citra','Contoh Dedi','Contoh Eka','Contoh Fajar','Contoh Gita','Contoh Hadi','Contoh Indah','Contoh Joko','Contoh Kiki','Contoh Lina','Contoh Maya','Contoh Nanda'],M=['BEAT','VARIO 125','SCOOPY','PCX 160','REVO'],ST=['Prospek','Hot','Test ride','SPK'];
+ const L=[[9001,'MJ9','danu@demo.id',5],[9002,'NSK','adit@demo.id',6],[9003,'MJ9','danu@demo.id',3]],o=[];let n=0;
+ L.forEach(([lg,c,e,k])=>{for(let i=0;i<k;i++){o.push({id:9100+n,log_id:lg,cabang:c,oleh:e,nama:N[n%N.length],hp:'0812000000'+String(10+n),minat:M[n%M.length],status:ST[(n*3)%4],cek_hasil:n===1?'benar':n===7?'tidak_kenal':null,cek_oleh:n===1||n===7?'cindi@demo.id':null,cek_at:n===1?'2026-12-16T10:00:00':n===7?'2026-12-18T09:20:00':null});n++}});return o}
 function seed(){
  const W='2026-12-14';
  const cabang=[['YOS','Yos Sudarso',['Kratonan'],null,1,1],['KRA','Pos Servis Karangasem',['Karangasem','KRS'],'YOS',0,1],['PKL','Pakel',['Agratama'],null,1,1],['NSK','Nusukan',[],null,1,1],['MJ9','Mojosongo',['MJS'],null,1,1],['WNG','Wonogiri',[],null,1,1],['BTR','Pos Baturetno',['Batu'],null,1,1],['PRC','Pos Pracimantoro',[],null,1,0],['TRT','Pos Tirtomoyo',['Tirto'],null,1,0],['PRT','Purwantoro',['PWT'],null,1,1]].map((c,i)=>({id:c[0],nama:c[1],alias:c[2],induk:c[3],h1:!!c[4],ahass:!!c[5],urut:i+1}));
@@ -1240,7 +1248,7 @@ function seed(){
   {id:4,cabang:null,nama:'Branding Soto Gading 1 (collab HSO Jateng)',mulai:'2026-12-11',rencana:false,sumber:'AFA 034-111226 dan 036-151226',ket:'Kaos, gelas, tissue, spanduk',biaya:4055000},
   {id:5,cabang:'YOS',nama:'Pameran bersama Kelurahan Jagalan',mulai:null,rencana:true,sumber:'Rencana BTL',ket:'Minggu depan, tanggal belum ditentukan'},
   {id:6,cabang:'PKL',nama:'Pameran bersama Kecamatan Banjarsari',mulai:null,rencana:true,sumber:'Rencana BTL',ket:'Minggu depan, tanggal belum ditentukan'}];
- return{lap_cabang:cabang,lap_users:users,lap_target:target,lap_sales:demoSales(),lap_stok:demoStok(),...(()=>{const a=demoAhass();return{lap_ahass_trx:a.trx,lap_ahass_item:a.item,lap_ahass_pos:a.pos}})(),lap_metric:metric,lap_laporan:laporan,lap_periksa:[],lap_tugas:tugas,lap_tiket:tiket,lap_tiket_log:[],lap_keputusan:keputusan,lap_log:[],lap_event:event};
+ return{lap_cabang:cabang,lap_users:users,lap_target:target,lap_sales:demoSales(),lap_stok:demoStok(),...(()=>{const a=demoAhass();return{lap_ahass_trx:a.trx,lap_ahass_item:a.item,lap_ahass_pos:a.pos}})(),lap_metric:metric,lap_laporan:laporan,lap_periksa:[],lap_tugas:tugas,lap_tiket:tiket,lap_tiket_log:[],lap_keputusan:keputusan,lap_log:demoLog(),lap_prospek:demoPros(),lap_event:event};
 }
 /* Ringkasan dashboard penjualan 1–20 Des (Daily Sales Monitoring Report) untuk mode demo */
 /* Baris penjualan contoh untuk mode demo, dibentuk dari ringkasan di bawah (angka per cabang sama). */
@@ -1691,7 +1699,8 @@ async function load(){
  if(!DB.demo&&!S.TP){S.TP={};try{(await DB.rpc('lap_tipe_peta',{})||[]).forEach(x=>S.TP[x.asal]=x.nama)}catch(e){}}
  nmTipe(sales);nmTipe(stok||[]);
  const sal=salesSum(sales,ref,mS,cabang);
- S.D={cabang,users,target,met,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events,sal,sales,stok:stok||[],ref,month:iso(mS)};
+ const prospek=V10&&DB.demo?await q('lap_prospek').catch(()=>[]):[];
+ S.D={cabang,users,target,met,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events,sal,sales,stok:stok||[],ref,month:iso(mS),prospek};
  S.me=users.find(u=>u.email===S.me.email)||S.me;
 }
 function salesSum(rows,ref,mS,cabang){
@@ -1771,6 +1780,7 @@ function tabs(){
  if(p==='dir'||(p==='pic'&&S.D.users.some(u=>u.atasan===S.me.email)))T.push(['cek','Periksa','cek']);
  if(p==='dir'||p==='ho'||(p==='sup'&&FN[S.me.fungsi]))T.push(['data','Data','data']);
  T.push(['tiket','Tiket','tiket']);
+ if(KV()&&S.me.fungsi==='crm')T.push(['tel','Cek Telepon','user']);
  if(p==='dir')T.push(['user','Pengguna','user']);
  return T;
 }
@@ -1914,7 +1924,7 @@ async function render(re){
  document.documentElement.style.setProperty('--toph',(($('.top')||{}).offsetHeight||64)+'px');
  if(S.tab==='jual')await jualPrep();
  if(re)S.AH=null;if(S.tab==='ahass')await ahPrep();
- const V={rapor,ahass:ahassView,jual:jualView,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView};
+ const V={rapor,ahass:ahassView,jual:jualView,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView,tel:telView};
  app.innerHTML=V[S.tab]();tint(app);
  spin();countUp();
 }
@@ -2021,6 +2031,7 @@ function rapor(){
  if(revi.length)its.push(ai('bx1','y',I3('dokumen'),`${revi.length} laporan diminta revisi`,`${nmL(revi)} sedang membenahi laporannya`));
  kp.slice(0,3).forEach((k,i)=>its.push(ai('bx3',i?'n':'a',I3('palu'),esc(k.judul||'Usulan'),`Usulan ${k.dari==='sistem'?'sistem':esc(nm(k.dari))} · menunggu keputusan`)));
  if(kp.length>3)its.push(ai('bx3','n',I3('palu'),`${kp.length-3} usulan lain`,'Menunggu keputusan'));
+ if(KV()){const L=telPick(),bad=L.filter(x=>x.cek_hasil==='tidak_kenal'||x.cek_hasil==='salah').length,todo=L.filter(x=>!x.cek_hasil||x.cek_hasil==='tak_angkat').length;if(L.length)its.push(`<button class="ai ${bad?'a':'n'}" data-act="tab" data-id="tel"><span class="ic">${I3('pengguna')}</span><span><b>Telepon cek calon pembeli</b><small>${todo} belum ditelepon CRM${bad?` · ${bad} tidak cocok`:''}</small></span><span class="cv">${chev}</span></button>`)}
  if(!its.length)its.push(ai('bx1','zero',I3('lencana'),'Semua beres','Semua sudah lapor dan tidak ada usulan menunggu'));
  const att=`<div class="sec"><h2>${p==='dir'?'Perlu Bapak lihat':'Perlu dilihat'}</h2><div class="card att"><div class="alist">${its.join('')}</div></div></div>`;
  return`<section class="greet"><p class="lab">Minggu ${weekLabel()}</p><h1><span class="lt">Selamat ${wk},</span><br>${esc(p==='dir'?(S.me.nama||'Owner'):first(S.me.nama))}.</h1></section>
@@ -2224,6 +2235,7 @@ function waText(){
 
 /* =================== Kegiatan lapangan =================== */
 function logView(){
+ if(KV())return kanvasView();
  const d=draft().log,me=S.me,rows=S.D.logs.filter(x=>x.oleh===me.email||myView().includes(x.cabang)).sort((a,b)=>a.at<b.at?1:-1);
  const tot=k=>sum(rows.map(x=>x[k]));
  return`<section class="fhead"><div class="card"><p class="lab">Log harian · sekitar 30 detik</p><h1 style="margin:10px 0 8px">Catat kegiatan <span class="lt">lapangan</span></h1><p class="note">Kanvassing, pameran, live streaming, walk-in dan follow-up. Dari sini laporan BTL dan kolom Lapangan di rapor terisi sendiri.</p></div><div class="card"><p class="lab">Minggu ini</p><div class="kp">${kpi(rows.length,'kegiatan',1)}${kpi(tot('prospek'),'prospek')}${kpi(tot('spk'),'SPK')}</div></div></section>
@@ -2235,6 +2247,71 @@ async function saveLog(){
  try{let foto=null;if(d.foto)foto=await DB.upload(d.foto);
   await DB.insert('lap_log',{at:DB.demo?`2026-12-19T${jam()}:00`:new Date().toISOString(),oleh:S.me.email,cabang:d.cabang,jenis:d.jenis,lokasi:d.lokasi.trim(),kontak:+d.kontak||0,db:+d.db||0,prospek:+d.prospek||0,test_ride:+d.test_ride||0,spk:+d.spk||0,foto});
   draft().log={...d,lokasi:'',kontak:'',db:'',prospek:'',test_ride:'',spk:'',foto:null};await render(true);toast('Kegiatan tercatat.')}catch(e){$id('lgerr').textContent='Gagal menyimpan: '+e.message}
+}
+
+/* =================== Kanvas dengan bukti (halaman uji, data contoh) =================== */
+const KV=()=>V10&&DB.demo;
+const HPOK=h=>/^(\+?62|0)8\d{7,11}$/.test(String(h||'').replace(/[\s.-]/g,''));
+const PST=['Prospek','Hot','Test ride','SPK'];
+const kvNeed=j=>j!=='Live';
+function kanvasView(){
+ const d=draft().log,me=S.me;d.pr=d.pr||[{nama:'',hp:'',minat:'',status:'Prospek'}];
+ const rows=S.D.logs.filter(x=>x.oleh===me.email||myView().includes(x.cabang)).sort((a,b)=>a.at<b.at?1:-1);
+ const pros=(S.D.prospek||[]).filter(x=>rows.some(l=>l.id===x.log_id));
+ const tot=k=>sum(rows.map(x=>+x[k]||0));
+ const tipe=[...new Set([...(S.D.stok||[]).map(r=>seriOf(r.tipe)),...(S.D.sales||[]).map(r=>seriOf(r.tipe))])].filter(Boolean).sort();
+ const geo=d.geo,foto=d.fotoUrl;
+ const cams=foto?`<div class="kvph"><img src="${foto}" alt="Foto kegiatan"><p class="note">${W10('kalender','kvi')} ${esc(fd(geo.at))} ${esc(geo.at.slice(11,16))} · ${W10('lapangan','kvi')} ${geo.lat.toFixed(5)}, ${geo.lng.toFixed(5)} (±${Math.round(geo.acc)} m)</p><button class="btn alt sm" data-act="kamopen">Ambil ulang foto</button></div>`:`<button class="btn wide" data-act="kamopen">Buka kamera</button><p class="note">Foto hanya bisa diambil langsung dari kamera, tidak bisa dari galeri. Jam dan lokasi GPS tercatat sendiri.</p>`;
+ const prow=(x,i)=>`<div class="kvp"><div class="g2">${fi(`log.pr.${i}.nama`,'Nama calon pembeli',x.nama,'text','Nama lengkap')}<label class="field"><span>Nomor HP</span><input type="tel" inputmode="tel" data-k="log.pr.${i}.hp" value="${esc(x.hp||'')}" placeholder="08xx"></label></div><div class="g2">${fs(`log.pr.${i}.minat`,'Minat motor',x.minat,[['','Pilih tipe'],...tipe.map(t=>[t,t]),['Lainnya','Lainnya']])}${seg(`log.pr.${i}.status`,'Status',x.status||'Prospek',PST)}</div>${d.pr.length>1?`<button class="btn alt sm" data-act="kvdel" data-id="${i}">Hapus</button>`:''}</div>`;
+ const wk=W(),we=WEND();
+ const cmp=[...new Set(rows.map(x=>x.cabang))].map(c=>{const p=pros.filter(x=>x.cabang===c),sold=sum((S.D.sales||[]).filter(r=>r.cabang===c&&r.tanggal>=wk&&r.tanggal<=we).map(r=>r.qty)),spk=p.filter(x=>x.status==='SPK').length,bad=p.filter(x=>x.cek_hasil==='tidak_kenal'||x.cek_hasil==='salah').length;
+  const warn=(p.length>=8&&sold===0)||bad>0;return`<div class="v10c ${warn?'y':'g'}">${W10('target','v10ci')}<div class="v10ct"><b>${esc(cn(c))}</b><small>${p.length} calon pembeli dari kanvas · ${spk} ditulis SPK · ${num(sold)} unit terjual di Cakra minggu ini</small>${bad?`<p>${bad} calon pembeli tidak merasa ditemui atau nomornya salah saat ditelepon CRM.</p>`:''}</div>${warn?'<span class="v10b y">Perlu dicek</span>':'<span class="v10b g">Wajar</span>'}</div>`}).join('');
+ return`<section class="fhead"><div class="card"><p class="lab">Kegiatan lapangan · bukti asli</p><h1 style="margin:10px 0 8px">Catat kegiatan <span class="lt">lapangan</span></h1><p class="note">Foto dari kamera, lokasi GPS, dan nama serta HP calon pembeli. CRM akan menelepon sebagian secara acak untuk mengecek.</p></div><div class="card"><p class="lab">Minggu ini</p><div class="kp">${kpi(rows.length,'kegiatan',1)}${kpi(pros.length||tot('prospek'),'calon pembeli')}${kpi(tot('spk'),'SPK')}</div></div></section>
+ <section class="card">${seg('log.jenis','Jenis kegiatan',d.jenis,['Kanvassing','Pameran',['Live','Live streaming'],'Walk-in','Follow-up'])}<div class="g2">${fs('log.cabang','Cabang',d.cabang,(me.cabang||[]).map(id=>[id,cn(id)]))}${fi('log.lokasi','Lokasi',d.lokasi,'text','Contoh: Pasar Nusukan')}</div>
+  <div class="field"><span>Foto kegiatan</span>${cams}</div>
+  ${fi('log.kontak','Orang yang diajak bicara','' +(d.kontak||''),'number')}
+  <h3 style="margin:16px 0 6px">Calon pembeli</h3><p class="note">Wajib untuk kanvassing, pameran, walk-in dan follow-up. Satu orang satu baris.</p>${d.pr.map(prow).join('')}<button class="btn alt sm" data-act="kvadd">Tambah calon pembeli</button>
+  <p class="err" id="lgerr"></p><div class="row" style="margin-top:14px"><button class="btn wide" data-act="savekv">Simpan kegiatan</button></div></section>
+ ${cmp?`<section class="v10s" data-tone="info"><header class="v10sh">${W10('target','v10si')}<span class="v10st"><b>Cocokkan dengan penjualan</b><small>Kanvas dibandingkan dengan unit terjual di Cakra</small></span></header><div class="v10sb">${cmp}</div></section>`:''}
+ <section><div class="sh"><h2>Minggu ini</h2></div>${rows.length?`<div class="v10sb" style="padding:0">${rows.map(x=>`<div class="v10c">${W10(x.foto?'lapangan':'peringatan','v10ci')}<div class="v10ct"><b>${esc(x.jenis==='Live'?'Live streaming':x.jenis)} · ${esc(x.lokasi||'')}</b><small>${fd(x.at)} ${esc((x.at||'').slice(11,16))} · ${esc(nm(x.oleh))} · ${esc(cn(x.cabang))}</small><p>${x.kontak} diajak bicara · ${x.prospek} calon pembeli · ${x.spk} SPK</p></div>${x.lat!=null?'<span class="v10b g">Foto + GPS</span>':'<span class="v10b y">Tanpa bukti</span>'}</div>`).join('')}</div>`:'<p class="empty">Belum ada kegiatan tercatat minggu ini.</p>'}</section>`;
+}
+/* kamera langsung, tanpa galeri */
+let KAM=null;
+async function kamOpen(){
+ const d=draft().log;const ov=document.createElement('div');ov.className='kvcam';ov.innerHTML=`<div class="kvbox" role="dialog" aria-modal="true" aria-label="Kamera"><video playsinline autoplay muted></video><p class="note" id="kvst">Membuka kamera dan GPS…</p><div class="row"><button class="btn" id="kvshot" disabled>Ambil foto</button><button class="btn alt" id="kvx">Batal</button></div></div>`;document.body.appendChild(ov);
+ const st=t=>{const e=$id('kvst');if(e)e.textContent=t};let geo=null,stream=null;
+ const close=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());ov.remove();KAM=null};KAM=close;$id('kvx').onclick=close;
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1600}},audio:false});ov.querySelector('video').srcObject=stream}catch(e){st('Kamera tidak bisa dibuka. Izinkan kamera untuk Pusat Laporan di pengaturan browser, lalu coba lagi.');return}
+ navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{geo={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};st('Lokasi dapat (±'+Math.round(geo.acc)+' m). Arahkan kamera lalu tekan Ambil foto.');$id('kvshot').disabled=false},()=>st('Lokasi GPS tidak bisa diambil. Izinkan lokasi untuk Pusat Laporan, lalu buka kamera lagi.'),{enableHighAccuracy:true,timeout:15000,maximumAge:0}):st('HP ini tidak bisa membaca lokasi GPS.');
+ $id('kvshot').onclick=()=>{const v=ov.querySelector('video'),w=Math.min(1280,v.videoWidth||1280),h=Math.round(w*(v.videoHeight||720)/(v.videoWidth||1280)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(v,0,0,w,h);
+  const at=new Date(),t=at.toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});const line=`CENTRAL SAKTI · ${t} · ${geo.lat.toFixed(5)}, ${geo.lng.toFixed(5)} ±${Math.round(geo.acc)} m · ${cn(d.cabang)}`;
+  const fs=Math.max(16,Math.round(w/48));x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,h-fs*2,w,fs*2);x.fillStyle='#fff';x.font=`600 ${fs}px sans-serif`;x.fillText(line,fs*.6,h-fs*.7);
+  c.toBlob(b=>{d.foto=new File([b],`kanvas-${at.getTime()}.jpg`,{type:'image/jpeg'});if(d.fotoUrl)URL.revokeObjectURL(d.fotoUrl);d.fotoUrl=URL.createObjectURL(b);d.geo={...geo,at:at.toISOString()};close();render(false)},'image/jpeg',.82)};
+}
+async function saveKv(){
+ const d=draft().log,e=$id('lgerr'),pr=(d.pr||[]).map(x=>({...x,nama:(x.nama||'').trim(),hp:String(x.hp||'').replace(/[\s.-]/g,'')})).filter(x=>x.nama||x.hp);
+ if(!d.lokasi.trim())return e.textContent='Isi lokasi kegiatan.';
+ if(!d.foto||!d.geo)return e.textContent='Ambil foto kegiatan langsung dari kamera dulu.';
+ if(kvNeed(d.jenis)&&!pr.length)return e.textContent='Isi minimal satu calon pembeli dengan nama dan nomor HP.';
+ const bad=pr.find(x=>!x.nama||!HPOK(x.hp));if(bad)return e.textContent=`Periksa ${bad.nama||'baris calon pembeli'}: nama dan nomor HP wajib benar, contoh 0812xxxxxxx.`;
+ const dup=pr.find((x,i)=>pr.findIndex(y=>y.hp===x.hp)!==i);if(dup)return e.textContent=`Nomor ${dup.hp} ditulis dua kali.`;
+ try{const foto=await DB.upload(d.foto);const nSpk=pr.filter(x=>x.status==='SPK').length,nTr=pr.filter(x=>x.status==='Test ride'||x.status==='SPK').length;
+  const lg=await DB.insert('lap_log',{at:DB.demo?`2026-12-19T${jam()}:00`:new Date().toISOString(),oleh:S.me.email,cabang:d.cabang,jenis:d.jenis,lokasi:d.lokasi.trim(),kontak:+d.kontak||0,db:pr.length,prospek:pr.length,test_ride:nTr,spk:nSpk,foto,lat:d.geo.lat,lng:d.geo.lng,akurasi:Math.round(d.geo.acc),foto_at:d.geo.at});
+  for(const x of pr)await DB.insert('lap_prospek',{log_id:lg.id,cabang:d.cabang,oleh:S.me.email,nama:x.nama,hp:x.hp,minat:x.minat||null,status:x.status||'Prospek',cek_hasil:null,cek_oleh:null,cek_at:null});
+  if(d.fotoUrl)URL.revokeObjectURL(d.fotoUrl);draft().log={...d,lokasi:'',kontak:'',foto:null,fotoUrl:null,geo:null,pr:[{nama:'',hp:'',minat:'',status:'Prospek'}]};await render(true);toast('Kegiatan tercatat.')}catch(er){e.textContent='Gagal menyimpan: '+er.message}
+}
+/* daftar telepon acak untuk CRM dan Customer Service */
+const hsh=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const CEK=[['benar','Benar, ditemui sales','g'],['tidak_kenal','Tidak merasa ditemui','r'],['salah','Nomor salah atau mati','r'],['tak_angkat','Tidak diangkat','y']];
+function telPick(){const by={};(S.D.prospek||[]).forEach(x=>(by[x.log_id]=by[x.log_id]||[]).push(x));return Object.values(by).flatMap(a=>a.slice().sort((p,q)=>hsh('cs'+p.id)-hsh('cs'+q.id)).slice(0,Math.min(3,Math.max(2,Math.ceil(a.length/3)))))}
+function telView(){
+ const L=telPick(),todo=L.filter(x=>!x.cek_hasil||x.cek_hasil==='tak_angkat'),done=L.filter(x=>x.cek_hasil&&x.cek_hasil!=='tak_angkat');
+ const per={};L.forEach(x=>{const o=(per[x.oleh]=per[x.oleh]||{n:0,ok:0,bad:0});if(x.cek_hasil==='benar'){o.n++;o.ok++}else if(x.cek_hasil==='tidak_kenal'||x.cek_hasil==='salah'){o.n++;o.bad++}});
+ const item=x=>{const lg=S.D.logs.find(l=>l.id===x.log_id)||{},c=CEK.find(k=>k[0]===x.cek_hasil);return`<div class="v10c ${c?c[2]:'n'}">${W10('pengguna','v10ci')}<div class="v10ct"><b>${esc(x.nama)} · <a href="tel:${esc(x.hp)}">${esc(x.hp)}</a></b><small>${esc(cn(x.cabang))} · ${esc(lg.jenis||'')} ${esc(lg.lokasi||'')} · ${fd(lg.at)} · sales ${esc(nm(x.oleh))}</small><p>Minat ${esc(x.minat||'—')} · ditulis ${esc(x.status)}${c?` · <b>${esc(c[1])}</b> (${esc(nm(x.cek_oleh))}, ${fd(x.cek_at)})`:''}</p><div class="kvck">${CEK.map(([k,t])=>`<button class="btn ${x.cek_hasil===k?'':'alt'} sm" data-act="telset" data-id="${x.id}|${k}">${t}</button>`).join('')}</div></div></div>`};
+ return`<section class="fhead"><div class="card"><p class="lab">CRM dan Customer Service</p><h1 style="margin:10px 0 8px">Telepon cek <span class="lt">calon pembeli</span></h1><p class="note">Dari tiap kegiatan dipilih 2–3 calon pembeli secara acak. Telepon, tanyakan apakah benar ditemui sales, lalu tekan hasilnya.</p></div><div class="card"><p class="lab">Minggu ini</p><div class="kp">${kpi(todo.length,'belum ditelepon',1)}${kpi(done.length,'sudah')}${kpi(L.filter(x=>x.cek_hasil==='tidak_kenal'||x.cek_hasil==='salah').length,'tidak cocok')}</div></div></section>
+ <section class="v10s" data-tone="problem"><header class="v10sh">${W10('peringatan','v10si')}<span class="v10st"><b>Belum ditelepon</b><small>Termasuk yang belum diangkat</small></span><span class="v10n">${todo.length}</span></header><div class="v10sb">${todo.map(item).join('')||'<p class="v10e">Semua sudah ditelepon.</p>'}</div></section>
+ <section class="v10s" data-tone="info"><header class="v10sh">${W10('selesai','v10si')}<span class="v10st"><b>Sudah ditelepon</b></span><span class="v10n">${done.length}</span></header><div class="v10sb">${done.map(item).join('')||'<p class="v10e">Belum ada.</p>'}</div></section>
+ <section class="v10s" data-tone="info"><header class="v10sh">${W10('sdm','v10si')}<span class="v10st"><b>Per sales</b><small>Hasil telepon cek</small></span></header><div class="v10sb">${Object.entries(per).map(([e,o])=>`<div class="v10c ${o.bad?'r':o.n?'g':'n'}">${W10('pengguna','v10ci')}<div class="v10ct"><b>${esc(nm(e))}</b><small>${o.n} sudah dicek · ${o.ok} benar · ${o.bad} tidak cocok</small></div></div>`).join('')||'<p class="v10e">Belum ada.</p>'}</div></section>`;
 }
 
 /* =================== Periksa =================== */
@@ -2539,6 +2616,11 @@ document.addEventListener('click',async e=>{
   case'savedraft':await saveReport(false);break;
   case'submit':await saveReport(true);break;
   case'savelog':await saveLog();break;
+  case'kamopen':await kamOpen();break;
+  case'savekv':await saveKv();break;
+  case'kvadd':{draft().log.pr.push({nama:'',hp:'',minat:'',status:'Prospek'});await render(false);break}
+  case'kvdel':{draft().log.pr.splice(+id,1);await render(false);break}
+  case'telset':{const[pid,h]=id.split('|');const x=(S.D.prospek||[]).find(r=>String(r.id)===pid);if(x){const patch={cek_hasil:h,cek_oleh:S.me.email,cek_at:DB.demo?`2026-12-19T${jam()}:00`:new Date().toISOString()};await DB.update('lap_prospek',{id:x.id},patch);Object.assign(x,patch);await render(false);toast('Hasil telepon tersimpan.')}break}
   case'periksa':{const[l,h]=id.split('|');await doPeriksa(l,h);break}
   case'tkp':case'tks':case'tkn':await tkAct(a,id);break;
   case'newtk':newTicket(id);break;
@@ -2600,6 +2682,6 @@ boot();
 }
 </script>
 <script>window.V9_DEFAULT=/demo\.html$/.test(location.pathname)</script>
-<script src="aset/v9/v9.js?v=12"></script>
+<script src="aset/v9/v9.js?v=13"></script>
 </body>
 </html>

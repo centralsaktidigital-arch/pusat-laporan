@@ -22,7 +22,7 @@ var W10={report:'rapor',sales:'penjualan',service:'ahass',checklist:'periksa',da
 function wimg(n,c){return'<img class="'+c+'" src="aset/v10/ikon/'+n+'.webp?v=1" alt="" aria-hidden="true" width="128" height="128" decoding="async" loading="lazy">'}
 function mini(n){return wimg(W10[n]||'data','v9mi v10i')}
 function ic(n){return wimg(W10[n]||'rapor','cs-icon v10i')}
-var TI={rapor:'report',jual:'sales',ahass:'service',cek:'checklist',data:'database',tiket:'ticket',user:'users',form:'pen',log:'flag'};
+var TI={tel:'users',rapor:'report',jual:'sales',ahass:'service',cek:'checklist',data:'database',tiket:'ticket',user:'users',form:'pen',log:'flag'};
 var JI={mon:'monitor',stok:'motor',det:'detail',ana:'pie',kw:'calendar'};
 var BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
@@ -47,7 +47,7 @@ function hero(){
  var r=c.ref?new Date(c.ref):new Date(),m=r.getMonth(),y=r.getFullYear(),d=r.getDate(),M3=BLN[m].slice(0,3);
  var who=c.me&&c.me.peran==='dir'?'Owner':(c.me&&c.me.nama||'').split(' ')[0];
  var JT={mon:['Monitoring Daily','Daily Sales Monitoring Report','Performa penjualan jaringan Central Sakti · Solo–Wonogiri'],stok:['Stok','Stok Unit','Stok semua cabang dan laku 30 hari'],det:['Detail Sales','Detail Sales','Penjualan per wilayah, leasing dan tipe'],ana:['Analisa Sales','Analisa Sales','Perbandingan per cabang dan per tahun'],kw:['Trend per Kuartal','Trend per Kuartal','K1–K4 per cabang']};
- var H={rapor:['Rapor','Rapor '+who,'Ringkasan mingguan jaringan Central Sakti'],ahass:['AHASS','AHASS Service Report','Unit entry, pendapatan dan kinerja bengkel'],cek:['Periksa','Periksa Laporan','Laporan PIC dan Kapos yang perlu dicek'],data:['Data','Input Data','Angka dari tiap fungsi HO'],tiket:['Tiket','Tiket','Permintaan antar cabang dan HO'],user:['Pengguna','Pengguna','Akun, peran dan cabang'],form:['Laporan','Laporan Mingguan','Isi laporan minggu ini'],log:['Kegiatan','Kegiatan Lapangan','Catatan kegiatan minggu ini']}[c.tab];
+ var H={rapor:['Rapor','Rapor '+who,'Ringkasan mingguan jaringan Central Sakti'],ahass:['AHASS','AHASS Service Report','Unit entry, pendapatan dan kinerja bengkel'],cek:['Periksa','Periksa Laporan','Laporan PIC dan Kapos yang perlu dicek'],data:['Data','Input Data','Angka dari tiap fungsi HO'],tiket:['Tiket','Tiket','Permintaan antar cabang dan HO'],user:['Pengguna','Pengguna','Akun, peran dan cabang'],form:['Laporan','Laporan Mingguan','Isi laporan minggu ini'],tel:['Cek Telepon','Telepon Cek','Calon pembeli dari kegiatan lapangan'],log:['Kegiatan','Kegiatan Lapangan','Catatan kegiatan minggu ini']}[c.tab];
  if(c.tab==='jual'){var j=JT[c.jp]||JT.mon;H=['Penjualan / '+j[0],j[1],j[2]]}
  if(!H)return;
  var el=document.createElement('section');el.className='v9hero';el.dataset.k=c.tab+'|'+c.jp;

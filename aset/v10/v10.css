@@ -113,3 +113,16 @@ body.v10 #dwb{padding-top:10px}
 body.v10 .dwp .v10bar{justify-content:space-between;align-items:center;padding:10px 10px 6px 16px}
 body.v10 .v10bt{font:700 13px var(--v9m,monospace);letter-spacing:.22em;color:#ACBBCB;text-transform:uppercase}
 body.v10 .v10bt:before{content:"";display:inline-block;width:3px;height:14px;margin-right:9px;vertical-align:-2px;background:#2458F7;box-shadow:0 0 8px #2458F7}
+/* kanvas dengan bukti */
+body.v10 .kvph img{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:12px;border:1px solid rgba(143,178,213,.25)}
+body.v10 .kvph .note{margin:8px 0}
+body.v10 img.kvi{width:18px;height:18px;vertical-align:-4px}
+body.v10 .kvp{padding:12px;margin:10px 0;border-radius:13px;border:1px solid rgba(143,178,213,.2);background:linear-gradient(135deg,#1B2937,#101923 65%)}
+body.v10 .kvck{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+body.v10 .kvck .btn{min-height:40px}
+body.v10 .v10ct a{color:#8FB2FF;text-decoration:none}
+.kvcam{position:fixed;inset:0;z-index:90;background:rgba(3,7,12,.88);display:flex;align-items:center;justify-content:center;padding:14px}
+.kvbox{width:min(560px,100%);background:linear-gradient(150deg,#182635,#0A111C);border:1px solid rgba(143,178,213,.3);border-radius:18px;padding:12px}
+.kvbox video{display:block;width:100%;max-height:62vh;object-fit:cover;border-radius:12px;background:#000}
+.kvbox .note{margin:10px 2px;color:#C7D3E0}
+.kvbox .row{display:flex;gap:10px}.kvbox .btn{flex:1;min-height:48px}
