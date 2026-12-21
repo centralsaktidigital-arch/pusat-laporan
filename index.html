@@ -873,7 +873,7 @@ function seed(){
   {id:4,cabang:null,nama:'Branding Soto Gading 1 (collab HSO Jateng)',mulai:'2026-12-11',rencana:false,sumber:'AFA 034-111226 dan 036-151226',ket:'Kaos, gelas, tissue, spanduk',biaya:4055000},
   {id:5,cabang:'YOS',nama:'Pameran bersama Kelurahan Jagalan',mulai:null,rencana:true,sumber:'Rencana BTL',ket:'Minggu depan, tanggal belum ditentukan'},
   {id:6,cabang:'PKL',nama:'Pameran bersama Kecamatan Banjarsari',mulai:null,rencana:true,sumber:'Rencana BTL',ket:'Minggu depan, tanggal belum ditentukan'}];
- return{lap_cabang:cabang,lap_users:users,lap_target:target,lap_sales:demoSales(),lap_metric:metric,lap_laporan:laporan,lap_periksa:[],lap_tugas:tugas,lap_tiket:tiket,lap_tiket_log:[],lap_keputusan:keputusan,lap_log:[],lap_event:event};
+ return{lap_cabang:cabang,lap_users:users,lap_target:target,lap_sales:demoSales(),lap_stok:demoStok(),lap_metric:metric,lap_laporan:laporan,lap_periksa:[],lap_tugas:tugas,lap_tiket:tiket,lap_tiket_log:[],lap_keputusan:keputusan,lap_log:[],lap_event:event};
 }
 /* Ringkasan dashboard penjualan 1–20 Des (Daily Sales Monitoring Report) untuk mode demo */
 /* Baris penjualan contoh untuk mode demo, dibentuk dari ringkasan di bawah (angka per cabang sama). */
@@ -887,6 +887,12 @@ function demoSales(){
  add(tg(12,3),'PKL','SUPRA X 125 SW','FIF','DANI',70,1);add(tg(12,5),'PKL','SUPRA X 125 SW','FIF','DANI',60,1);
  Object.entries(D.byCab).forEach(([c,v])=>{const n=v.qty-(c==='PKL'?130:0);for(let i=0;i<n;i++)add(tg(12,1+Math.floor(rnd()*20)),c,pick(TY),pick(FC),pick(SM(c)),1,0);
   const m=Math.max(0,v.qty-v.d);for(let i=0;i<m;i++)add(tg(11,1+Math.floor(rnd()*20)),c,pick(TY),pick(FC),pick(SM(c)),1,0)});
+ return rows;
+}
+function demoStok(){
+ let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,TY=DEMO_SALES.types.map(t=>t[0].toUpperCase()),W=['BLACK','WHITE','RED','BROWN','GREY'],rows=[];
+ const N={YOS:62,PKL:30,NSK:47,MJ9:11,WNG:24,BTR:5,PRT:10,PRC:2,TRT:3};
+ Object.entries(N).forEach(([c,n])=>{for(let i=0;i<n;i++){const age=Math.floor(rnd()*rnd()*120);rows.push({cabang:c,lokasi:'SHOWROOM',tipe:TY[Math.floor(rnd()*rnd()*TY.length)],warna:W[Math.floor(rnd()*W.length)],thn:2026,tgl_masuk:iso(new Date(2026,11,20-age)),qty:1})}});
  return rows;
 }
 const DEMO_SALES={lastDay:19,dim:31,total:471,prevTotal:270,cash:234,kredit:237,
@@ -994,7 +1000,25 @@ function jualView(){
   <div class="card"><h2>Cash dan kredit</h2><div class="kp">${kpi(num(cash),'cash',1)}${kpi(num(kre),'kredit · '+Math.round(kre/Math.max(1,cash+kre)*100)+'%')}</div><h3 style="margin-top:8px">Leasing</h3>${bars(fin)}</div>
   <div class="card"><h2>Per tipe</h2>${bars(typ)}</div>
  </section>
+${stokView(sel,C)}
  <section class="card"><h2>Per salesman</h2><div class="scroll"><table class="tb"><thead><tr><th>Nama</th><th>Cabang</th><th>Unit</th><th>GC</th></tr></thead><tbody>${sms.map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(cn(x.c))}</td><td class="num"><b>${num(x.q)}</b></td><td class="num">${x.g?num(x.g):'—'}</td></tr>`).join('')||'<tr><td colspan="4">Belum ada data.</td></tr>'}</tbody></table></div></section>`;
+}
+
+function stokView(sel,C){
+ const K=(S.D.stok||[]).filter(r=>sel.includes(r.cabang));
+ if(!K.length)return`<section class="card"><h2>Stok unit</h2><p class="empty">Data stok belum masuk.</p></section>`;
+ const ref=S.D.ref,umur=r=>r.tgl_masuk?Math.max(0,Math.round((ref-pd(r.tgl_masuk))/864e5)):0,U=x=>x.toUpperCase().trim();
+ const cukup=(st,rt)=>rt>0?Math.round(st/rt):null,ck=n=>n==null?'—':n+' hari';
+ const cab=C.filter(x=>sel.includes(x.id)).map(x=>{const rs=K.filter(r=>r.cabang===x.id),st=sum(rs.map(r=>r.qty)),tua=sum(rs.filter(r=>umur(r)>60).map(r=>r.qty));return{id:x.id,st,tua,rt:x.retail/x.dd,c:cukup(st,x.retail/x.dd)}});
+ const R=(S.D.sales||[]).filter(r=>sel.includes(r.cabang)&&r.tanggal>=S.D.month&&!r.gc),dd=(C[0]||{}).dd||1;
+ const jt={};R.forEach(r=>{if(r.tipe)jt[U(r.tipe)]=(jt[U(r.tipe)]||0)+(+r.qty||0)});
+ const tp={};K.forEach(r=>{const k=U(r.tipe||'Lainnya'),o=tp[k]=tp[k]||{n:r.tipe||'Lainnya',q:0,t:0};o.q+=+r.qty||0;if(umur(r)>60)o.t+=+r.qty||0});
+ const TP=Object.values(tp).sort((a,b)=>b.q-a.q).slice(0,15),tot=sum(K.map(r=>r.qty)),tua=sum(K.filter(r=>umur(r)>60).map(r=>r.qty));
+ const kosong=Object.entries(jt).filter(([k])=>!tp[k]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ return`<section class="card"><div class="sh"><div><h2>Stok unit</h2><p class="note">Stok di showroom dan pos saat ini: ${num(tot)} unit${tua?`, ${num(tua)} unit sudah lebih dari 60 hari`:''}. "Cukup untuk" = stok dibagi rata-rata jualan retail per hari bulan ini.</p></div></div>
+ <div class="scroll"><table class="tb mtb"><thead><tr><th>Cabang</th><th>Stok</th><th>Lebih 60 hari</th><th>Cukup untuk</th></tr></thead><tbody>${cab.map(x=>`<tr><td><b>${esc(cn(x.id))}</b></td><td class="num" data-l="Stok"><b>${num(x.st)}</b></td><td class="num ${x.tua?'kr':''}" data-l="Lebih 60 hari">${x.tua?num(x.tua):'—'}</td><td class="num" data-l="Cukup untuk">${ck(x.c)}</td></tr>`).join('')}</tbody></table></div>
+ <h3 style="margin-top:14px">Stok per tipe</h3><div class="scroll"><table class="tb mtb"><thead><tr><th>Tipe</th><th>Stok</th><th>Laku bulan ini</th><th>Cukup untuk</th><th>Lebih 60 hari</th></tr></thead><tbody>${TP.map(x=>{const j=jt[U(x.n)]||0;return`<tr><td>${esc(x.n)}</td><td class="num" data-l="Stok"><b>${num(x.q)}</b></td><td class="num" data-l="Laku bulan ini">${j?num(j):'—'}</td><td class="num" data-l="Cukup untuk">${ck(cukup(x.q,j/dd))}</td><td class="num ${x.t?'kr':''}" data-l="Lebih 60 hari">${x.t?num(x.t):'—'}</td></tr>`}).join('')}</tbody></table></div>
+ ${kosong.length?`<p class="note" style="margin-top:10px">Laku bulan ini tapi stoknya habis: ${kosong.map(([k,v])=>`${esc(k)} (${num(v)} terjual)`).join(', ')}.</p>`:''}</section>`;
 }
 
 async function load(){
@@ -1003,8 +1027,8 @@ async function load(){
  const [cabang,users,target,sales,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events]=await Promise.all([q('lap_cabang'),q('lap_users'),q('lap_target',{eq:{bulan:iso(mS)}}),q('lap_sales',{gte:{tanggal:iso(pS)},lte:{tanggal:iso(ref)}}),q('lap_metric',{eq:{minggu:w}}),q('lap_laporan',{eq:{minggu:w}}),q('lap_periksa'),q('lap_tugas'),q('lap_tiket'),q('lap_tiket_log'),q('lap_keputusan'),q('lap_log',{gte:{at:w},lte:{at:we+'T23:59:59'}}),q('lap_event')]);
  cabang.sort((a,b)=>a.urut-b.urut);
  const met={};metric.forEach(m=>{((met[m.cabang]=met[m.cabang]||{})[m.fungsi]=met[m.cabang][m.fungsi]||{})[m.kunci]=m});
- const sal=salesSum(sales,ref,mS,cabang);
- S.D={cabang,users,target,met,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events,sal,sales,ref,month:iso(mS)};
+ const sal=salesSum(sales,ref,mS,cabang),stok=await q('lap_stok').catch(()=>[]);
+ S.D={cabang,users,target,met,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events,sal,sales,stok:stok||[],ref,month:iso(mS)};
  S.me=users.find(u=>u.email===S.me.email)||S.me;
 }
 function salesSum(rows,ref,mS,cabang){
