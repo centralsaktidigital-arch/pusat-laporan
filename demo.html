@@ -1699,7 +1699,7 @@ async function load(){
  if(!DB.demo&&!S.TP){S.TP={};try{(await DB.rpc('lap_tipe_peta',{})||[]).forEach(x=>S.TP[x.asal]=x.nama)}catch(e){}}
  nmTipe(sales);nmTipe(stok||[]);
  const sal=salesSum(sales,ref,mS,cabang);
- const prospek=V10&&DB.demo?await q('lap_prospek').catch(()=>[]):[];
+ const prospek=V10?await q('lap_prospek').catch(()=>[]):[];
  S.D={cabang,users,target,met,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events,sal,sales,stok:stok||[],ref,month:iso(mS),prospek};
  S.me=users.find(u=>u.email===S.me.email)||S.me;
 }
@@ -2268,7 +2268,7 @@ async function saveLog(){
 }
 
 /* =================== Kanvas dengan bukti (halaman uji, data contoh) =================== */
-const KV=()=>V10&&DB.demo;
+const KV=()=>V10;
 const HPOK=h=>/^(\+?62|0)8\d{7,11}$/.test(String(h||'').replace(/[\s.-]/g,''));
 const PST=['Prospek','Hot','Test ride','SPK'];
 const kvNeed=j=>j!=='Live';
