@@ -958,7 +958,8 @@ body::before,body::after{display:none!important}
 .tpdots{display:none;justify-content:center;gap:6px;margin:10px 0 2px}
 .tpdots i{width:6px;height:6px;border-radius:3px;background:var(--line2);transition:width .2s}.tpdots i.on{width:18px;background:var(--red)}
 @media (max-width:760px){
- .tpcv{width:calc(300vw - 52px);grid-template-columns:repeat(6,calc(50vw - 20px))}
+ .tpcv{width:calc(300vw - 96px);grid-template-columns:repeat(6,calc(50vw - 26px));align-items:start}
+ .tpcol>.card:last-child{flex:none}.tpt>.card{height:auto}
  .tpdots{display:flex}
 }
 .hl{background:#fff!important}
