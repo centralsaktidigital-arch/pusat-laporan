@@ -146,11 +146,12 @@ section.card.jfd{margin-top:16px}.jcol>section.card.jfd{margin-top:0}
 .jdash>.card{padding:14px 16px;margin:0;min-width:0}
 .jdash .d1{grid-column:span 4}.jdash .d2{grid-column:span 5}.jdash .d4{grid-column:span 3}.jdash .d5{grid-column:span 7}.jdash .d6{grid-column:span 5}
 .jdash .lab{margin:0 0 6px}.jdash h3{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;font:600 15px var(--fd)}.jdash h3 .jl{margin:0;font-size:12px}
-.jdash b.big{font-size:44px;margin:2px 0 4px}
+.jdash .lab svg.mi{width:16px;height:16px;vertical-align:-3px;margin-right:7px;color:var(--red2)}
+.jdash b.big{display:block;font:200 44px/1 var(--fd);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:2px 0 6px}.jdash b.big small{font-size:.4em;font-weight:400;color:var(--mut);letter-spacing:0}
 .dtop{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .dss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;flex:1;min-width:200px}
 .ds small{display:block;font:500 12px var(--fc);color:var(--mut)}.ds b{display:block;font:300 24px/1.15 var(--fd);margin:2px 0 3px}.ds .chip{font-size:11px;padding:2px 7px}.ds .note{display:block;font-size:12px}
-.d1 .dss{flex:0 1 270px;border-left:1px solid var(--line);padding-left:14px}
+.d1 .dtop{flex-direction:column;gap:8px}.d1 .dss{width:100%;flex:none;border-top:1px solid var(--line);padding-top:10px}
 .d2 .dtop{flex-wrap:nowrap}.d3s{grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
 .tbar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:5px}.tbar i{display:block;height:100%;background:var(--kre);border-radius:3px}.tbar.c i{background:var(--cash)}
 .dns{display:flex;gap:8px;flex:none}
@@ -178,7 +179,7 @@ table.mt{width:100%;border-collapse:collapse;font:500 13px var(--fc);font-varian
 .card.jfd.fz{margin-top:12px}
 @media (max-width:1180px){.jdash .d1,.jdash .d2{grid-column:span 6}.jdash .d4{grid-column:span 12}.jdash .d5,.jdash .d6{grid-column:span 6}.dtb{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.jdash{grid-template-columns:minmax(0,1fr);gap:10px}.jdash .d1,.jdash .d2,.jdash .d4,.jdash .d5,.jdash .d6{grid-column:auto}.dtb{grid-template-columns:minmax(0,1fr);gap:10px}
- .jdash b.big{font-size:38px}.d1 .dss{border-left:0;padding-left:0;flex-basis:100%}.d2 .dtop{flex-wrap:wrap}.dns{width:100%;justify-content:space-around}.ds b{font-size:21px}}
+ .jdash b.big{font-size:38px}.d2 .dtop{flex-wrap:wrap}.dns{width:100%;justify-content:space-around}.ds b{font-size:21px}}
 </style>
 </head>
 <body>
