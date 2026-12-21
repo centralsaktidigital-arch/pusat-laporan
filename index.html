@@ -1199,6 +1199,8 @@ const JS={g:'Aman',y:'Waspada',r:'Kurang',n:'Tanpa target'};
 /* =================== Penjualan (acuan Daily Sales Monitoring) =================== */
 const JP=[['mon','Monitoring Daily'],['stok','Stok'],['det','Detail Sales'],['ana','Analisa Sales'],['kw','Trend per Kuartal']];
 const SERI_RE=[[/^BEAT/,'BEAT'],[/VARIO.*160/,'VARIO 160'],[/VARIO/,'VARIO 125'],[/SCOOPY/,'SCOOPY'],[/GENIO/,'GENIO'],[/PCX/,'PCX 160'],[/ADV/,'ADV'],[/STYLO/,'STYLO 160'],[/SUPRA\s*GTR/,'SUPRA GTR'],[/SUPRA/,'SUPRA X 125'],[/REVO/,'REVO'],[/BLADE/,'BLADE'],[/CBR\s*150/,'CBR 150'],[/CBR\s*250/,'CBR 250'],[/CB\s*150/,'CB150'],[/CRF/,'CRF'],[/SONIC/,'SONIC'],[/VERZA/,'VERZA'],[/MEGA\s*PRO/,'MEGAPRO'],[/ICON/,'ICON e'],[/EM1/,'EM1'],[/FORZA/,'FORZA'],[/SPACY/,'SPACY']];
+/* nama tipe resmi dari Mapping Tipe (lap_tipe) */
+function nmTipe(rows){const P=S.TP||{};rows.forEach(r=>{if(!r||!r.tipe)return;const n=P[String(r.tipe).toUpperCase().trim()];if(n){r.tipe_cakra=r.tipe;r.tipe=n}});return rows}
 const seriOf=t=>{if(!t)return'LAINNYA';const u=String(t).toUpperCase().trim(),m=SERI_RE.find(([r])=>r.test(u));return m?m[1]:u.split(/\s+/)[0]};
 const DEALER=[['Dealer Yos Sudarso','Yos Sudarso + Pakel',['YOS','PKL']],['Dealer Nusukan','Nusukan + Mojosongo',['NSK','MJ9']],['Dealer Wonogiri','Wonogiri, Baturetno, Purwantoro, Pracimantoro, Tirtomoyo',['WNG','BTR','PRT','PRC','TRT']]];
 const CABCOL=['#E4002B','#F4F5F7','#72D8FF','#DC6803','#079455','#B28DFF','#FF8A3D','#5C7CFA','#9AA1AE'];
@@ -1237,7 +1239,7 @@ function ringDemo(a){
 async function ring(by,d0,d1,extra){
  const f=JF(),a={p_dari:d0+'-01',p_sampai:ymEnd(d1),p_by:by,p_cabang:jualSel(),p_seri:f.seri||null,p_finco:f.fin&&f.fin!=='CASH'?f.fin:null,p_bayar:f.fin==='CASH'?'cash':null,...(extra||{})};
  const k=JSON.stringify(a);S.JR=S.JR||{};if(S.JR[k])return S.JR[k];
- const r=DB.demo?ringDemo(a):(await DB.rpc('lap_ringkas',a)||[]);return S.JR[k]=r;
+ const r=DB.demo?ringDemo(a):nmTipe(await DB.rpc('lap_ringkas',a)||[]);return S.JR[k]=r;
 }
 const jualVis=()=>S.D.cabang.filter(c=>c.h1&&myView().includes(c.id));
 const stokVis=()=>S.D.cabang.filter(c=>c.h1);
@@ -1507,7 +1509,10 @@ async function load(){
  const [cabang,users,target,sales,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events]=await Promise.all([q('lap_cabang'),q('lap_users'),q('lap_target',{eq:{bulan:iso(mS)}}),q('lap_sales',{gte:{tanggal:iso(pS)},lte:{tanggal:iso(ref)}}),q('lap_metric',{eq:{minggu:w}}),q('lap_laporan',{eq:{minggu:w}}),q('lap_periksa'),q('lap_tugas'),q('lap_tiket'),q('lap_tiket_log'),q('lap_keputusan'),q('lap_log',{gte:{at:w},lte:{at:we+'T23:59:59'}}),q('lap_event')]);
  cabang.sort((a,b)=>a.urut-b.urut);
  const met={};metric.forEach(m=>{((met[m.cabang]=met[m.cabang]||{})[m.fungsi]=met[m.cabang][m.fungsi]||{})[m.kunci]=m});
- const sal=salesSum(sales,ref,mS,cabang),stok=await q('lap_stok').catch(()=>[]);
+ const stok=await q('lap_stok').catch(()=>[]);
+ if(!DB.demo&&!S.TP){S.TP={};try{(await DB.rpc('lap_tipe_peta',{})||[]).forEach(x=>S.TP[x.asal]=x.nama)}catch(e){}}
+ nmTipe(sales);nmTipe(stok||[]);
+ const sal=salesSum(sales,ref,mS,cabang);
  S.D={cabang,users,target,met,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events,sal,sales,stok:stok||[],ref,month:iso(mS)};
  S.me=users.find(u=>u.email===S.me.email)||S.me;
 }
