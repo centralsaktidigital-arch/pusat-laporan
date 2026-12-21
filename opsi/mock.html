@@ -149,6 +149,6 @@ tbl('t3','Leasing',[['FIF',198,24],['OTO',31,3],['ADIRA',19,4],['BCAF',13,-2]],[
 tbl('t4','Tipe',[['Beat CBS',118,14],['Supra X 125',96,22],['Vario 125 ISS',61,-3],['Revo Fit',52,9],['PCX160 CBS',38,-5],['Scoopy',33,4],['Beat Deluxe',27,-6],['Stylo 160',19,2]],[512,44]);
 tbl('t5','Counter',[['Arini',48,12],['Dewi',41,9],['Sari',37,-4],['Tika',33,6],['Rina',29,-2]],[188,21]);
 tbl('t6','Salesman',[['Agus',39,11],['Bayu',34,8],['Joko',30,-3],['Eko',27,5],['Heri',22,-6]],[152,15]);
-const wx=document.getElementById('wx'),dots=[...document.querySelectorAll('#dots i')];
+const wx=document.getElementById('wx'),dots=[...document.querySelectorAll('#dots i')];if(q.get('x'))setTimeout(()=>{const c=wx.querySelectorAll('.col')[+q.get('x')];if(c)wx.scrollLeft=c.offsetLeft-12},300);
 wx.addEventListener('scroll',()=>{const i=Math.round(wx.scrollLeft/(wx.clientWidth-24));dots.forEach((d,j)=>d.classList.toggle('on',j===Math.min(2,i)))},{passive:true});
 </script></body></html>
