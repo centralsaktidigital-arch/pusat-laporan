@@ -85,3 +85,5 @@ body.v10 .v10ti{align-items:center}
 body.v10 .v10e{margin:0;padding:12px 14px;border-radius:12px;border:1px solid rgba(143,178,213,.18);background:rgba(255,255,255,.025);color:#C7D3E0;font-size:14.5px}
 @media(max-width:420px){body.v10 .v10ti{flex-wrap:wrap}body.v10 .v10ti .v10b{margin-left:50px}body.v10 details.v10t summary{flex-wrap:wrap}body.v10 details.v10t summary .v10b{order:5;margin-left:50px}body.v10 details.v10t dl{padding-left:16px}body.v10 .v10cv{max-width:48%;font-size:17px}}
 @media(prefers-reduced-motion:reduce){body.v10 *{animation:none!important;transition:none!important}}
+body.v10 .v10top .sk{flex:none;min-width:86px}
+body.v10 .sk{min-width:86px}

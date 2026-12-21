@@ -1,0 +1,35 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cek tata letak (halaman uji)</title>
+<style>body{font:13px/1.4 monospace;background:#111;color:#eee;margin:8px}iframe{border:1px solid #444;background:#000;position:absolute;left:-5000px;top:0}pre{white-space:pre-wrap;word-break:break-all}</style></head><body>
+<p>Cek otomatis halaman uji demo.html: teks terpotong, keluar layar, atau saling tumpuk. Tidak memakai data asli.</p><pre id="o">mulai…</pre>
+<script>
+const q=new URLSearchParams(location.search),W=(q.get('w')||'360,390,430').split(',').map(Number),U=(q.get('u')||'benz').split(','),T=(q.get('t')||'rapor').split(','),CAB=q.get('cab')==='1';
+const o=document.getElementById('o');const log=s=>{o.textContent+=s+'\n'};o.textContent='';
+function audit(win,doc){const res=[],vw=win.innerWidth;
+ if(doc.documentElement.scrollWidth>vw+1)res.push('PAGE-HSCROLL '+doc.documentElement.scrollWidth);
+ const els=[...doc.querySelectorAll('#app *,.top *,#dwb *,#tabsBot *')].filter(e=>{const cs=win.getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0});
+ const nm=e=>(typeof e.className==='string'&&e.className?'.'+e.className.split(' ')[0]:e.tagName.toLowerCase())+'«'+(e.textContent||'').trim().replace(/\s+/g,' ').slice(0,28)+'»';
+ const scr=e=>{for(let a=e.parentElement;a;a=a.parentElement){const cs=win.getComputedStyle(a);if(/(auto|scroll)/.test(cs.overflowX)||a.classList.contains('dwp'))return true}return false};
+ const txt=e=>[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+ const leaves=[];
+ els.forEach(e=>{if(!txt(e))return;const cs=win.getComputedStyle(e);
+  if(e.scrollWidth>e.clientWidth+2&&e.clientWidth>0&&cs.textOverflow!=='ellipsis'&&!/(auto|scroll)/.test(cs.overflowX)&&!['INPUT','SELECT','TEXTAREA','OPTION'].includes(e.tagName)&&cs.display!=='inline')res.push('TERPOTONG '+nm(e)+' '+e.scrollWidth+'>'+e.clientWidth);
+  if(cs.textOverflow==='ellipsis'&&e.scrollWidth>e.clientWidth+2)res.push('DIPENDEKKAN '+nm(e));
+  const r=e.getBoundingClientRect();if(!scr(e)&&(r.right>vw+1||r.left<-1))res.push('KELUAR-LAYAR '+nm(e)+' '+Math.round(r.left)+'..'+Math.round(r.right));
+  const rg=doc.createRange();rg.selectNodeContents(e);leaves.push({e,rs:[...rg.getClientRects()].filter(x=>x.width>1&&x.height>1)})});
+ for(let i=0;i<leaves.length;i++)for(let j=i+1;j<leaves.length;j++){const A=leaves[i],B=leaves[j];if(A.e.contains(B.e)||B.e.contains(A.e))continue;
+  let hit=false;for(const a of A.rs){for(const c of B.rs){const ox=Math.min(a.right,c.right)-Math.max(a.left,c.left),oy=Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top);if(ox>3&&oy>3){hit=true;break}}if(hit)break}
+  if(hit)res.push('TUMPUK '+nm(A.e)+' × '+nm(B.e))}
+ // garis/elemen dekoratif yang menimpa teks
+ [...doc.querySelectorAll('#app *,.top *')].forEach(e=>{const ps=win.getComputedStyle(e,'::after');if(ps.content&&ps.content!=='none'&&ps.position==='absolute'&&ps.width!=='auto'){}});
+ return[...new Set(res)]}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{let n=0;
+for(const w of W)for(const u of U)for(const t of T){const[tab,jp]=t.split(':');
+ const f=document.createElement('iframe');f.width=w;f.height=844;document.body.appendChild(f);
+ f.src=`../../demo.html?v9=1&k=${Date.now()}#demo=${u}@demo.id&tab=${tab}${jp?'&jp='+jp:''}`;
+ await new Promise(r=>f.onload=r);await sleep(3500);
+ let r=audit(f.contentWindow,f.contentDocument);log(`== ${w}px ${u} ${t}: ${r.length} temuan`);r.slice(0,40).forEach(x=>log('  '+x));n+=r.length;
+ if(CAB){const b=f.contentDocument.querySelector('[data-act="cab"]');if(b){b.click();await sleep(900);r=audit(f.contentWindow,f.contentDocument).filter(x=>/dwb|v10|«/.test(x));log(`   popup cabang: ${r.length}`);r.slice(0,30).forEach(x=>log('    '+x))}}
+ f.remove()}
+log('SELESAI total '+n)})();
+</script></body></html>
