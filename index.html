@@ -318,6 +318,19 @@ body.hlock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
 <link rel="stylesheet" href="aset/v9/v9.css?v=4">
+<style id="fcn">
+.fcn .fcbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 0 6px;overflow:visible}
+.fcn .fcbar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#C8001F,#FF2A4D);box-shadow:0 0 14px rgba(255,42,77,.45);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:fcgrow .9s cubic-bezier(.2,.8,.2,1) both}
+.fcn .fcbar .tick{position:absolute;top:-5px;width:2px;height:20px;border-radius:1px;background:#C9D5E1;transform:translateX(-1px)}
+@keyframes fcgrow{from{width:0}}
+.fcst{display:grid;grid-template-columns:1fr 1.3fr 1.3fr 1fr;gap:8px;margin:14px 0 6px}
+.fcb{min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:700 20px var(--fd);cursor:pointer;touch-action:manipulation;transition:transform .12s,background .2s,border-color .2s}
+.fcb:active{transform:scale(.94);background:rgba(255,42,77,.18);border-color:rgba(255,42,77,.6)}
+.fcb[data-d="-5"],.fcb[data-d="5"]{font-size:15px;color:#C9D5E1}
+.fcv input.bump{animation:fcbump .35s ease}
+@keyframes fcbump{0%{transform:scale(1)}40%{transform:scale(1.14);color:#FF4A66}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.fcn .fcbar i{transition:none;animation:none}.fcv input.bump{animation:none}}
+</style>
 </head>
 <body>
 <style>
@@ -2092,12 +2105,14 @@ function calc(id){
  const d=draft().ang[id],a=h1Of(id),f=d.f===''||d.f==null?NaN:+d.f;
  if(!a)return'Belum ada data penjualan untuk pos ini.';
  const g=a.gc?` ${num(a.gc)} unit GC tidak dihitung.`:'';
- if(!a.t)return`Geser kalau perkiraanmu berbeda. Target bulan ini belum diisi HO.${g}`;
+ if(!a.t)return`${FCNEW()?'Tekan − atau +, atau ketik angkanya, kalau perkiraanmu berbeda.':'Geser kalau perkiraanmu berbeda.'} Target bulan ini belum diisi HO.${g}`;
  const k=Math.max(0,a.t-(isNaN(f)?Math.round(a.pr):f));
- let o=`Geser kalau perkiraanmu berbeda. ${k?`Kurang ${num(k)} unit lagi untuk tembus.`:'Perkiraan ini sudah tembus target.'}${g}`;
+ let o=`${FCNEW()?'Tekan − atau +, atau ketik angkanya, kalau perkiraanmu berbeda.':'Geser kalau perkiraanmu berbeda.'} ${k?`Kurang ${num(k)} unit lagi untuk tembus.`:'Perkiraan ini sudah tembus target.'}${g}`;
  if(!isNaN(f)&&f>a.pr*1.25&&f-a.pr>=2)o+=`<br><span class="warn">Angka ini jauh di atas hitungan dashboard (${Math.round(a.pr)} unit). Tulis apa yang akan mendongkrak.</span>`;
  return o;
 }
+/* halaman uji: ganti geser perkiraan dengan tombol − / + supaya tidak kegeser waktu scroll */
+const FCNEW=()=>/demo\.html$/.test(location.pathname)||/[?&]v9=1/.test(location.search);
 const needWhy=id=>{const a=h1Of(id);return a&&a.t&&a.pr<a.t*.95};
 function slider(id){
  const a=h1Of(id),d=draft().ang[id],mx=Math.max(10,Math.round(Math.max(a&&a.t?a.t*1.35:0,a?a.pr*1.6:0,+d.f||0)));
@@ -2118,9 +2133,9 @@ function fcCard(id,multi){
  if(!a)return`<div class="card fc"><p class="lab">${esc(cn(id))}</p><p class="note">Belum ada data penjualan untuk pos ini.</p></div>`;
  const t=a.t||0,v=d.f===''||d.f==null?Math.round(a.pr):+d.f,mx=Math.max(t||Math.round(a.pr*1.3)||10,v,1),tp=t/mx*100;
  return`<div class="card fc"><div class="fch"><p class="lab">Perkiraan sampai akhir bulan${multi?`<b>${esc(cn(id))}</b>`:''}</p><label class="fcv"><input type="number" min="0" inputmode="numeric" data-k="ang.${id}.f" value="${esc(String(v))}" style="width:${FW(v)}" aria-label="Perkiraan akhir bulan ${esc(cn(id))}"><span>unit</span></label></div>
- <div class="fct"><input class="rng" type="range" min="0" max="${mx}" step="1" value="${Math.min(v,mx)}" data-rng="${id}" style="--p:${Math.min(100,v/mx*100)}%" aria-label="Geser perkiraan akhir bulan ${esc(cn(id))}">${t?`<i class="tick" style="left:${tp}%"></i>`:''}</div>
+ ${FCNEW()?`<div class="fct fcn"><div class="fcbar" data-fcb="${id}" data-mx="${mx}" style="--p:${Math.min(100,v/mx*100)}%" role="img" aria-label="Perkiraan ${num(v)} dari ${t?'target '+num(t):num(mx)} unit"><i></i>${t?`<b class="tick" style="left:${tp}%"></b>`:''}</div></div>`:`<div class="fct"><input class="rng" type="range" min="0" max="${mx}" step="1" value="${Math.min(v,mx)}" data-rng="${id}" style="--p:${Math.min(100,v/mx*100)}%" aria-label="Geser perkiraan akhir bulan ${esc(cn(id))}">${t?`<i class="tick" style="left:${tp}%"></i>`:''}</div>`}
  <div class="fcl"><span style="left:0">0</span><span style="${t?(tp>82?`right:${100-tp}%`:`left:${tp}%;transform:translateX(-50%)`):'right:0'}">${t?`Target ${num(t)}`:num(mx)}</span></div>
- <p class="note" id="calc-${id}">${calc(id)}</p></div>
+ ${FCNEW()?`<div class="fcst"><button type="button" class="fcb" data-act="fcstep" data-id="${id}" data-d="-5" aria-label="Kurangi 5 unit">−5</button><button type="button" class="fcb" data-act="fcstep" data-id="${id}" data-d="-1" aria-label="Kurangi 1 unit">−</button><button type="button" class="fcb" data-act="fcstep" data-id="${id}" data-d="1" aria-label="Tambah 1 unit">+</button><button type="button" class="fcb" data-act="fcstep" data-id="${id}" data-d="5" aria-label="Tambah 5 unit">+5</button></div>`:''}<p class="note" id="calc-${id}">${calc(id)}</p></div>
  ${needWhy(id)?`<h3 class="fq">Supaya tembus target, apa langkahmu minggu depan?${multi?` <span class="lt">${esc(cn(id))}</span>`:''}</h3><label class="field fqf"><textarea data-k="ang.${id}.alasan" aria-label="Langkah mengejar target ${esc(cn(id))}" placeholder="${esc(`Contoh: pameran di pasar dekat ${cn(id)} hari Sabtu, telepon 20 prospek dari daftar bulan lalu.`)}">${esc(d.alasan||'')}</textarea></label>${qMeter(`ang.${id}.alasan`,d.alasan)}<p class="warn" data-w="ang.${id}.alasan">${esc(vg(d.alasan))}</p>`:''}`;
 }
 function formView(){
@@ -2443,7 +2458,7 @@ async function saveUser(old){
 /* =================== Event =================== */
 const setP=(o,path,v)=>{const ks=path.split('.');let t=o;for(let i=0;i<ks.length-1;i++)t=t[ks[i]]??(t[ks[i]]={});t[ks[ks.length-1]]=v};
 const getP=(o,path)=>path.split('.').reduce((t,k)=>t==null?t:t[k],o);
-function syncAng(id,v){setTimeout(()=>tint($id('calc-'+id)),0);const d=draft();d.ang[id].f=v;const sv=$id('sv-'+id);if(sv)sv.firstChild.nodeValue=v===''?'—':num(v);const r=document.querySelector(`[data-rng="${id}"]`);if(r&&v!==''){r.value=v;r.style.setProperty('--p',(v/r.max*100)+'%')}const n=document.querySelector(`[data-k="ang.${id}.f"]`);if(n){if(document.activeElement!==n)n.value=v;if(n.closest('.fcv'))n.style.width=FW(v)}const c=$id('calc-'+id);if(c)c.innerHTML=calc(id)}
+function syncAng(id,v){setTimeout(()=>tint($id('calc-'+id)),0);const d=draft();d.ang[id].f=v;const sv=$id('sv-'+id);if(sv)sv.firstChild.nodeValue=v===''?'—':num(v);const r=document.querySelector(`[data-rng="${id}"]`);if(r&&v!==''){r.value=v;r.style.setProperty('--p',(v/r.max*100)+'%')}const fb=document.querySelector(`[data-fcb="${id}"]`);if(fb&&v!==''){fb.style.setProperty('--p',Math.min(100,v/(+fb.dataset.mx||1)*100)+'%')}const n=document.querySelector(`[data-k="ang.${id}.f"]`);if(n){if(document.activeElement!==n)n.value=v;if(n.closest('.fcv'))n.style.width=FW(v)}const c=$id('calc-'+id);if(c)c.innerHTML=calc(id)}
 app.addEventListener('input',e=>{
  const el=e.target,k=el.dataset.k;
  if(el.id==='lem'){loginMode();return}
@@ -2465,6 +2480,7 @@ document.addEventListener('click',async e=>{
  if(!e.target.closest('.who')){const m=$id('avm');if(m&&!m.hidden){m.hidden=true;const v=document.querySelector('.av');if(v)v.setAttribute('aria-expanded','false')}}
  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
  switch(a){
+  case'fcstep':{const n=document.querySelector(`[data-k="ang.${id}.f"]`),d=draft().ang[id],cur=n&&n.value!==''?+n.value:(d.f===''||d.f==null?Math.round((h1Of(id)||{}).pr||0):+d.f),nv=String(Math.max(0,cur+(+b.dataset.d||0)));if(n){n.value=nv;n.classList.remove('bump');void n.offsetWidth;n.classList.add('bump')}syncAng(id,nv);refreshSteps();break}
   case'tab':S.tab=id;await render(false);scrollTo(0,0);break;
   case'fstep':S.fstep=+id;await render(false);scrollTo(0,0);break;
   case'avm':{const m=$id('avm');if(m){m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))}break}
