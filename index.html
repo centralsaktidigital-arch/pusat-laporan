@@ -317,6 +317,7 @@ body.hlock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
+<link rel="stylesheet" href="aset/v9/v9.css">
 </head>
 <body>
 <style>
@@ -1299,6 +1300,7 @@ let DB=null;
 
 /* =================== State =================== */
 let S={me:null,week:iso(monday(TODAY)),tab:null,fn:'sales',tf:'buka',sort:'cab',D:null,dr:{}};
+window.v9Ctx=()=>({tab:S.tab,jp:S.jp||'mon',ref:S.D&&S.D.ref,me:S.me,demo:!!DB.demo});
 const W=()=>S.week,WEND=()=>iso(addD(pd(S.week),6));
 const U=e=>S.D&&S.D.users.find(u=>u.email===e);
 const SV=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -2553,5 +2555,7 @@ async function boot(){
 boot();
 }
 </script>
+<script>window.V9_DEFAULT=/demo\.html$/.test(location.pathname)</script>
+<script src="aset/v9/v9.js"></script>
 </body>
 </html>
