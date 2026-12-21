@@ -317,7 +317,7 @@ body.hlock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
-<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=6">
+<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=7">
 <style id="fcn">
 .fcn .fcbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 0 6px;overflow:visible}
 .fcn .fcbar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#C8001F,#FF2A4D);box-shadow:0 0 14px rgba(255,42,77,.45);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:fcgrow .9s cubic-bezier(.2,.8,.2,1) both}
@@ -1716,7 +1716,7 @@ const tgt=c=>S.D.target.find(x=>x.cabang===c)||{};
 function h1Of(id){const s=S.D.sal.byCab[id];if(!s)return null;const t=tgt(id),gc=Math.min(s.qty,Math.max(0,(s.gc||0)+(+t.gc||0))),retail=s.qty-gc;return{tot:s.qty,gc,s:retail,t:t.target_retail||null,d:s.d,pr:retail/S.D.sal.lastDay*S.D.sal.dim}}
 const lapOf=id=>{const os=ownerOf(id);if(!os.length)return null;const o=os[0];return{o,l:S.D.laporan.find(l=>l.email===o.email)}};
 const M={
- lap:{h:'Laporan',sub:'minggu ini',o:'',src:'Pusat Laporan',f:c=>{const x=lapOf(c.id);if(!x)return{v:'—',s:'x'};const st=x.l?x.l.status:null;const m={draft:['Draft','y'],kirim:['Masuk','g','belum dicek'],dicek_pic:['Dicek PIC','g','tunggu Owner'],ok:['OK Owner','g'],revisi:['Revisi','r']};const v=st?m[st]:['Belum masuk','r'];return{v:v[0],s:v[1],u:v[2]||nm(x.o.email),d:`${x.o.nama} (${x.o.jabatan}).`}}},
+ lap:{h:'Laporan',sub:'minggu ini',o:'',src:'Pusat Laporan',f:c=>{const x=lapOf(c.id);if(!x)return{v:'—',s:'x'};const st=x.l?x.l.status:null;const m={draft:['Draft','y'],kirim:['Masuk','g','belum dicek'],dicek_pic:['Dicek PIC','g','tunggu Owner'],ok:['OK Owner','g'],revisi:['Revisi','r']};const v=st?m[st]:['Belum masuk','r'];return{v:v[0],s:v[1],u:v[2]||nm(x.o.email),d:`${x.o.jabatan} · ${first(x.o.nama)}`}}},
  h1:{h:'Penjualan',sub:'retail / target',o:'sales',src:'Dashboard penjualan',f:c=>{if(!c.h1)return{v:'—',s:'x',d:'Pos servis, tanpa penjualan unit.'};const a=h1Of(c.id);if(!a)return{v:'—',s:'n',d:'Belum ada data penjualan.'};const gcNote=DB.demo&&c.id==='PKL'&&!a.gc?' Termasuk GC (group customer) yang belum dipisah.':'';if(!a.t)return{v:`${a.tot} unit`,u:gcNote?'termasuk GC':'tanpa target',s:'n',d:`Terjual ${a.tot} unit (${a.d>=0?'+':''}${a.d} dari periode lalu). Target belum diisi HO.${gcNote}`};const r=a.pr/a.t;return{v:`${a.s}/${a.t}`,u:`proyeksi ${Math.round(a.pr)}`,s:r>=.95?'g':r>=.8?'y':'r',d:`${a.gc?`Total ${a.tot}, GC ${a.gc}, retail ${a.s}. `:''}Proyeksi akhir bulan sekitar ${Math.round(a.pr)} unit.`}}},
  live:{h:'Live streaming',sub:'kali minggu ini',o:'atl',src:'EPD ATL',f:c=>{if(!c.h1)return{v:'—',s:'x'};const m=mv(c.id,'atl','live'),lg=S.D.logs.filter(x=>x.cabang===c.id&&x.jenis==='Live').length;const n=m?+m.nilai:lg;if(!m&&!lg)return{v:'—',s:'n',d:'Belum ada data live streaming.'};return{v:`${n} kali`,s:n>=5?'g':n>=2?'y':'r',d:'Hijau kalau live streaming 5 kali atau lebih seminggu, kuning kalau 2–4 kali.'}}},
  mem:{h:'Member AHASS',sub:'bulan ini / target',o:'atl',src:'EPD ATL',f:c=>{const m=mv(c.id,'atl','member');if(!m||!m.target)return{v:'—',s:c.ahass?'n':'x'};const p=m.nilai/m.target;return{v:`${num(m.nilai)}/${num(m.target)}`,u:`${Math.round(p*100)}%`,s:rt(p/PACE()),d:`Sampai hari ini seharusnya sudah ${Math.round(PACE()*100)}% dari target.`}}},
@@ -2600,6 +2600,6 @@ boot();
 }
 </script>
 <script>window.V9_DEFAULT=/demo\.html$/.test(location.pathname)</script>
-<script src="aset/v9/v9.js?v=10"></script>
+<script src="aset/v9/v9.js?v=11"></script>
 </body>
 </html>
