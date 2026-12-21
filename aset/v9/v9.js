@@ -30,8 +30,21 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=function(){return matchMedia('(max-width:760px)').matches};
 
 function brand(){var b=$('.top .brand');if(b&&!$('.v9b',b))b.insertAdjacentHTML('beforeend','<span class="v9b"><b>CENTRAL SAKTI</b><small>PUSAT LAPORAN</small></span>')}
+/* V10: ikon garis menu (contoh dari Benz 22 Des) */
+var NAV={
+rapor:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><rect x="8.3" y="14" width="2.6" height="4" rx=".6"/><rect x="12.6" y="10.6" width="2.6" height="7.4" rx=".6"/>',
+jual:'<path d="M3 20.5h18"/><rect x="5" y="15.5" width="3" height="5" rx=".6"/><rect x="10.5" y="12.5" width="3" height="8" rx=".6"/><rect x="16" y="9.5" width="3" height="11" rx=".6"/><path d="M4 11.5c5-1 9.5-3.6 13.5-8"/><path d="M14.3 3.2h3.4v3.4"/>',
+ahass:'<g transform="matrix(-1 0 0 1 24 0)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g><path d="M13.6 10.4L18.8 5.2"/><path d="M18.8 5.2l.9-1.8 1 1-1.9.8"/><path d="M11.3 11.2l1.5 1.5"/><path d="M12 12l-6.6 6.6a1.5 1.5 0 0 0 2.1 2.1l6.6-6.6"/>',
+cek:'<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8 11l1.5 1.5L12 10"/><path d="M8 16l1.5 1.5L12 15"/><path d="M14.5 11.3h2.5"/><path d="M14.5 16.3h2.5"/>',
+data:'<ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-13"/><path d="M5 10c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/><path d="M5 14.3c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>',
+tiket:'<path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z"/><path d="M12 6.5v1.6M12 11.2v1.6M12 15.9v1.6"/>',
+user:'<circle cx="9.5" cy="8" r="3.6"/><path d="M3 20.3a6.5 6.5 0 0 1 13 0z"/><circle cx="17.3" cy="9.6" r="2.5"/><path d="M17 14.4a4.6 4.6 0 0 1 5 4.6h-4.4"/>',
+log:'<path d="M12 21s6-5.6 6-11a6 6 0 0 0-12 0c0 5.4 6 11 6 11z"/><circle cx="12" cy="10" r="2.3"/>',
+form:'<path d="M12 21H6V3h8l4 4v4"/><path d="M14 3v4h4"/><path d="M9 11.5h5M9 15h3"/><path d="M14.5 21l.6-2.6 4.2-4.2 2 2-4.2 4.2z"/>',
+tel:'<path d="M21 16.4v2.8a1.9 1.9 0 0 1-2.1 1.9 18.7 18.7 0 0 1-8.1-2.9 18.4 18.4 0 0 1-5.7-5.7A18.7 18.7 0 0 1 2.2 4.4 1.9 1.9 0 0 1 4.1 2.3h2.8a1.9 1.9 0 0 1 1.9 1.6c.1.9.4 1.7.7 2.5a1.9 1.9 0 0 1-.4 2l-1.2 1.2a15 15 0 0 0 5.7 5.7l1.2-1.2a1.9 1.9 0 0 1 2-.4c.8.3 1.6.6 2.5.7a1.9 1.9 0 0 1 1.6 1.9z"/>'};
+function nic(id){return'<svg class="cs-icon v10nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAV[id]+'</svg>'}
 function icons(){
- $$('#tabsTop .tab[data-id],#tabsBot .tab[data-id],.msheet .tab[data-id]').forEach(function(t){var n=TI[t.dataset.id];if(!n||t.dataset.v9i)return;var s=t.querySelector('svg,img.mi');if(s)s.outerHTML=ic(n);else t.insertAdjacentHTML('afterbegin',ic(n));t.dataset.v9i=1});
+ $$('#tabsTop .tab[data-id],#tabsBot .tab[data-id],.msheet .tab[data-id]').forEach(function(t){var n=TI[t.dataset.id];if(!n||t.dataset.v9i)return;var h=document.body.classList.contains('v10')&&NAV[t.dataset.id]?nic(t.dataset.id):ic(n);var s=t.querySelector('svg,img.mi');if(s)s.outerHTML=h;else t.insertAdjacentHTML('afterbegin',h);t.dataset.v9i=1});
  $$('.jtab .pill[data-id]').forEach(function(t){var n=JI[t.dataset.id];if(!n||t.dataset.v9i)return;t.insertAdjacentHTML('afterbegin',ic(n));t.dataset.v9i=1});
 }
 /* menu bawah: semua menu utama tampil (maks 7), tanpa "Lainnya" */

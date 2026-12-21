@@ -126,3 +126,7 @@ body.v10 .v10ct a{color:#8FB2FF;text-decoration:none}
 .kvbox video{display:block;width:100%;max-height:62vh;object-fit:cover;border-radius:12px;background:#000}
 .kvbox .note{margin:10px 2px;color:#C7D3E0}
 .kvbox .row{display:flex;gap:10px}.kvbox .btn{flex:1;min-height:48px}
+
+/* ikon garis menu (22 Des): 26px lama +10% */
+body.v10 #tabsTop .tab svg.v10nav,body.v10 #tabsBot .tab svg.v10nav,body.v10 .msheet .tab svg.v10nav{width:29px;height:29px;flex:none;color:#93A4BA;filter:none;transition:color .2s,filter .2s}
+body.v10 #tabsTop .tab.on svg.v10nav,body.v10 #tabsBot .tab.on svg.v10nav{color:#fff;filter:drop-shadow(0 0 6px rgba(244,44,75,.8))}
