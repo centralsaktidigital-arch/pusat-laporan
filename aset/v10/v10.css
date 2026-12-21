@@ -130,3 +130,13 @@ body.v10 .v10ct a{color:#8FB2FF;text-decoration:none}
 /* ikon garis menu (22 Des): 26px lama +10% */
 body.v10 #tabsTop .tab svg.v10nav,body.v10 #tabsBot .tab svg.v10nav,body.v10 .msheet .tab svg.v10nav{width:29px;height:29px;flex:none;color:#93A4BA;filter:none;transition:color .2s,filter .2s}
 body.v10 #tabsTop .tab.on svg.v10nav,body.v10 #tabsBot .tab.on svg.v10nav{color:#fff;filter:drop-shadow(0 0 6px rgba(244,44,75,.8))}
+
+/* Detail Rapor: baris bisa diklik (22 Des) */
+body.v10 button.v10c{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;align-items:center}
+body.v10 button.v10c:hover,body.v10 button.v10c:focus-visible{border-color:rgba(36,88,247,.55);outline:none;box-shadow:0 0 0 2px rgba(36,88,247,.25)}
+body.v10 button.v10c .v10cv2{margin-left:auto}
+body.v10 .v10bk{margin:0 0 12px}
+body.v10 .v10dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+body.v10 .v10dl dt{color:#ACBBCB;font-size:13px}body.v10 .v10dl dd{margin:0;text-align:right;font-weight:600}
+body.v10 .v10ph{display:block;width:100%;border-radius:10px;margin-top:10px}
+body.v10 #dwb .card.tk{margin:0}

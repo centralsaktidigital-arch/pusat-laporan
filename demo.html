@@ -317,7 +317,7 @@ body.hlock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
-<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=13">
+<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=14">
 <style id="fcn">
 .fcn .fcbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 0 6px;overflow:visible}
 .fcn .fcbar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#C8001F,#FF2A4D);box-shadow:0 0 14px rgba(255,42,77,.45);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:fcgrow .9s cubic-bezier(.2,.8,.2,1) both}
@@ -2090,6 +2090,20 @@ function openCab(id){
  if(V10)$id('dwb').innerHTML=cabV10(c,cs,os,tk,pr,sk);
  openDw();
 }
+const AKT={lap:'cek',h1:'jual',ahr:'ahass',ahu:'ahass',mem:'data',live:'data',rev:'data',pros:'data',val:'data'},TLB={cek:'Periksa',jual:'Penjualan',ahass:'AHASS',data:'Data'};
+const v10back=(cid)=>`<button type="button" class="btn alt sm v10bk" data-act="cab" data-id="${esc(cid)}">‹ Kembali ke ${esc(cn(cid))}</button>`;
+function openTkD(tid,cid){const t=S.D.tiket.find(x=>String(x.id)===String(tid));if(!t)return;$id('dwb').innerHTML=`<div data-dt="Detail Tiket" data-tk="${esc(String(t.id))}" data-cab="${esc(cid||'')}">${cid?v10back(cid):''}${tcard(t)}</div>`;openDw()}
+function openLgD(id){const l=S.D.logs.find(x=>String(x.id)===String(id));if(!l)return;
+ const pr=(S.D.prospek||[]).filter(x=>x.log_id===l.id),seeHP=['dir','pic','kapos'].includes(S.me.peran)||S.me.fungsi==='crm';
+ const geo=l.lat!=null&&l.lng!=null?`<a href="https://www.google.com/maps?q=${+l.lat},${+l.lng}" target="_blank" rel="noopener">${(+l.lat).toFixed(5)}, ${(+l.lng).toFixed(5)}</a>${l.akurasi?` · ±${num(+l.akurasi)} m`:''}`:'Tidak ada';
+ const rows=[['Waktu',fd(l.at)+' '+String(l.at||'').slice(11,16).replace('.',':')],['Sales',nm(l.oleh)],['Cabang',cn(l.cabang)],['Lokasi',l.lokasi||'—'],['Orang diajak bicara',num(+l.kontak||0)],['Calon pembeli',num(+l.prospek||0)],['Test ride',num(+l.test_ride||0)],['SPK',num(+l.spk||0)]];
+ const ck=k=>{const c=CEK.find(z=>z[0]===k);return c?`<span class="v10b ${c[2]}">${esc(c[1])}</span>`:''};
+ $id('dwb').innerHTML=`<div data-dt="Detail Kegiatan">${v10back(l.cabang)}<div class="v10dh"><p class="lab">${esc(cn(l.cabang))}</p><h2>${esc(l.jenis||'Kegiatan')}</h2><p class="note">${esc(l.lokasi||'')}</p></div>
+ <section class="v10s" data-tone="info"><header class="v10sh">${W10('lapangan','v10si')}<span class="v10st"><b>Bukti</b><small>Foto kamera dan lokasi GPS</small></span></header><div class="v10sb"><div class="v10c"><div class="v10ct"><b>${l.foto?'Foto dari kamera':'Tanpa foto'}</b><small>${l.foto_at?'Diambil '+fd(l.foto_at)+' '+String(l.foto_at).slice(11,16).replace('.',':'):''}</small><p>GPS: ${geo}</p><div id="lgfoto"></div></div></div></div></section>
+ <section class="v10s" data-tone="info"><header class="v10sh">${W10('target','v10si')}<span class="v10st"><b>Angka</b></span></header><div class="v10sb"><dl class="v10dl">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div></section>
+ ${pr.length?`<section class="v10s" data-tone="info"><header class="v10sh">${W10('pengguna','v10si')}<span class="v10st"><b>Calon pembeli</b><small>${seeHP?'Hasil telepon cek CRM':'Nama dan HP hanya untuk Owner, PIC, Kapos dan CRM'}</small></span><span class="v10n">${pr.length}</span></header><div class="v10sb">${pr.map(x=>`<div class="v10c"><div class="v10ct"><b>${seeHP?esc(x.nama)+' · '+esc(x.hp):'Calon pembeli'}</b><small>Minat ${esc(x.minat||'—')} · ditulis ${esc(x.status)}</small></div>${ck(x.cek_hasil)}</div>`).join('')}</div></section>`:''}</div>`;
+ openDw();
+ if(l.foto)DB.url(l.foto).then(u=>{const b=$id('lgfoto');if(b)b.innerHTML=u?`<img class="v10ph" src="${esc(u)}" alt="Foto kegiatan">`:'<p class="note">Halaman uji: foto contoh tidak ditampilkan.</p>'}).catch(()=>{})}
 /* V10 (halaman uji): Detail Rapor dipisah per bagian. Isi dan angka sama persis dengan versi lama. */
 const DTN={g:'g',y:'y',r:'r',n:'n',x:'n'};
 const ICK={lap:'rapor',h1:'penjualan',live:'digital',mem:'ahass',rev:'digital',pros:'target',val:'pengguna',ahr:'ahass',ahu:'ahass',btl:'lapangan'};
@@ -2099,11 +2113,12 @@ function cabV10(c,cs,os,tk,pr,sk){
  const empty=t=>`<p class="v10e">${t}</p>`;
  const dtn=v=>{const[d,s]=dueTxt(v);if(s)return[d,s];const n=+(/^(\d+) hari/.exec(d)||[])[1];return[d,n<=3?'y':'g']};
  const tdue=t=>{if(!pd(t.target))return'';const[d,s]=dtn(t.target);return`<span class="v10b ${s}">${W10('kalender','v10bi')}${esc(d)}</span>`};
- const ang=cs.filter(x=>x.k!=='btl').map(x=>`<div class="v10c v10k ${DTN[x.s]||'n'}">${W10(ICK[x.k]||'rapor','v10ci')}<div class="v10ct"><b>${esc(M[x.k].h)}</b><small>${esc(M[x.k].src)}</small>${x.d?`<p>${esc(x.d)}</p>`:''}</div><div class="v10cv num">${esc(x.v)}${x.u?`<small>${esc(x.u)}</small>`:''}</div></div>`).join('');
- const lap=lg.length?lg.map(l=>`<div class="v10c">${W10('lapangan','v10ci')}<div class="v10ct"><b>${esc(l.jenis||'Kegiatan')}${l.lokasi?' · '+esc(l.lokasi):''}</b><small>${esc(String(l.at||'').slice(0,10))} · ${esc(nm(l.oleh))}</small><p>${num(+l.prospek||0)} prospek · ${num(+l.test_ride||0)} test ride · ${num(+l.spk||0)} SPK</p></div></div>`).join(''):empty('Belum ada log kegiatan lapangan minggu ini.');
+ const TB=tabs().map(t=>t[0]),go=k=>{const t=AKT[k];return t&&TB.includes(t)?t:''};
+ const ang=cs.filter(x=>x.k!=='btl').map(x=>{const g=go(x.k),tg=g?'button':'div';return`<${tg} class="v10c v10k ${DTN[x.s]||'n'}"${g?` type="button" data-act="v10go" data-id="${g}" aria-label="${esc(M[x.k].h)}: buka menu ${esc(TLB[g]||g)}"`:''}>${W10(ICK[x.k]||'rapor','v10ci')}<div class="v10ct"><b>${esc(M[x.k].h)}</b><small>${esc(M[x.k].src)}${g?` · buka ${esc(TLB[g]||g)}`:''}</small>${x.d?`<p>${esc(x.d)}</p>`:''}</div><div class="v10cv num">${esc(x.v)}${x.u?`<small>${esc(x.u)}</small>`:''}</div>${g?'<span class="v10cv2" aria-hidden="true"></span>':''}</${tg}>`}).join('');
+ const lap=lg.length?lg.map(l=>`<button type="button" class="v10c" data-act="v10lg" data-id="${l.id}">${W10('lapangan','v10ci')}<div class="v10ct"><b>${esc(l.jenis||'Kegiatan')}${l.lokasi?' · '+esc(l.lokasi):''}</b><small>${fd(l.at)} · ${esc(nm(l.oleh))}</small><p>${num(+l.prospek||0)} prospek · ${num(+l.test_ride||0)} test ride · ${num(+l.spk||0)} SPK</p></div><span class="v10cv2" aria-hidden="true"></span></button>`).join(''):empty('Belum ada log kegiatan lapangan minggu ini.');
  const tug=pr.length?pr.map((x,i)=>{const det=[x.langkah&&['Langkah',x.langkah],x.siapa&&['Siapa',x.siapa],x.target&&['Target',x.target],x.hasil&&['Hasil',x.hasil]].filter(Boolean);const st=x.status==='macet'?'r':pd(x.target)?(dueTxt(x.target)[1]||'g'):'y';const ic=/jual|unit|wic|spk/i.test(x.judul)?'penjualan':/sales|cv|sdm|karyawan|rekrut/i.test(x.judul)?'sdm':/digital|google|motorku|review|online/i.test(x.judul)?'digital':/kredit|leasing/i.test(x.judul)?'kredit':/stok/i.test(x.judul)?'stok':'peringatan';
   return`<details class="v10c v10t ${st}"><summary>${W10(ic,'v10ci')}<span class="v10ct"><b>${esc(x.judul)}</b>${x.hasil||x.langkah?`<small>${esc(x.hasil||x.langkah)}</small>`:''}</span>${tdue(x)}<span class="v10cv2" aria-hidden="true"></span></summary>${det.length?`<dl>${det.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}</details>`}).join(''):empty('Belum ada masalah atau tugas yang terbuka.');
- const tik=tk.length?tk.map(t=>{const[d,s]=dtn(t.batas);return`<div class="v10c v10ti">${W10('tiket','v10ci')}<div class="v10ct"><b>${esc(t.judul)}</b><small>${who(t.dari)} → ${who(t.ke)}</small></div><span class="v10b ${s}">${W10('kalender','v10bi')}${esc(d)}</span></div>`}).join(''):empty('Tidak ada tiket terbuka.');
+ const tik=tk.length?tk.map(t=>{const[d,s]=dtn(t.batas);return`<button type="button" class="v10c v10ti" data-act="v10tk" data-id="${t.id}|${c.id}">${W10('tiket','v10ci')}<div class="v10ct"><b>${esc(t.judul)}</b><small>${who(t.dari)} → ${who(t.ke)}</small></div><span class="v10b ${s}">${W10('kalender','v10bi')}${esc(d)}</span><span class="v10cv2" aria-hidden="true"></span></button>`}).join(''):empty('Tidak ada tiket terbuka.');
  return`<div class="v10dh" data-dt="Detail Rapor"><p class="lab">${esc(c.id)}${(c.alias||[]).length?' · disebut juga '+esc(c.alias.join(', ')):''}</p><h2>${esc(c.nama)}</h2><p class="note">${os.map(u=>`${esc(u.jabatan)} · ${esc(first(u.nama))}`).join(', ')||'Belum ada penanggung jawab'}</p></div>
  <div class="v10top">${skorBox(sk)}<p class="note">Nilai cabang dari 10. Hijau aman, kuning perlu dikejar, merah bermasalah.</p></div>
  ${sec('info','lapangan','Lapangan','Log kegiatan',lg.length||null,lap)}
@@ -2359,7 +2374,7 @@ async function tkAct(a,id){
  const t=S.D.tiket.find(x=>String(x.id)===String(id)),x=($id('ta-'+id)||{}).value||'';
  if(a==='tks'&&x.trim().length<5){$id('te-'+id).textContent='Tulis tindakan atau hasil sebelum menutup tiket.';return}
  if(a==='tkn'&&!x.trim()){$id('te-'+id).textContent='Tulis catatannya.';return}
- try{if(x.trim())await DB.insert('lap_tiket_log',{tiket_id:t.id,oleh:S.me.email,isi:x.trim()});if(a!=='tkn')await DB.update('lap_tiket',{id:t.id},{status:a==='tks'?'selesai':'proses',updated_at:new Date().toISOString()});await render(true);toast(a==='tks'?'Tiket ditutup.':a==='tkp'?'Tiket ditandai diproses.':'Catatan terkirim.')}catch(e){$id('te-'+id).textContent=e.message}
+ try{if(x.trim())await DB.insert('lap_tiket_log',{tiket_id:t.id,oleh:S.me.email,isi:x.trim()});if(a!=='tkn')await DB.update('lap_tiket',{id:t.id},{status:a==='tks'?'selesai':'proses',updated_at:new Date().toISOString()});await render(true);{const h=$('#dwb [data-tk]');if(h&&$id('dw').classList.contains('on'))openTkD(h.dataset.tk,h.dataset.cab)}toast(a==='tks'?'Tiket ditutup.':a==='tkp'?'Tiket ditandai diproses.':'Catatan terkirim.')}catch(e){$id('te-'+id).textContent=e.message}
 }
 function newTicket(pre){
  const[pk,pc,pj]=String(pre||'').split('|');
@@ -2589,6 +2604,9 @@ document.addEventListener('click',async e=>{
   case'fstep':S.fstep=+id;await render(false);scrollTo(0,0);break;
   case'avm':{const m=$id('avm');if(m){m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))}break}
   case'cab':openCab(id);break;
+  case'v10tk':{const[t,c]=String(id).split('|');openTkD(t,c)}break;
+  case'v10lg':openLgD(id);break;
+  case'v10go':closeDw();S.tab=id;await render(false);scrollTo(0,0);break;
   case'close':closeDw();break;
   case'jump':{const t=$id(id);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});break}
   case'sort':S.sort=id;await render(false);break;
