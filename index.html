@@ -2150,6 +2150,8 @@ function calc(id){
 /* halaman uji: ganti geser perkiraan dengan tombol − / + supaya tidak kegeser waktu scroll */
 const FCNEW=()=>/demo\.html$/.test(location.pathname)||/[?&]v9=1/.test(location.search);
 const needWhy=id=>{const a=h1Of(id);return a&&a.t&&a.pr<a.t*.95};
+/* halaman uji: cabang yang sudah di atas target tetap ditanya langkahnya */
+const needAsk=id=>{const a=h1Of(id);return needWhy(id)||!!(V10&&a&&a.t)};
 function slider(id){
  const a=h1Of(id),d=draft().ang[id],mx=Math.max(10,Math.round(Math.max(a&&a.t?a.t*1.35:0,a?a.pr*1.6:0,+d.f||0)));
  const v=d.f===''||d.f==null?Math.round(a?a.pr:0):+d.f,p=v/mx*100;
@@ -2172,7 +2174,7 @@ function fcCard(id,multi){
  ${FCNEW()?`<div class="fct fcn"><div class="fcbar" data-fcb="${id}" data-mx="${mx}" style="--p:${Math.min(100,v/mx*100)}%" role="img" aria-label="Perkiraan ${num(v)} dari ${t?'target '+num(t):num(mx)} unit"><i></i>${t?`<b class="tick" style="left:${tp}%"></b>`:''}</div></div>`:`<div class="fct"><input class="rng" type="range" min="0" max="${mx}" step="1" value="${Math.min(v,mx)}" data-rng="${id}" style="--p:${Math.min(100,v/mx*100)}%" aria-label="Geser perkiraan akhir bulan ${esc(cn(id))}">${t?`<i class="tick" style="left:${tp}%"></i>`:''}</div>`}
  <div class="fcl"><span style="left:0">0</span><span style="${t?(tp>82?`right:${100-tp}%`:`left:${tp}%;transform:translateX(-50%)`):'right:0'}">${t?`Target ${num(t)}`:num(mx)}</span></div>
  ${FCNEW()?`<div class="fcst"><button type="button" class="fcb" data-act="fcstep" data-id="${id}" data-d="-5" aria-label="Kurangi 5 unit">−5</button><button type="button" class="fcb" data-act="fcstep" data-id="${id}" data-d="-1" aria-label="Kurangi 1 unit">−</button><button type="button" class="fcb" data-act="fcstep" data-id="${id}" data-d="1" aria-label="Tambah 1 unit">+</button><button type="button" class="fcb" data-act="fcstep" data-id="${id}" data-d="5" aria-label="Tambah 5 unit">+5</button></div>`:''}<p class="note" id="calc-${id}">${calc(id)}</p></div>
- ${needWhy(id)?`<h3 class="fq">Supaya tembus target, apa langkahmu minggu depan?${multi?` <span class="lt">${esc(cn(id))}</span>`:''}</h3><label class="field fqf"><textarea data-k="ang.${id}.alasan" aria-label="Langkah mengejar target ${esc(cn(id))}" placeholder="${esc(`Contoh: pameran di pasar dekat ${cn(id)} hari Sabtu, telepon 20 prospek dari daftar bulan lalu.`)}">${esc(d.alasan||'')}</textarea></label>${qMeter(`ang.${id}.alasan`,d.alasan)}<p class="warn" data-w="ang.${id}.alasan">${esc(vg(d.alasan))}</p>`:''}`;
+ ${needAsk(id)?`<h3 class="fq">${needWhy(id)?'Supaya tembus target, apa langkahmu minggu depan?':'Sudah di atas target. Apa langkahmu supaya tetap naik minggu depan?'}${multi?` <span class="lt">${esc(cn(id))}</span>`:''}</h3><label class="field fqf"><textarea data-k="ang.${id}.alasan" aria-label="Langkah mengejar target ${esc(cn(id))}" placeholder="${esc(needWhy(id)?`Contoh: pameran di pasar dekat ${cn(id)} hari Sabtu, telepon 20 prospek dari daftar bulan lalu.`:`Contoh: jaga 2 unit per hari di ${cn(id)}, follow-up 15 prospek hot, live TikTok 3 kali.`)}">${esc(d.alasan||'')}</textarea></label>${qMeter(`ang.${id}.alasan`,d.alasan)}<p class="warn" data-w="ang.${id}.alasan">${esc(vg(d.alasan))}</p>`:''}`;
 }
 function formView(){
  const d=draft(),me=S.me,h1=(me.cabang||[]).filter(id=>CB(id)&&CB(id).h1),it=hoItems(),l=S.D.laporan.find(x=>x.email===me.email),rev=l&&l.status==='revisi'?S.D.periksa.filter(p=>p.laporan_id===l.id).slice(-1)[0]:null;
@@ -2200,7 +2202,7 @@ function formView(){
 }
 function validate(){
  const d=draft(),e=[],P=(s,m)=>e.push({s,m}),chk=(s,t,l)=>{const m=vg(t);if(m)P(s,`${l}: ${m}`)};
- Object.entries(d.ang).forEach(([id,a])=>{if(a.f===''||a.f==null)P(1,`${cn(id)}: perkiraan akhir bulan belum diisi`);if(needWhy(id)&&(a.alasan||'').trim().length<10)P(1,`${cn(id)}: masih di bawah target, tulis langkah mengejarnya`);chk(1,a.alasan,cn(id))});
+ Object.entries(d.ang).forEach(([id,a])=>{if(a.f===''||a.f==null)P(1,`${cn(id)}: perkiraan akhir bulan belum diisi`);if(needAsk(id)&&(a.alasan||'').trim().length<10)P(1,needWhy(id)?`${cn(id)}: masih di bawah target, tulis langkah mengejarnya`:`${cn(id)}: sudah di atas target, tulis langkah supaya tetap naik`);chk(1,a.alasan,cn(id))});
  hoItems().forEach(([id,k,m])=>{const v=(((d.ho[id]||{})[k])||'').trim();if(m.s==='r'&&v.length<10)P(2,`${cn(id)} · ${M[k].h}: angka merah, tulis langkahmu`);chk(2,v,`${cn(id)} · ${M[k].h}`)});
  const used=d.pri.filter(x=>(x.judul+x.langkah+x.hasil).trim());if(!used.length)P(3,'Isi minimal satu masalah utama');
  d.pri.forEach((x,i)=>{if(!(x.judul+x.langkah+x.hasil).trim())return;if(!x.judul.trim()||!x.langkah.trim())P(3,`Masalah ${i+1}: isi masalah dan langkahnya`);['judul','langkah','hasil'].forEach(k=>chk(3,x[k],`Masalah ${i+1}`));if(x.status==='selesai'&&!(x.bukti||[]).length)P(3,`Masalah ${i+1}: status selesai butuh bukti foto`)});
