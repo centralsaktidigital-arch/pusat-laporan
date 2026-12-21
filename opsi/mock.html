@@ -26,6 +26,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--tx);font-size:13px;
 .wrapx::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
 .cv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);padding:12px;width:100%;max-width:1320px;margin:0 auto}
 .col{grid-column:span 2;display:flex;flex-direction:column;gap:var(--gap);scroll-snap-align:start;min-width:0}
+.col>.card:last-child{flex:1}.tbw>.card{height:100%}
 .tbw{grid-column:span 1;scroll-snap-align:start;min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
 body.B .card{border-radius:10px}
@@ -133,12 +134,12 @@ function bars2(el,a,b,lbl){const W=360,H=170,pt=18,pb=20,mx=Math.max(...a,...b)*
  el.innerHTML=s+'</svg>'}
 function daily(el,d,gc){const W=360,H=150,pt=16,pb=20,mx=Math.max(...d)*1.15,gw=W/d.length;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Penjualan harian">`;
  d.forEach((v,i)=>{const h=(H-pt-pb)*v/mx,x=i*gw;s+=`<rect x="${x+1.5}" y="${H-pb-h}" width="${gw-3}" height="${h}" rx="2" fill="${gc.includes(i+1)?V('--acc'):V('--mut')}" opacity="${gc.includes(i+1)?1:.55}"/>`;
-  if(v>=Math.max(...d)*.5||gc.includes(i+1))s+=`<text x="${x+gw/2}" y="${H-pb-h-4}" text-anchor="middle" font-size="9" font-weight="700" fill="${V('--ink2')}">${v}</text>`;
+  s+=`<text x="${x+gw/2}" y="${H-pb-h-4}" text-anchor="middle" font-size="9" font-weight="700" fill="${V('--ink2')}">${v}</text>`;
   if((i+1)%5===1||i===d.length-1)s+=`<text x="${x+gw/2}" y="${H-5}" text-anchor="middle" font-size="10" fill="${V('--mut')}">${i+1}</text>`});
  el.innerHTML=s+'</svg>'}
 function tbl(id,head,rows,tot){const mx=Math.max(...rows.map(r=>r[1]));const el=document.getElementById(id);
  el.innerHTML=`<thead><tr><th></th><th>${head}</th><th>Unit</th><th>Δ</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td class="bari" style="--w:${Math.round(r[1]/mx*100)}%" title="${r[0]}">${r[0]}</td><td class="num">${f(r[1])}</td><td class="d num ${r[2]>0?'up':r[2]<0?'dn':''}">${r[2]>0?'▲ '+r[2]:r[2]<0?'▼ '+(-r[2]):'0'}</td></tr>`).join('')}</tbody><tfoot><tr><td></td><td>Total</td><td class="num">${f(tot[0])}</td><td class="d num up">▲ ${tot[1]}</td></tr></tfoot>`}
-stack100(document.getElementById('g1'),[[2019,58],[2020,66],[2021,69],[2022,74],[2023,68],[2024,63],[2025,61],[2026,59]]);
+stack100(document.getElementById('g1'),[[2026,59],[2025,61],[2024,63],[2023,68],[2022,74],[2021,69],[2020,66],[2019,58]]);
 donut(document.getElementById('d1'),51,'Bulan ini');donut(document.getElementById('d2'),38.2,'Tahun ini');
 bars2(document.getElementById('g2'),[455,432,410,468,447,421,479,488,415,470,433,512],[402,388,410,396,421,377,430,445,412,438,410,399],['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']);
 daily(document.getElementById('g3'),[18,21,64,19,58,14,12,17,22,25,19,23,21,24,26,22,20,25,23,19,11],[3,5]);
