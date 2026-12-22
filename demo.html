@@ -317,7 +317,7 @@ body.hlock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
-<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=19">
+<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=20">
 <style id="fcn">
 .fcn .fcbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 0 6px;overflow:visible}
 .fcn .fcbar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#C8001F,#FF2A4D);box-shadow:0 0 14px rgba(255,42,77,.45);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:fcgrow .9s cubic-bezier(.2,.8,.2,1) both}
@@ -1248,7 +1248,7 @@ function seed(){
   {id:4,cabang:null,nama:'Branding Soto Gading 1 (collab HSO Jateng)',mulai:'2026-12-11',rencana:false,sumber:'AFA 034-111226 dan 036-151226',ket:'Kaos, gelas, tissue, spanduk',biaya:4055000},
   {id:5,cabang:'YOS',nama:'Pameran bersama Kelurahan Jagalan',mulai:null,rencana:true,sumber:'Rencana BTL',ket:'Minggu depan, tanggal belum ditentukan'},
   {id:6,cabang:'PKL',nama:'Pameran bersama Kecamatan Banjarsari',mulai:null,rencana:true,sumber:'Rencana BTL',ket:'Minggu depan, tanggal belum ditentukan'}];
- return{lap_cabang:cabang,lap_users:users,lap_target:target,lap_sales:demoSales(),lap_stok:demoStok(),...(()=>{const a=demoAhass();return{lap_ahass_trx:a.trx,lap_ahass_item:a.item,lap_ahass_pos:a.pos}})(),lap_metric:metric,lap_laporan:laporan,lap_periksa:[],lap_tugas:tugas,lap_tiket:tiket,lap_tiket_log:[],lap_keputusan:keputusan,lap_log:demoLog(),lap_prospek:demoPros(),lap_event:event};
+ return{lap_cabang:cabang,lap_users:users,lap_target:target,lap_sales:demoSales(),lap_stok:demoStok(),...(()=>{const a=demoAhass();return{lap_ahass_trx:a.trx,lap_ahass_item:a.item,lap_ahass_pos:a.pos}})(),lap_metric:metric,lap_laporan:laporan,lap_periksa:[],lap_tugas:tugas,lap_tiket:tiket,lap_tiket_log:[],lap_keputusan:keputusan,lap_log:demoLog(),lap_prospek:demoPros(),lap_sdm:demoSdm(),lap_event:event};
 }
 /* Ringkasan dashboard penjualan 1–20 Des (Daily Sales Monitoring Report) untuk mode demo */
 /* Baris penjualan contoh untuk mode demo, dibentuk dari ringkasan di bawah (angka per cabang sama). */
@@ -1456,12 +1456,23 @@ function cabLeasing(rows,sel,cls){const F={};rows.forEach(r=>{if(r.bayar==='kred
  const tb=`<div class="scroll"><table class="tb jx jcl mtb"><thead><tr><th>Cabang</th><th class="num">Cash</th>${C.map(f=>`<th class="num">${esc(nm(f))}</th>`).join('')}<th class="num">Total kredit</th><th class="num">Total</th></tr></thead><tbody>${R.map(r=>`<tr><td><b>${esc(cn(r.c))}</b></td>${cell(r.cs,'Cash')}${r.k.map((x,i)=>cell(x,nm(C[i]))).join('')}<td class="num" data-l="Total kredit"><b>${num(r.kt)}</b></td><td class="num" data-l="Total"><b>${num(r.t)}</b></td></tr>`).join('')}</tbody>
  <tfoot><tr><td><b>Total</b></td><td class="num" data-l="Cash">${num(sum(R.map(r=>r.cs)))}</td>${C.map((f,i)=>`<td class="num" data-l="${esc(nm(f))}">${num(sum(R.map(r=>r.k[i])))}</td>`).join('')}<td class="num" data-l="Total kredit"><b>${num(sum(R.map(r=>r.kt)))}</b></td><td class="num" data-l="Total"><b>${num(sum(R.map(r=>r.t)))}</b></td></tr></tfoot></table></div>`;
  return fold('Cabang dan leasing',`Unit per leasing di tiap cabang`,tb,cls)}
+// Data SDM (sheet SDM DATA ON CAKRA, 22 Des): nama sales Cakra ke nama tetap, jabatan, atasan, aktif.
+const JBT={KC:'Kepala cabang',KP:'Kepala pos',SC:'Sales counter',SL:'Salesman',TL:'Team leader',OTH:'Lainnya'};
+let SDM={k:{},n:{}};
+// Uji dulu (22 Des): halaman uji dan akun Owner saja. Akun lain menyusul setelah Benz OK.
+const sdmKey=s=>String(s||'').trim().replace(/\s+/g,' ').toUpperCase();
+function sdmSet(rows){const k={},n={};(rows||[]).forEach(r=>{const x={n:r.nama,j:r.jabatan,a:r.atasan,on:r.aktif!==false};k[r.cabang+'|'+sdmKey(r.nama_sales)]=x;const nm=sdmKey(r.nama_sales);(n[nm]=n[nm]||[]).push(x)});SDM={k,n,ada:(rows||[]).length>0}}
+function sdmOf(c,nm){const key=sdmKey(nm),x=SDM.k[c+'|'+key];if(x)return{...x,ok:1};const L=SDM.n[key]||[],u=[...new Set(L.map(y=>y.n))];if(u.length===1)return{...L[0],ok:2};return{n:key||nm,j:null,a:null,on:true,ok:0}}
+const sdmN=r=>r.salesman?sdmOf(r.cabang,r.salesman).n:null;
+function demoSdm(){const L=[['SUPRIYADI','YOS','SL'],['SUPRI','YOS','SL',0,'SUPRIYADI'],['RONI','WNG','SL'],['ANDRI','PRC','SL'],['REZA','PKL','SL'],['REZZA GUNAWAN','PKL','SL',0,'REZA'],['NIKEN','YOS','SL'],['SAID','PKL','SL'],['LINDA','MJ9','SL'],['YOGA','BTR','SL'],['ADZAKI','BTR','SL'],['TATIK','YOS','SC'],['ANDRIYAS','BTR','SL',1],['AGUS','PKL','SC']];
+ return L.map(([s,c,j,off,fix],i)=>({id:9100+i,cabang:c,nama_sales:s,nama:fix||s,jabatan:j,atasan:'Contoh',aktif:!off}))}
 // Per sales lebar penuh.
-function salesTbl(R,P,cls){const o={};R.forEach(r=>{if(!r.salesman)return;const k=r.salesman+'|'+r.cabang,x=o[k]=o[k]||{n:r.salesman,c:r.cabang,q:0,cs:0,kr:0,g:0};x.q+=+r.qty||0;if(r.bayar==='cash')x.cs+=+r.qty||0;else x.kr+=+r.qty||0;if(r.gc)x.g+=+r.qty||0});
- const pm=agg(P,r=>r.salesman?r.salesman+'|'+r.cabang:null),L=Object.values(o).sort((a,b)=>b.q-a.q),S=L.slice(0,20),T=sum(L.map(x=>x.q));
- const tb=`<div class="scroll"><table class="tb jx jls jsl mtb"><thead><tr><th class="c0">#</th><th>Nama</th><th>Cabang</th><th class="num">Unit</th><th class="num">Cash</th><th class="num">Kredit</th><th class="num">GC</th><th class="num">Pangsa</th><th class="num">vs periode lalu</th></tr></thead><tbody>${S.map((x,i)=>{const sh=T?x.q/T*100:0;return`<tr style="--w:${sh.toFixed(1)}%"><td class="c0">${rk(i)}<b class="nm">${esc(x.n)}</b></td><td class="dk"><b>${esc(x.n)}</b></td><td data-l="Cabang">${esc(shortCab(x.c))}</td><td class="num" data-l="Unit"><b>${num(x.q)}</b></td><td class="num" data-l="Cash">${num(x.cs)}</td><td class="num" data-l="Kredit">${num(x.kr)}</td><td class="num" data-l="GC">${x.g?num(x.g):'—'}</td><td class="num" data-l="Pangsa">${dec(sh,1)}%</td><td class="num" data-l="vs lalu">${dlt(x.q,pm[x.n+'|'+x.c]||0)}</td></tr>`}).join('')||'<tr><td colspan="9">Belum ada data.</td></tr>'}</tbody>
+function salesTbl(R,P,cls){const o={};R.forEach(r=>{if(!r.salesman)return;const m=sdmOf(r.cabang,r.salesman),k=m.n+'|'+r.cabang,x=o[k]=o[k]||{n:m.n,c:r.cabang,j:m.j,a:m.a,on:m.on,q:0,cs:0,kr:0,g:0};x.q+=+r.qty||0;if(r.bayar==='cash')x.cs+=+r.qty||0;else x.kr+=+r.qty||0;if(r.gc)x.g+=+r.qty||0});
+ const pm=agg(P,r=>r.salesman?sdmN(r)+'|'+r.cabang:null),L=Object.values(o).sort((a,b)=>b.q-a.q),S=L.slice(0,20),T=sum(L.map(x=>x.q));
+ const tb=`<div class="scroll"><table class="tb jx jls jsl mtb"><thead><tr><th class="c0">#</th><th>Nama</th><th>Cabang</th><th class="num">Unit</th><th class="num">Cash</th><th class="num">Kredit</th><th class="num">GC</th><th class="num">Pangsa</th><th class="num">vs periode lalu</th></tr></thead><tbody>${S.map((x,i)=>{const sh=T?x.q/T*100:0;return`<tr style="--w:${sh.toFixed(1)}%"><td class="c0">${rk(i)}<b class="nm">${esc(x.n)}</b>${sdmTag(x)}</td><td class="dk"><b>${esc(x.n)}</b>${sdmTag(x)}</td><td data-l="Cabang">${esc(shortCab(x.c))}</td><td class="num" data-l="Unit"><b>${num(x.q)}</b></td><td class="num" data-l="Cash">${num(x.cs)}</td><td class="num" data-l="Kredit">${num(x.kr)}</td><td class="num" data-l="GC">${x.g?num(x.g):'—'}</td><td class="num" data-l="Pangsa">${dec(sh,1)}%</td><td class="num" data-l="vs lalu">${dlt(x.q,pm[x.n+'|'+x.c]||0)}</td></tr>`}).join('')||'<tr><td colspan="9">Belum ada data.</td></tr>'}</tbody>
  ${L.length?`<tfoot><tr><td class="c0"><b class="nm">Total</b></td><td class="dk"><b>Total</b>${L.length>20?` <small>termasuk ${num(L.length-20)} lainnya</small>`:''}</td><td></td><td class="num" data-l="Unit"><b>${num(T)}</b></td><td class="num" data-l="Cash">${num(sum(L.map(x=>x.cs)))}</td><td class="num" data-l="Kredit">${num(sum(L.map(x=>x.kr)))}</td><td class="num" data-l="GC">${num(sum(L.map(x=>x.g)))}</td><td class="num" data-l="Pangsa">100%</td><td class="num" data-l="vs lalu">${dlt(T,sum(Object.values(pm)))}</td></tr></tfoot>`:''}</table></div>`;
- return fold('Per sales',`${num(L.length)} orang · total ${num(T)} unit. Pembagian sales counter dan salesman menunggu sheet Data SDM.`,tb,cls)}
+ return fold('Per sales',`${num(L.length)} orang · total ${num(T)} unit.${SDM.ada?' Nama, jabatan dan atasan dari Data SDM.':''}`,tb,cls)}
+const sdmTag=x=>SDM.ada?`<small class="sdmj">${esc([x.j?JBT[x.j]||x.j:'Belum ada di Data SDM',x.a&&x.a!=='OTH'?'atasan '+x.a:null].filter(Boolean).join(' · '))}${x.on===false?' <span class="sdmoff">OFF</span>':''}</small>`:'';
 const agg=(R,kf)=>{const o={};R.forEach(r=>{const k=kf(r);if(k==null)return;o[k]=(o[k]||0)+(+r.qty||0)});return o};
 const toRows=o=>Object.entries(o).map(([k,q])=>({k,q})).sort((a,b)=>b.q-a.q);
 
@@ -1569,7 +1580,7 @@ function jMon(){
  const dl=DEALER.map(([n,s,cs])=>{const r=R.filter(x=>cs.includes(x.cabang)),p=P.filter(x=>cs.includes(x.cabang));return r.length||p.length?{k:DLN[n]||n,q:q(r),p:q(p)}:null}).filter(Boolean).sort((a,b)=>b.q-a.q);
  const dlP={};dl.forEach(x=>dlP[x.k]=x.p);
  const by=(L,kf)=>toRows(agg(L,kf)),pm=(L,kf)=>agg(L,kf);
- const kc=r=>hcab(r.cabang),kl=r=>r.bayar==='kredit'?fincoG(r.finco):null,kt=r=>seriOf(r.tipe),ks=r=>r.salesman?String(r.salesman).trim()+' · '+hcab(r.cabang):null,kn=r=>r.counter?r.counter:null;
+ const kc=r=>hcab(r.cabang),kl=r=>r.bayar==='kredit'?fincoG(r.finco):null,kt=r=>seriOf(r.tipe),smL=r=>{const m=sdmOf(r.cabang,r.salesman);return m.n+' · '+hcab(r.cabang)+(m.on?'':' · off')},isSC=r=>SDM.ada&&r.salesman&&sdmOf(r.cabang,r.salesman).j==='SC',ks=r=>r.salesman&&!isSC(r)?smL(r):null,kn=r=>r.counter?r.counter:isSC(r)?smL(r):null;
  const ctr=by(R,kn);
  const bars=yrs.map(yy=>{const c=yv(yy,'cash'),k=yv(yy,'kredit'),t=c+k;return t?`<div class="hyr"><span class="num">${yy}</span><div class="hsb" title="${yy}: cash ${num(c)} (${hpct(c,t)}), kredit ${num(k)} (${hpct(k,t)})"><i class="c" style="width:${(c/t*100).toFixed(1)}%"></i><i class="k" style="width:${(k/t*100).toFixed(1)}%"></i></div><b class="num">${hpct(k,t)}</b></div>`:''}).join('');
  const pg=(cls,inner)=>`<div class="hpg ${cls||''}">${inner}</div>`;
@@ -1589,7 +1600,7 @@ function jMon(){
   <div class="hrow"><span>${['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][mi]} · tanggal 1–${dim}</span><span>GC: ${gcd} hari</span></div></div></article>`),
  pg('h2c',hList('dealer','Per Dealer',dl.map(x=>({k:x.k,q:x.q})),dlP,{h:'Dealer'})+hList('cabang','Per Cabang',by(R,kc),pm(P,kc),{h:'Cabang'})),
  pg('h2c',hList('leasing','Per Leasing',by(R,kl),pm(P,kl),{h:'Leasing',tl:'Total kredit'})+hList('tipe','Per Tipe',by(R,kt),pm(P,kt),{h:'Tipe'})),
- pg('h2c',hList('counter','Sales Counter',ctr,pm(P,kn),{h:'Counter',msg:ctr.length?null:'Data counter belum terpisah di Cakra. Akan terisi setelah sheet Data SDM disambungkan.'})+hList('sales','Salesman',by(R,ks),pm(P,ks),{h:'Salesman'}))];
+ pg('h2c',hList('counter','Sales Counter',ctr,pm(P,kn),{h:'Counter',msg:ctr.length?null:SDM.ada?'Belum ada penjualan sales counter di periode ini.':'Data counter belum terpisah di Cakra. Akan terisi setelah sheet Data SDM disambungkan.'})+hList('sales','Salesman',by(R,ks),pm(P,ks),{h:'Salesman'}))];
  return`<div class="hwrap"><div class="hcv" onscroll="hDots(this)">${pages.join('')}</div><div class="hdots" aria-hidden="true">${pages.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>`;
 }
 
@@ -1703,6 +1714,7 @@ async function load(){
  const stok=await q('lap_stok').catch(()=>[]);
  if(!DB.demo&&!S.TP){S.TP={};try{(await DB.rpc('lap_tipe_peta',{})||[]).forEach(x=>S.TP[x.asal]=x.nama)}catch(e){}}
  nmTipe(sales);nmTipe(stok||[]);
+ let sdm=V10&&(DB.demo||(real&&real.peran==='dir'))?await q('lap_sdm').catch(()=>[]):[];if(AU)sdm=sdm.filter(x=>asRule(AU).L(x.cabang));sdmSet(sdm);
  const sal=salesSum(sales,ref,mS,cabang);
  let prospek=V10?await q('lap_prospek').catch(()=>[]):[];if(AU)prospek=prospek.filter(p=>asRule(AU).HP(p.cabang));
  S.D={cabang,users,target,met,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events,sal,sales,stok:stok||[],ref,month:iso(mS),prospek};
@@ -1788,7 +1800,7 @@ function salesSum(rows,ref,mS,cabang){
  const daily=Array.from({length:lastDay},(_,i)=>sum(cur.filter(r=>pd(r.tanggal).getDate()===i+1).map(r=>r.qty)));
  const gcDays=daily.map((_,i)=>sum(cur.filter(r=>r.gc&&pd(r.tanggal).getDate()===i+1).map(r=>r.qty))>0?i:-1).filter(i=>i>=0);
  return{lastDay,dim,total:sum(cur.map(r=>r.qty)),prevTotal:sum(prev.map(r=>r.qty)),cash:sum(cur.filter(r=>r.bayar==='cash').map(r=>r.qty)),kredit:sum(cur.filter(r=>r.bayar==='kredit').map(r=>r.qty)),byCab,daily,gcDays,
-  types:top(r=>r.tipe),finco:top(r=>r.bayar==='kredit'?r.finco:null),counters:top(r=>r.counter?r.counter+'|'+r.cabang:null,1),salesmen:top(r=>r.salesman?r.salesman+'|'+r.cabang:null,1)};
+  types:top(r=>r.tipe),finco:top(r=>r.bayar==='kredit'?r.finco:null),counters:top(r=>r.counter?r.counter+'|'+r.cabang:null,1),salesmen:top(r=>r.salesman?sdmN(r)+'|'+r.cabang:null,1)};
 }
 
 /* =================== Indikator rapor =================== */
