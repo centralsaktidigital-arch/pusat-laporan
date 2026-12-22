@@ -202,3 +202,6 @@ body.v10 #app .fqf textarea:focus{border-color:#43C6EF!important;box-shadow:0 0 
 .fcst{gap:12px}
 /* ruang kosong di bawah supaya tombol JOKO tidak menutupi tombol halaman */
 body.in #app:after{content:"";display:block;height:76px}
+/* Lihat sebagai: satu label saja, tombol pilihan selebar kartu */
+body.v10 .asc label.field>span{display:none}
+body.v10 .asc .v9sel{width:100%;max-width:420px}
