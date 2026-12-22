@@ -317,7 +317,7 @@ body.hlock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
-<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10t.css?v=3">
+<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=22">
 <style id="fcn">
 .fcn .fcbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 0 6px;overflow:visible}
 .fcn .fcbar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#C8001F,#FF2A4D);box-shadow:0 0 14px rgba(255,42,77,.45);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:fcgrow .9s cubic-bezier(.2,.8,.2,1) both}
@@ -1459,7 +1459,7 @@ function cabLeasing(rows,sel,cls){const F={};rows.forEach(r=>{if(r.bayar==='kred
 // Data SDM (sheet SDM DATA ON CAKRA, 22 Des): nama sales Cakra ke nama tetap, jabatan, atasan, aktif.
 const JBT={KC:'Kepala cabang',KP:'Kepala pos',SC:'Sales counter',SL:'Salesman',TL:'Team leader',OTH:'Lainnya'};
 let SDM={k:{},n:{}};
-// Uji dulu (22 Des): halaman uji dan akun Owner saja. Akun lain menyusul setelah Benz OK.
+// Data SDM untuk semua akun (Benz OK 22 Des), akses sama dengan penjualan.
 const sdmKey=s=>String(s||'').trim().replace(/\s+/g,' ').toUpperCase();
 function sdmSet(rows){const k={},n={};(rows||[]).forEach(r=>{const x={n:r.nama,j:r.jabatan,a:r.atasan,on:r.aktif!==false};k[r.cabang+'|'+sdmKey(r.nama_sales)]=x;const nm=sdmKey(r.nama_sales);(n[nm]=n[nm]||[]).push(x)});SDM={k,n,ada:(rows||[]).length>0}}
 function sdmOf(c,nm){const key=sdmKey(nm),x=SDM.k[c+'|'+key];if(x)return{...x,ok:1};const L=SDM.n[key]||[],u=[...new Set(L.map(y=>y.n))];if(u.length===1)return{...L[0],ok:2};return{n:key||nm,j:null,a:null,on:true,ok:0}}
@@ -1714,7 +1714,7 @@ async function load(){
  const stok=await q('lap_stok').catch(()=>[]);
  if(!DB.demo&&!S.TP){S.TP={};try{(await DB.rpc('lap_tipe_peta',{})||[]).forEach(x=>S.TP[x.asal]=x.nama)}catch(e){}}
  nmTipe(sales);nmTipe(stok||[]);
- let sdm=V10&&(DB.demo||(real&&real.peran==='dir'))?await q('lap_sdm').catch(()=>[]):[];if(AU)sdm=sdm.filter(x=>asRule(AU).L(x.cabang));sdmSet(sdm);
+ let sdm=V10?await q('lap_sdm').catch(()=>[]):[];if(AU)sdm=sdm.filter(x=>asRule(AU).L(x.cabang));sdmSet(sdm);
  const sal=salesSum(sales,ref,mS,cabang);
  let prospek=V10?await q('lap_prospek').catch(()=>[]):[];if(AU)prospek=prospek.filter(p=>asRule(AU).HP(p.cabang));
  S.D={cabang,users,target,met,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events,sal,sales,stok:stok||[],ref,month:iso(mS),prospek};
@@ -2807,6 +2807,6 @@ boot();
 }
 </script>
 <script>window.V9_DEFAULT=true</script>
-<script src="aset/v9/v9t.js?v=1"></script>
+<script src="aset/v9/v9.js?v=18"></script>
 </body>
 </html>

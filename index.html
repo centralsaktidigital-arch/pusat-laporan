@@ -317,7 +317,7 @@ body.hlock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
-<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=20">
+<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=22">
 <style id="fcn">
 .fcn .fcbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 0 6px;overflow:visible}
 .fcn .fcbar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#C8001F,#FF2A4D);box-shadow:0 0 14px rgba(255,42,77,.45);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:fcgrow .9s cubic-bezier(.2,.8,.2,1) both}
@@ -1420,7 +1420,7 @@ async function jualPrep(){
  try{
   if(S.jp==='mon'||!S.jp){S.JD.mb=await ring(['bulan','bayar'],(y-1)+'-01',c);S.JD.yb=await ring(['tahun','bayar'],'2022-01',c)}
   if(S.jp==='det'){const p=perRange(),dims=[['cabang','bayar'],['kota'],['kec'],['desa'],['tipe'],['cabang','finco','bayar']];
-   S.JD.cur=await Promise.all(dims.map(d=>ring(d,p.d0,p.d1)));S.JD.prev=p.prev?await Promise.all(dims.map(d=>ring(d,p.prev[0],p.prev[1]))):null}
+   const[cu,pv]=await Promise.all([Promise.all(dims.map(d=>ring(d,p.d0,p.d1))),p.prev?Promise.all(dims.map(d=>ring(d,p.prev[0],p.prev[1]))):null]);S.JD.cur=cu;S.JD.prev=pv}
   if(S.jp==='ana'){S.JD.ct=await ring(['cabang','tahun'],'2022-01',c);S.JD.mb=await ring(['bulan','bayar'],f.thA+'-01',f.thA+'-12');S.JD.c4=await ring(['cabang','bulan'],ymAdd(c,-3),c)}
   if(S.jp==='kw'){S.JD.kq=await ring(['cabang','kuartal'],(f.thn-1)+'-01',f.thn+'-12')}
  }catch(e){S.JD.err=e.message}
@@ -1459,7 +1459,7 @@ function cabLeasing(rows,sel,cls){const F={};rows.forEach(r=>{if(r.bayar==='kred
 // Data SDM (sheet SDM DATA ON CAKRA, 22 Des): nama sales Cakra ke nama tetap, jabatan, atasan, aktif.
 const JBT={KC:'Kepala cabang',KP:'Kepala pos',SC:'Sales counter',SL:'Salesman',TL:'Team leader',OTH:'Lainnya'};
 let SDM={k:{},n:{}};
-// Uji dulu (22 Des): halaman uji dan akun Owner saja. Akun lain menyusul setelah Benz OK.
+// Data SDM untuk semua akun (Benz OK 22 Des), akses sama dengan penjualan.
 const sdmKey=s=>String(s||'').trim().replace(/\s+/g,' ').toUpperCase();
 function sdmSet(rows){const k={},n={};(rows||[]).forEach(r=>{const x={n:r.nama,j:r.jabatan,a:r.atasan,on:r.aktif!==false};k[r.cabang+'|'+sdmKey(r.nama_sales)]=x;const nm=sdmKey(r.nama_sales);(n[nm]=n[nm]||[]).push(x)});SDM={k,n,ada:(rows||[]).length>0}}
 function sdmOf(c,nm){const key=sdmKey(nm),x=SDM.k[c+'|'+key];if(x)return{...x,ok:1};const L=SDM.n[key]||[],u=[...new Set(L.map(y=>y.n))];if(u.length===1)return{...L[0],ok:2};return{n:key||nm,j:null,a:null,on:true,ok:0}}
@@ -1714,7 +1714,7 @@ async function load(){
  const stok=await q('lap_stok').catch(()=>[]);
  if(!DB.demo&&!S.TP){S.TP={};try{(await DB.rpc('lap_tipe_peta',{})||[]).forEach(x=>S.TP[x.asal]=x.nama)}catch(e){}}
  nmTipe(sales);nmTipe(stok||[]);
- let sdm=V10&&(DB.demo||(real&&real.peran==='dir'))?await q('lap_sdm').catch(()=>[]):[];if(AU)sdm=sdm.filter(x=>asRule(AU).L(x.cabang));sdmSet(sdm);
+ let sdm=V10?await q('lap_sdm').catch(()=>[]):[];if(AU)sdm=sdm.filter(x=>asRule(AU).L(x.cabang));sdmSet(sdm);
  const sal=salesSum(sales,ref,mS,cabang);
  let prospek=V10?await q('lap_prospek').catch(()=>[]):[];if(AU)prospek=prospek.filter(p=>asRule(AU).HP(p.cabang));
  S.D={cabang,users,target,met,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events,sal,sales,stok:stok||[],ref,month:iso(mS),prospek};
@@ -1754,14 +1754,17 @@ function jokoMount(){
  const g=k=>{const[t,d,L]=GUIDE[k];return`<p class="lab">Panduan menu</p><h4>${esc(t)}</h4><p>${esc(d)}</p><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`};
  const tp=String(S.jkt||''),top=tp.startsWith('g:')&&GUIDE[tp.slice(2)]?g(tp.slice(2)):tp.startsWith('f:')&&FAQ[+tp.slice(2)]?`<p class="lab">Pertanyaan</p><h4>${esc(FAQ[+tp.slice(2)][0])}</h4><p>${esc(FAQ[+tp.slice(2)][1])}</p>`:'';
  if(open&&S.me.peran==='dir'&&S.jkM==null&&!S.jkL){S.jkL=1;DB.all('lap_masukan').then(r=>{S.jkM=(r||[]).sort((a,b)=>a.created_at<b.created_at?1:-1).slice(0,30)}).catch(e=>{S.jkM={err:e.message}}).finally(()=>{S.jkL=0;jokoMount()})}
- w.innerHTML=`<button class="jkb" data-act="jkopen" aria-expanded="${open}" aria-label="${open?'Tutup':'Buka'} JOKO">${open?'<span class="jkx" aria-hidden="true">×</span>':'<span class="jkr" aria-hidden="true"><i></i></span>'}<strong>JOKO 1.0</strong></button>
- ${open?`<section class="jkp" role="dialog" aria-label="JOKO 1.0"><header><div><strong>JOKO 1.0</strong><small>Anak buah JARVIS · AI Agent Prototype</small></div><button class="jkc" data-act="jkopen" aria-label="Tutup JOKO">×</button></header>
+ const sc=w.querySelector('.jkb2'),st=sc?sc.scrollTop:0,fresh=open&&!w.querySelector('.jkp');
+ w.innerHTML=`${open?`<div class="jks${fresh?' in':''}" data-act="jkopen" aria-hidden="true"></div>`:''}<button class="jkb" data-act="jkopen" aria-expanded="${open}" aria-label="${open?'Tutup':'Buka'} JOKO">${open?'<span class="jkx" aria-hidden="true">×</span>':'<span class="jkr" aria-hidden="true"><i></i></span>'}<strong>JOKO 1.0</strong></button>
+ ${open?`<section class="jkp${fresh?' in':''}" role="dialog" aria-label="JOKO 1.0"><header><div><strong>JOKO 1.0</strong><small>Anak buah JARVIS · AI Agent Prototype</small></div><button class="jkc" data-act="jkopen" aria-label="Tutup JOKO">×</button></header>
  <div class="jkv"><button class="btn alt sm" data-act="jkplay">${S.jks?'■ Berhenti':'▶ Putar sapaan'}</button><small>${S.jkw?'Sentuh layar sekali untuk mendengar sapaan JOKO.':'Sapaan suara JOKO.'}</small></div>
  <div class="jkb2"><div class="jkhi"><span class="jkr big" aria-hidden="true"><i></i></span><p class="lab">Network Intelligence</p><h3>Halo, ${esc(first(S.me.nama))}! Saya JOKO.</h3><p>Anak buah JARVIS yang ditugaskan oleh Pak Benny untuk membantu Bapak Ibu sekalian. JOKO 1.0 sedang dikembangkan menjadi AI Agent Central Sakti Motor.</p></div>
  ${top?`<div class="jkc2 jkt"><button class="btn alt sm" data-act="jktopic" data-id="">‹ Kembali</button>${top}</div>`:`<div class="jkc2"><p class="lab">Panduan menu</p><div class="jkg">${T.map(k=>`<button class="jkq${k===cur?' on':''}" data-act="jktopic" data-id="g:${k}">${esc(GUIDE[k][0])}${k===cur?'<small>menu ini</small>':''}</button>`).join('')}</div></div>
  <div class="jkc2"><p class="lab">Pertanyaan yang sering ditanyakan</p><div class="jkl">${FAQ.map(([q],i)=>`<button class="jkq" data-act="jktopic" data-id="f:${i}">${esc(q)}<span aria-hidden="true">›</span></button>`).join('')}</div></div>`}
  <div class="jkc2"><p class="lab">Masukan untuk sistem</p><b>Bagaimana pengalaman Bapak Ibu memakai Pusat Laporan?</b><p>Kira-kira apa yang perlu ditambahkan supaya lebih bermanfaat?</p><textarea class="inp ta" id="jkm" placeholder="Tulis masukan di sini">${esc(S.jkm||'')}</textarea><button class="btn sm" data-act="jksave">Kirim masukan</button><p class="note" id="jkn">Masukan dikirim ke Owner.</p></div>${S.me.peran==='dir'?`<div class="jkc2"><p class="lab">Masukan dari tim</p>${S.jkM==null?'<p>Memuat…</p>':S.jkM.err?`<p>Belum bisa dimuat: ${esc(S.jkM.err)}</p>`:S.jkM.length?S.jkM.map(m=>`<div class="jkm"><b>${esc(nm(m.dari))}</b><small>${fd(m.created_at)}</small><p>${esc(m.isi)}</p></div>`).join(''):'<p>Belum ada masukan.</p>'}</div>`:''}
  <div class="jkc2"><p class="lab">Pengembangan AI Agent</p><b>Kelak, JOKO akan membantu Bapak Ibu sekalian:</b><ul><li>Membaca dan menganalisis laporan.</li><li>Memantau capaian target dan kinerja cabang.</li><li>Memberi saran dan menerima masukan.</li></ul><p class="note">Saat ini JOKO 1.0 masih tahap prototype.</p></div></div></section>`:''}`;
+ if(open&&!fresh){const n=w.querySelector('.jkb2');if(n&&st)n.scrollTop=st}
+ document.body.classList.toggle('jkon',open)
 }
 let JKA=null;
 function jokoStop(){if(JKA){JKA.pause();JKA=null}if(window.speechSynthesis)speechSynthesis.cancel();S.jks=0}
@@ -1773,7 +1776,8 @@ function jokoSpeak(){if(S.jks){jokoStop();jokoMount();return}
  const a=JKA;Promise.resolve().then(()=>a.play()).then(()=>{S.jkw=0;jokoMount()}).catch(er=>{if(er&&er.name==='NotAllowedError'){S.jkw=1;S.jks=0;jokoMount();const go=ev=>{document.removeEventListener('pointerdown',go,true);if(!S.jko||JKA!==a||(ev.target.closest&&ev.target.closest('[data-act="jkopen"],[data-act="jkplay"]')))return;S.jkw=0;S.jks=1;Promise.resolve().then(()=>a.play()).then(()=>jokoMount()).catch(()=>{S.jks=0;jokoMount()})};document.addEventListener('pointerdown',go,true)}else if(JKA===a){JKA=null;tts()}});S.jks=1;jokoMount()}
 /* JOKO muncul langsung begitu seseorang masuk (sekali per akun per sesi browser) */
 function jokoAuto(){const e=S.as?S.realEmail:S.me&&S.me.email;if(!JK()||!e||S.jkA===e)return;S.jkA=e;const k='cs-joko-s:'+e;let seen=0;try{seen=sessionStorage.getItem(k)}catch(_){}if(seen)return;try{sessionStorage.setItem(k,'1')}catch(_){}
- setTimeout(()=>{if(!S.me||document.querySelector('#dw.on'))return;jokoStop();S.jkt='';S.jko=true;jokoMount();jokoSpeak()},250)}
+ const go=()=>{if(!S.me||document.querySelector('#dw.on')||S.jko)return;jokoStop();S.jkt='';S.jko=true;jokoMount();jokoSpeak()};
+ const wait=()=>{const L=document.querySelector('.login,#login,.lgn');if(!document.body.classList.contains('in')||(L&&L.offsetParent))return setTimeout(wait,200);(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(go)),RM?150:1100))};wait()}
 /* Owner: lihat sebagai akun lain. Hanya di layar Owner, hanya lihat; data disaring dengan aturan yang sama seperti database. */
 function asRule(u){const ho=['dir','ho','sup'].includes(u.peran),own=c=>(u.cabang||[]).includes(c)||(u.lihat||[]).includes(c),pk=['pic','kapos'].includes(u.peran);
  return{ho,L:c=>ho||own(c),AH:c=>u.peran==='dir'||u.fungsi==='ahass'||(pk&&own(c)),HR:u.peran==='dir'||u.fungsi==='hrd',HP:c=>u.peran==='dir'||u.fungsi==='crm'||(pk&&own(c))}}
@@ -2681,12 +2685,18 @@ app.addEventListener('change',async e=>{
 });
 document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.matches&&t.matches('details[data-rinci]'))S.rinci=t.open},true);
 document.addEventListener('change',e=>{if(e.target.id==='demoRole'){S.as=null;S.realEmail=null;S.me={email:e.target.value};S.tab=null;S.jc='all';S.tf='buka';closeDw();DB.demoLogin(e.target.value).then(()=>render(true));scrollTo(0,0)}});
+/* tombol −5/−/+/+5: abaikan sentuhan yang bergeser atau halaman sedang digulir (keluhan Benz 22 Des) */
+const FCT={};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.fcb');FCT.b=b||null;if(b){FCT.x=e.clientX;FCT.y=e.clientY;FCT.sy=scrollY;FCT.t=Date.now();FCT.mv=0}},{passive:true,capture:true});
+document.addEventListener('pointermove',e=>{if(FCT.b&&(Math.abs(e.clientX-FCT.x)>8||Math.abs(e.clientY-FCT.y)>8))FCT.mv=1},{passive:true,capture:true});
+addEventListener('scroll',()=>{if(FCT.b)FCT.mv=1;FCT.ls=Date.now()},{passive:true});
+const fcOk=(b,e)=>{if(!e||e.detail===0)return true;if(FCT.b!==b)return false;const ok=!FCT.mv&&Math.abs(scrollY-FCT.sy)<3&&Date.now()-FCT.t<700&&!(FCT.ls&&FCT.t-FCT.ls<250);FCT.b=null;return ok};
 document.addEventListener('click',async e=>{
  if(e.target.id==='dw'){closeDw();return}
  if(!e.target.closest('.who')){const m=$id('avm');if(m&&!m.hidden){m.hidden=true;const v=document.querySelector('.av');if(v)v.setAttribute('aria-expanded','false')}}
  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
  switch(a){
-  case'fcstep':{const n=document.querySelector(`[data-k="ang.${id}.f"]`),d=draft().ang[id],cur=n&&n.value!==''?+n.value:(d.f===''||d.f==null?Math.round((h1Of(id)||{}).pr||0):+d.f),nv=String(Math.max(0,cur+(+b.dataset.d||0)));if(n){n.value=nv;n.classList.remove('bump');void n.offsetWidth;n.classList.add('bump')}syncAng(id,nv);refreshSteps();break}
+  case'fcstep':{if(!fcOk(b,e))break;const n=document.querySelector(`[data-k="ang.${id}.f"]`),d=draft().ang[id],cur=n&&n.value!==''?+n.value:(d.f===''||d.f==null?Math.round((h1Of(id)||{}).pr||0):+d.f),nv=String(Math.max(0,cur+(+b.dataset.d||0)));if(n){n.value=nv;n.classList.remove('bump');void n.offsetWidth;n.classList.add('bump')}syncAng(id,nv);refreshSteps();break}
   case'tab':S.tab=id;await render(false);scrollTo(0,0);break;
   case'fstep':S.fstep=+id;await render(false);scrollTo(0,0);break;
   case'avm':{const m=$id('avm');if(m){m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))}break}
@@ -2797,6 +2807,6 @@ boot();
 }
 </script>
 <script>window.V9_DEFAULT=true</script>
-<script src="aset/v9/v9.js?v=16"></script>
+<script src="aset/v9/v9.js?v=18"></script>
 </body>
 </html>

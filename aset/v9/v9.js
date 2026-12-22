@@ -21,6 +21,12 @@ var MP={branch:'<circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/>
 var W10={report:'rapor',sales:'penjualan',service:'ahass',checklist:'periksa',database:'data',ticket:'tiket',users:'pengguna',monitor:'penjualan',motor:'stok',detail:'jaringan',pie:'digital',calendar:'kalender',pen:'target',flag:'lapangan',branch:'jaringan',tag:'penjualan',layers:'data',filter:'data'};
 function wimg(n,c){return'<img class="'+c+'" src="aset/v10/ikon/'+n+'.webp?v=1" alt="" aria-hidden="true" width="128" height="128" decoding="async" loading="lazy">'}
 function mini(n){return wimg(W10[n]||'data','v9mi v10i')}
+/* ikon garis perak dari Benz (Central_Sakti_Icon_Monitoring, 22 Des) untuk tab Penjualan dan filter */
+var PK={mon:'<svg class="#C#" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="#AEBBCD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 18v-4h3v4M10.5 18v-7h3v7M16 18V8h3v10M3.5 10.5l5-3.5 4 1.7L20 3.5M15.7 3.5H20v4.3"/></g></svg>',stok:'<svg class="#C#" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="#AEBBCD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="19" cy="17.5" r="3.5"/><path d="m5.5 17.5 4.7-6.3 4.1 6.3M14.3 17.5h-4.1M19 17.5 15.2 6.2h-3M8.4 9.5h4.4l2 2.4h2.4M3 11.5h4.4l1.8-1.9M16.2 7.5h3.1l1.5 2.5"/></g></svg>',det:'<svg class="#C#" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="#AEBBCD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.7" r="2.4"/><circle cx="4.7" cy="19" r="2.4"/><circle cx="19.3" cy="19" r="2.4"/><path d="M12 7.2v5.2M12 12.4l-5.6 4.8M12 12.4l5.6 4.8"/></g></svg>',ana:'<svg class="#C#" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="#AEBBCD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5a8.5 8.5 0 1 0 9.5 9.5H11z"/><path d="M14 2.5V10h7.5A7.5 7.5 0 0 0 14 2.5z"/></g></svg>',kw:'<svg class="#C#" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="#AEBBCD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M7.5 2.5v4m9-4v4M3 9.5h18M7 17.5v-3m3.3 3v-5m3.4 5V14m3.3 3.5v-6"/></g></svg>'};
+var FL={branch:'<svg class="#C#" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="#AEBBCD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2.3"/><circle cx="4.8" cy="19" r="2.3"/><circle cx="19.2" cy="19" r="2.3"/><path d="M12 6.8v6.1m0 0-5.5 4.5m5.5-4.5 5.5 4.5"/></g></svg>',tag:'<svg class="#C#" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="#AEBBCD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="13" width="3.3" height="8" rx=".4"/><rect x="10.35" y="8" width="3.3" height="13" rx=".4"/><rect x="16.7" y="3" width="3.3" height="18" rx=".4"/></g></svg>',layers:'<svg class="#C#" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="#AEBBCD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3M4 16c0 1.66 3.58 3 8 3s8-1.34 8-3"/></g></svg>',calendar:'<svg class="#C#" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="#AEBBCD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M7.5 2.5v4m9-4v4M3 9.5h18M7.5 13.5h2m5 0h2m-9 4h2"/></g></svg>'};
+var PKON=true;
+function pk(id){return PKON&&PK[id]?PK[id].replace('#C#','cs-icon v10pk'):null}
+function fl(n){return PKON&&FL[n]?FL[n].replace('#C#','v9mi v10fl'):null}
 function ic(n){return wimg(W10[n]||'rapor','cs-icon v10i')}
 var TI={tel:'users',rapor:'report',jual:'sales',ahass:'service',cek:'checklist',data:'database',tiket:'ticket',user:'users',form:'pen',log:'flag'};
 var JI={mon:'monitor',stok:'motor',det:'detail',ana:'pie',kw:'calendar'};
@@ -45,7 +51,7 @@ tel:'<path d="M21 16.4v2.8a1.9 1.9 0 0 1-2.1 1.9 18.7 18.7 0 0 1-8.1-2.9 18.4 18
 function nic(id){return'<svg class="cs-icon v10nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAV[id]+'</svg>'}
 function icons(){
  $$('#tabsTop .tab[data-id],#tabsBot .tab[data-id],.msheet .tab[data-id]').forEach(function(t){var n=TI[t.dataset.id];if(!n||t.dataset.v9i)return;var h=document.body.classList.contains('v10')&&NAV[t.dataset.id]?nic(t.dataset.id):ic(n);var s=t.querySelector('svg,img.mi');if(s)s.outerHTML=h;else t.insertAdjacentHTML('afterbegin',h);t.dataset.v9i=1});
- $$('.jtab .pill[data-id]').forEach(function(t){var n=JI[t.dataset.id];if(!n||t.dataset.v9i)return;t.insertAdjacentHTML('afterbegin',ic(n));t.dataset.v9i=1});
+ $$('.jtab .pill[data-id]').forEach(function(t){var n=JI[t.dataset.id];if(!n||t.dataset.v9i)return;t.insertAdjacentHTML('afterbegin',(document.body.classList.contains('v10')&&pk(t.dataset.id))||ic(n));t.dataset.v9i=1});
 }
 /* menu bawah: semua menu utama tampil (maks 7), tanpa "Lainnya" */
 function bottom(){var top=$$('#tabsTop .tab[data-id]'),bot=$('#tabsBot');if(!bot||!top.length||top.length>7)return;
@@ -69,18 +75,18 @@ function hero(){
 }
 /* filter: tombol gelap + dialog dengan pencarian, memakai <select> asli */
 function selects(){
- $$('#app label.jfs>select,#app .jfr select,#app .jf select').forEach(function(s){
+ $$('#app label.jfs>select,#app .jfr select,#app .jf select,#app #asSel').forEach(function(s){
   if(s.dataset.v9s)return;s.dataset.v9s=1;
   var lab=(s.closest('label')&&s.closest('label').querySelector('span'))?s.closest('label').querySelector('span').textContent:(s.getAttribute('aria-label')||'Pilih');
   var b=document.createElement('button');b.type='button';b.className='v9sel';b.setAttribute('aria-haspopup','listbox');
-  var LI={cabang:'branch',bengkel:'service',tipe:'tag',leasing:'layers',periode:'calendar',bulan:'calendar',tahun:'calendar',minggu:'calendar'},li=LI[(lab||'').trim().toLowerCase().split(' ')[0]]||'filter';
-  var upd=function(){var o=s.options[s.selectedIndex];b.innerHTML='<span><small>'+mini(li)+esc(lab)+'</small><b>'+esc(o?o.textContent:'')+'</b></span>';b.setAttribute('aria-label',lab+': '+(o?o.textContent:''))};
+  var LI={pilih:'users',cabang:'branch',bengkel:'service',tipe:'tag',leasing:'layers',periode:'calendar',bulan:'calendar',tahun:'calendar',minggu:'calendar'},li=LI[(lab||'').trim().toLowerCase().split(' ')[0]]||'filter';
+  var upd=function(){var o=s.options[s.selectedIndex];b.innerHTML='<span><small>'+((document.body.classList.contains('v10')&&fl(li))||mini(li))+esc(lab)+'</small><b>'+esc(o?o.textContent:'')+'</b></span>';b.setAttribute('aria-label',lab+': '+(o?o.textContent:''))};
   upd();s.classList.add('v9hide');s.setAttribute('tabindex','-1');s.after(b);s.addEventListener('change',upd);
   b.addEventListener('click',function(){dialog(s,lab,b,upd)});
  })}
 function dialog(s,lab,btn,upd){
  var opts=[].slice.call(s.options),many=opts.length>7;
- var d=document.createElement('div');d.className='v9dlg';d.innerHTML='<div class="bk"></div><div class="bx" role="dialog" aria-modal="true" aria-label="'+esc(lab)+'"><header><div><small>Filter</small><b>'+esc(lab)+'</b></div><button class="v9x" aria-label="Tutup">×</button></header>'+(many?'<div class="sr"><input type="search" placeholder="Cari pilihan…" aria-label="Cari '+esc(lab)+'"></div>':'')+'<ul role="listbox"></ul></div>';
+ var d=document.createElement('div');d.className='v9dlg';d.innerHTML='<div class="bk"></div><div class="bx" role="dialog" aria-modal="true" aria-label="'+esc(lab)+'"><header><div><small>'+(s.id==='asSel'?'Lihat sebagai':'Filter')+'</small><b>'+esc(lab)+'</b></div><button class="v9x" aria-label="Tutup">×</button></header>'+(many?'<div class="sr"><input type="search" placeholder="Cari pilihan…" aria-label="Cari '+esc(lab)+'"></div>':'')+'<ul role="listbox"></ul></div>';
  var ul=d.querySelector('ul'),q=d.querySelector('input');
  var draw=function(f){f=(f||'').toLowerCase();var L=opts.filter(function(o){return!f||o.textContent.toLowerCase().indexOf(f)>=0});
   ul.innerHTML=L.length?L.map(function(o){return'<li><button type="button" role="option" data-v="'+esc(o.value)+'" aria-selected="'+(o.value===s.value)+'">'+esc(o.textContent)+'</button></li>'}).join(''):'<li class="no">Tidak ada yang cocok.</li>'};

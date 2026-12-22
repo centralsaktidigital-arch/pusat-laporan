@@ -205,3 +205,7 @@ body.in #app:after{content:"";display:block;height:76px}
 /* Lihat sebagai: satu label saja, tombol pilihan selebar kartu */
 body.v10 .asc label.field>span{display:none}
 body.v10 .asc .v9sel{width:100%;max-width:420px}
+/* ikon perak (paket Central_Sakti_Icon_Monitoring): putih saat tab aktif */
+body.v10 .jtab .pill svg.v10pk{width:22px;height:22px}
+body.v10 .jtab .pill.on svg.v10pk g{stroke:#fff}
+body.v10 .jtab .pill.on svg.v10pk{filter:none}
