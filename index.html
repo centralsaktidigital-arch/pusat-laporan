@@ -1720,7 +1720,7 @@ const AS_RO='Bapak sedang melihat sebagai akun lain, jadi data tidak bisa diubah
 function asGuard(){if(!DB||DB.__as)return;DB.__as=1;['insert','update','upsert','upload'].forEach(k=>{const f=DB[k];if(f)DB[k]=function(...a){return S.as?Promise.reject(new Error(AS_RO)):f.apply(this,a)}});
  const rp=DB.rpc;DB.rpc=function(n,a){return S.as&&!['lap_ringkas','lap_tipe_peta','lap_ahass_ue'].includes(n)?Promise.reject(new Error(AS_RO)):rp.call(this,n,a)}}
 const asBar=()=>S.as&&S.real?`<div class="asbar" role="status"><span>Bapak sedang melihat sebagai <b>${esc(S.me.jabatan||S.me.peran)} · ${esc(first(S.me.nama))}</b>. Hanya lihat, data tidak bisa diubah.</span><button class="btn sm" data-act="asback">Kembali ke Owner</button></div>`:'';
-const asCan=()=>DB.demo&&!S.as&&S.me&&S.me.peran==='dir';
+const asCan=()=>!S.as&&S.me&&S.me.peran==='dir';
 function salesSum(rows,ref,mS,cabang){
  const d0=iso(mS),dim=new Date(mS.getFullYear(),mS.getMonth()+1,0).getDate();
  const cur=rows.filter(r=>r.tanggal>=d0),lastDay=cur.length?Math.max(...cur.map(r=>pd(r.tanggal).getDate())):ref.getDate();
