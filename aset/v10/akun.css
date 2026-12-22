@@ -1,0 +1,101 @@
+/* Central Sakti: load AFTER existing styles; scope to the account picker only.
+   Add cs-account-picker to the existing .v9dlg when used to select an account. */
+.v9dlg.cs-account-picker {
+  --cs-red:#E4002B; --cs-green:#22C55E; --cs-white:#F1F5FA;
+  color:var(--cs-white);
+}
+.v9dlg.cs-account-picker .bx {
+  width:min(420px,calc(100vw - 32px));
+  max-height:calc(100dvh - 32px);
+  background:#111C28;
+  border:1px solid rgba(241,245,250,.23);
+  border-left:3px solid var(--cs-red);
+  border-radius:12px;
+  color:var(--cs-white);
+  box-shadow:none;
+}
+.v9dlg.cs-account-picker .cs-account-title {
+  margin:0;
+  font-size:26px;
+  font-weight:800;
+  line-height:1.14;
+  text-transform:uppercase;
+  color:#fff;
+}
+.v9dlg.cs-account-picker .cs-account-subtitle {
+  margin:4px 0 0;
+  font-size:13px;
+  font-weight:400;
+  color:var(--cs-white);
+}
+.v9dlg.cs-account-picker .sr,
+.v9dlg.cs-account-picker .sr svg,
+.v9dlg.cs-account-picker .v9x { color:#fff; }
+.v9dlg.cs-account-picker input[type="search"],
+.v9dlg.cs-account-picker button[role="option"] {
+  font-family:inherit;
+  color:var(--cs-white);
+}
+.v9dlg.cs-account-picker input[type="search"] {
+  background:#070D14;
+  border:1px solid rgba(241,245,250,.24);
+  border-radius:8px;
+  box-shadow:none;
+}
+.v9dlg.cs-account-picker input[type="search"]:focus,
+.v9dlg.cs-account-picker button:focus-visible {
+  border-color:var(--cs-red);
+  outline:2px solid var(--cs-red);
+  outline-offset:2px;
+  box-shadow:none;
+}
+.v9dlg.cs-account-picker button[role="option"] {
+  min-height:44px;
+  border:1px solid transparent;
+  border-bottom-color:rgba(241,245,250,.12);
+  background:transparent;
+  border-radius:7px;
+  box-shadow:none;
+  text-align:left;
+}
+.v9dlg.cs-account-picker button[role="option"]:hover {
+  background:rgba(241,245,250,.06);
+}
+.v9dlg.cs-account-picker button[role="option"][aria-selected="true"] {
+  background:rgba(228,0,43,.13);
+  border-color:var(--cs-red);
+  color:#fff;
+}
+/* White inactive rings; green active ring AND green check. */
+.v9dlg.cs-account-picker button[role="option"]::after {
+  content:"";
+  width:20px; height:20px; box-sizing:border-box;
+  display:inline-grid; place-items:center; flex:0 0 20px;
+  border:1.5px solid #fff; border-radius:50%;
+  background:transparent; color:#fff;
+  box-shadow:none; line-height:1;
+}
+.v9dlg.cs-account-picker button[role="option"][aria-selected="true"]::after {
+  content:"✓";
+  border-color:var(--cs-green);
+  color:var(--cs-green);
+  font-size:15px;
+  font-weight:800;
+  background:transparent;
+  box-shadow:none;
+}
+/* penyesuaian ke DOM .v9dlg asli */
+.v9dlg.cs-account-picker .bx header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.v9dlg.cs-account-picker .cs-account-title{font-family:var(--fh,'Barlow Condensed',sans-serif);font-size:30px;letter-spacing:.02em}
+.v9dlg.cs-account-picker .cs-account-subtitle{font-size:15px}
+.v9dlg.cs-account-picker .v9x{background:transparent;border:0;font-size:30px;line-height:1;width:44px;height:44px;color:#fff}
+.v9dlg.cs-account-picker .sr{position:relative}
+.v9dlg.cs-account-picker .sr .csi{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#fff;pointer-events:none}
+.v9dlg.cs-account-picker .sr input[type="search"]{width:100%;min-height:46px;padding-left:44px;font-size:16px}
+.v9dlg.cs-account-picker .sr input::placeholder{color:rgba(241,245,250,.75)}
+.v9dlg.cs-account-picker ul{overflow:auto}
+.v9dlg.cs-account-picker button[role="option"]{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font-size:16px;font-weight:700;padding:10px 12px}
+.v9dlg.cs-account-picker button[role="option"]::before{display:none}
+.v9dlg.cs-account-picker .sr::before,.v9dlg.cs-account-picker .sr::after{display:none!important}
+.v9dlg.cs-account-picker .sr,.v9dlg.cs-account-picker .sr:focus-within{box-shadow:none!important;outline:none!important;border:0!important;background:transparent!important}
+.v9dlg.cs-account-picker input[type="search"]:focus{outline:none!important;border-color:var(--cs-red)!important}
