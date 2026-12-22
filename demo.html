@@ -1741,7 +1741,7 @@ function jokoMount(){
  const tp=String(S.jkt||''),top=tp.startsWith('g:')&&GUIDE[tp.slice(2)]?g(tp.slice(2)):tp.startsWith('f:')&&FAQ[+tp.slice(2)]?`<p class="lab">Pertanyaan</p><h4>${esc(FAQ[+tp.slice(2)][0])}</h4><p>${esc(FAQ[+tp.slice(2)][1])}</p>`:'';
  w.innerHTML=`<button class="jkb" data-act="jkopen" aria-expanded="${open}" aria-label="${open?'Tutup':'Buka'} JOKO">${open?'<span class="jkx" aria-hidden="true">×</span>':'<span class="jkr" aria-hidden="true"><i></i></span>'}<strong>JOKO 1.0</strong></button>
  ${open?`<section class="jkp" role="dialog" aria-label="JOKO 1.0"><header><div><strong>JOKO 1.0</strong><small>Anak buah JARVIS · AI Agent Prototype</small></div><button class="jkc" data-act="jkopen" aria-label="Tutup JOKO">×</button></header>
- <div class="jkv"><button class="btn alt sm" data-act="jkplay">${S.jks?'■ Berhenti':'▶ Putar sapaan'}</button><small>Sapaan suara JOKO.</small></div>
+ <div class="jkv"><button class="btn alt sm" data-act="jkplay">${S.jks?'■ Berhenti':'▶ Putar sapaan'}</button><small>${S.jkw?'Sentuh layar sekali untuk mendengar sapaan JOKO.':'Sapaan suara JOKO.'}</small></div>
  <div class="jkb2"><div class="jkhi"><span class="jkr big" aria-hidden="true"><i></i></span><p class="lab">Network Intelligence</p><h3>Halo, ${esc(first(S.me.nama))}! Saya JOKO.</h3><p>Anak buah JARVIS yang ditugaskan oleh Pak Benny untuk membantu Bapak Ibu sekalian. JOKO 1.0 sedang dikembangkan menjadi AI Agent Central Sakti Motor.</p></div>
  ${top?`<div class="jkc2 jkt"><button class="btn alt sm" data-act="jktopic" data-id="">‹ Kembali</button>${top}</div>`:`<div class="jkc2"><p class="lab">Panduan menu</p><div class="jkg">${T.map(k=>`<button class="jkq${k===cur?' on':''}" data-act="jktopic" data-id="g:${k}">${esc(GUIDE[k][0])}${k===cur?'<small>menu ini</small>':''}</button>`).join('')}</div></div>
  <div class="jkc2"><p class="lab">Pertanyaan yang sering ditanyakan</p><div class="jkl">${FAQ.map(([q],i)=>`<button class="jkq" data-act="jktopic" data-id="f:${i}">${esc(q)}<span aria-hidden="true">›</span></button>`).join('')}</div></div>`}
@@ -1752,9 +1752,13 @@ let JKA=null;
 function jokoStop(){if(JKA){JKA.pause();JKA=null}if(window.speechSynthesis)speechSynthesis.cancel();S.jks=0}
 function jokoSpeak(){if(S.jks){jokoStop();jokoMount();return}
  const done=()=>{S.jks=0;JKA=null;jokoMount()};
- const tts=()=>{const ss=window.speechSynthesis;if(!ss)return done();const u=new SpeechSynthesisUtterance(`Halo ${first(S.me.nama)}, saya JOKO, anak buah JARVIS yang ditugaskan oleh Pak Benny untuk membantu Bapak Ibu sekalian. JOKO 1.0 sedang dikembangkan menjadi AI Agent Central Sakti Motor.`);u.lang='id-ID';const vs=ss.getVoices().filter(v=>/^id/i.test(v.lang));u.voice=vs.find(v=>/female|wanita|damayanti|gadis|google/i.test(v.name))||vs[0]||null;u.onend=u.onerror=done;ss.cancel();ss.speak(u)};
- /* sapaan memakai rekaman mp3 JOKO kalau sudah ada di aset/joko/sapaan.mp3; kalau belum, suara bawaan HP */
- JKA=new Audio('aset/joko/sapaan.mp3');JKA.onended=done;JKA.onerror=()=>{JKA=null;tts()};JKA.play().catch(()=>{if(JKA){JKA=null;tts()}});S.jks=1;jokoMount()}
+ const tts=()=>{const ss=window.speechSynthesis;if(!ss)return done();const u=new SpeechSynthesisUtterance(`Halo ${first(S.me.nama)}, saya JOKO, anak buah JARVIS yang ditugaskan oleh Pak Benny untuk membantu Bapak Ibu sekalian.`);u.lang='id-ID';const vs=ss.getVoices().filter(v=>/^id/i.test(v.lang));u.voice=vs.find(v=>/female|wanita|damayanti|gadis|google/i.test(v.name))||vs[0]||null;u.onend=u.onerror=done;ss.cancel();ss.speak(u)};
+ /* sapaan memakai rekaman suara JOKO (aset/joko/sapaan.mp3); kalau HP menahan suara, diputar pada sentuhan pertama */
+ JKA=new Audio('aset/joko/sapaan.mp3');JKA.onended=done;JKA.onerror=()=>{JKA=null;tts()};
+ const a=JKA;Promise.resolve().then(()=>a.play()).then(()=>{S.jkw=0;jokoMount()}).catch(er=>{if(er&&er.name==='NotAllowedError'){S.jkw=1;S.jks=0;jokoMount();const go=ev=>{document.removeEventListener('pointerdown',go,true);if(!S.jko||JKA!==a||(ev.target.closest&&ev.target.closest('[data-act="jkopen"],[data-act="jkplay"]')))return;S.jkw=0;S.jks=1;Promise.resolve().then(()=>a.play()).then(()=>jokoMount()).catch(()=>{S.jks=0;jokoMount()})};document.addEventListener('pointerdown',go,true)}else if(JKA===a){JKA=null;tts()}});S.jks=1;jokoMount()}
+/* JOKO muncul langsung begitu seseorang masuk (sekali per akun per sesi browser) */
+function jokoAuto(){const e=S.as?S.realEmail:S.me&&S.me.email;if(!JK()||!e||S.jkA===e)return;S.jkA=e;const k='cs-joko-s:'+e;let seen=0;try{seen=sessionStorage.getItem(k)}catch(_){}if(seen)return;try{sessionStorage.setItem(k,'1')}catch(_){}
+ setTimeout(()=>{if(!S.me||document.querySelector('#dw.on'))return;jokoStop();S.jkt='';S.jko=true;jokoMount();jokoSpeak()},250)}
 /* Owner: lihat sebagai akun lain. Hanya di layar Owner, hanya lihat; data disaring dengan aturan yang sama seperti database. */
 function asRule(u){const ho=['dir','ho','sup'].includes(u.peran),own=c=>(u.cabang||[]).includes(c)||(u.lihat||[]).includes(c),pk=['pic','kapos'].includes(u.peran);
  return{ho,L:c=>ho||own(c),AH:c=>u.peran==='dir'||u.fungsi==='ahass'||(pk&&own(c)),HR:u.peran==='dir'||u.fungsi==='hrd',HP:c=>u.peran==='dir'||u.fungsi==='crm'||(pk&&own(c))}}
@@ -1994,7 +1998,7 @@ async function render(re){
  if(re)S.AH=null;if(S.tab==='ahass')await ahPrep();
  const V={rapor,ahass:ahassView,jual:jualView,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView,tel:telView};
  app.innerHTML=asBar()+V[S.tab]();tint(app);
- spin();countUp();jokoMount();
+ spin();countUp();jokoMount();jokoAuto();
 }
 
 /* =================== Layar masuk + lencana 3D =================== */
@@ -2679,7 +2683,7 @@ document.addEventListener('click',async e=>{
   case'jump':{const t=$id(id);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});break}
   case'sort':S.sort=id;await render(false);break;
   case'seg':{const i=id.lastIndexOf('|'),k=id.slice(0,i),v=id.slice(i+1);setP(draft(),k,v);b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});refreshSteps();break}
-  case'jkopen':S.jko=!S.jko;if(!S.jko)jokoStop();try{localStorage.setItem('cs-joko','1')}catch(_){}jokoMount();break;
+  case'jkopen':S.jko=!S.jko;if(!S.jko)jokoStop();jokoMount();break;
   case'jkplay':jokoSpeak();break;
   case'jktopic':S.jkt=id||'';jokoMount();{const b=$('#joko .jkb2');if(b)b.scrollTop=0}break;
   case'jksave':{const t=($id('jkm')||{}).value||'';if(t.trim().length<5){$id('jkn').textContent='Tulis masukannya dulu.';break}S.jkm='';try{const a=JSON.parse(localStorage.getItem('cs-joko-m')||'[]');a.push({at:new Date().toISOString(),dari:S.me.email,isi:t.trim()});localStorage.setItem('cs-joko-m',JSON.stringify(a))}catch(_){}$id('jkm').value='';$id('jkn').textContent='Terima kasih, masukan tersimpan.';break}
