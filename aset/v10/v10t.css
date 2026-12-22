@@ -200,3 +200,5 @@ body.v10 #app .fqf textarea::placeholder{color:#8FB2CC;opacity:1}
 body.v10 #app .fqf textarea:focus{border-color:#43C6EF!important;box-shadow:0 0 0 4px rgba(67,198,239,.22)!important}
 /* tombol unit: jarak lebih lega supaya tidak salah tekan */
 .fcst{gap:12px}
+/* ruang kosong di bawah supaya tombol JOKO tidak menutupi tombol halaman */
+body.in #app:after{content:"";display:block;height:76px}
