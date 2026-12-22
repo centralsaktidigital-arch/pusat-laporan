@@ -317,7 +317,7 @@ body.hlock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
-<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=18">
+<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=19">
 <style id="fcn">
 .fcn .fcbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 0 6px;overflow:visible}
 .fcn .fcbar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#C8001F,#FF2A4D);box-shadow:0 0 14px rgba(255,42,77,.45);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:fcgrow .9s cubic-bezier(.2,.8,.2,1) both}
@@ -1292,6 +1292,7 @@ function demoDB(){
   async cekWa(b){const cabs=['YOS','PKL','NSK','MJ9','WNG','BTR','PRT'],tp=['BEAT CBS','SCOOPY FASHION','VARIO 125 CBS','SUPRA X 125 SW','PCX 160 CBS'],sl=['SALES A','SALES B','SALES C'],rows=[];let d=pd(b.dari),i=0;while(iso(d)<=b.sampai&&i<400){for(let j=0;j<6;j++){i++;const c=cabs[(i*7+j)%cabs.length],hp=i%23===0?null:'62812000'+String(1000+(i%17===0?7:i)).slice(-4);rows.push({k:'demo'+i,tg:iso(d),cab:c,tipe:tp[i%tp.length],sales:i%17===0?'SALES A':sl[i%sl.length],bayar:i%3?'FIF':'Cash',hp,ada:true})}d=addD(d,1)}return{ok:true,rows,gagal:[]}},
   async signOut(){me=null},
   async all(t,f){return cp((T[t]||[]).filter(r=>match(r,f)))},
+  async put(t,row){return this.insert(t,row)},
   async insert(t,row){const r={...row};if(r.id==null)r.id=t==='lap_laporan'?'L'+(++nid):++nid;(T[t]=T[t]||[]).push(r);return cp(r)},
   async update(t,m,patch){(T[t]||[]).forEach(r=>{if(Object.entries(m).every(([k,v])=>r[k]===v))Object.assign(r,patch)})},
   async upsert(t,rows,keys){const ks=keys.split(',');for(const row of rows){const ex=(T[t]=T[t]||[]).find(r=>ks.every(k=>r[k]===row[k]));if(ex)Object.assign(ex,row);else await this.insert(t,row)}},
@@ -1314,6 +1315,7 @@ function supaDB(){
   async signOut(){await sb.auth.signOut()},
   async all(t,f){let out=[],from=0;for(;;){let q=sb.from(t).select('*').range(from,from+999);for(const[k,v]of Object.entries((f||{}).eq||{}))q=q.eq(k,v);for(const[k,v]of Object.entries((f||{}).gte||{}))q=q.gte(k,v);for(const[k,v]of Object.entries((f||{}).lte||{}))q=q.lte(k,v);const d=chk(await q);out=out.concat(d);if(d.length<1000)break;from+=1000}return out},
   async insert(t,row){return chk(await sb.from(t).insert(row).select().single())},
+  async put(t,row){chk(await sb.from(t).insert(row))},
   async update(t,m,patch){let q=sb.from(t).update(patch);for(const[k,v]of Object.entries(m))q=q.eq(k,v);chk(await q)},
   async upsert(t,rows,keys){chk(await sb.from(t).upsert(rows,{onConflict:keys}))},
   async rpc(n,a){return chk(await sb.rpc(n,a))},
@@ -1707,7 +1709,7 @@ async function load(){
  S.real=real||null;S.me=AU||real||S.me;
 }
 /* JOKO 1.0: panduan tiap menu (contoh dari Benz 22 Des). Halaman uji dulu. */
-const JK=()=>DB&&DB.demo;
+const JK=()=>!!DB;
 const GUIDE={
  rapor:['Rapor','Nilai tiap cabang dari 10, dari laporan PIC dan Kapos serta angka tim HO.',['Lampu hijau berarti aman, kuning perlu dikejar, merah bermasalah.','Tekan nama cabang untuk membuka Detail Rapor: kegiatan lapangan, masalah dan tugas, tiket, dan angka cabang.','Semua isi Detail Rapor bisa ditekan untuk melihat rinciannya.']],
  jual:['Penjualan','Angka unit terjual dari Cakra, diperbarui setiap jam.',['Pilih cabang, tipe motor, atau leasing di bagian atas.','Ada lima bagian: monitoring harian, stok, detail, analisa, dan per kuartal.','Unit GC (group customer) ditandai terpisah.']],
@@ -1739,13 +1741,14 @@ function jokoMount(){
  const open=!!S.jko,T=tabs().map(t=>t[0]).filter(k=>GUIDE[k]),cur=GUIDE[S.tab]?S.tab:T[0];
  const g=k=>{const[t,d,L]=GUIDE[k];return`<p class="lab">Panduan menu</p><h4>${esc(t)}</h4><p>${esc(d)}</p><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`};
  const tp=String(S.jkt||''),top=tp.startsWith('g:')&&GUIDE[tp.slice(2)]?g(tp.slice(2)):tp.startsWith('f:')&&FAQ[+tp.slice(2)]?`<p class="lab">Pertanyaan</p><h4>${esc(FAQ[+tp.slice(2)][0])}</h4><p>${esc(FAQ[+tp.slice(2)][1])}</p>`:'';
+ if(open&&S.me.peran==='dir'&&S.jkM==null&&!S.jkL){S.jkL=1;DB.all('lap_masukan').then(r=>{S.jkM=(r||[]).sort((a,b)=>a.created_at<b.created_at?1:-1).slice(0,30)}).catch(e=>{S.jkM={err:e.message}}).finally(()=>{S.jkL=0;jokoMount()})}
  w.innerHTML=`<button class="jkb" data-act="jkopen" aria-expanded="${open}" aria-label="${open?'Tutup':'Buka'} JOKO">${open?'<span class="jkx" aria-hidden="true">×</span>':'<span class="jkr" aria-hidden="true"><i></i></span>'}<strong>JOKO 1.0</strong></button>
  ${open?`<section class="jkp" role="dialog" aria-label="JOKO 1.0"><header><div><strong>JOKO 1.0</strong><small>Anak buah JARVIS · AI Agent Prototype</small></div><button class="jkc" data-act="jkopen" aria-label="Tutup JOKO">×</button></header>
  <div class="jkv"><button class="btn alt sm" data-act="jkplay">${S.jks?'■ Berhenti':'▶ Putar sapaan'}</button><small>${S.jkw?'Sentuh layar sekali untuk mendengar sapaan JOKO.':'Sapaan suara JOKO.'}</small></div>
  <div class="jkb2"><div class="jkhi"><span class="jkr big" aria-hidden="true"><i></i></span><p class="lab">Network Intelligence</p><h3>Halo, ${esc(first(S.me.nama))}! Saya JOKO.</h3><p>Anak buah JARVIS yang ditugaskan oleh Pak Benny untuk membantu Bapak Ibu sekalian. JOKO 1.0 sedang dikembangkan menjadi AI Agent Central Sakti Motor.</p></div>
  ${top?`<div class="jkc2 jkt"><button class="btn alt sm" data-act="jktopic" data-id="">‹ Kembali</button>${top}</div>`:`<div class="jkc2"><p class="lab">Panduan menu</p><div class="jkg">${T.map(k=>`<button class="jkq${k===cur?' on':''}" data-act="jktopic" data-id="g:${k}">${esc(GUIDE[k][0])}${k===cur?'<small>menu ini</small>':''}</button>`).join('')}</div></div>
  <div class="jkc2"><p class="lab">Pertanyaan yang sering ditanyakan</p><div class="jkl">${FAQ.map(([q],i)=>`<button class="jkq" data-act="jktopic" data-id="f:${i}">${esc(q)}<span aria-hidden="true">›</span></button>`).join('')}</div></div>`}
- <div class="jkc2"><p class="lab">Masukan untuk sistem</p><b>Bagaimana pengalaman Bapak Ibu memakai Pusat Laporan?</b><p>Kira-kira apa yang perlu ditambahkan supaya lebih bermanfaat?</p><textarea class="inp ta" id="jkm" placeholder="Tulis masukan di sini">${esc(S.jkm||'')}</textarea><button class="btn sm" data-act="jksave">Kirim masukan</button><p class="note" id="jkn">${DB.demo?'Halaman uji: masukan hanya disimpan di HP ini.':''}</p></div>
+ <div class="jkc2"><p class="lab">Masukan untuk sistem</p><b>Bagaimana pengalaman Bapak Ibu memakai Pusat Laporan?</b><p>Kira-kira apa yang perlu ditambahkan supaya lebih bermanfaat?</p><textarea class="inp ta" id="jkm" placeholder="Tulis masukan di sini">${esc(S.jkm||'')}</textarea><button class="btn sm" data-act="jksave">Kirim masukan</button><p class="note" id="jkn">Masukan dikirim ke Owner.</p></div>${S.me.peran==='dir'?`<div class="jkc2"><p class="lab">Masukan dari tim</p>${S.jkM==null?'<p>Memuat…</p>':S.jkM.err?`<p>Belum bisa dimuat: ${esc(S.jkM.err)}</p>`:S.jkM.length?S.jkM.map(m=>`<div class="jkm"><b>${esc(nm(m.dari))}</b><small>${fd(m.created_at)}</small><p>${esc(m.isi)}</p></div>`).join(''):'<p>Belum ada masukan.</p>'}</div>`:''}
  <div class="jkc2"><p class="lab">Pengembangan AI Agent</p><b>Kelak, JOKO akan membantu Bapak Ibu sekalian:</b><ul><li>Membaca dan menganalisis laporan.</li><li>Memantau capaian target dan kinerja cabang.</li><li>Memberi saran dan menerima masukan.</li></ul><p class="note">Saat ini JOKO 1.0 masih tahap prototype.</p></div></div></section>`:''}`;
 }
 let JKA=null;
@@ -1770,7 +1773,7 @@ function asFilter(X,u,users){const r=asRule(u);
  X.laporan=X.laporan.filter(l=>l.email===u.email||r.ho||users.some(x=>x.email===l.email&&x.atasan===u.email));const lp=new Set(X.laporan.map(l=>l.id));X.periksa=X.periksa.filter(p=>lp.has(p.laporan_id));
  X.kep=X.kep.filter(k=>r.ho||k.dari===u.email)}
 const AS_RO='Bapak sedang melihat sebagai akun lain, jadi data tidak bisa diubah. Tekan "Kembali ke Owner" dulu.';
-function asGuard(){if(!DB||DB.__as)return;DB.__as=1;['insert','update','upsert','upload'].forEach(k=>{const f=DB[k];if(f)DB[k]=function(...a){return S.as?Promise.reject(new Error(AS_RO)):f.apply(this,a)}});
+function asGuard(){if(!DB||DB.__as)return;DB.__as=1;['insert','put','update','upsert','upload'].forEach(k=>{const f=DB[k];if(f)DB[k]=function(...a){return S.as?Promise.reject(new Error(AS_RO)):f.apply(this,a)}});
  const rp=DB.rpc;DB.rpc=function(n,a){return S.as&&!['lap_ringkas','lap_tipe_peta','lap_ahass_ue'].includes(n)?Promise.reject(new Error(AS_RO)):rp.call(this,n,a)}}
 const asBar=()=>S.as&&S.real?`<div class="asbar" role="status"><span>Bapak sedang melihat sebagai <b>${esc(S.me.jabatan||S.me.peran)} · ${esc(first(S.me.nama))}</b>. Hanya lihat, data tidak bisa diubah.</span><button class="btn sm" data-act="asback">Kembali ke Owner</button></div>`:'';
 const asCan=()=>!S.as&&S.me&&S.me.peran==='dir';
@@ -2686,7 +2689,8 @@ document.addEventListener('click',async e=>{
   case'jkopen':S.jko=!S.jko;if(!S.jko)jokoStop();jokoMount();break;
   case'jkplay':jokoSpeak();break;
   case'jktopic':S.jkt=id||'';jokoMount();{const b=$('#joko .jkb2');if(b)b.scrollTop=0}break;
-  case'jksave':{const t=($id('jkm')||{}).value||'';if(t.trim().length<5){$id('jkn').textContent='Tulis masukannya dulu.';break}S.jkm='';try{const a=JSON.parse(localStorage.getItem('cs-joko-m')||'[]');a.push({at:new Date().toISOString(),dari:S.me.email,isi:t.trim()});localStorage.setItem('cs-joko-m',JSON.stringify(a))}catch(_){}$id('jkm').value='';$id('jkn').textContent='Terima kasih, masukan tersimpan.';break}
+  case'jksave':{const t=(($id('jkm')||{}).value||'').trim(),n=$id('jkn');if(t.length<5){n.textContent='Tulis masukannya dulu.';break}if(t.length>2000){n.textContent='Masukan terlalu panjang, maksimal 2000 huruf.';break}
+   b.disabled=true;n.textContent='Mengirim…';try{await DB.put('lap_masukan',{dari:S.as?S.realEmail:S.me.email,isi:t});S.jkm='';$id('jkm').value='';n.textContent='Terima kasih, masukan sudah terkirim ke Owner.';if(S.me.peran==='dir'){S.jkM=null;jokoMount();const n2=$id('jkn');if(n2)n2.textContent='Terima kasih, masukan sudah terkirim ke Owner.'}}catch(er){n.textContent='Masukan belum terkirim: '+er.message}b.disabled=false;break}
   case'asgo':if(asCan()){const t=id||($id('asSel')||{}).value;if(!t)break;S.realEmail=S.me.email;S.as=t;S.tab=null;S.jc='all';S.AH=null;closeDw();await render(true);scrollTo(0,0)}break;
   case'asback':S.me={email:S.realEmail||S.me.email};S.as=null;S.realEmail=null;S.tab='user';S.jc='all';S.AH=null;await render(true);scrollTo(0,0);break;
   case'demo':S.as=null;S.realEmail=null;await DB.demoLogin(id);S.me={email:id};S.tab=null;S.jc='all';await render(true);scrollTo(0,0);break;
