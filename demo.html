@@ -317,7 +317,7 @@ body.hlock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
-<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=15">
+<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=16">
 <style id="fcn">
 .fcn .fcbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 0 6px;overflow:visible}
 .fcn .fcbar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#C8001F,#FF2A4D);box-shadow:0 0 14px rgba(255,42,77,.45);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:fcgrow .9s cubic-bezier(.2,.8,.2,1) both}
@@ -1692,17 +1692,35 @@ function jKw(){
 async function load(){
  const w=W(),we=WEND(),ref=pd(we)>TODAY?TODAY:pd(we),mS=new Date(ref.getFullYear(),ref.getMonth(),1),pS=new Date(ref.getFullYear(),ref.getMonth()-1,1);
  const q=(t,f)=>DB.all(t,f);
- const [cabang,users,target,sales,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events]=await Promise.all([q('lap_cabang'),q('lap_users'),q('lap_target',{eq:{bulan:iso(mS)}}),q('lap_sales',{gte:{tanggal:iso(pS)},lte:{tanggal:iso(ref)}}),q('lap_metric',{eq:{minggu:w}}),q('lap_laporan',{eq:{minggu:w}}),q('lap_periksa'),q('lap_tugas'),q('lap_tiket'),q('lap_tiket_log'),q('lap_keputusan'),q('lap_log',{gte:{at:w},lte:{at:we+'T23:59:59'}}),q('lap_event')]);
+ let [cabang,users,target,sales,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events]=await Promise.all([q('lap_cabang'),q('lap_users'),q('lap_target',{eq:{bulan:iso(mS)}}),q('lap_sales',{gte:{tanggal:iso(pS)},lte:{tanggal:iso(ref)}}),q('lap_metric',{eq:{minggu:w}}),q('lap_laporan',{eq:{minggu:w}}),q('lap_periksa'),q('lap_tugas'),q('lap_tiket'),q('lap_tiket_log'),q('lap_keputusan'),q('lap_log',{gte:{at:w},lte:{at:we+'T23:59:59'}}),q('lap_event')]);
  cabang.sort((a,b)=>a.urut-b.urut);
+ const realE=S.as?S.realEmail:S.me.email,real=users.find(u=>u.email===realE),AU=S.as&&real&&real.peran==='dir'?users.find(u=>u.email===S.as):null;
+ if(S.as&&!AU){S.as=null;S.realEmail=null}
+ if(AU){const X={sales,metric,laporan,periksa,tugas,tiket,tlog,kep,logs};asFilter(X,AU,users);({sales,metric,laporan,periksa,tugas,tiket,tlog,kep,logs}=X)}
  const met={};metric.forEach(m=>{((met[m.cabang]=met[m.cabang]||{})[m.fungsi]=met[m.cabang][m.fungsi]||{})[m.kunci]=m});
  const stok=await q('lap_stok').catch(()=>[]);
  if(!DB.demo&&!S.TP){S.TP={};try{(await DB.rpc('lap_tipe_peta',{})||[]).forEach(x=>S.TP[x.asal]=x.nama)}catch(e){}}
  nmTipe(sales);nmTipe(stok||[]);
  const sal=salesSum(sales,ref,mS,cabang);
- const prospek=V10?await q('lap_prospek').catch(()=>[]):[];
+ let prospek=V10?await q('lap_prospek').catch(()=>[]):[];if(AU)prospek=prospek.filter(p=>asRule(AU).HP(p.cabang));
  S.D={cabang,users,target,met,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events,sal,sales,stok:stok||[],ref,month:iso(mS),prospek};
- S.me=users.find(u=>u.email===S.me.email)||S.me;
+ S.real=real||null;S.me=AU||real||S.me;
 }
+/* Owner: lihat sebagai akun lain. Hanya di layar Owner, hanya lihat; data disaring dengan aturan yang sama seperti database. */
+function asRule(u){const ho=['dir','ho','sup'].includes(u.peran),own=c=>(u.cabang||[]).includes(c)||(u.lihat||[]).includes(c),pk=['pic','kapos'].includes(u.peran);
+ return{ho,L:c=>ho||own(c),AH:c=>u.peran==='dir'||u.fungsi==='ahass'||(pk&&own(c)),HR:u.peran==='dir'||u.fungsi==='hrd',HP:c=>u.peran==='dir'||u.fungsi==='crm'||(pk&&own(c))}}
+function asFilter(X,u,users){const r=asRule(u);
+ X.sales=X.sales.filter(x=>r.L(x.cabang));X.logs=X.logs.filter(x=>r.L(x.cabang));
+ X.metric=X.metric.filter(m=>r.L(m.cabang)&&(m.fungsi!=='ahass'||r.AH(m.cabang))&&(m.fungsi!=='hrd'||r.HR));
+ X.tiket=X.tiket.filter(t=>t.dari===u.email||t.ke===u.email||r.ho||(t.cabang&&r.L(t.cabang)));const tk=new Set(X.tiket.map(t=>t.id));X.tlog=X.tlog.filter(x=>tk.has(x.tiket_id));
+ X.tugas=X.tugas.filter(t=>t.email===u.email||r.ho||(t.cabang&&r.L(t.cabang)));
+ X.laporan=X.laporan.filter(l=>l.email===u.email||r.ho||users.some(x=>x.email===l.email&&x.atasan===u.email));const lp=new Set(X.laporan.map(l=>l.id));X.periksa=X.periksa.filter(p=>lp.has(p.laporan_id));
+ X.kep=X.kep.filter(k=>r.ho||k.dari===u.email)}
+const AS_RO='Bapak sedang melihat sebagai akun lain, jadi data tidak bisa diubah. Tekan "Kembali ke Owner" dulu.';
+function asGuard(){if(!DB||DB.__as)return;DB.__as=1;['insert','update','upsert','upload'].forEach(k=>{const f=DB[k];if(f)DB[k]=function(...a){return S.as?Promise.reject(new Error(AS_RO)):f.apply(this,a)}});
+ const rp=DB.rpc;DB.rpc=function(n,a){return S.as&&!['lap_ringkas','lap_tipe_peta','lap_ahass_ue'].includes(n)?Promise.reject(new Error(AS_RO)):rp.call(this,n,a)}}
+const asBar=()=>S.as&&S.real?`<div class="asbar" role="status"><span>Bapak sedang melihat sebagai <b>${esc(S.me.jabatan||S.me.peran)} · ${esc(first(S.me.nama))}</b>. Hanya lihat, data tidak bisa diubah.</span><button class="btn sm" data-act="asback">Kembali ke Owner</button></div>`:'';
+const asCan=()=>DB.demo&&!S.as&&S.me&&S.me.peran==='dir';
 function salesSum(rows,ref,mS,cabang){
  const d0=iso(mS),dim=new Date(mS.getFullYear(),mS.getMonth()+1,0).getDate();
  const cur=rows.filter(r=>r.tanggal>=d0),lastDay=cur.length?Math.max(...cur.map(r=>pd(r.tanggal).getDate())):ref.getDate();
@@ -1806,9 +1824,10 @@ const ahVis=()=>{const v=myView();return S.D.cabang.filter(c=>c.ahass&&v.include
 async function ahPrep(){
  const ref=S.D.ref,d0=iso(new Date(ref.getFullYear(),ref.getMonth()-1,1)),d1=iso(ref),k=d0+'|'+d1;
  if(S.AH&&S.AH.k===k)return;
- try{if(ahUE()){const[t0,pos]=await Promise.all([DB.demo?DB.all('lap_ahass_trx',{gte:{tanggal:d0},lte:{tanggal:d1}}):DB.rpc('lap_ahass_ue',{p_dari:d0,p_sampai:d1}),DB.all('lap_ahass_pos').catch(()=>[])]);
+ try{if(ahUE()){const[t0,pos]=await Promise.all([DB.demo||S.as?DB.all('lap_ahass_trx',{gte:{tanggal:d0},lte:{tanggal:d1}}):DB.rpc('lap_ahass_ue',{p_dari:d0,p_sampai:d1}),DB.all('lap_ahass_pos').catch(()=>[])]);
    const trx=(t0||[]).map(r=>{const{jasa,part,...o}=r;return o});S.AH={k,trx,item:[],pos,ue:1};return}
   const[trx,item,pos]=await Promise.all([DB.all('lap_ahass_trx',{gte:{tanggal:d0},lte:{tanggal:d1}}),DB.all('lap_ahass_item',{gte:{tanggal:d0},lte:{tanggal:d1}}),DB.all('lap_ahass_pos').catch(()=>[])]);
+  if(S.as){const r=asRule(S.me);S.AH={k,trx:trx.filter(x=>r.AH(x.cabang||'')),item:item.filter(x=>r.AH(x.cabang||'')),pos};return}
   S.AH={k,trx,item,pos}}catch(e){S.AH={k,err:e.message,trx:[],item:[],pos:[]}}
 }
 function ahRange(){const f=AHF(),ref=S.D.ref,y=ref.getFullYear(),m=ref.getMonth(),dd=ref.getDate();
@@ -1925,7 +1944,7 @@ async function render(re){
  if(S.tab==='jual')await jualPrep();
  if(re)S.AH=null;if(S.tab==='ahass')await ahPrep();
  const V={rapor,ahass:ahassView,jual:jualView,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView,tel:telView};
- app.innerHTML=V[S.tab]();tint(app);
+ app.innerHTML=asBar()+V[S.tab]();tint(app);
  spin();countUp();
 }
 
@@ -2554,7 +2573,7 @@ async function saveEvent2(){const n=$id('ne-n').value.trim();if(!n){$id('ne-e').
 /* =================== Pengguna (Direktur) =================== */
 function userView(){
  return`<section class="fhead"><div class="card"><p class="lab">Pengguna</p><h1 style="margin:10px 0 8px">${S.D.users.length} akun <span class="lt">terdaftar</span></h1><p class="note">Hanya email di daftar ini yang bisa membuka data. Ganti email contoh dengan email asli masing-masing.</p></div><div class="card" style="justify-content:center"><p class="lab">Tambah orang</p><div class="row" style="margin-top:10px"><button class="btn gold" data-act="edu" data-id="">Pengguna baru</button></div></div></section>
- <section class="card" style="padding:8px 14px"><div class="scroll"><table class="tb"><thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Isi laporan</th><th>Boleh lihat</th><th>Atasan</th><th>WA</th><th></th></tr></thead><tbody>${S.D.users.map(u=>`<tr><td><b>${esc(u.nama)}</b><small>${esc(u.jabatan||'')}</small></td><td>${esc(u.email)}${/ganti\.email|@demo\.id$/.test(u.email)?'<small class="bad">perlu diganti</small>':''}</td><td>${esc(u.peran)}${u.fungsi?' · '+esc(u.fungsi):''}</td><td>${esc((u.cabang||[]).join(', '))}</td><td>${esc((u.lihat||[]).join(', '))}</td><td>${esc(u.atasan?nm(u.atasan):'')}</td><td>${esc(u.wa||'')}</td><td><button class="btn alt sm" data-act="edu" data-id="${esc(u.email)}">Ubah</button></td></tr>`).join('')}</tbody></table></div></section>`;
+ <section class="card" style="padding:8px 14px"><div class="scroll"><table class="tb"><thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Isi laporan</th><th>Boleh lihat</th><th>Atasan</th><th>WA</th><th></th></tr></thead><tbody>${S.D.users.map(u=>`<tr><td><b>${esc(u.nama)}</b><small>${esc(u.jabatan||'')}</small></td><td>${esc(u.email)}${/ganti\.email|@demo\.id$/.test(u.email)?'<small class="bad">perlu diganti</small>':''}</td><td>${esc(u.peran)}${u.fungsi?' · '+esc(u.fungsi):''}</td><td>${esc((u.cabang||[]).join(', '))}</td><td>${esc((u.lihat||[]).join(', '))}</td><td>${esc(u.atasan?nm(u.atasan):'')}</td><td>${esc(u.wa||'')}</td><td><button class="btn alt sm" data-act="edu" data-id="${esc(u.email)}">Ubah</button>${asCan()&&u.email!==S.me.email&&u.aktif!==false?` <button class="btn alt sm" data-act="asgo" data-id="${esc(u.email)}">Lihat sebagai</button>`:''}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
 function editUser(email){
  const u=S.D.users.find(x=>x.email===email)||{email:'',nama:'',peran:'pic',fungsi:null,jabatan:'',cabang:[],lihat:[],atasan:null,wa:'',aktif:true},ck=(n,arr)=>S.D.cabang.map(c=>`<label class="chk"><input type="checkbox" data-${n}="${c.id}" ${arr.includes(c.id)?'checked':''}> ${c.id}</label>`).join('');
@@ -2593,7 +2612,7 @@ app.addEventListener('change',async e=>{
  if(el.dataset.file&&el.files.length){const k=el.dataset.file;if(k==='log'){draft().log.foto=el.files[0];return}const i=+k.split('.')[1],x=draft().pri[i];try{for(const f of el.files)x.bukti=[...(x.bukti||[]),await DB.upload(f)];$id('fl-pri-'+i).textContent=x.bukti.map(b=>b.split('/').pop()).join(', ');refreshSteps()}catch(er){toast('Gagal unggah: '+er.message)}}
 });
 document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.matches&&t.matches('details[data-rinci]'))S.rinci=t.open},true);
-document.addEventListener('change',e=>{if(e.target.id==='demoRole'){S.me={email:e.target.value};S.tab=null;S.jc='all';S.tf='buka';closeDw();DB.demoLogin(e.target.value).then(()=>render(true));scrollTo(0,0)}});
+document.addEventListener('change',e=>{if(e.target.id==='demoRole'){S.as=null;S.realEmail=null;S.me={email:e.target.value};S.tab=null;S.jc='all';S.tf='buka';closeDw();DB.demoLogin(e.target.value).then(()=>render(true));scrollTo(0,0)}});
 document.addEventListener('click',async e=>{
  if(e.target.id==='dw'){closeDw();return}
  if(!e.target.closest('.who')){const m=$id('avm');if(m&&!m.hidden){m.hidden=true;const v=document.querySelector('.av');if(v)v.setAttribute('aria-expanded','false')}}
@@ -2611,7 +2630,9 @@ document.addEventListener('click',async e=>{
   case'jump':{const t=$id(id);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});break}
   case'sort':S.sort=id;await render(false);break;
   case'seg':{const i=id.lastIndexOf('|'),k=id.slice(0,i),v=id.slice(i+1);setP(draft(),k,v);b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});refreshSteps();break}
-  case'demo':await DB.demoLogin(id);S.me={email:id};S.tab=null;S.jc='all';await render(true);scrollTo(0,0);break;
+  case'asgo':if(asCan()){S.realEmail=S.me.email;S.as=id;S.tab=null;S.jc='all';S.AH=null;closeDw();await render(true);scrollTo(0,0)}break;
+  case'asback':S.me={email:S.realEmail||S.me.email};S.as=null;S.realEmail=null;S.tab='user';S.jc='all';S.AH=null;await render(true);scrollTo(0,0);break;
+  case'demo':S.as=null;S.realEmail=null;await DB.demoLogin(id);S.me={email:id};S.tab=null;S.jc='all';await render(true);scrollTo(0,0);break;
   case'pinset':{const h=$id('pnh').value,a1=$id('pn1').value.trim(),a2=$id('pn2').value.trim(),er=$id('pnerr');er.textContent='';if(!/^\d{6,8}$/.test(a1)){er.textContent='PIN harus 6 sampai 8 angka.';break}if(a1!==a2){er.textContent='Kedua PIN belum sama.';break}b.disabled=true;try{await DB.pinAtur(h,a1);$id('pn1').value='';$id('pn2').value='';toast('PIN owner sudah diganti.')}catch(x){er.textContent=x.message}b.disabled=false;break}
   case'logout':await DB.signOut();S.fstep=1;S.me=null;S.D=null;S.dr={};S.ac=null;S.AH=null;S.jc='all';loginView();break;
   case'sendcode':await login();break;
@@ -2694,9 +2715,9 @@ async function loadSupabase(){
  throw new Error('Pustaka Supabase gagal dimuat. Muat ulang halaman, atau coba jaringan lain (Wi-Fi atau operator lain).');
 }
 async function boot(){
- if(DEMO){DB=demoDB();const h=new URLSearchParams(location.hash.slice(1));if(h.get('demo')){await DB.demoLogin(h.get('demo'));S.me={email:h.get('demo')};S.tab=h.get('tab')||null;if(h.get('jp'))S.jp=h.get('jp');await render(true);return}loginView();return}
+ if(DEMO){DB=demoDB();asGuard();const h=new URLSearchParams(location.hash.slice(1));if(h.get('demo')){await DB.demoLogin(h.get('demo'));S.me={email:h.get('demo')};S.tab=h.get('tab')||null;if(h.get('jp'))S.jp=h.get('jp');await render(true);return}loginView();return}
  try{await loadSupabase()}catch(e){app.innerHTML=`<section><div class="errbox">${esc(e.message)}</div></section>`;return}
- DB=supaDB();const em=await DB.session();if(em)await afterAuth(em);else loginView();
+ DB=supaDB();asGuard();const em=await DB.session();if(em)await afterAuth(em);else loginView();
  DB.sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_IN'&&ses&&!S.me)afterAuth(ses.user.email.toLowerCase())});
 }
 boot();

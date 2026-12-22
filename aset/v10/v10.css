@@ -140,3 +140,7 @@ body.v10 .v10dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:
 body.v10 .v10dl dt{color:#ACBBCB;font-size:13px}body.v10 .v10dl dd{margin:0;text-align:right;font-weight:600}
 body.v10 .v10ph{display:block;width:100%;border-radius:10px;margin-top:10px}
 body.v10 #dwb .card.tk{margin:0}
+
+/* Owner: lihat sebagai akun lain */
+.asbar{position:sticky;top:var(--toph,64px);z-index:30;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#3a2a07;border:1px solid #FFB52E;color:#FFE7B8;font-size:14px;line-height:1.35;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.asbar b{color:#fff}
