@@ -317,7 +317,7 @@ body.hlock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
-<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=16">
+<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=18">
 <style id="fcn">
 .fcn .fcbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 0 6px;overflow:visible}
 .fcn .fcbar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#C8001F,#FF2A4D);box-shadow:0 0 14px rgba(255,42,77,.45);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:fcgrow .9s cubic-bezier(.2,.8,.2,1) both}
@@ -1706,6 +1706,53 @@ async function load(){
  S.D={cabang,users,target,met,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events,sal,sales,stok:stok||[],ref,month:iso(mS),prospek};
  S.real=real||null;S.me=AU||real||S.me;
 }
+/* JOKO 1.0: panduan tiap menu (contoh dari Benz 22 Des). Halaman uji dulu. */
+const JK=()=>DB&&DB.demo;
+const GUIDE={
+ rapor:['Rapor','Nilai tiap cabang dari 10, dari laporan PIC dan Kapos serta angka tim HO.',['Lampu hijau berarti aman, kuning perlu dikejar, merah bermasalah.','Tekan nama cabang untuk membuka Detail Rapor: kegiatan lapangan, masalah dan tugas, tiket, dan angka cabang.','Semua isi Detail Rapor bisa ditekan untuk melihat rinciannya.']],
+ jual:['Penjualan','Angka unit terjual dari Cakra, diperbarui setiap jam.',['Pilih cabang, tipe motor, atau leasing di bagian atas.','Ada lima bagian: monitoring harian, stok, detail, analisa, dan per kuartal.','Unit GC (group customer) ditandai terpisah.']],
+ ahass:['AHASS','Angka bengkel AHASS per cabang: omzet, unit entry, dan part.',['Owner, SPV AHASS, PIC dan Kapos melihat angka rupiah untuk cabang yang boleh dilihat.','Tim HO lain hanya melihat unit entry, tanpa rupiah.']],
+ cek:['Periksa','Laporan mingguan PIC dan Kapos yang menunggu dicek.',['Baca laporannya, lalu tekan OK kalau sudah benar.','Tekan Minta revisi kalau ada yang kurang. Permintaan revisi otomatis menjadi tiket.']],
+ data:['Data','Tempat tim HO mengisi angka mingguan tiap cabang.',['Contohnya live streaming, member AHASS, Google Review, dan prospek.','Angka bisa diisi langsung di kotak, atau lewat file Excel lalu diunggah.','Angka ini yang membuat lampu di Rapor menjadi hijau, kuning, atau merah.']],
+ tiket:['Tiket','Permintaan bantuan atau tugas antara cabang dan HO, lengkap dengan batas waktu.',['Tekan Buat permintaan untuk meminta bantuan ke siapa pun.','Penerima menulis tindakan atau jawabannya. Tiket hanya bisa ditutup dengan jawaban.','Tiket yang lewat batas waktu ditandai merah.']],
+ user:['Pengguna','Daftar akun yang boleh masuk ke Pusat Laporan.',['Atur peran, cabang yang diisi laporannya, dan cabang yang boleh dilihat.','Lihat sebagai: buka Pusat Laporan persis seperti akun lain. Hanya lihat, data tidak bisa diubah.']],
+ form:['Laporan','Laporan mingguan PIC dan Kapos dalam 5 langkah.',['Angka penjualan masuk sendiri dari dashboard, tidak perlu diketik.','Isi perkiraan akhir bulan dan langkahmu minggu depan untuk tiap cabang.','Kirim sebelum Minggu pukul 21.00.']],
+ log:['Kegiatan','Catatan kegiatan lapangan seperti kanvassing dan pameran.',['Foto hanya bisa diambil langsung dari kamera. Jam dan lokasi GPS tercatat sendiri.','Tulis nama dan nomor HP setiap calon pembeli.','CRM akan menelepon sebagian secara acak untuk mengecek.']],
+ tel:['Cek Telepon','Daftar acak calon pembeli dari kegiatan lapangan.',['Telepon nomornya dan tanyakan apakah benar ditemui sales.','Tekan hasilnya: benar ditemui, tidak merasa ditemui, nomor salah, atau tidak diangkat.','Hasil yang tidak cocok muncul di Rapor Owner.']]};
+const FAQ=[
+ ['Bagaimana cara masuk?','Ketik email kantor di halaman masuk, tekan Kirim email masuk, lalu buka tautan yang dikirim ke email itu. Tidak perlu kata sandi.'],
+ ['Tautan masuk tidak datang, bagaimana?','Tunggu sebentar, lalu cek folder Spam atau Promosi. Pastikan email yang diketik sama dengan email yang didaftarkan Owner.'],
+ ['Kenapa saya tidak bisa melihat cabang lain?','Setiap akun hanya melihat cabang yang menjadi tanggung jawabnya. Stok motor bisa dilihat semua cabang. Kalau perlu akses tambahan, minta ke Owner.'],
+ ['Apa arti lampu hijau, kuning, dan merah?','Hijau berarti aman, kuning perlu dikejar, merah bermasalah. Lampu abu-abu berarti angkanya belum diisi dan tidak ikut dihitung.'],
+ ['Kapan angka penjualan diperbarui?','Setiap jam, langsung dari Cakra. Tidak perlu diketik.'],
+ ['Kenapa di AHASS tidak ada angka rupiah?','Tim HO selain Owner dan SPV AHASS hanya melihat unit entry. Angka rupiah AHASS hanya untuk Owner, SPV AHASS, serta PIC dan Kapos untuk cabangnya.'],
+ ['Kapan batas kirim laporan mingguan?','Minggu pukul 21.00. Kalau belum selesai, tekan Simpan dulu, lanjut nanti.'],
+ ['Laporan saya diminta revisi, lalu bagaimana?','Permintaan revisi masuk ke menu Tiket. Perbaiki bagian yang diminta di menu Laporan, lalu kirim lagi.'],
+ ['Bagaimana cara menjawab tiket?','Buka menu Tiket, tulis tindakan atau jawabannya, lalu tekan Selesai. Tiket hanya bisa ditutup dengan jawaban.'],
+ ['Kenapa foto kegiatan harus dari kamera?','Supaya buktinya asli. Jam dan lokasi GPS tercatat sendiri saat foto diambil, jadi tidak bisa memakai foto lama dari galeri.'],
+ ['Nomor HP calon pembeli ditolak, kenapa?','Nomor harus diawali 08 atau 62, contohnya 0812xxxxxxx. Nomor yang sama juga tidak boleh ditulis dua kali.'],
+ ['Apa arti tanda Perlu dicek?','Calon pembeli dari kegiatan lapangan banyak, tetapi belum ada unit terjual di Cakra, atau ada hasil telepon cek yang tidak cocok. Owner dan PIC akan melihat lebih teliti.'],
+ ['Siapa yang bisa melihat nama dan HP calon pembeli?','Owner dan CRM untuk semua cabang. PIC dan Kapos hanya untuk cabangnya sendiri.']];
+function jokoMount(){
+ if(!JK()||!S.me||!S.D){const o=$id('joko');if(o)o.remove();return}
+ let w=$id('joko');if(!w){w=document.createElement('div');w.id='joko';document.body.appendChild(w)}
+ const open=!!S.jko,T=tabs().map(t=>t[0]).filter(k=>GUIDE[k]),cur=GUIDE[S.tab]?S.tab:T[0];
+ const g=k=>{const[t,d,L]=GUIDE[k];return`<p class="lab">Panduan menu</p><h4>${esc(t)}</h4><p>${esc(d)}</p><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`};
+ const tp=String(S.jkt||''),top=tp.startsWith('g:')&&GUIDE[tp.slice(2)]?g(tp.slice(2)):tp.startsWith('f:')&&FAQ[+tp.slice(2)]?`<p class="lab">Pertanyaan</p><h4>${esc(FAQ[+tp.slice(2)][0])}</h4><p>${esc(FAQ[+tp.slice(2)][1])}</p>`:'';
+ w.innerHTML=`<button class="jkb" data-act="jkopen" aria-expanded="${open}" aria-label="${open?'Tutup':'Buka'} JOKO">${open?'<span class="jkx" aria-hidden="true">×</span>':'<span class="jkr" aria-hidden="true"><i></i></span>'}<strong>JOKO 1.0</strong></button>
+ ${open?`<section class="jkp" role="dialog" aria-label="JOKO 1.0"><header><div><strong>JOKO 1.0</strong><small>Anak buah JARVIS · AI Agent Prototype</small></div><button class="jkc" data-act="jkopen" aria-label="Tutup JOKO">×</button></header>
+ <div class="jkv"><button class="btn alt sm" data-act="jkplay">${S.jks?'■ Berhenti':S.jkt?'▶ Dengarkan':'▶ Putar sapaan'}</button><small>${'speechSynthesis' in window?'Suara memakai suara bawaan HP, gratis.':'HP ini belum bisa memutar suara.'}</small></div>
+ <div class="jkb2"><div class="jkhi"><span class="jkr big" aria-hidden="true"><i></i></span><p class="lab">Network Intelligence</p><h3>Halo, ${esc(first(S.me.nama))}! Saya JOKO.</h3><p>Anak buah JARVIS yang ditugaskan oleh Pak Benny untuk membantu Bapak Ibu sekalian. JOKO 1.0 sedang dikembangkan menjadi AI Agent Central Sakti Motor.</p></div>
+ ${top?`<div class="jkc2 jkt"><button class="btn alt sm" data-act="jktopic" data-id="">‹ Kembali</button>${top}</div>`:`<div class="jkc2"><p class="lab">Panduan menu</p><div class="jkg">${T.map(k=>`<button class="jkq${k===cur?' on':''}" data-act="jktopic" data-id="g:${k}">${esc(GUIDE[k][0])}${k===cur?'<small>menu ini</small>':''}</button>`).join('')}</div></div>
+ <div class="jkc2"><p class="lab">Pertanyaan yang sering ditanyakan</p><div class="jkl">${FAQ.map(([q],i)=>`<button class="jkq" data-act="jktopic" data-id="f:${i}">${esc(q)}<span aria-hidden="true">›</span></button>`).join('')}</div></div>`}
+ <div class="jkc2"><p class="lab">Masukan untuk sistem</p><b>Bagaimana pengalaman Bapak Ibu memakai Pusat Laporan?</b><p>Kira-kira apa yang perlu ditambahkan supaya lebih bermanfaat?</p><textarea class="inp ta" id="jkm" placeholder="Tulis masukan di sini">${esc(S.jkm||'')}</textarea><button class="btn sm" data-act="jksave">Kirim masukan</button><p class="note" id="jkn">${DB.demo?'Halaman uji: masukan hanya disimpan di HP ini.':''}</p></div>
+ <div class="jkc2"><p class="lab">Pengembangan AI Agent</p><b>Kelak, JOKO akan membantu Bapak Ibu sekalian:</b><ul><li>Membaca dan menganalisis laporan.</li><li>Memantau capaian target dan kinerja cabang.</li><li>Memberi saran dan menerima masukan.</li></ul><p class="note">Saat ini JOKO 1.0 masih tahap prototype.</p></div></div></section>`:''}`;
+}
+function jokoSpeak(){const ss=window.speechSynthesis;if(!ss)return;if(S.jks){ss.cancel();S.jks=0;jokoMount();return}
+ const tp=String(S.jkt||''),cur=tp.startsWith('g:')&&GUIDE[tp.slice(2)]?GUIDE[tp.slice(2)]:GUIDE[S.tab]||GUIDE.rapor,fq=tp.startsWith('f:')?FAQ[+tp.slice(2)]:null;
+ const txt=fq?`${fq[0]} ${fq[1]}`:tp?`Menu ${cur[0]}. ${cur[1]} ${cur[2].join(' ')}`:`Halo ${first(S.me.nama)}, saya JOKO, anak buah JARVIS yang ditugaskan Pak Benny untuk membantu Bapak Ibu sekalian. Ini menu ${cur[0]}. ${cur[1]} ${cur[2].join(' ')}`;
+ const u=new SpeechSynthesisUtterance(txt);u.lang='id-ID';u.rate=1;const vs=ss.getVoices().filter(v=>/^id/i.test(v.lang));u.voice=vs.find(v=>/female|wanita|damayanti|gadis|google/i.test(v.name))||vs[0]||null;
+ u.onend=u.onerror=()=>{S.jks=0;jokoMount()};ss.cancel();ss.speak(u);S.jks=1;jokoMount()}
 /* Owner: lihat sebagai akun lain. Hanya di layar Owner, hanya lihat; data disaring dengan aturan yang sama seperti database. */
 function asRule(u){const ho=['dir','ho','sup'].includes(u.peran),own=c=>(u.cabang||[]).includes(c)||(u.lihat||[]).includes(c),pk=['pic','kapos'].includes(u.peran);
  return{ho,L:c=>ho||own(c),AH:c=>u.peran==='dir'||u.fungsi==='ahass'||(pk&&own(c)),HR:u.peran==='dir'||u.fungsi==='hrd',HP:c=>u.peran==='dir'||u.fungsi==='crm'||(pk&&own(c))}}
@@ -1945,7 +1992,7 @@ async function render(re){
  if(re)S.AH=null;if(S.tab==='ahass')await ahPrep();
  const V={rapor,ahass:ahassView,jual:jualView,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView,tel:telView};
  app.innerHTML=asBar()+V[S.tab]();tint(app);
- spin();countUp();
+ spin();countUp();jokoMount();
 }
 
 /* =================== Layar masuk + lencana 3D =================== */
@@ -2630,6 +2677,10 @@ document.addEventListener('click',async e=>{
   case'jump':{const t=$id(id);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});break}
   case'sort':S.sort=id;await render(false);break;
   case'seg':{const i=id.lastIndexOf('|'),k=id.slice(0,i),v=id.slice(i+1);setP(draft(),k,v);b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});refreshSteps();break}
+  case'jkopen':S.jko=!S.jko;if(!S.jko&&window.speechSynthesis){speechSynthesis.cancel();S.jks=0}try{localStorage.setItem('cs-joko','1')}catch(_){}jokoMount();break;
+  case'jkplay':jokoSpeak();break;
+  case'jktopic':if(window.speechSynthesis&&S.jks){speechSynthesis.cancel();S.jks=0}S.jkt=id||'';jokoMount();{const b=$('#joko .jkb2');if(b)b.scrollTop=0}break;
+  case'jksave':{const t=($id('jkm')||{}).value||'';if(t.trim().length<5){$id('jkn').textContent='Tulis masukannya dulu.';break}S.jkm='';try{const a=JSON.parse(localStorage.getItem('cs-joko-m')||'[]');a.push({at:new Date().toISOString(),dari:S.me.email,isi:t.trim()});localStorage.setItem('cs-joko-m',JSON.stringify(a))}catch(_){}$id('jkm').value='';$id('jkn').textContent='Terima kasih, masukan tersimpan.';break}
   case'asgo':if(asCan()){const t=id||($id('asSel')||{}).value;if(!t)break;S.realEmail=S.me.email;S.as=t;S.tab=null;S.jc='all';S.AH=null;closeDw();await render(true);scrollTo(0,0)}break;
   case'asback':S.me={email:S.realEmail||S.me.email};S.as=null;S.realEmail=null;S.tab='user';S.jc='all';S.AH=null;await render(true);scrollTo(0,0);break;
   case'demo':S.as=null;S.realEmail=null;await DB.demoLogin(id);S.me={email:id};S.tab=null;S.jc='all';await render(true);scrollTo(0,0);break;
