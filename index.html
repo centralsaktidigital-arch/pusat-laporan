@@ -321,7 +321,7 @@ body.hlock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
-<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=22"><link rel="stylesheet" href="aset/v10/akun.css?v=2"><link rel="stylesheet" href="aset/sales/sales.css?v=1"><link rel="stylesheet" href="aset/sales/mekanik.css?v=3"><link rel="stylesheet" href="aset/joko/joko2.css?v=1">
+<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=22"><link rel="stylesheet" href="aset/v10/akun.css?v=2"><link rel="stylesheet" href="aset/sales/sales.css?v=1"><link rel="stylesheet" href="aset/sales/mekanik.css?v=3"><link rel="stylesheet" href="aset/joko/joko2.css?v=2">
 <style id="fcn">
 .fcn .fcbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 0 6px;overflow:visible}
 .fcn .fcbar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#C8001F,#FF2A4D);box-shadow:0 0 14px rgba(255,42,77,.45);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:fcgrow .9s cubic-bezier(.2,.8,.2,1) both}
@@ -1140,7 +1140,7 @@ body{background:radial-gradient(900px 520px at 8% -6%,rgba(47,209,90,.10),transp
 <div id="dw" class="dw" aria-hidden="true"><div class="dwp" role="dialog" aria-modal="true" aria-label="Detail"><button class="btn alt sm x" data-act="close">Tutup</button><div id="dwb"></div></div></div>
 <div id="toast" role="status"></div>
 
-<script src="aset/joko/joko2.js?v=1"></script>
+<script src="aset/joko/joko2.js?v=2"></script>
 <script>
 {
 'use strict';
@@ -1810,12 +1810,12 @@ function jkRiwayat(){if(!jkDir()||S.as)return'';if(S.jkM==null)return'<div class
  return`<div class="jkc2"><p class="lab">Masukan dari tim</p>${S.jkM.slice(0,30).map(m=>`<div class="jkm"><b>${esc(nm(m.dari))}</b><small>${jkWk(m.created_at)}</small><p>${esc(m.isi)}</p></div>`).join('')||'<p>Belum ada masukan.</p>'}</div>`}
 /* JOKO 2.0 (aset/joko/joko2.js). Versi tim: khusus Owner dulu (Benz 24 Des); staf tetap memakai panel lama. */
 const J2=()=>!!window.JOKO2&&!!S.me&&!S.as&&S.me.peran==='dir';
-const j2Contoh=()=>{const c=((S.me.cabang||[])[0])||(S.me.peran==='dir'?'PKL':'NSK'),n=shortCab(c),f=S.me.fungsi;return f==='ahass'?[`Bagaimana caranya menambah UE ${n}?`,'Konsumen jarang servis lagi, enaknya di-WA apa?',`Mekanik ${n} mana yang paling ramai bulan ini?`]:f==='hrd'?['Di mana cari marketing yang bagus?','Buatkan pertanyaan wawancara untuk calon marketing',`Siapa yang paling banyak jualan di ${n} bulan ini?`]:[`Bagaimana caranya supaya jualan ${n} naik?`,'Konsumen bilang masih pikir-pikir, saya jawab apa?',`Target ${n} kurang berapa, sehari harus jual berapa?`]};
+const j2Contoh=()=>{const f=S.me.fungsi;return f==='ahass'?['Bagaimana caranya menambah UE bengkel?','Konsumen jarang servis lagi, enaknya di-WA apa?','Mekanik mana yang paling ramai bulan ini?']:f==='hrd'?['Di mana cari marketing yang bagus?','Buatkan pertanyaan wawancara untuk calon marketing','Siapa yang paling banyak jualan bulan ini?']:['Gimana caranya jualan naik?','Konsumen bilang masih pikir-pikir, saya jawab apa?','Target bulan ini kurang berapa, sehari harus jual berapa?']};
 async function j2Sisa(e){if(DB.demo)return;try{const d=new Date(Date.now()+7*36e5).toISOString().slice(0,10),L=(await DB.all('lap_joko_log',{gte:{created_at:d+'T00:00:00+07:00'}})).filter(x=>x.email===e&&x.status!=='gagal');if(JOKO2.akun()===e)JOKO2.atur({sisa:20-L.length})}catch(_){}}
 function j2Atur(){const e=S.me.email;if(JOKO2.akun()===e)return;const T=tabs().map(t=>t[0]).filter(k=>GUIDE[k]);
  JOKO2.atur({akun:e,contoh:j2Contoh(),suara:'aset/joko/pidato.mp3',faq:[...FAQ.slice(2),...FAQ.slice(0,2)],menu:T.map(k=>[GUIDE[k][0],[GUIDE[k][1],...GUIDE[k][2].map(x=>'- '+x)].join('\n')]),
   tanya:async(tanya,riwayat)=>DB.demo?jkContoh(tanya):DB.joko({tanya,riwayat}),kirimOwner:S.me.peran==='dir'?null:q=>DB.put('lap_masukan',{dari:e,isi:q,...(DB.demo?{created_at:new Date().toISOString()}:{})})});j2Sisa(e)}
-function j2Sambut(){if(!J2()||S.me.peran!=='dir'||S.j2s)return;S.j2s=1;const k='cs-joko2:'+S.me.email;try{if(localStorage.getItem(k))return}catch(_){}setTimeout(()=>{if(J2()&&!JOKO2.terbuka()&&!document.querySelector('#dw.on,.pgm'))JOKO2.pengumuman(()=>{try{localStorage.setItem(k,'1')}catch(_){}})},900)}
+function j2Sambut(){if(!J2()||S.me.peran!=='dir'||S.j2s)return;S.j2s=1;const k='cs-joko2b:'+S.me.email;try{if(localStorage.getItem(k))return}catch(_){}setTimeout(()=>{if(J2()&&!JOKO2.terbuka()&&!document.querySelector('#dw.on,.pgm'))JOKO2.pengumuman(()=>{try{localStorage.setItem(k,'1')}catch(_){}})},900)}
 /* Owner: masukan tim dan pertanyaan ke JOKO, di menu Pengguna. */
 const j2Kartu=()=>`<section class="card"><p class="lab">JOKO 2.0</p><h2 style="margin:8px 0 12px">Pertanyaan dan masukan tim</h2><div id="j2l"><p class="note">Memuat…</p></div></section>`;
 async function j2Muat(){const el=()=>$id('j2l');try{const[A,M]=await Promise.all([DB.all('lap_joko_log').catch(()=>[]),DB.all('lap_masukan').catch(()=>[])]),L=[...A.map(x=>({o:x.email,q:x.tanya,a:x.jawab,t:x.created_at})),...M.map(x=>({o:x.dari,q:x.isi,m:1,t:x.created_at}))].sort((a,b)=>a.t<b.t?1:-1).slice(0,40),rp=sum(A.map(x=>+x.biaya_usd||0));
