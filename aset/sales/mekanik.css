@@ -1,0 +1,32 @@
+/* Kartu kerja mekanik (Benz 23 Des 2026). Sengaja beda dari pop-up marketing: lembar dari bawah, busur LCR, dan kalender kerja. */
+#mk-kartu{--a:#FFB81C;--b:#2CC4B4;--ink:#F5F1E8;--mut:#B9B3A6;--ln:#3B3A35;color-scheme:dark;position:fixed;inset:auto 0 0;margin:0 auto;width:min(520px,100%);max-width:none;max-height:92dvh;padding:0;border:0;border-radius:26px 26px 0 0;background:#1B1A18;color:var(--ink);font-family:var(--fd);font-variant-numeric:tabular-nums;overflow:auto;overscroll-behavior:contain}
+#mk-kartu::backdrop{background:rgba(8,7,5,.72)}
+#mk-kartu[open]{animation:mkup .28s cubic-bezier(.2,.8,.2,1)}@keyframes mkup{from{transform:translateY(40px);opacity:0}}
+#mk-kartu *{box-sizing:border-box}
+#mk-kartu header{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:12px;align-items:center;margin:0;padding:18px 20px 16px;background:var(--a);color:#1B1A18;border:0;box-shadow:none;height:auto;backdrop-filter:none}
+#mk-kartu header::before,#mk-kartu header::after{content:none}
+#mk-kartu h1{margin:0;font-family:var(--fh);font-size:34px;font-weight:800;line-height:1;color:#1B1A18;text-transform:none;letter-spacing:0;text-shadow:none;overflow-wrap:anywhere}
+#mk-kartu header p{margin:5px 0 0;font-size:14px;font-weight:600;line-height:1.35;color:#3A2C05}
+#mk-kartu .x{width:48px;height:48px;min-height:0;padding:0;border:0;border-radius:50%;background:#1B1A18;color:var(--a);font-size:26px;line-height:1;cursor:pointer}
+#mk-kartu .is{padding:6px 20px 28px}
+#mk-kartu .busur{position:relative;width:min(300px,100%);margin:18px auto 0}
+#mk-kartu .busur svg{display:block;width:100%}
+#mk-kartu .busur div{position:absolute;inset:auto 0 2px;text-align:center}
+#mk-kartu .busur b{display:block;font-family:var(--fh);font-size:68px;font-weight:800;line-height:.86}
+#mk-kartu .busur span{font-size:14px;color:var(--mut)}
+#mk-kartu .dua{display:grid;grid-template-columns:1fr 1fr;margin-top:20px}
+#mk-kartu .dua>div{padding:0 0 0 14px;border-left:5px solid var(--b)}#mk-kartu .dua>div:first-child{border-color:var(--a)}
+#mk-kartu .dua span{display:block;font-size:14px;color:var(--mut)}#mk-kartu .dua b{font-family:var(--fh);font-size:36px;font-weight:800;line-height:1.05}#mk-kartu .dua small{margin-left:6px;font-size:14px;color:var(--mut)}
+#mk-kartu h2{margin:30px 0 10px;font-family:var(--fh);font-size:23px;font-weight:700;line-height:1.1;color:var(--ink);text-transform:none;letter-spacing:0;text-shadow:none}
+#mk-kartu table{width:100%;border-collapse:collapse;font-size:14.5px}#mk-kartu th{padding:0 0 8px;font-size:13px;font-weight:500;color:var(--mut);text-align:right;text-transform:none;letter-spacing:0;background:none}#mk-kartu td{padding:10px 0;border-top:1px solid var(--ln);text-align:right;white-space:nowrap;background:none}#mk-kartu td:first-child,#mk-kartu th:first-child{text-align:left}#mk-kartu td:first-child i{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:var(--ink)}#mk-kartu tr.l i{background:var(--a)}#mk-kartu tr.r i{background:var(--b)}#mk-kartu td b{font-weight:700}#mk-kartu .up{color:#6FE0A0}#mk-kartu .dn{color:#FF9C8A}
+#mk-kartu .kal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#mk-kartu .kal>span{font-size:12.5px;text-align:center;color:var(--mut);padding-bottom:2px}
+#mk-kartu .kal button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;height:50px;border-radius:12px;background:#262521;color:var(--mut);cursor:pointer}#mk-kartu .kal button small{font-size:11.5px;line-height:1.1}#mk-kartu .kal button b{font-size:18px;font-weight:800;line-height:1.15}
+#mk-kartu .kal .k1{background:#23423E;color:#DDF6F2}#mk-kartu .kal .k2{background:#1E6A62;color:#fff}#mk-kartu .kal .k3{background:var(--b);color:#06221F}
+#mk-kartu .kal button.on{box-shadow:0 0 0 2px #1B1A18,0 0 0 4px var(--a)}
+#mk-kartu button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#mk-kartu .ket{min-height:22px;margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--mut)}
+#mk-kartu .tp{display:grid;gap:12px;margin:0;padding:0;list-style:none}#mk-kartu .tp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14.5px}#mk-kartu .tp i{grid-column:1/-1;height:8px;border-radius:4px;background:#2B2A26;overflow:hidden}#mk-kartu .tp i::before{content:"";display:block;height:100%;width:var(--w);background:var(--ink);border-radius:4px}
+#mk-kartu [hidden]{display:none!important}
+.nmx .spn{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;min-height:36px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,184,28,.8);text-underline-offset:4px}.nmx .spn:focus-visible{outline:2px solid #FFB81C;outline-offset:1px}
+@media(min-width:760px){#mk-kartu{inset:0;margin:auto;height:fit-content;max-height:90dvh;border-radius:26px}}
+@media(prefers-reduced-motion:reduce){#mk-kartu[open]{animation:none}}

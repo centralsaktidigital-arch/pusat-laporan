@@ -319,7 +319,7 @@ body.hlock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
-<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=22"><link rel="stylesheet" href="aset/v10/akun.css?v=2"><link rel="stylesheet" href="aset/sales/sales.css?v=2">
+<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=22"><link rel="stylesheet" href="aset/v10/akun.css?v=2"><link rel="stylesheet" href="aset/sales/sales.css?v=1"><link rel="stylesheet" href="aset/sales/mekanik.css?v=2">
 <style id="fcn">
 .fcn .fcbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 0 6px;overflow:visible}
 .fcn .fcbar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#C8001F,#FF2A4D);box-shadow:0 0 14px rgba(255,42,77,.45);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:fcgrow .9s cubic-bezier(.2,.8,.2,1) both}
@@ -2024,7 +2024,8 @@ ${A.ue?tpCard('Per Bengkel',BK,PBK,{h:'Bengkel',uh:'UE'}):`  <section class="car
 ${A.ue?'':`  <section class="card"><div class="tph"><h3>Pendapatan Harian</h3><div class="tplg"><span><i class="k"></i>Jasa</span><span><i class="m"></i>Part</span></div></div>${tpStk(rv,'Pendapatan per hari, juta rupiah')}<p class="note" style="margin:4px 0 0;font-size:11.5px">Angka di atas batang dalam juta rupiah, dibulatkan.</p></section>`}
  </div>
  ${A.ue?'':tpTbl('Per Bengkel',BK,PBK,{h:'Bengkel',uh:'UE'})}
- ${tpTbl('Per Mekanik',MK,PMK,{h:'Mekanik',uh:'UE',n:S.mkAll?999:10,act:'mkpop',all:'mkall',note:'Ketuk nama mekanik untuk melihat kinerjanya.'})}
+ ${(()=>{const o={h:'Mekanik',uh:'UE',n:S.mkAll?999:10,act:'mkpop',all:'mkall',note:'Ketuk nama mekanik untuk melihat kartu kerjanya.'},X=S_(R).filter(r=>r.mekanik);if(!lcrAda(X))return tpTbl('Per Mekanik',MK,PMK,o);
+  const m=(L,l)=>grp(L.filter(r=>!!r.lcr===l),r=>r.mekanik,uf),ok=P&&lcrAda(S_(P).filter(r=>r.mekanik));return tpTbl('Mekanik: Bukan LCR',rows(m(X,false)),ok?m(S_(P),false):null,o)+tpTbl('Mekanik: LCR',rows(m(X,true)),ok?m(S_(P),true):null,o)})()}
  ${tpTbl('Per SA',SA,PSA,{h:'SA',uh:'UE',n:10})}
  ${tpTbl('Per Tipe Motor',MD,PMD,{h:'Tipe',uh:'UE',n:10})}
  ${A.ue?'':tpTbl('Jasa per Kelompok',JK,PJK,{h:'Kelompok',uh:'Rp jt',fmt:jm,n:10,sm:1})}
@@ -2033,18 +2034,21 @@ ${A.ue?'':`  <section class="card"><div class="tph"><h3>Pendapatan Harian</h3><d
  <p class="note jnote">UE = unit entry servis (transaksi servis, tidak termasuk DSP, yaitu penjualan part langsung dari kasir tanpa jasa). Δ = selisih dengan ${g.plab||'periode lalu'}. Data dari program Cakra, ditarik tiap malam, tanpa nama, HP, dan nopol konsumen.${A.ue?' Akun ini hanya melihat jumlah unit entry, tanpa angka rupiah.':''}${unk.length?` Kode bengkel ${unk.map(esc).join(', ')} belum dipasangkan ke cabang.`:''}</p>`;
 }
 /* Kinerja satu mekanik untuk pop-up (Benz 23 Des). Memakai data dan filter yang sedang tampil, jadi hak lihatnya ikut. */
+const lcrAda=L=>L.length>0&&L.every(r=>r.lcr!=null);
 function mkAmbil(nama){const A=S.AH||{},g=ahRange(),own=ahVis().map(c=>c.id),sel=S.ac&&S.ac!=='all'&&own.includes(S.ac)?[S.ac]:own,L=(A.trx||[]).filter(r=>r.trx==='SERVICE'&&(r.cabang?sel.includes(r.cabang):isHO()&&(!S.ac||S.ac==='all')));
  const n=X=>sum(X.map(r=>+r.n_trx||0)),v=(X,k)=>sum(X.map(r=>+r[k]||0)),inR=(a,b)=>r=>r.tanggal>=a&&r.tanggal<=b,by=(X,k)=>Object.entries(X.reduce((o,r)=>{const q=r[k]||'Lainnya';o[q]=(o[q]||0)+(+r.n_trx||0);return o},{})).sort((a,b)=>b[1]-a[1]);
  const N=L.filter(inR(g.d0,g.d1)),R=N.filter(r=>r.mekanik===nama);if(!R.length)return null;
- const cb=by(R,'cabang'),utama=cb[0][0],ue=n(R),hari=new Set(R.map(r=>r.tanggal)).size,rk=by(N.filter(r=>(r.cabang||'Lainnya')===utama&&r.mekanik),'mekanik'),csm=n(R.filter(r=>/^CSM$/i.test(r.asal||'')));
- let prev=null,msg='';if(g.prev){const a=L.filter(r=>(r.cabang||'Lainnya')===utama).reduce((m,r)=>r.tanggal<m?r.tanggal:m,'9999'),b=new Date(g.prev[0]);b.setDate(b.getDate()+2);if(a<=iso(b))prev=n(L.filter(r=>r.mekanik===nama).filter(inR(...g.prev)));else msg='Data bulan lalu belum lengkap'}else msg='Pilih periode Bulan ini untuk membandingkan';
- const js=v(R,'jasa'),pt=v(R,'part');
- return{name:spT(nama),branch:cb.length>1?cb.map(([c,q])=>shortCab(c)+' '+num(q)).join(', '):utama==='Lainnya'?'Bengkel lain':shortCab(utama),lab:g.lab,plab:g.plab,now:ue,prev,prevMsg:msg,
-  days:Array.from({length:g.days},(_,i)=>{const t=iso(new Date(g.y,g.m,i+1));return{t:(i+1)+' '+BLN[g.m],u:n(R.filter(r=>r.tanggal===t))}}),
-  fakta:[['Hari ada servis',num(hari)],['UE per hari kerja',dec(ue/hari,1)],['Peringkat di bengkel',(rk.findIndex(x=>x[0]===nama)+1)+' dari '+rk.length]],csm,non:ue-csm,
-  rp:A.ue?null:{jasa:ahJt(js),part:ahJt(pt),per:'Rp'+num(Math.round((js+pt)/ue/1e3))+' rb'},tipe:by(R,'model').slice(0,5)}}
+ const cb=by(R,'cabang'),utama=cb[0][0],nc=c=>c==='Lainnya'?'Bengkel lain':shortCab(c),ue=n(R),hari=new Set(R.map(r=>r.tanggal)).size,rk=by(N.filter(r=>(r.cabang||'Lainnya')===utama&&r.mekanik),'mekanik');
+ const ada=lcrAda(R),Y=X=>X.filter(r=>r.lcr),Z=X=>X.filter(r=>!r.lcr),lc=ada?n(Y(R)):null;
+ let Q=null,msg='';if(g.prev){const a=L.filter(r=>(r.cabang||'Lainnya')===utama).reduce((m,r)=>r.tanggal<m?r.tanggal:m,'9999'),b=new Date(g.prev[0]);b.setDate(b.getDate()+2);if(a<=iso(b))Q=L.filter(r=>r.mekanik===nama).filter(inR(...g.prev));else msg='Data bulan lalu belum lengkap, jadi belum bisa dibandingkan.'}else msg='Pilih periode Bulan ini untuk membandingkan.';
+ const qa=Q&&lcrAda(Q),jp=(k,cls,X)=>({k,cls,jasa:ahJt(v(X,'jasa')),part:ahJt(v(X,'part'))});
+ return{name:spT(nama),branch:cb.length>1?cb.map(([c,q])=>nc(c)+' '+num(q)).join(', '):nc(utama),rank:(rk.findIndex(x=>x[0]===nama)+1)+' dari '+rk.length+' mekanik '+nc(utama),lab:g.lab,plab:g.plab,now:ue,lcr:lc,non:ada?ue-lc:null,prevMsg:msg,
+  tabel:[...(ada?[{k:'LCR',cls:'l',now:lc,prev:qa?n(Y(Q)):null},{k:'Bukan LCR',cls:'r',now:ue-lc,prev:qa?n(Z(Q)):null}]:[]),{k:'Total',cls:'',now:ue,prev:Q?n(Q):null}],
+  hari,perHari:ue/hari,perHariNon:ada?(ue-lc)/hari:null,off:(new Date(g.y,g.m,1).getDay()+6)%7,
+  days:Array.from({length:g.days},(_,i)=>{const t=iso(new Date(g.y,g.m,i+1)),X=R.filter(r=>r.tanggal===t);return{t:(i+1)+' '+BLN[g.m],u:n(X),l:ada?n(Y(X)):null}}),
+  rp:A.ue?null:[...(ada?[jp('LCR','l',Y(R)),jp('Bukan LCR','r',Z(R))]:[]),jp('Total','',R)],per:'Rp'+num(Math.round((v(R,'jasa')+v(R,'part'))/ue/1e3))+' rb',csm:n(R.filter(r=>/^CSM$/i.test(r.asal||''))),tipe:by(R,'model').slice(0,5)}}
 /* Program oli Rp0 dibaca dari nama jasa di nota yang sama (jasa_nota). Urutan menentukan pilihan kalau satu nota punya beberapa jasa. */
-const olPr=r=>{const j=r.jasa_nota==null?null:String(r.jasa_nota).toUpperCase();return j==null?'Belum dicek per nota':/MEMBER.*10\s?X|10\s?X.*MEMBER/.test(j)?'Member 10x':/MEMBER.*\b5\s?X|\b5\s?X.*MEMBER/.test(j)?'Member 5x':/LCR/.test(j)?'LCR':/OJOL/.test(j)?'Ojol':/MERDEKA/.test(j)?'Promo Merdeka':/KPB/.test(j)?'KPB':j==='-'?(r.trx==='DSP'?'Lewat kasir, tanpa jasa':'Servis, tanpa jasa'):'Jasa lain'};
+const olPr=r=>{const j=r.jasa_nota==null?null:String(r.jasa_nota).toUpperCase();return j==null?'Belum dicek per nota':/MEMBER.*10\s?X|10\s?X.*MEMBER/.test(j)?'Member 10x':/MEMBER.*\b5\s?X|\b5\s?X.*MEMBER/.test(j)?'Member 5x':/LCR/.test(j)?'LCR servis':/OJOL/.test(j)?'Ojol':/MERDEKA/.test(j)?'Promo Merdeka':/KPB/.test(j)?'KPB':j==='-'?(r.trx==='DSP'?'LCR ojol (kasir)':'Servis, tanpa jasa'):'Jasa lain'};
 /* Part langsung dan oli (masukan Distra 23 Des). Barang Rp0 tidak dihitung sebagai penjualan, baik di kasir maupun di servis. Oli Rp0 di kasir = LCR ojol; di servis = LCR reguler, booking, atau program member (Distra 23 Des). */
 const olJ=r=>{const k=String(r.kelompok||'').toUpperCase().trim(),n=String(r.nama||'').toUpperCase();return r.grup!=='PART'?null:k==='GEAR MATIC OIL'?'gardan':k==='OIL'||k==='OLI'?(/SHOCK/.test(n)?'shock':'mesin'):null};
 const olN=r=>{const j=olJ(r),n=String(r.nama||'').toUpperCase(),m=/\b([MS]PX\s?\d).*?(\d+(?:[.,]\d+)?)\s?L\b/.exec(n);return j==='gardan'?'Oli gardan':j==='shock'?'Oli shock':m?m[1].replace(' ','')+' '+m[2].replace('.',',')+' L':'Oli mesin lain'};
@@ -2059,13 +2063,13 @@ function ahPartOli(o){
    <div class="tp3">${tp3('Transaksi',num(dn))}${tp3('Rata-rata',dn?'Rp'+num(Math.round(dr/dn/1e3))+' rb':'—')}${tp3('Dari semua part',pc1(dr,pr),'','k')}</div>${z?`<p class="note" style="margin-top:10px">${num(z)} part keluar dengan harga Rp0, tidak dihitung sebagai penjualan.</p>`:''}</section></div>
  <div class="tpcol"><section class="card"><div class="tph"><h3>Oli Terjual</h3>${chip(q(ol),pol?q(pol):null)}</div><div class="tpbig num">${num(q(ol))}<small>botol</small></div><p class="tpsub">${jt(t(ol))} · ${g.lab}</p>
    <div class="tp3">${tp3('Oli mesin',num(q(jn('mesin'))))}${tp3('Oli gardan',num(q(jn('gardan'))))}${tp3('Oli shock',num(q(jn('shock'))))}</div></section></div>
- <div class="tpcol"><section class="card"><div class="tph"><h3>Cara Beli Oli</h3></div><div class="tp3 olc">${tp3('Ikut servis',num(q(os)),`<span class="note">${jt(t(os))}</span>`)}${tp3('Beli langsung',num(q(od)),`<span class="note">${jt(t(od))}</span>`,'k')}</div><p class="note" style="margin-top:10px">Ikut servis: oli dipasang di bengkel. Beli langsung: konsumen hanya beli oli di kasir.</p>${zo+zs?`<p class="note" style="margin-top:10px"><b>Oli program (Rp0): ${num(zo+zs)} botol</b>, tidak dihitung sebagai penjualan.<br>Rinciannya ada di Oli Gratis per Program.</p>`:''}</section></div>
+ <div class="tpcol"><section class="card"><div class="tph"><h3>Cara Beli Oli</h3></div><div class="tp3 olc">${tp3('Ikut servis',num(q(os)),`<span class="note">${jt(t(os))}</span>`)}${tp3('Beli langsung',num(q(od)),`<span class="note">${jt(t(od))}</span>`,'k')}</div><p class="note" style="margin-top:10px">Ikut servis: oli dipasang di bengkel. Beli langsung: konsumen hanya beli oli di kasir.</p>${zo+zs?`<p class="note" style="margin-top:10px"><b>Oli program (Rp0): ${num(zo+zs)} botol</b>, tidak dihitung sebagai penjualan.<br>Rinciannya ada di Oli Gratis LCR dan Oli Gratis Bukan LCR.</p>`:''}</section></div>
  ${tpTbl('Part Langsung per Bengkel',G(D(R),bk,r=>+r.part||0),Pv(P&&D(P),bk,r=>+r.part||0),{h:'Bengkel',uh:'Rp jt',fmt:jm,sm:1})}
  ${tpTbl('Part Langsung Terlaris',G(D(RI).filter(jual),r=>r.nama||r.kelompok,b),Pv(PI&&D(PI).filter(jual),r=>r.nama||r.kelompok,b),{h:'Barang',uh:'Qty',n:10,sm:1})}
  ${tpTbl('Oli per Bengkel',G(ol,bk,b),Pv(pol,bk,b),{h:'Bengkel',uh:'Botol'})}
  ${tpTbl('Oli per Jenis',G(ol,olN,b),Pv(pol,olN,b),{h:'Jenis',uh:'Botol',n:12})}
- ${tpTbl('Oli Gratis per Program',G(nol(RI).filter(olJ),olPr,b),null,{h:'Program',uh:'Botol',n:12,note:'Oli Rp0. Programnya dibaca dari nama jasa di nota yang sama.'})}
- ${tpTbl('Oli Gratis per Bengkel',G(nol(RI).filter(olJ),bk,b),null,{h:'Bengkel',uh:'Botol',n:12})}
+ ${(()=>{const Z=nol(RI).filter(olJ),X=Z.filter(r=>/^LCR/.test(olPr(r))),U=Z.filter(r=>r.jasa_nota==null),Y=Z.filter(r=>r.jasa_nota!=null&&!X.includes(r)),nt=q(U)?` ${num(q(U))} botol belum dicek per nota, jadi belum masuk hitungan ini.`:'';
+  return tpTbl('Oli Gratis LCR',G(X,r=>bk(r)+(r.trx==='DSP'?' (ojol, kasir)':''),b),null,{h:'Bengkel',uh:'Botol',n:20,note:'Oli Rp0 dari nota yang ada jasa LCR, dan LCR ojol lewat kasir.'+nt})+tpTbl('Oli Gratis Bukan LCR',G(Y,olPr,b),null,{h:'Program',uh:'Botol',n:12,note:'Oli Rp0 dari member, promo, dan lainnya, dibaca dari nama jasa di notanya.'+nt})})()}
  ${tpTbl('Oli Beli Langsung per Bengkel',G(od,bk,b),Pv(pol&&D(pol),bk,b),{h:'Bengkel',uh:'Botol'})}`)}`}
 async function ahXl(){if(S.AH&&S.AH.ue)return;
  try{const w=await needXL('w'),A=S.AH||{},g=ahRange(),vis=ahVis().map(c=>c.id),sel=S.ac&&S.ac!=='all'?[S.ac]:vis,ho=isHO();
@@ -2084,7 +2088,7 @@ function demoAhass(){
  const trx=[],item=[],ref=new Date(2026,11,20);
  for(let back=0;back<51;back++){const dt=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate()-back),tg=iso(dt);if(dt.getDay()===0&&rnd()<.6)continue;
   P.forEach(([pos,cab],pi)=>{const N=Math.round((pi<4?18:9)*(0.7+rnd()*0.6));for(let i=0;i<N;i++){const dsp=rnd()<.12,j=dsp?0:Math.round((35+rnd()*90))*1000,p=Math.round((dsp?40:10)+rnd()*160)*1000;
-   trx.push({sub:'demo',tanggal:tg,pos,cabang:cab,trx:dsp?'DSP':'SERVICE',asal:rnd()<.62?'CSM':'NON CSM',model:MD[Math.floor(rnd()*rnd()*MD.length)],mekanik:dsp?'':MK[(pi*2+Math.floor(rnd()*3))%MK.length],sa:SA[pi%SA.length],n_trx:1,jasa:j,part:p});
+   trx.push({sub:'demo',tanggal:tg,pos,cabang:cab,trx:dsp?'DSP':'SERVICE',asal:rnd()<.62?'CSM':'NON CSM',model:MD[Math.floor(rnd()*rnd()*MD.length)],mekanik:dsp?'':MK[(pi*2+Math.floor(rnd()*3))%MK.length],sa:SA[pi%SA.length],lcr:dsp?false:(trx.length*7)%10<3,n_trx:1,jasa:j,part:p});
    if(j)item.push({tanggal:tg,pos,cabang:cab,trx:'SERVICE',grup:'JASA',kelompok:JG[Math.floor(rnd()*rnd()*JG.length)],qty:1,total:j});
    const kg=PG[Math.floor(rnd()*rnd()*PG.length)],ON=['MPX2 10W30 SLMB 0,8L FED','SPX2 10W30 SLMB 0,8L IDE','MPX2 10W30 SLMB 0,65L NIP','SCOOTER GEAR OIL (120ML) IDE','MPX1 10W30 SLMA 1L REP'],oi=item.length%7%5,ol=kg==='OLI';item.push({tanggal:tg,pos,cabang:cab,trx:dsp?'DSP':'SERVICE',grup:'PART',kelompok:ol?(oi===3?'GEAR MATIC OIL':'OIL'):kg,nama:ol?ON[oi]:kg,qty:1,total:p})}})}
  [['YOS','01597','DSP','-',8],['PKL','15770','SERVICE','LCR-PENGECEKAN',14],['MJ9','06861M','SERVICE','LCR-PENGECEKAN',9],['WNG','06860','SERVICE','PSL PROMO MERDEKA',12],['BTR','06860B','SERVICE','PSL PROMO MERDEKA',7],['NSK','06861','SERVICE','PSL FREE SERVIS MEMBER 5X',6],['KRA','01597K','SERVICE','PSL A/T LW + PSL FREE SERVIS MEMBER 10X',4],['PRT','06860P','SERVICE',null,3]].forEach(([cabang,pos,trx,jasa_nota,qty])=>item.push({tanggal:iso(ref),pos,cabang,trx,grup:'PART',kelompok:'OIL',nama:'MPX2 10W30 SLMB 0,65L NIP',qty,total:0,jasa_nota})); // contoh oli program Rp0
@@ -2965,6 +2969,6 @@ boot();
 <script>window.V9_DEFAULT=true</script>
 <script src="aset/v9/v9t.js?v=19"></script>
 <script src="aset/sales/sales.js?v=1"></script>
-<script src="aset/sales/mekanik.js?v=1"></script>
+<script src="aset/sales/mekanik.js?v=2"></script>
 </body>
 </html>
