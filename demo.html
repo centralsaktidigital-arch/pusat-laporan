@@ -1599,6 +1599,7 @@ function jMon(){
  const by=(L,kf)=>toRows(agg(L,kf)),pm=(L,kf)=>agg(L,kf);
  const kc=r=>hcab(r.cabang),kl=r=>r.bayar==='kredit'?fincoG(r.finco):null,kt=r=>seriOf(r.tipe),smL=r=>{const m=sdmOf(r.cabang,r.salesman);return m.n+' · '+hcab(r.cabang)+(m.on?'':' · off')},isSC=r=>SDM.ada&&r.salesman&&sdmOf(r.cabang,r.salesman).j==='SC',ks=r=>r.salesman&&!isSC(r)?smL(r):null,kn=r=>r.counter?r.counter:isSC(r)?smL(r):null;
  const ctr=by(R,kn),ctN={};R.forEach(r=>{if(isSC(r))ctN[smL(r)]={n:sdmOf(r.cabang,r.salesman).n,c:r.cabang}});
+ const slN={};R.forEach(r=>{if(r.salesman&&!isSC(r))slN[smL(r)]={n:sdmOf(r.cabang,r.salesman).n,c:r.cabang}});
   // Counter aktif yang bulan ini belum jualan tetap ada di daftar (0 unit), supaya grafiknya bisa dibuka.
   if(ctr.length)Object.entries(SDM.k).forEach(([k,m])=>{const c=k.split('|')[0];if(m.j!=='SC'||!m.on||!sel.includes(c))return;const l=m.n+' · '+hcab(c);if(!ctN[l]){ctN[l]={n:m.n,c};ctr.push({k:l,q:0})}});
  const bars=yrs.map(yy=>{const c=yv(yy,'cash'),k=yv(yy,'kredit'),t=c+k;return t?`<div class="hyr"><span class="num">${yy}</span><div class="hsb" title="${yy}: cash ${num(c)} (${hpct(c,t)}), kredit ${num(k)} (${hpct(k,t)})"><i class="c" style="width:${(c/t*100).toFixed(1)}%"></i><i class="k" style="width:${(k/t*100).toFixed(1)}%"></i></div><b class="num">${hpct(k,t)}</b></div>`:''}).join('');
@@ -1619,7 +1620,7 @@ function jMon(){
   <div class="hrow"><span>${['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][mi]} · tanggal 1–${dim}</span><span>GC: ${gcd} hari</span></div></div></article>`),
  pg('h2c',hList('dealer','Per Dealer',dl.map(x=>({k:x.k,q:x.q})),dlP,{h:'Dealer'})+hList('cabang','Per Cabang',by(R,kc),pm(P,kc),{h:'Cabang'})),
  pg('h2c',hList('leasing','Per Leasing',by(R,kl),pm(P,kl),{h:'Leasing',tl:'Total kredit'})+hList('tipe','Per Tipe',by(R,kt),pm(P,kt),{h:'Tipe'})),
- pg('h2c',hList('counter','Sales Counter',ctr,pm(P,kn),{h:'Counter',nm:ctN,msg:ctr.length?null:SDM.ada?'Belum ada penjualan sales counter di periode ini.':'Data counter belum terpisah di Cakra. Akan terisi setelah sheet Data SDM disambungkan.'})+hList('sales','Salesman',by(R,ks),pm(P,ks),{h:'Salesman'}))];
+ pg('h2c',hList('counter','Sales Counter',ctr,pm(P,kn),{h:'Counter',nm:ctN,msg:ctr.length?null:SDM.ada?'Belum ada penjualan sales counter di periode ini.':'Data counter belum terpisah di Cakra. Akan terisi setelah sheet Data SDM disambungkan.'})+hList('sales','Salesman',by(R,ks),pm(P,ks),{h:'Salesman',nm:slN}))];
  return`<div class="hwrap"><div class="hcv" onscroll="hDots(this)">${pages.join('')}</div><div class="hdots" aria-hidden="true">${pages.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>`;
 }
 
