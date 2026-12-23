@@ -176,3 +176,4 @@ to{opacity:1;transform:none}
 .jk-dialog .jk-hero:after{content:none}
 .jk-dialog .jk-panggung .jk-pidato:focus-visible{outline-offset:-4px}
 .jk-dialog .jk-panggung .jk-pidato:focus:not(:focus-visible){outline:0}
+.jk-dialog .jk-title:focus{outline:0}
