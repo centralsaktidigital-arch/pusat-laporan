@@ -55,5 +55,11 @@
   d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)tutup(d)})});
  $('jk-input').addEventListener('input',()=>{tinggi();kuota()});$('jk-input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();kirim(e.currentTarget.value)}});
  $('jk-compose').addEventListener('submit',e=>{e.preventDefault();kirim($('jk-input').value)});
- window.JOKO2={atur,chat:()=>buka('jk-chat'),panduan:()=>buka('jk-guide'),pengumuman:f=>{saatTutup=f||null;buka('jk-announcement');suara(true)},terbuka:()=>DL.some(d=>d.open),akun:()=>akun};
+ /* Popup dan pidato harus mulai bersamaan. Browser menahan suara sebelum layar pernah disentuh, jadi kalau suaranya masih ditahan, popup menunggu sentuhan pertama di mana saja, lalu muncul langsung bersuara. */
+ let nanti=null;
+ function pengumuman(f){if(nanti)return;const tampil=()=>{saatTutup=f||null;buka('jk-announcement');suara(true)};if(!B.suara){tampil();return}
+  const ua=navigator.userActivation;if(ua&&ua.hasBeenActive){tampil();return}
+  const t=new Audio(B.suara);t.volume=0.01;nanti=e=>{if(e&&e.type==='keydown'&&e.key==='Escape')return;lepas();if(!DL.some(d=>d.open))tampil()};const EV=['click','keydown'],lepas=()=>{EV.forEach(n=>removeEventListener(n,nanti,true));nanti=null};EV.forEach(n=>addEventListener(n,nanti,true));
+  t.play().then(()=>{t.pause();if(nanti)nanti()}).catch(()=>{})}
+ window.JOKO2={atur,chat:()=>buka('jk-chat'),panduan:()=>buka('jk-guide'),pengumuman,terbuka:()=>DL.some(d=>d.open),akun:()=>akun};
 })();

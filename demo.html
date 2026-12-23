@@ -1142,7 +1142,7 @@ body{background:radial-gradient(900px 520px at 8% -6%,rgba(47,209,90,.10),transp
 <div id="dw" class="dw" aria-hidden="true"><div class="dwp" role="dialog" aria-modal="true" aria-label="Detail"><button class="btn alt sm x" data-act="close">Tutup</button><div id="dwb"></div></div></div>
 <div id="toast" role="status"></div>
 
-<script src="aset/joko/joko2.js?v=3"></script>
+<script src="aset/joko/joko2.js?v=4"></script>
 <script>
 {
 'use strict';
@@ -1821,7 +1821,7 @@ async function j2Sisa(e){if(DB.demo)return;try{const d=new Date(Date.now()+7*36e
 function j2Atur(){const e=S.me.email;if(JOKO2.akun()===e)return;const T=tabs().map(t=>t[0]).filter(k=>GUIDE[k]);
  JOKO2.atur({akun:e,contoh:j2Contoh(),suara:'aset/joko/pidato.mp3',faq:[...FAQ.slice(2),...FAQ.slice(0,2)],menu:T.map(k=>[GUIDE[k][0],[GUIDE[k][1],...GUIDE[k][2].map(x=>'- '+x)].join('\n')]),
   tanya:async(tanya,riwayat)=>DB.demo?jkContoh(tanya):DB.joko({tanya,riwayat}),kirimOwner:S.me.peran==='dir'?null:q=>DB.put('lap_masukan',{dari:e,isi:q,...(DB.demo?{created_at:new Date().toISOString()}:{})})});j2Sisa(e)}
-function j2Sambut(){if(!J2()||S.me.peran!=='dir'||S.j2s)return;S.j2s=1;const k='cs-joko2b:'+S.me.email;try{if(localStorage.getItem(k))return}catch(_){}setTimeout(()=>{if(J2()&&!JOKO2.terbuka()&&!document.querySelector('#dw.on,.pgm'))JOKO2.pengumuman(()=>{try{localStorage.setItem(k,'1')}catch(_){}})},900)}
+function j2Sambut(){if(!J2()||S.me.peran!=='dir'||S.j2s)return;S.j2s=1;const k='cs-joko2c:'+S.me.email;try{if(localStorage.getItem(k))return}catch(_){}setTimeout(()=>{if(J2()&&!JOKO2.terbuka()&&!document.querySelector('#dw.on,.pgm'))JOKO2.pengumuman(()=>{try{localStorage.setItem(k,'1')}catch(_){}})},900)}
 /* Owner: masukan tim dan pertanyaan ke JOKO, di menu Pengguna. */
 const j2Kartu=()=>`<section class="card"><p class="lab">JOKO 2.0</p><h2 style="margin:8px 0 12px">Pertanyaan dan masukan tim</h2><div id="j2l"><p class="note">Memuat…</p></div></section>`;
 async function j2Muat(){const el=()=>$id('j2l');try{const[A,M]=await Promise.all([DB.all('lap_joko_log').catch(()=>[]),DB.all('lap_masukan').catch(()=>[])]),L=[...A.map(x=>({o:x.email,q:x.tanya,a:x.jawab,t:x.created_at})),...M.map(x=>({o:x.dari,q:x.isi,m:1,t:x.created_at}))].sort((a,b)=>a.t<b.t?1:-1).slice(0,40),rp=sum(A.map(x=>+x.biaya_usd||0));
@@ -2761,7 +2761,7 @@ async function saveMetrics(fn){
  const rows=[];$$('[data-mt]').forEach(el=>{const[c,k,f]=el.dataset.mt.split('.');let r=rows.find(x=>x.cabang===c&&x.kunci===k);if(!r){const ex=mv(c,fn,k)||{};r={minggu:W(),cabang:c,fungsi:fn,kunci:k,nilai:ex.nilai??null,target:ex.target??null,catatan:ex.catatan??null,oleh:S.me.email,updated_at:new Date().toISOString()};rows.push(r)}r[f]=el.value===''?null:+el.value});
  try{await DB.upsert('lap_metric',rows.filter(r=>r.nilai!=null||r.target!=null),'minggu,cabang,fungsi,kunci');await render(true);toast('Angka tersimpan. Rapor dan isian PIC ikut diperbarui.')}catch(e){$id('mterr').textContent=e.message}
 }
-const XL_SRC={w:'xlsx-write.min.js?v=4.1.21',r:'xlsx-read.min.js?v=9.3.30'};
+const XL_SRC={w:'xlsx-tulis.js?v=1',r:'xlsx-read.min.js?v=9.3.30'};
 function needXL(k){const g=k==='w'?'writeXlsxFile':'readXlsxFile';if(window[g])return Promise.resolve(window[g]);return new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=XL_SRC[k];sc.onload=()=>window[g]?res(window[g]):rej(new Error('Pustaka Excel gagal dimuat.'));sc.onerror=()=>{sc.remove();rej(new Error('Pustaka Excel gagal dimuat. Muat ulang halaman lalu coba lagi.'))};document.head.appendChild(sc)})}
 const xlCols=fn=>FN[fn].f.flatMap(([k,l,t])=>t?[[k,'nilai',l],[k,'target',TL[fn][k]]]:[[k,'nilai',l]]);
 async function xlDown(fn){
