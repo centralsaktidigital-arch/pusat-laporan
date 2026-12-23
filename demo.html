@@ -1793,9 +1793,10 @@ function jokoSpeak(){if(S.jks){jokoStop();jokoMount();return}
  /* sapaan memakai rekaman suara JOKO (aset/joko/sapaan.mp3); kalau HP menahan suara, diputar pada sentuhan pertama */
  JKA=new Audio('aset/joko/sapaan.mp3');JKA.onended=done;JKA.onerror=()=>{JKA=null;tts()};
  const a=JKA;Promise.resolve().then(()=>a.play()).then(()=>{S.jkw=0;jokoMount()}).catch(er=>{if(er&&er.name==='NotAllowedError'){S.jkw=1;S.jks=0;jokoMount();const go=ev=>{document.removeEventListener('pointerdown',go,true);if(!S.jko||JKA!==a||(ev.target.closest&&ev.target.closest('[data-act="jkopen"],[data-act="jkplay"]')))return;S.jkw=0;S.jks=1;Promise.resolve().then(()=>a.play()).then(()=>jokoMount()).catch(()=>{S.jks=0;jokoMount()})};document.addEventListener('pointerdown',go,true)}else if(JKA===a){JKA=null;tts()}});S.jks=1;jokoMount()}
-/* JOKO muncul langsung begitu seseorang masuk (sekali per akun per sesi browser) */
-function jokoAuto(){const e=S.as?S.realEmail:S.me&&S.me.email;if(!JK()||!e||S.jkA===e)return;S.jkA=e;const k='cs-joko-s:'+e;let seen=0;try{seen=sessionStorage.getItem(k)}catch(_){}if(seen)return;try{sessionStorage.setItem(k,'1')}catch(_){}
- const go=()=>{if(!S.me||document.querySelector('#dw.on')||S.jko)return;jokoStop();S.jkt='';S.jko=true;jokoMount();jokoSpeak()};
+/* JOKO menyapa sendiri hanya sekali per akun di tiap HP/laptop (Benz 23 Des). Sesudah itu hanya terbuka kalau tombolnya diketuk. */
+function jokoCatat(){const e=S.as?S.realEmail:S.me&&S.me.email;if(e)try{localStorage.setItem('cs-joko-s:'+e,'1')}catch(_){}}
+function jokoAuto(){const e=S.as?S.realEmail:S.me&&S.me.email;if(!JK()||!e||S.jkA===e)return;S.jkA=e;const k='cs-joko-s:'+e;let seen=0;try{seen=localStorage.getItem(k)||sessionStorage.getItem(k)}catch(_){}if(seen)return;
+ const go=()=>{if(!S.me||document.querySelector('#dw.on')||S.jko)return;jokoCatat();jokoStop();S.jkt='';S.jko=true;jokoMount();jokoSpeak()};
  const wait=()=>{const L=document.querySelector('.login,#login,.lgn');if(!document.body.classList.contains('in')||(L&&L.offsetParent))return setTimeout(wait,200);(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(go)),RM?150:1100))};wait()}
 /* Owner: lihat sebagai akun lain. Hanya di layar Owner, hanya lihat; data disaring dengan aturan yang sama seperti database. */
 function asRule(u){const ho=['dir','ho','sup'].includes(u.peran),own=c=>(u.cabang||[]).includes(c)||(u.lihat||[]).includes(c),pk=['pic','kapos'].includes(u.peran);
@@ -2733,7 +2734,7 @@ document.addEventListener('click',async e=>{
   case'jump':{const t=$id(id);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});break}
   case'sort':S.sort=id;await render(false);break;
   case'seg':{const i=id.lastIndexOf('|'),k=id.slice(0,i),v=id.slice(i+1);setP(draft(),k,v);b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});refreshSteps();break}
-  case'jkopen':S.jko=!S.jko;if(!S.jko)jokoStop();jokoMount();break;
+  case'jkopen':S.jko=!S.jko;jokoCatat();if(!S.jko)jokoStop();jokoMount();break;
   case'jkplay':jokoSpeak();break;
   case'jktopic':S.jkt=id||'';jokoMount();{const b=$('#joko .jkb2');if(b)b.scrollTop=0}break;
   case'jksave':{const t=(($id('jkm')||{}).value||'').trim(),n=$id('jkn');if(t.length<5){n.textContent='Tulis masukannya dulu.';break}if(t.length>2000){n.textContent='Masukan terlalu panjang, maksimal 2000 huruf.';break}
