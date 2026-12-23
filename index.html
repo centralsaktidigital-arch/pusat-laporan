@@ -317,7 +317,7 @@ body.hlock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
-<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=22">
+<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=22"><link rel="stylesheet" href="aset/sales/sales.css?v=1">
 <style id="fcn">
 .fcn .fcbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 0 6px;overflow:visible}
 .fcn .fcbar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#C8001F,#FF2A4D);box-shadow:0 0 14px rgba(255,42,77,.45);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:fcgrow .9s cubic-bezier(.2,.8,.2,1) both}
@@ -1461,7 +1461,7 @@ const JBT={KC:'Kepala cabang',KP:'Kepala pos',SC:'Sales counter',SL:'Salesman',T
 let SDM={k:{},n:{}};
 // Data SDM untuk semua akun (Benz OK 22 Des), akses sama dengan penjualan.
 const sdmKey=s=>String(s||'').trim().replace(/\s+/g,' ').toUpperCase();
-function sdmSet(rows){const k={},n={};(rows||[]).forEach(r=>{const x={n:r.nama,j:r.jabatan,a:r.atasan,on:r.aktif!==false};k[r.cabang+'|'+sdmKey(r.nama_sales)]=x;const nm=sdmKey(r.nama_sales);(n[nm]=n[nm]||[]).push(x)});SDM={k,n,ada:(rows||[]).length>0}}
+function sdmSet(rows){const k={},n={};(rows||[]).forEach(r=>{const x={n:r.nama,j:r.jabatan,a:r.atasan,on:r.aktif!==false,ct:r.catatan||''};k[r.cabang+'|'+sdmKey(r.nama_sales)]=x;const nm=sdmKey(r.nama_sales);(n[nm]=n[nm]||[]).push(x)});SDM={k,n,ada:(rows||[]).length>0}}
 function sdmOf(c,nm){const key=sdmKey(nm),x=SDM.k[c+'|'+key];if(x)return{...x,ok:1};const L=SDM.n[key]||[],u=[...new Set(L.map(y=>y.n))];if(u.length===1)return{...L[0],ok:2};return{n:key||nm,j:null,a:null,on:true,ok:0}}
 const sdmN=r=>r.salesman?sdmOf(r.cabang,r.salesman).n:null;
 function demoSdm(){const L=[['SUPRIYADI','YOS','SL'],['SUPRI','YOS','SL',0,'SUPRIYADI'],['RONI','WNG','SL'],['ANDRI','PRC','SL'],['REZA','PKL','SL'],['REZZA GUNAWAN','PKL','SL',0,'REZA'],['NIKEN','YOS','SL'],['SAID','PKL','SL'],['LINDA','MJ9','SL'],['YOGA','BTR','SL'],['ADZAKI','BTR','SL'],['TATIK','YOS','SC'],['ANDRIYAS','BTR','SL',1],['AGUS','PKL','SC']];
@@ -1543,16 +1543,30 @@ function hRadar(){return`<div class="hrad" aria-hidden="true"><svg viewBox="0 0 
 function hHero(){const ref=S.D.ref,mo=BLN[ref.getMonth()],tab=(JP.find(x=>x[0]===(S.jp||'mon'))||JP[0])[1];
  const BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][ref.getMonth()];
  return`<section class="hhero"><div class="hhl"><p class="hcr">Penjualan / ${esc(tab)}</p><h1>Daily Sales<br>Monitoring Report</h1><p class="hsub">Performa penjualan jaringan Central Sakti · Solo–Wonogiri</p></div>${hRadar()}<div class="hdt"><b>${BL} ${ref.getFullYear()}</b><span>1–${ref.getDate()} ${mo} ${ref.getFullYear()}</span></div></section>`}
+// Nama sales bisa diketuk: buka pop-up grafik (Benz 23 Des, Sales Counter dulu). nm: peta label baris ke {n nama, c cabang, j jabatan, ct catatan}.
+const spN=(k,nm)=>nm&&nm[k]?`<button type="button" class="spn" data-act="spop" data-id="${esc(nm[k].c+'|'+nm[k].n)}" aria-label="Lihat grafik penjualan ${esc(k)}">${esc(k)}</button>`:`<span>${esc(k)}</span>`;
+const spT=s=>String(s).toLowerCase().replace(/(^|[\s.])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+async function spAmbil(id){
+ const i=id.indexOf('|'),c=id.slice(0,i),n=id.slice(i+1),ref=S.D.ref,y=ref.getFullYear(),mi=ref.getMonth(),akhir=ref.getDate()===new Date(y,mi+1,0).getDate();
+ const tarik=async th=>{const a={p_dari:th+'-01-01',p_sampai:th+'-12-31',p_by:['bulan','bayar','salesman'],p_cabang:[c],p_seri:null,p_finco:null,p_bayar:null},k='sp'+JSON.stringify(a);S.JR=S.JR||{};
+  return S.JR[k]||(S.JR[k]=DB.demo?ringDemo(a):await DB.rpc('lap_ringkas',a)||[])};
+ let[A,B]=(await Promise.all([tarik(y),tarik(y-1)])).map(R=>R.filter(r=>r.salesman&&sdmOf(c,r.salesman).n===n));
+ if(DB.demo&&n==='AGUS'){A=A.filter(r=>String(r.bulan).slice(5,7)>='08');B=[]} // contoh sales baru
+ const bl=(R,m)=>sum(R.filter(r=>+String(r.bulan).slice(5,7)===m+1).map(r=>+r.qty||0)),q=(R,f)=>sum(R.filter(f).map(r=>+r.qty||0)),gc=R=>sum(R.map(r=>+r.gc||0));
+ const deret=(R,batas,mulai)=>Array.from({length:12},(_,m)=>m>batas||m<mulai?null:bl(R,m)),awal=R=>Math.min(12,...R.map(r=>+String(r.bulan).slice(5,7)-1));
+ const m=sdmOf(c,Object.keys(SDM.n).find(k=>SDM.k[c+'|'+k]&&SDM.k[c+'|'+k].n===n)||n);
+ return{name:spT(n),role:m.j==='SC'?'Sales Counter':m.j?JBT[m.j]||m.j:'',branch:shortCab(c),note:m.ct||'',year:y,now:deret(A,mi,B.length?0:awal(A)),prev:B.length?deret(B,11,awal(B)):null,gcNow:gc(A),gcPrev:gc(B),cash:q(A,r=>r.bayar==='cash'),credit:q(A,r=>r.bayar!=='cash'),sampai:mi===11&&akhir?null:ref.getDate()+' '+BLN[mi],setara:akhir?mi+1:mi};
+}
 // Kartu daftar: 5 teratas + lainnya; popup berisi semua.
 function hList(key,title,rows,prev,opt){opt=opt||{};S.HP=S.HP||{};const tot=sum(rows.map(r=>r.q));
- S.HP[key]={t:title,rows,prev,tot,tl:opt.tl,h:opt.h,msg:opt.msg};
+ S.HP[key]={t:title,rows,prev,tot,tl:opt.tl,h:opt.h,msg:opt.msg,nm:opt.nm};
  const top=rows.slice(0,5),rest=rows.slice(5),rq=sum(rest.map(r=>r.q)),rp=sum(rest.map(r=>(prev||{})[r.k]||0)),mx=Math.max(1,...rows.map(r=>r.q));
- const tr=(n,k,q,d)=>`<tr><td class="hno">${String(n).padStart(2,'0')}</td><td class="hnm"><span class="hbx" style="width:${(q/mx*100).toFixed(0)}%"></span><span>${esc(k)}</span></td><td class="num">${num(q)}</td><td class="num">${d}</td></tr>`;
+ const tr=(n,k,q,d)=>`<tr><td class="hno">${String(n).padStart(2,'0')}</td><td class="hnm"><span class="hbx" style="width:${(q/mx*100).toFixed(0)}%"></span>${spN(k,opt.nm)}</td><td class="num">${num(q)}</td><td class="num">${d}</td></tr>`;
  const body=opt.msg?`<p class="hmsg">${opt.msg}</p>`:`<table class="htb"><thead><tr><th>No</th><th>${esc(opt.h||'Nama')}</th><th class="num">Unit</th><th class="num">Δ</th></tr></thead><tbody>${top.map((r,i)=>tr(i+1,r.k,r.q,prev?hd(r.q,prev[r.k]):'—')).join('')}${rest.length?tr(6,`Lainnya (${rest.length})`,rq,prev?hd(rq,rp):'—'):''}${rows.length?'':'<tr><td colspan="4" class="hmsg">Belum ada data.</td></tr>'}</tbody></table>`;
  return`<article class="hc hcl" data-act="hpop" data-id="${key}" tabindex="0" role="button" aria-label="Buka ${esc(title)}"><header class="hch"><h2>${esc(title)}</h2><span class="hmtd">MTD</span><span class="hbig" aria-hidden="true">⤢ Perbesar</span></header>${body}<footer class="hft"><span>${num(rows.length)} kategori · ${esc(opt.tl||'Total')}</span><b class="num">${num(tot)}</b></footer></article>`}
 function hPop(key){const p=(S.HP||{})[key];if(!p)return;const mx=Math.max(1,...p.rows.map(r=>r.q)),ref=S.D.ref;
  const m=document.createElement('div');m.className='hmod';m.innerHTML=`<div class="hmbk" data-act="hpx"></div><div class="hmbx" role="dialog" aria-modal="true" aria-label="${esc(p.t)}"><header><div><h2>${esc(p.t)}</h2><p>1–${ref.getDate()} ${BLN[ref.getMonth()]} ${ref.getFullYear()} · Δ dibanding 1–${ref.getDate()} ${BLN[(ref.getMonth()+11)%12]}</p></div><button class="hx" data-act="hpx" aria-label="Tutup">×</button></header>
- <div class="hmsc">${p.msg?`<p class="hmsg">${p.msg}</p>`:`<table class="htb hbig2"><thead><tr><th>No</th><th>${esc(p.h||'Nama')}</th><th class="num">Unit</th><th class="num">Pangsa</th><th class="num">Δ</th></tr></thead><tbody>${p.rows.map((r,i)=>`<tr><td class="hno">${String(i+1).padStart(2,'0')}</td><td class="hnm"><span class="hbx" style="width:${(r.q/mx*100).toFixed(0)}%"></span><span>${esc(r.k)}</span></td><td class="num"><b>${num(r.q)}</b></td><td class="num">${hpct(r.q,p.tot)}</td><td class="num">${p.prev?hd(r.q,p.prev[r.k]):'—'}</td></tr>`).join('')}</tbody></table>`}</div>
+ <div class="hmsc">${p.msg?`<p class="hmsg">${p.msg}</p>`:`<table class="htb hbig2"><thead><tr><th>No</th><th>${esc(p.h||'Nama')}</th><th class="num">Unit</th><th class="num">Pangsa</th><th class="num">Δ</th></tr></thead><tbody>${p.rows.map((r,i)=>`<tr><td class="hno">${String(i+1).padStart(2,'0')}</td><td class="hnm"><span class="hbx" style="width:${(r.q/mx*100).toFixed(0)}%"></span>${spN(r.k,p.nm)}</td><td class="num"><b>${num(r.q)}</b></td><td class="num">${hpct(r.q,p.tot)}</td><td class="num">${p.prev?hd(r.q,p.prev[r.k]):'—'}</td></tr>`).join('')}</tbody></table>`}</div>
  <footer><span>${num(p.rows.length)} kategori · ${esc(p.tl||'Total')}</span><b class="num">${num(p.tot)}</b></footer></div>`;
  document.body.appendChild(m);document.body.classList.add('hlock');requestAnimationFrame(()=>m.classList.add('on'));m.querySelector('.hx').focus();
  const esc_=e=>{if(e.key==='Escape')hPopX()};m._k=esc_;document.addEventListener('keydown',esc_)}
@@ -1581,7 +1595,10 @@ function jMon(){
  const dlP={};dl.forEach(x=>dlP[x.k]=x.p);
  const by=(L,kf)=>toRows(agg(L,kf)),pm=(L,kf)=>agg(L,kf);
  const kc=r=>hcab(r.cabang),kl=r=>r.bayar==='kredit'?fincoG(r.finco):null,kt=r=>seriOf(r.tipe),smL=r=>{const m=sdmOf(r.cabang,r.salesman);return m.n+' · '+hcab(r.cabang)+(m.on?'':' · off')},isSC=r=>SDM.ada&&r.salesman&&sdmOf(r.cabang,r.salesman).j==='SC',ks=r=>r.salesman&&!isSC(r)?smL(r):null,kn=r=>r.counter?r.counter:isSC(r)?smL(r):null;
- const ctr=by(R,kn);
+ const ctr=by(R,kn),ctN={};R.forEach(r=>{if(isSC(r))ctN[smL(r)]={n:sdmOf(r.cabang,r.salesman).n,c:r.cabang}});
+ const slN={};R.forEach(r=>{if(r.salesman&&!isSC(r))slN[smL(r)]={n:sdmOf(r.cabang,r.salesman).n,c:r.cabang}});
+  // Counter aktif yang bulan ini belum jualan tetap ada di daftar (0 unit), supaya grafiknya bisa dibuka.
+  if(ctr.length)Object.entries(SDM.k).forEach(([k,m])=>{const c=k.split('|')[0];if(m.j!=='SC'||!m.on||!sel.includes(c))return;const l=m.n+' · '+hcab(c);if(!ctN[l]){ctN[l]={n:m.n,c};ctr.push({k:l,q:0})}});
  const bars=yrs.map(yy=>{const c=yv(yy,'cash'),k=yv(yy,'kredit'),t=c+k;return t?`<div class="hyr"><span class="num">${yy}</span><div class="hsb" title="${yy}: cash ${num(c)} (${hpct(c,t)}), kredit ${num(k)} (${hpct(k,t)})"><i class="c" style="width:${(c/t*100).toFixed(1)}%"></i><i class="k" style="width:${(k/t*100).toFixed(1)}%"></i></div><b class="num">${hpct(k,t)}</b></div>`:''}).join('');
  const pg=(cls,inner)=>`<div class="hpg ${cls||''}">${inner}</div>`;
  const pages=[
@@ -1600,7 +1617,7 @@ function jMon(){
   <div class="hrow"><span>${['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][mi]} · tanggal 1–${dim}</span><span>GC: ${gcd} hari</span></div></div></article>`),
  pg('h2c',hList('dealer','Per Dealer',dl.map(x=>({k:x.k,q:x.q})),dlP,{h:'Dealer'})+hList('cabang','Per Cabang',by(R,kc),pm(P,kc),{h:'Cabang'})),
  pg('h2c',hList('leasing','Per Leasing',by(R,kl),pm(P,kl),{h:'Leasing',tl:'Total kredit'})+hList('tipe','Per Tipe',by(R,kt),pm(P,kt),{h:'Tipe'})),
- pg('h2c',hList('counter','Sales Counter',ctr,pm(P,kn),{h:'Counter',msg:ctr.length?null:SDM.ada?'Belum ada penjualan sales counter di periode ini.':'Data counter belum terpisah di Cakra. Akan terisi setelah sheet Data SDM disambungkan.'})+hList('sales','Salesman',by(R,ks),pm(P,ks),{h:'Salesman'}))];
+ pg('h2c',hList('counter','Sales Counter',ctr,pm(P,kn),{h:'Counter',nm:ctN,msg:ctr.length?null:SDM.ada?'Belum ada penjualan sales counter di periode ini.':'Data counter belum terpisah di Cakra. Akan terisi setelah sheet Data SDM disambungkan.'})+hList('sales','Salesman',by(R,ks),pm(P,ks),{h:'Salesman',nm:slN}))];
  return`<div class="hwrap"><div class="hcv" onscroll="hDots(this)">${pages.join('')}</div><div class="hdots" aria-hidden="true">${pages.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>`;
 }
 
@@ -1774,9 +1791,10 @@ function jokoSpeak(){if(S.jks){jokoStop();jokoMount();return}
  /* sapaan memakai rekaman suara JOKO (aset/joko/sapaan.mp3); kalau HP menahan suara, diputar pada sentuhan pertama */
  JKA=new Audio('aset/joko/sapaan.mp3');JKA.onended=done;JKA.onerror=()=>{JKA=null;tts()};
  const a=JKA;Promise.resolve().then(()=>a.play()).then(()=>{S.jkw=0;jokoMount()}).catch(er=>{if(er&&er.name==='NotAllowedError'){S.jkw=1;S.jks=0;jokoMount();const go=ev=>{document.removeEventListener('pointerdown',go,true);if(!S.jko||JKA!==a||(ev.target.closest&&ev.target.closest('[data-act="jkopen"],[data-act="jkplay"]')))return;S.jkw=0;S.jks=1;Promise.resolve().then(()=>a.play()).then(()=>jokoMount()).catch(()=>{S.jks=0;jokoMount()})};document.addEventListener('pointerdown',go,true)}else if(JKA===a){JKA=null;tts()}});S.jks=1;jokoMount()}
-/* JOKO muncul langsung begitu seseorang masuk (sekali per akun per sesi browser) */
-function jokoAuto(){const e=S.as?S.realEmail:S.me&&S.me.email;if(!JK()||!e||S.jkA===e)return;S.jkA=e;const k='cs-joko-s:'+e;let seen=0;try{seen=sessionStorage.getItem(k)}catch(_){}if(seen)return;try{sessionStorage.setItem(k,'1')}catch(_){}
- const go=()=>{if(!S.me||document.querySelector('#dw.on')||S.jko)return;jokoStop();S.jkt='';S.jko=true;jokoMount();jokoSpeak()};
+/* JOKO menyapa sendiri hanya sekali per akun di tiap HP/laptop (Benz 23 Des). Sesudah itu hanya terbuka kalau tombolnya diketuk. */
+function jokoCatat(){const e=S.as?S.realEmail:S.me&&S.me.email;if(e)try{localStorage.setItem('cs-joko-s:'+e,'1')}catch(_){}}
+function jokoAuto(){const e=S.as?S.realEmail:S.me&&S.me.email;if(!JK()||!e||S.jkA===e)return;S.jkA=e;const k='cs-joko-s:'+e;let seen=0;try{seen=localStorage.getItem(k)||sessionStorage.getItem(k)}catch(_){}if(seen)return;
+ const go=()=>{if(!S.me||document.querySelector('#dw.on')||S.jko)return;jokoCatat();jokoStop();S.jkt='';S.jko=true;jokoMount();jokoSpeak()};
  const wait=()=>{const L=document.querySelector('.login,#login,.lgn');if(!document.body.classList.contains('in')||(L&&L.offsetParent))return setTimeout(wait,200);(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(go)),RM?150:1100))};wait()}
 /* Owner: lihat sebagai akun lain. Hanya di layar Owner, hanya lihat; data disaring dengan aturan yang sama seperti database. */
 function asRule(u){const ho=['dir','ho','sup'].includes(u.peran),own=c=>(u.cabang||[]).includes(c)||(u.lihat||[]).includes(c),pk=['pic','kapos'].includes(u.peran);
@@ -2709,7 +2727,7 @@ document.addEventListener('click',async e=>{
   case'jump':{const t=$id(id);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});break}
   case'sort':S.sort=id;await render(false);break;
   case'seg':{const i=id.lastIndexOf('|'),k=id.slice(0,i),v=id.slice(i+1);setP(draft(),k,v);b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});refreshSteps();break}
-  case'jkopen':S.jko=!S.jko;if(!S.jko)jokoStop();jokoMount();break;
+  case'jkopen':S.jko=!S.jko;jokoCatat();if(!S.jko)jokoStop();jokoMount();break;
   case'jkplay':jokoSpeak();break;
   case'jktopic':S.jkt=id||'';jokoMount();{const b=$('#joko .jkb2');if(b)b.scrollTop=0}break;
   case'jksave':{const t=(($id('jkm')||{}).value||'').trim(),n=$id('jkn');if(t.length<5){n.textContent='Tulis masukannya dulu.';break}if(t.length>2000){n.textContent='Masukan terlalu panjang, maksimal 2000 huruf.';break}
@@ -2724,6 +2742,7 @@ document.addEventListener('click',async e=>{
   case'fn':S.fn=id;await render(false);break;
   case'jc':S.jc=id;await render(false);break;
   case'hpop':hPop(id);break;
+  case'spop':openSalesPopup(()=>spAmbil(id));break;
   case'hpx':hPopX();break;
   case'more':{const x=document.querySelector('.msheet');if(x){x.remove();break}const m=document.createElement('div');m.className='msheet';m.innerHTML=S.MORE||'';document.body.appendChild(m);break}
   case'jp':S.jp=id;await render(false);scrollTo(0,0);break;
@@ -2809,5 +2828,6 @@ boot();
 </script>
 <script>window.V9_DEFAULT=true</script>
 <script src="aset/v9/v9.js?v=18"></script>
+<script src="aset/sales/sales.js?v=1"></script>
 </body>
 </html>
