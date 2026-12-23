@@ -1,90 +1,102 @@
-/* Pop-up Detail Kinerja Sales: desain Benz (ChatGPT, 23 Des 2026). Semua aturan dikurung di #cs-sales-dialog supaya tidak mengubah halaman lain. */
-#cs-sales-dialog{--cs-bg:#090f16;--cs-panel:#141f2a;--cs-line:#334354;--cs-text:#f4f7fb;--cs-muted:#a7b5c6;--cs-red:#e4002b;--cs-blue:#3289ea;--cs-green:#4dd69b;color-scheme:dark;font-family:var(--fd,"Plus Jakarta Sans",sans-serif);font-variant-numeric:tabular-nums;width:min(366px,calc(100% - 24px));max-height:calc(100dvh - 24px);border-radius:16px;padding:0;color:var(--cs-text);border:1px solid #364857;background:linear-gradient(150deg,#172430 0%,#101922 60%,#101820 100%);box-shadow:0 22px 80px #0009;overflow:auto;scrollbar-width:thin;scrollbar-color:#536375 transparent}
-#cs-sales-dialog::backdrop{background:rgba(3,8,13,.80);backdrop-filter:blur(4px)}
-#cs-sales-dialog .cs-content{padding:18px;position:relative}
-#cs-sales-dialog .cs-content:before{content:"";position:absolute;inset:0 auto auto 20px;width:69px;height:3px;background:linear-gradient(90deg,#e4002b,#ff647f,transparent);box-shadow:0 0 12px #e4002b66}
-#cs-sales-dialog .cs-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-#cs-sales-dialog .cs-eyebrow{font-size:11px;font-weight:750;letter-spacing:.16em;color:#bac8d5;text-transform:uppercase}
-#cs-sales-dialog .cs-x{background:#202d3a;border:1px solid #3b4b5d;border-radius:10px;width:36px;height:36px;line-height:32px;font-size:24px;color:#dce6ef;padding:0}
-#cs-sales-dialog .cs-identity{margin-bottom:15px}
-#cs-sales-dialog .cs-identity-row{display:flex;align-items:flex-start;gap:12px}
-#cs-sales-dialog .cs-avatar{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;background:#233344;border:1px solid #405369;font-size:15px;font-weight:800;color:#d6e2ed}
-#cs-sales-dialog .cs-identity-main{flex:1;min-width:0}
-#cs-sales-dialog .cs-identity-main h1{font-size:22px;letter-spacing:-.035em;line-height:1.1;margin:0 0 6px;overflow-wrap:anywhere;font-weight:800}
-#cs-sales-dialog .cs-identity-main p{margin:0;color:#c0cdd9;font-size:12.5px;line-height:1.45}
-#cs-sales-dialog .cs-new-badge{display:inline-flex;margin-top:7px;color:#7ce7b5;border:1px solid #327d62;background:#193c32;font-size:10.5px;font-weight:700;padding:4px 7px;border-radius:5px}
-#cs-sales-dialog .cs-note{margin:11px 0 0;color:#c7d5e2;font-size:12px;line-height:1.4;background:#1d2a36;padding:8px 10px;border-left:2px solid #57728c;border-radius:3px 7px 7px 3px}
-#cs-sales-dialog .cs-note strong{color:#93a9be;font-weight:650}
-#cs-sales-dialog .cs-section{border-top:1px solid #30404f;padding-top:13px;margin-top:13px}
-#cs-sales-dialog .cs-section-title{font-size:12px;font-weight:800;letter-spacing:.095em;text-transform:uppercase;color:#e4edf6;margin:0 0 10px}
-#cs-sales-dialog .cs-compare{display:grid;grid-template-columns:1.1fr .9fr;gap:10px}
-#cs-sales-dialog .cs-total{padding:10px 12px;background:#0d171f;border:1px solid #304151;border-radius:10px;min-width:0}
-#cs-sales-dialog .cs-total--current{border-top:2px solid #f32b50}
-#cs-sales-dialog .cs-total--previous{border-top:2px solid var(--cs-blue)}
-#cs-sales-dialog .cs-total-year{font-size:12px;color:#b1c1d0;font-weight:700;display:flex;align-items:center;gap:5px}
-#cs-sales-dialog .cs-dot{width:7px;height:7px;border-radius:2px;background:var(--cs-red);display:inline-block}
-#cs-sales-dialog .cs-dot.cs-blue{background:var(--cs-blue)}
-#cs-sales-dialog .cs-metric{display:flex;align-items:baseline;gap:4px;margin-top:4px;white-space:nowrap}
-#cs-sales-dialog .cs-metric b{font-size:32px;letter-spacing:-.055em;font-weight:850;line-height:1.02}
-#cs-sales-dialog .cs-metric span{color:#9eafc1;font-size:12px}
-#cs-sales-dialog .cs-gc{color:#a4b5c6;margin-top:4px;font-size:11px}
-#cs-sales-dialog .cs-unavailable{font-size:11px;line-height:1.3;color:#a4b5c6;margin-top:4px}
-#cs-sales-dialog .cs-growth{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;background:#16382e;border:1px solid #295946;color:#71e5ae;padding:8px 10px;margin-top:9px;border-radius:8px}
-#cs-sales-dialog .cs-growth b{font-size:15px}
-#cs-sales-dialog .cs-growth.cs-down{background:#44202a;border-color:#733a4a;color:#ff9bab}
-#cs-sales-dialog .cs-growth.cs-flat,#cs-sales-dialog .cs-growth.cs-none{background:#1c2935;border-color:#374958;color:#bfccd8}
-#cs-sales-dialog .cs-growth.cs-none{justify-content:flex-start;font-size:11px}
-#cs-sales-dialog .cs-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-#cs-sales-dialog .cs-chart-heading .cs-section-title{margin:0}
-#cs-sales-dialog .cs-legend{display:flex;align-items:center;gap:9px;font-size:10.5px;color:#c2cfdd}
-#cs-sales-dialog .cs-legend span{display:flex;align-items:center;gap:4px;white-space:nowrap}
-#cs-sales-dialog .cs-chart{display:grid;grid-template-columns:22px 1fr;gap:5px;height:150px}
-#cs-sales-dialog .cs-y-axis{height:128px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:10px;color:#aebdce;line-height:1}
-#cs-sales-dialog .cs-chart-plot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));position:relative;min-width:0;height:150px;gap:2px}
-#cs-sales-dialog .cs-lines{position:absolute;inset:5px 0 21px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
-#cs-sales-dialog .cs-lines i{height:1px;background:#354657;display:block;opacity:.9}
-#cs-sales-dialog .cs-month{display:flex;flex-direction:column;align-items:center;position:relative;min-width:0;margin:0;border:0;background:none;padding:0;z-index:1}
-#cs-sales-dialog .cs-bars{height:129px;display:flex;align-items:flex-end;gap:2px;justify-content:center;width:100%;padding:5px 0 1px}
-#cs-sales-dialog .cs-bar{display:block;max-width:9px;width:40%;min-width:4px;border-radius:2px 2px 0 0;transition:height .18s ease;background:var(--cs-red)}
-#cs-sales-dialog .cs-bar.cs-blue{background:var(--cs-blue)}
-#cs-sales-dialog .cs-bar.cs-empty{height:0!important;visibility:hidden}
-#cs-sales-dialog .cs-month-label{color:#bdcbd9;font-size:10px;padding-top:5px;line-height:1.2}
-#cs-sales-dialog .cs-month:focus-visible{border-radius:3px}
-#cs-sales-dialog .cs-chart-detail{margin-top:7px;color:#91a7b9;font-size:11px;min-height:15px;line-height:1.35}
-#cs-sales-dialog .cs-composition{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#cs-sales-dialog .cs-pay{padding:9px 11px;border:1px solid #324353;border-radius:9px;background:#111b25}
-#cs-sales-dialog .cs-pay-label{font-size:12px;font-weight:650;color:#b6c6d6;display:flex;justify-content:space-between;gap:6px}
-#cs-sales-dialog .cs-pay-label b{color:#edf4fa;font-size:12px}
-#cs-sales-dialog .cs-pay-number{font-size:23px;font-weight:800;line-height:1.1;display:inline-block;margin-top:4px}
-#cs-sales-dialog .cs-pay-unit{font-size:11px;color:#aebdcc;margin-left:4px}
-#cs-sales-dialog .cs-split{display:flex;height:7px;border-radius:4px;overflow:hidden;background:#344250;margin-top:10px}
-#cs-sales-dialog .cs-split-cash{background:#8b9db0}
-#cs-sales-dialog .cs-split-credit{background:#e4002b}
-#cs-sales-dialog .cs-close{width:100%;margin-top:16px;background:#1d2a37;border:1px solid #506276;border-radius:9px;height:43px;font-size:13px;font-weight:800;letter-spacing:.07em;color:#f1f5fa}
-#cs-sales-dialog .cs-close:hover{background:#28394b}
-#cs-sales-dialog button:active{transform:translateY(1px)}
-#cs-sales-dialog *{box-sizing:border-box}
-#cs-sales-dialog button{font-family:inherit;cursor:pointer;min-height:0;text-transform:none}
-#cs-sales-dialog h1,#cs-sales-dialog h2,#cs-sales-dialog p{font-family:inherit;text-shadow:none}
-#cs-sales-dialog h1{text-transform:none}
-#cs-sales-dialog [hidden]{display:none!important}
-#cs-sales-dialog button:focus-visible{outline:2px solid #79b6ff;outline-offset:3px}
-#cs-sales-dialog .cs-growth small{display:block;font-size:11px;opacity:.85}
-#cs-sales-dialog .cs-month.cs-on .cs-month-label{color:#fff;font-weight:800}
-#cs-sales-dialog .cs-chart-detail{color:#c2cfdd;font-size:12px}
-#cs-sales-dialog .cs-load{padding:60px 18px;text-align:center;color:#c0cdd9}
-#cs-sales-dialog[data-st=muat] .cs-body{display:none}#cs-sales-dialog:not([data-st=muat]) .cs-load{display:none}
+/* Pop-up Detail Kinerja Sales: desain Benz (ChatGPT, 23 Des 2026). Semua aturan dikurung di :is(#cs-sales-dialog,#cs-mek-dialog) supaya tidak mengubah halaman lain. */
+:is(#cs-sales-dialog,#cs-mek-dialog){--cs-bg:#090f16;--cs-panel:#141f2a;--cs-line:#334354;--cs-text:#f4f7fb;--cs-muted:#a7b5c6;--cs-red:#e4002b;--cs-blue:#3289ea;--cs-green:#4dd69b;color-scheme:dark;font-family:var(--fd,"Plus Jakarta Sans",sans-serif);font-variant-numeric:tabular-nums;width:min(366px,calc(100% - 24px));max-height:calc(100dvh - 24px);border-radius:16px;padding:0;color:var(--cs-text);border:1px solid #364857;background:linear-gradient(150deg,#172430 0%,#101922 60%,#101820 100%);box-shadow:0 22px 80px #0009;overflow:auto;scrollbar-width:thin;scrollbar-color:#536375 transparent}
+:is(#cs-sales-dialog,#cs-mek-dialog)::backdrop{background:rgba(3,8,13,.80);backdrop-filter:blur(4px)}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-content{padding:18px;position:relative}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-content:before{content:"";position:absolute;inset:0 auto auto 20px;width:69px;height:3px;background:linear-gradient(90deg,#e4002b,#ff647f,transparent);box-shadow:0 0 12px #e4002b66}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-eyebrow{font-size:11px;font-weight:750;letter-spacing:.16em;color:#bac8d5;text-transform:uppercase}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-x{background:#202d3a;border:1px solid #3b4b5d;border-radius:10px;width:36px;height:36px;line-height:32px;font-size:24px;color:#dce6ef;padding:0}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-identity{margin-bottom:15px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-identity-row{display:flex;align-items:flex-start;gap:12px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-avatar{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;background:#233344;border:1px solid #405369;font-size:15px;font-weight:800;color:#d6e2ed}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-identity-main{flex:1;min-width:0}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-identity-main h1{font-size:22px;letter-spacing:-.035em;line-height:1.1;margin:0 0 6px;overflow-wrap:anywhere;font-weight:800}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-identity-main p{margin:0;color:#c0cdd9;font-size:12.5px;line-height:1.45}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-new-badge{display:inline-flex;margin-top:7px;color:#7ce7b5;border:1px solid #327d62;background:#193c32;font-size:10.5px;font-weight:700;padding:4px 7px;border-radius:5px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-note{margin:11px 0 0;color:#c7d5e2;font-size:12px;line-height:1.4;background:#1d2a36;padding:8px 10px;border-left:2px solid #57728c;border-radius:3px 7px 7px 3px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-note strong{color:#93a9be;font-weight:650}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-section{border-top:1px solid #30404f;padding-top:13px;margin-top:13px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-section-title{font-size:12px;font-weight:800;letter-spacing:.095em;text-transform:uppercase;color:#e4edf6;margin:0 0 10px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-compare{display:grid;grid-template-columns:1.1fr .9fr;gap:10px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-total{padding:10px 12px;background:#0d171f;border:1px solid #304151;border-radius:10px;min-width:0}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-total--current{border-top:2px solid #f32b50}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-total--previous{border-top:2px solid var(--cs-blue)}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-total-year{font-size:12px;color:#b1c1d0;font-weight:700;display:flex;align-items:center;gap:5px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-dot{width:7px;height:7px;border-radius:2px;background:var(--cs-red);display:inline-block}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-dot.cs-blue{background:var(--cs-blue)}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-metric{display:flex;align-items:baseline;gap:4px;margin-top:4px;white-space:nowrap}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-metric b{font-size:32px;letter-spacing:-.055em;font-weight:850;line-height:1.02}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-metric span{color:#9eafc1;font-size:12px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-gc{color:#a4b5c6;margin-top:4px;font-size:11px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-unavailable{font-size:11px;line-height:1.3;color:#a4b5c6;margin-top:4px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-growth{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;background:#16382e;border:1px solid #295946;color:#71e5ae;padding:8px 10px;margin-top:9px;border-radius:8px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-growth b{font-size:15px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-growth.cs-down{background:#44202a;border-color:#733a4a;color:#ff9bab}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-growth.cs-flat,:is(#cs-sales-dialog,#cs-mek-dialog) .cs-growth.cs-none{background:#1c2935;border-color:#374958;color:#bfccd8}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-growth.cs-none{justify-content:flex-start;font-size:11px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-chart-heading .cs-section-title{margin:0}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-legend{display:flex;align-items:center;gap:9px;font-size:10.5px;color:#c2cfdd}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-legend span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-chart{display:grid;grid-template-columns:22px 1fr;gap:5px;height:150px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-y-axis{height:128px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:10px;color:#aebdce;line-height:1}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-chart-plot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));position:relative;min-width:0;height:150px;gap:2px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-lines{position:absolute;inset:5px 0 21px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-lines i{height:1px;background:#354657;display:block;opacity:.9}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-month{display:flex;flex-direction:column;align-items:center;position:relative;min-width:0;margin:0;border:0;background:none;padding:0;z-index:1}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-bars{height:129px;display:flex;align-items:flex-end;gap:2px;justify-content:center;width:100%;padding:5px 0 1px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-bar{display:block;max-width:9px;width:40%;min-width:4px;border-radius:2px 2px 0 0;transition:height .18s ease;background:var(--cs-red)}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-bar.cs-blue{background:var(--cs-blue)}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-bar.cs-empty{height:0!important;visibility:hidden}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-month-label{color:#bdcbd9;font-size:10px;padding-top:5px;line-height:1.2}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-month:focus-visible{border-radius:3px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-chart-detail{margin-top:7px;color:#91a7b9;font-size:11px;min-height:15px;line-height:1.35}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-composition{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-pay{padding:9px 11px;border:1px solid #324353;border-radius:9px;background:#111b25}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-pay-label{font-size:12px;font-weight:650;color:#b6c6d6;display:flex;justify-content:space-between;gap:6px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-pay-label b{color:#edf4fa;font-size:12px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-pay-number{font-size:23px;font-weight:800;line-height:1.1;display:inline-block;margin-top:4px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-pay-unit{font-size:11px;color:#aebdcc;margin-left:4px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-split{display:flex;height:7px;border-radius:4px;overflow:hidden;background:#344250;margin-top:10px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-split-cash{background:#8b9db0}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-split-credit{background:#e4002b}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-close{width:100%;margin-top:16px;background:#1d2a37;border:1px solid #506276;border-radius:9px;height:43px;font-size:13px;font-weight:800;letter-spacing:.07em;color:#f1f5fa}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-close:hover{background:#28394b}
+:is(#cs-sales-dialog,#cs-mek-dialog) button:active{transform:translateY(1px)}
+:is(#cs-sales-dialog,#cs-mek-dialog) *{box-sizing:border-box}
+:is(#cs-sales-dialog,#cs-mek-dialog) button{font-family:inherit;cursor:pointer;min-height:0;text-transform:none}
+:is(#cs-sales-dialog,#cs-mek-dialog) h1,:is(#cs-sales-dialog,#cs-mek-dialog) h2,:is(#cs-sales-dialog,#cs-mek-dialog) p{font-family:inherit;text-shadow:none}
+:is(#cs-sales-dialog,#cs-mek-dialog) h1{text-transform:none}
+:is(#cs-sales-dialog,#cs-mek-dialog) [hidden]{display:none!important}
+:is(#cs-sales-dialog,#cs-mek-dialog) button:focus-visible{outline:2px solid #79b6ff;outline-offset:3px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-growth small{display:block;font-size:11px;opacity:.85}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-month.cs-on .cs-month-label{color:#fff;font-weight:800}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-chart-detail{color:#c2cfdd;font-size:12px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-load{padding:60px 18px;text-align:center;color:#c0cdd9}
+:is(#cs-sales-dialog,#cs-mek-dialog)[data-st=muat] .cs-body{display:none}:is(#cs-sales-dialog,#cs-mek-dialog):not([data-st=muat]) .cs-load{display:none}
 .hnm .spn{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;min-height:36px;padding-left:7px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(121,182,255,.7);text-underline-offset:4px}.hnm .spn:focus-visible{outline:2px solid #79b6ff;outline-offset:1px}
 @media(max-width:350px){
-#cs-sales-dialog .cs-content{padding:14px}
-#cs-sales-dialog .cs-identity-main h1{font-size:20px}
-#cs-sales-dialog .cs-chart{grid-template-columns:19px 1fr;gap:3px}
-#cs-sales-dialog .cs-chart-plot{gap:0}
-#cs-sales-dialog .cs-month-label{font-size:9px}
-#cs-sales-dialog .cs-legend{gap:6px}
-#cs-sales-dialog .cs-section-title{font-size:11px}
-#cs-sales-dialog .cs-metric b{font-size:28px}
-#cs-sales-dialog .cs-pay{padding:8px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-content{padding:14px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-identity-main h1{font-size:20px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-chart{grid-template-columns:19px 1fr;gap:3px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-chart-plot{gap:0}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-month-label{font-size:9px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-legend{gap:6px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-section-title{font-size:11px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-metric b{font-size:28px}
+:is(#cs-sales-dialog,#cs-mek-dialog) .cs-pay{padding:8px}
 }
-@media(prefers-reduced-motion:reduce){#cs-sales-dialog *{transition:none!important}}
-#cs-sales-dialog section{margin:13px 0 0;padding:13px 0 0;background:none;box-shadow:none}
+@media(prefers-reduced-motion:reduce){:is(#cs-sales-dialog,#cs-mek-dialog) *{transition:none!important}}
+:is(#cs-sales-dialog,#cs-mek-dialog) section{margin:13px 0 0;padding:13px 0 0;background:none;box-shadow:none}
+/* Tambahan pop-up mekanik (Benz 23 Des 2026) */
+.nmx .spn{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;min-height:36px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(121,182,255,.7);text-underline-offset:4px}.nmx .spn:focus-visible{outline:2px solid #79b6ff;outline-offset:1px}
+#cs-mek-dialog .cs-month-label{font-size:9px;min-height:16px;white-space:nowrap}
+#cs-mek-dialog .cs-bar{width:78%;min-width:3px}
+#cs-mek-dialog .cs-fakta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#cs-mek-dialog .cs-fakta div{padding:9px 10px;border:1px solid #324353;border-radius:9px;background:#111b25;min-width:0}
+#cs-mek-dialog .cs-fakta span{display:block;font-size:11px;color:#b6c6d6;line-height:1.3}
+#cs-mek-dialog .cs-fakta b{display:block;margin-top:4px;font-size:18px;font-weight:800;line-height:1.15;white-space:nowrap}
+#cs-mek-dialog ol{list-style:none;margin:0;padding:0}
+#cs-mek-dialog li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid #263544;font-size:13px}
+#cs-mek-dialog li:last-child{border-bottom:0}
+#cs-mek-dialog .cs-pay-number.kcl{font-size:19px;white-space:nowrap}
