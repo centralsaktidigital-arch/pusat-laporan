@@ -86,7 +86,9 @@ function selects(){
  })}
 function dialog(s,lab,btn,upd){
  var opts=[].slice.call(s.options),many=opts.length>7;
- var d=document.createElement('div');d.className='v9dlg';d.innerHTML='<div class="bk"></div><div class="bx" role="dialog" aria-modal="true" aria-label="'+esc(lab)+'"><header><div><small>'+(s.id==='asSel'?'Lihat sebagai':'Filter')+'</small><b>'+esc(lab)+'</b></div><button class="v9x" aria-label="Tutup">×</button></header>'+(many?'<div class="sr"><input type="search" placeholder="Cari pilihan…" aria-label="Cari '+esc(lab)+'"></div>':'')+'<ul role="listbox"></ul></div>';
+ var d=document.createElement('div');var ak=s.id==='asSel';if(ak)many=true;
+ var SRI='<svg class="csi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+ d.className='v9dlg'+(ak?' cs-account-picker':'');d.innerHTML='<div class="bk"></div><div class="bx" role="dialog" aria-modal="true" aria-label="'+(ak?'Pilih akun':esc(lab))+'"><header>'+(ak?'<div><h2 class="cs-account-title">Pilih akun</h2><p class="cs-account-subtitle">Sesuai namamu</p></div>':'<div><small>Filter</small><b>'+esc(lab)+'</b></div>')+'<button class="v9x" aria-label="Tutup">×</button></header>'+(many?'<div class="sr">'+(ak?SRI:'')+'<input type="search" placeholder="'+(ak?'Cari nama atau jabatan...':'Cari pilihan…')+'" aria-label="Cari '+(ak?'nama atau jabatan':esc(lab))+'"></div>':'')+'<ul role="listbox"></ul></div>';
  var ul=d.querySelector('ul'),q=d.querySelector('input');
  var draw=function(f){f=(f||'').toLowerCase();var L=opts.filter(function(o){return!f||o.textContent.toLowerCase().indexOf(f)>=0});
   ul.innerHTML=L.length?L.map(function(o){return'<li><button type="button" role="option" data-v="'+esc(o.value)+'" aria-selected="'+(o.value===s.value)+'">'+esc(o.textContent)+'</button></li>'}).join(''):'<li class="no">Tidak ada yang cocok.</li>'};
