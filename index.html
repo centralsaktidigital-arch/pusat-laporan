@@ -2036,7 +2036,7 @@ async function render(re){
  if(re)S.AH=null;if(S.tab==='ahass')await ahPrep();
  const V={rapor,ahass:ahassView,jual:jualView,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView,tel:telView};
  app.innerHTML=asBar()+V[S.tab]();tint(app);
- spin();countUp();jokoMount();jokoAuto();
+ spin();countUp();jokoMount(); /* JOKO tidak membuka sendiri lagi (Benz 23 Des), hanya lewat tombolnya */
 }
 
 /* =================== Layar masuk + lencana 3D =================== */
