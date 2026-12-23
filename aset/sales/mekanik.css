@@ -1,32 +1,100 @@
-/* Kartu kerja mekanik (Benz 23 Des 2026). Sengaja beda dari pop-up marketing: lembar dari bawah, busur LCR, dan kalender kerja. */
-#mk-kartu{--a:#FFB81C;--b:#2CC4B4;--ink:#F5F1E8;--mut:#B9B3A6;--ln:#3B3A35;color-scheme:dark;position:fixed;inset:auto 0 0;margin:0 auto;width:min(520px,100%);max-width:none;max-height:92dvh;padding:0;border:0;border-radius:26px 26px 0 0;background:#1B1A18;color:var(--ink);font-family:var(--fd);font-variant-numeric:tabular-nums;overflow:auto;overscroll-behavior:contain}
-#mk-kartu::backdrop{background:rgba(8,7,5,.72)}
-#mk-kartu[open]{animation:mkup .28s cubic-bezier(.2,.8,.2,1)}@keyframes mkup{from{transform:translateY(40px);opacity:0}}
-#mk-kartu *{box-sizing:border-box}
-#mk-kartu header{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:12px;align-items:center;margin:0;padding:18px 20px 16px;background:var(--a);color:#1B1A18;border:0;box-shadow:none;height:auto;backdrop-filter:none}
-#mk-kartu header::before,#mk-kartu header::after{content:none}
-#mk-kartu h1{margin:0;font-family:var(--fh);font-size:34px;font-weight:800;line-height:1;color:#1B1A18;text-transform:none;letter-spacing:0;text-shadow:none;overflow-wrap:anywhere}
-#mk-kartu header p{margin:5px 0 0;font-size:14px;font-weight:600;line-height:1.35;color:#3A2C05}
-#mk-kartu .x{width:48px;height:48px;min-height:0;padding:0;border:0;border-radius:50%;background:#1B1A18;color:var(--a);font-size:26px;line-height:1;cursor:pointer}
-#mk-kartu .is{padding:6px 20px 28px}
-#mk-kartu .busur{position:relative;width:min(300px,100%);margin:18px auto 0}
-#mk-kartu .busur svg{display:block;width:100%}
-#mk-kartu .busur div{position:absolute;inset:auto 0 2px;text-align:center}
-#mk-kartu .busur b{display:block;font-family:var(--fh);font-size:68px;font-weight:800;line-height:.86}
-#mk-kartu .busur span{font-size:14px;color:var(--mut)}
-#mk-kartu .dua{display:grid;grid-template-columns:1fr 1fr;margin-top:20px}
-#mk-kartu .dua>div{padding:0 0 0 14px;border-left:5px solid var(--b)}#mk-kartu .dua>div:first-child{border-color:var(--a)}
-#mk-kartu .dua span{display:block;font-size:14px;color:var(--mut)}#mk-kartu .dua b{font-family:var(--fh);font-size:36px;font-weight:800;line-height:1.05}#mk-kartu .dua small{margin-left:6px;font-size:14px;color:var(--mut)}
-#mk-kartu h2{margin:30px 0 10px;font-family:var(--fh);font-size:23px;font-weight:700;line-height:1.1;color:var(--ink);text-transform:none;letter-spacing:0;text-shadow:none}
-#mk-kartu table{width:100%;border-collapse:collapse;font-size:14.5px}#mk-kartu th{padding:0 0 8px;font-size:13px;font-weight:500;color:var(--mut);text-align:right;text-transform:none;letter-spacing:0;background:none}#mk-kartu td{padding:10px 0;border-top:1px solid var(--ln);text-align:right;white-space:nowrap;background:none}#mk-kartu td:first-child,#mk-kartu th:first-child{text-align:left}#mk-kartu td:first-child i{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:var(--ink)}#mk-kartu tr.l i{background:var(--a)}#mk-kartu tr.r i{background:var(--b)}#mk-kartu td b{font-weight:700}#mk-kartu .up{color:#6FE0A0}#mk-kartu .dn{color:#FF9C8A}
-#mk-kartu .kal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#mk-kartu .kal>span{font-size:12.5px;text-align:center;color:var(--mut);padding-bottom:2px}
-#mk-kartu .kal button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;height:50px;border-radius:12px;background:#262521;color:var(--mut);cursor:pointer}#mk-kartu .kal button small{font-size:11.5px;line-height:1.1}#mk-kartu .kal button b{font-size:18px;font-weight:800;line-height:1.15}
-#mk-kartu .kal .k1{background:#23423E;color:#DDF6F2}#mk-kartu .kal .k2{background:#1E6A62;color:#fff}#mk-kartu .kal .k3{background:var(--b);color:#06221F}
-#mk-kartu .kal button.on{box-shadow:0 0 0 2px #1B1A18,0 0 0 4px var(--a)}
-#mk-kartu button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#mk-kartu .ket{min-height:22px;margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--mut)}
-#mk-kartu .tp{display:grid;gap:12px;margin:0;padding:0;list-style:none}#mk-kartu .tp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14.5px}#mk-kartu .tp i{grid-column:1/-1;height:8px;border-radius:4px;background:#2B2A26;overflow:hidden}#mk-kartu .tp i::before{content:"";display:block;height:100%;width:var(--w);background:var(--ink);border-radius:4px}
-#mk-kartu [hidden]{display:none!important}
-.nmx .spn{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;min-height:36px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,184,28,.8);text-underline-offset:4px}.nmx .spn:focus-visible{outline:2px solid #FFB81C;outline-offset:1px}
-@media(min-width:760px){#mk-kartu{inset:0;margin:auto;height:fit-content;max-height:90dvh;border-radius:26px}}
-@media(prefers-reduced-motion:reduce){#mk-kartu[open]{animation:none}}
+/* Pop-up kinerja mekanik: gaya sama dengan pop-up sales, aturan dikurung di #cs-mek-dialog. */
+#cs-mek-dialog{--cs-bg:#090f16;--cs-panel:#141f2a;--cs-line:#334354;--cs-text:#f4f7fb;--cs-muted:#a7b5c6;--cs-red:#e4002b;--cs-blue:#3289ea;--cs-green:#4dd69b;color-scheme:dark;font-family:var(--fd,"Plus Jakarta Sans",sans-serif);font-variant-numeric:tabular-nums;width:min(366px,calc(100% - 24px));max-height:calc(100dvh - 24px);border-radius:16px;padding:0;color:var(--cs-text);border:1px solid #364857;background:linear-gradient(150deg,#172430 0%,#101922 60%,#101820 100%);box-shadow:0 22px 80px #0009;overflow:auto;scrollbar-width:thin;scrollbar-color:#536375 transparent}
+#cs-mek-dialog::backdrop{background:rgba(3,8,13,.80);backdrop-filter:blur(4px)}
+#cs-mek-dialog .cs-content{padding:18px;position:relative}
+#cs-mek-dialog .cs-content:before{content:"";position:absolute;inset:0 auto auto 20px;width:69px;height:3px;background:linear-gradient(90deg,#e4002b,#ff647f,transparent);box-shadow:0 0 12px #e4002b66}
+#cs-mek-dialog .cs-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#cs-mek-dialog .cs-eyebrow{font-size:11px;font-weight:750;letter-spacing:.16em;color:#bac8d5;text-transform:uppercase}
+#cs-mek-dialog .cs-x{background:#202d3a;border:1px solid #3b4b5d;border-radius:10px;width:36px;height:36px;line-height:32px;font-size:24px;color:#dce6ef;padding:0}
+#cs-mek-dialog .cs-identity{margin-bottom:15px}
+#cs-mek-dialog .cs-identity-row{display:flex;align-items:flex-start;gap:12px}
+#cs-mek-dialog .cs-avatar{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;background:#233344;border:1px solid #405369;font-size:15px;font-weight:800;color:#d6e2ed}
+#cs-mek-dialog .cs-identity-main{flex:1;min-width:0}
+#cs-mek-dialog .cs-identity-main h1{font-size:22px;letter-spacing:-.035em;line-height:1.1;margin:0 0 6px;overflow-wrap:anywhere;font-weight:800}
+#cs-mek-dialog .cs-identity-main p{margin:0;color:#c0cdd9;font-size:12.5px;line-height:1.45}
+#cs-mek-dialog .cs-new-badge{display:inline-flex;margin-top:7px;color:#7ce7b5;border:1px solid #327d62;background:#193c32;font-size:10.5px;font-weight:700;padding:4px 7px;border-radius:5px}
+#cs-mek-dialog .cs-note{margin:11px 0 0;color:#c7d5e2;font-size:12px;line-height:1.4;background:#1d2a36;padding:8px 10px;border-left:2px solid #57728c;border-radius:3px 7px 7px 3px}
+#cs-mek-dialog .cs-note strong{color:#93a9be;font-weight:650}
+#cs-mek-dialog .cs-section{border-top:1px solid #30404f;padding-top:13px;margin-top:13px}
+#cs-mek-dialog .cs-section-title{font-size:12px;font-weight:800;letter-spacing:.095em;text-transform:uppercase;color:#e4edf6;margin:0 0 10px}
+#cs-mek-dialog .cs-compare{display:grid;grid-template-columns:1.1fr .9fr;gap:10px}
+#cs-mek-dialog .cs-total{padding:10px 12px;background:#0d171f;border:1px solid #304151;border-radius:10px;min-width:0}
+#cs-mek-dialog .cs-total--current{border-top:2px solid #f32b50}
+#cs-mek-dialog .cs-total--previous{border-top:2px solid var(--cs-blue)}
+#cs-mek-dialog .cs-total-year{font-size:12px;color:#b1c1d0;font-weight:700;display:flex;align-items:center;gap:5px}
+#cs-mek-dialog .cs-dot{width:7px;height:7px;border-radius:2px;background:var(--cs-red);display:inline-block}
+#cs-mek-dialog .cs-dot.cs-blue{background:var(--cs-blue)}
+#cs-mek-dialog .cs-metric{display:flex;align-items:baseline;gap:4px;margin-top:4px;white-space:nowrap}
+#cs-mek-dialog .cs-metric b{font-size:32px;letter-spacing:-.055em;font-weight:850;line-height:1.02}
+#cs-mek-dialog .cs-metric span{color:#9eafc1;font-size:12px}
+#cs-mek-dialog .cs-gc{color:#a4b5c6;margin-top:4px;font-size:11px}
+#cs-mek-dialog .cs-unavailable{font-size:11px;line-height:1.3;color:#a4b5c6;margin-top:4px}
+#cs-mek-dialog .cs-growth{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;background:#16382e;border:1px solid #295946;color:#71e5ae;padding:8px 10px;margin-top:9px;border-radius:8px}
+#cs-mek-dialog .cs-growth b{font-size:15px}
+#cs-mek-dialog .cs-growth.cs-down{background:#44202a;border-color:#733a4a;color:#ff9bab}
+#cs-mek-dialog .cs-growth.cs-flat,#cs-mek-dialog .cs-growth.cs-none{background:#1c2935;border-color:#374958;color:#bfccd8}
+#cs-mek-dialog .cs-growth.cs-none{justify-content:flex-start;font-size:11px}
+#cs-mek-dialog .cs-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#cs-mek-dialog .cs-chart-heading .cs-section-title{margin:0}
+#cs-mek-dialog .cs-legend{display:flex;align-items:center;gap:9px;font-size:10.5px;color:#c2cfdd}
+#cs-mek-dialog .cs-legend span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+#cs-mek-dialog .cs-chart{display:grid;grid-template-columns:22px 1fr;gap:5px;height:150px}
+#cs-mek-dialog .cs-y-axis{height:128px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:10px;color:#aebdce;line-height:1}
+#cs-mek-dialog .cs-chart-plot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));position:relative;min-width:0;height:150px;gap:2px}
+#cs-mek-dialog .cs-lines{position:absolute;inset:5px 0 21px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+#cs-mek-dialog .cs-lines i{height:1px;background:#354657;display:block;opacity:.9}
+#cs-mek-dialog .cs-month{display:flex;flex-direction:column;align-items:center;position:relative;min-width:0;margin:0;border:0;background:none;padding:0;z-index:1}
+#cs-mek-dialog .cs-bars{height:129px;display:flex;align-items:flex-end;gap:2px;justify-content:center;width:100%;padding:5px 0 1px}
+#cs-mek-dialog .cs-bar{display:block;max-width:9px;width:40%;min-width:4px;border-radius:2px 2px 0 0;transition:height .18s ease;background:var(--cs-red)}
+#cs-mek-dialog .cs-bar.cs-blue{background:var(--cs-blue)}
+#cs-mek-dialog .cs-bar.cs-empty{height:0!important;visibility:hidden}
+#cs-mek-dialog .cs-month-label{color:#bdcbd9;font-size:10px;padding-top:5px;line-height:1.2}
+#cs-mek-dialog .cs-month:focus-visible{border-radius:3px}
+#cs-mek-dialog .cs-chart-detail{margin-top:7px;color:#91a7b9;font-size:11px;min-height:15px;line-height:1.35}
+#cs-mek-dialog .cs-composition{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#cs-mek-dialog .cs-pay{padding:9px 11px;border:1px solid #324353;border-radius:9px;background:#111b25}
+#cs-mek-dialog .cs-pay-label{font-size:12px;font-weight:650;color:#b6c6d6;display:flex;justify-content:space-between;gap:6px}
+#cs-mek-dialog .cs-pay-label b{color:#edf4fa;font-size:12px}
+#cs-mek-dialog .cs-pay-number{font-size:23px;font-weight:800;line-height:1.1;display:inline-block;margin-top:4px}
+#cs-mek-dialog .cs-pay-unit{font-size:11px;color:#aebdcc;margin-left:4px}
+#cs-mek-dialog .cs-split{display:flex;height:7px;border-radius:4px;overflow:hidden;background:#344250;margin-top:10px}
+#cs-mek-dialog .cs-split-cash{background:#8b9db0}
+#cs-mek-dialog .cs-split-credit{background:#e4002b}
+#cs-mek-dialog .cs-close{width:100%;margin-top:16px;background:#1d2a37;border:1px solid #506276;border-radius:9px;height:43px;font-size:13px;font-weight:800;letter-spacing:.07em;color:#f1f5fa}
+#cs-mek-dialog .cs-close:hover{background:#28394b}
+#cs-mek-dialog button:active{transform:translateY(1px)}
+#cs-mek-dialog *{box-sizing:border-box}
+#cs-mek-dialog button{font-family:inherit;cursor:pointer;min-height:0;text-transform:none}
+#cs-mek-dialog h1,#cs-mek-dialog h2,#cs-mek-dialog p{font-family:inherit;text-shadow:none}
+#cs-mek-dialog h1{text-transform:none}
+#cs-mek-dialog [hidden]{display:none!important}
+#cs-mek-dialog button:focus-visible{outline:2px solid #79b6ff;outline-offset:3px}
+#cs-mek-dialog .cs-growth small{display:block;font-size:11px;opacity:.85}
+#cs-mek-dialog .cs-month.cs-on .cs-month-label{color:#fff;font-weight:800}
+#cs-mek-dialog .cs-chart-detail{color:#c2cfdd;font-size:12px}
+#cs-mek-dialog .cs-load{padding:60px 18px;text-align:center;color:#c0cdd9}
+#cs-mek-dialog[data-st=muat] .cs-body{display:none}#cs-mek-dialog:not([data-st=muat]) .cs-load{display:none}
+@media(max-width:350px){
+#cs-mek-dialog .cs-content{padding:14px}
+#cs-mek-dialog .cs-identity-main h1{font-size:20px}
+#cs-mek-dialog .cs-chart{grid-template-columns:19px 1fr;gap:3px}
+#cs-mek-dialog .cs-chart-plot{gap:0}
+#cs-mek-dialog .cs-month-label{font-size:9px}
+#cs-mek-dialog .cs-legend{gap:6px}
+#cs-mek-dialog .cs-section-title{font-size:11px}
+#cs-mek-dialog .cs-metric b{font-size:28px}
+#cs-mek-dialog .cs-pay{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){#cs-mek-dialog *{transition:none!important}}
+#cs-mek-dialog section{margin:13px 0 0;padding:13px 0 0;background:none;box-shadow:none}
+.nmx .spn{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;min-height:36px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(121,182,255,.7);text-underline-offset:4px}.nmx .spn:focus-visible{outline:2px solid #79b6ff;outline-offset:1px}
+#cs-mek-dialog .cs-month-label{font-size:9px;min-height:16px;white-space:nowrap}
+#cs-mek-dialog .cs-bar{width:78%;min-width:3px}
+#cs-mek-dialog .cs-fakta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#cs-mek-dialog .cs-fakta div{padding:9px 10px;border:1px solid #324353;border-radius:9px;background:#111b25;min-width:0}
+#cs-mek-dialog .cs-fakta span{display:block;font-size:11px;color:#b6c6d6;line-height:1.3}
+#cs-mek-dialog .cs-fakta b{display:block;margin-top:4px;font-size:18px;font-weight:800;line-height:1.15;white-space:nowrap}
+#cs-mek-dialog ol{list-style:none;margin:0;padding:0}
+#cs-mek-dialog li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid #263544;font-size:13px}
+#cs-mek-dialog li:last-child{border-bottom:0}
+#cs-mek-dialog .cs-pay-number.kcl{font-size:19px;white-space:nowrap}

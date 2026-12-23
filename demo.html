@@ -319,7 +319,7 @@ body.hlock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.hsw,.hb,.hc,.hbp i{animation:none!important}}
 </style>
-<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=22"><link rel="stylesheet" href="aset/v10/akun.css?v=2"><link rel="stylesheet" href="aset/sales/sales.css?v=1"><link rel="stylesheet" href="aset/sales/mekanik.css?v=2">
+<link rel="stylesheet" href="aset/v9/v9.css?v=10"><link rel="stylesheet" href="aset/v10/v10.css?v=22"><link rel="stylesheet" href="aset/v10/akun.css?v=2"><link rel="stylesheet" href="aset/sales/sales.css?v=1"><link rel="stylesheet" href="aset/sales/mekanik.css?v=3">
 <style id="fcn">
 .fcn .fcbar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:10px 0 6px;overflow:visible}
 .fcn .fcbar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:6px;background:linear-gradient(90deg,#C8001F,#FF2A4D);box-shadow:0 0 14px rgba(255,42,77,.45);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:fcgrow .9s cubic-bezier(.2,.8,.2,1) both}
@@ -2024,7 +2024,7 @@ ${A.ue?tpCard('Per Bengkel',BK,PBK,{h:'Bengkel',uh:'UE'}):`  <section class="car
 ${A.ue?'':`  <section class="card"><div class="tph"><h3>Pendapatan Harian</h3><div class="tplg"><span><i class="k"></i>Jasa</span><span><i class="m"></i>Part</span></div></div>${tpStk(rv,'Pendapatan per hari, juta rupiah')}<p class="note" style="margin:4px 0 0;font-size:11.5px">Angka di atas batang dalam juta rupiah, dibulatkan.</p></section>`}
  </div>
  ${A.ue?'':tpTbl('Per Bengkel',BK,PBK,{h:'Bengkel',uh:'UE'})}
- ${(()=>{const o={h:'Mekanik',uh:'UE',n:S.mkAll?999:10,act:'mkpop',all:'mkall',note:'Ketuk nama mekanik untuk melihat kartu kerjanya.'},X=S_(R).filter(r=>r.mekanik);if(!lcrAda(X))return tpTbl('Per Mekanik',MK,PMK,o);
+ ${(()=>{const o={h:'Mekanik',uh:'UE',n:S.mkAll?999:10,act:'mkpop',all:'mkall',note:'Ketuk nama mekanik untuk melihat kinerjanya.'},X=S_(R).filter(r=>r.mekanik);if(!lcrAda(X))return tpTbl('Per Mekanik',MK,PMK,o);
   const m=(L,l)=>grp(L.filter(r=>!!r.lcr===l),r=>r.mekanik,uf),ok=P&&lcrAda(S_(P).filter(r=>r.mekanik));return tpTbl('Mekanik: Bukan LCR',rows(m(X,false)),ok?m(S_(P),false):null,o)+tpTbl('Mekanik: LCR',rows(m(X,true)),ok?m(S_(P),true):null,o)})()}
  ${tpTbl('Per SA',SA,PSA,{h:'SA',uh:'UE',n:10})}
  ${tpTbl('Per Tipe Motor',MD,PMD,{h:'Tipe',uh:'UE',n:10})}
@@ -2042,7 +2042,7 @@ function mkAmbil(nama){const A=S.AH||{},g=ahRange(),own=ahVis().map(c=>c.id),sel
  const ada=lcrAda(R),Y=X=>X.filter(r=>r.lcr),Z=X=>X.filter(r=>!r.lcr),lc=ada?n(Y(R)):null;
  let Q=null,msg='';if(g.prev){const a=L.filter(r=>(r.cabang||'Lainnya')===utama).reduce((m,r)=>r.tanggal<m?r.tanggal:m,'9999'),b=new Date(g.prev[0]);b.setDate(b.getDate()+2);if(a<=iso(b))Q=L.filter(r=>r.mekanik===nama).filter(inR(...g.prev));else msg='Data bulan lalu belum lengkap, jadi belum bisa dibandingkan.'}else msg='Pilih periode Bulan ini untuk membandingkan.';
  const qa=Q&&lcrAda(Q),jp=(k,cls,X)=>({k,cls,jasa:ahJt(v(X,'jasa')),part:ahJt(v(X,'part'))});
- return{name:spT(nama),branch:cb.length>1?cb.map(([c,q])=>nc(c)+' '+num(q)).join(', '):nc(utama),rank:(rk.findIndex(x=>x[0]===nama)+1)+' dari '+rk.length+' mekanik '+nc(utama),lab:g.lab,plab:g.plab,now:ue,lcr:lc,non:ada?ue-lc:null,prevMsg:msg,
+ return{name:spT(nama),branch:cb.length>1?cb.map(([c,q])=>nc(c)+' '+num(q)).join(', '):nc(utama),rank:(rk.findIndex(x=>x[0]===nama)+1)+' dari '+rk.length+' mekanik '+nc(utama),lab:g.lab,plab:g.plab,now:ue,prev:Q?n(Q):null,lcr:lc,non:ada?ue-lc:null,prevMsg:msg,
   tabel:[...(ada?[{k:'LCR',cls:'l',now:lc,prev:qa?n(Y(Q)):null},{k:'Bukan LCR',cls:'r',now:ue-lc,prev:qa?n(Z(Q)):null}]:[]),{k:'Total',cls:'',now:ue,prev:Q?n(Q):null}],
   hari,perHari:ue/hari,perHariNon:ada?(ue-lc)/hari:null,off:(new Date(g.y,g.m,1).getDay()+6)%7,
   days:Array.from({length:g.days},(_,i)=>{const t=iso(new Date(g.y,g.m,i+1)),X=R.filter(r=>r.tanggal===t);return{t:(i+1)+' '+BLN[g.m],u:n(X),l:ada?n(Y(X)):null}}),
@@ -2969,6 +2969,6 @@ boot();
 <script>window.V9_DEFAULT=true</script>
 <script src="aset/v9/v9t.js?v=19"></script>
 <script src="aset/sales/sales.js?v=1"></script>
-<script src="aset/sales/mekanik.js?v=2"></script>
+<script src="aset/sales/mekanik.js?v=3"></script>
 </body>
 </html>
