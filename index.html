@@ -40,6 +40,8 @@ p{text-wrap:pretty;margin:.4em 0}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.pgm{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;padding:20px;background:rgba(4,9,16,.78);overflow:auto}.pgb{width:min(460px,100%);padding:26px 22px 22px;border-radius:20px;background:#111C28;border:1px solid #2C3E50;border-top:4px solid #E4002B;color:#F1F5FA;box-shadow:0 24px 70px rgba(0,0,0,.6)}.pgb .lab{color:#ACBBCB}.pgb h2{margin:10px 0 12px;font-size:23px;line-height:1.25;color:#fff;text-wrap:balance}.pgb #pgd{margin:0 0 18px;font-size:16px;line-height:1.6;color:#D7E0EA;white-space:pre-line;overflow-wrap:anywhere}
+.pgr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid rgba(128,148,170,.28)}.pgr b,.pgr small{display:block}.pgr small{opacity:.75}.pgr>span{font-size:13px;font-weight:600}.pgr .ok{color:#2FBF71}.pgr .blm{color:#F0A020}.pgr button{grid-column:2}.pgr>div{grid-row:span 2}
 </style>
 <style>
 /* ---------- Penjualan ---------- */
@@ -2063,6 +2065,7 @@ async function render(re){
  if(re)S.AH=null;if(S.tab==='ahass')await ahPrep();
  const V={rapor,ahass:ahassView,jual:jualView,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView,tel:telView};
  app.innerHTML=asBar()+V[S.tab]();tint(app);
+ if(S.tab==='user'&&S.me.peran==='dir')pgMuat();pgTampil();
  spin();countUp();jokoMount(); /* JOKO tidak membuka sendiri lagi (Benz 23 Des), hanya lewat tombolnya */
 }
 
@@ -2722,6 +2725,15 @@ function newEvent(){
 async function saveEvent2(){const n=$id('ne-n').value.trim();if(!n){$id('ne-e').textContent='Isi nama event.';return}try{await DB.insert('lap_event',{nama:n,cabang:$id('ne-c').value||null,mulai:$id('ne-d').value||null,rencana:$id('ne-r').value==='1',ket:$id('ne-k').value.trim()||null,sumber:S.me.jabatan,oleh:S.me.email});closeDw();await render(true);toast('Event dibuat.')}catch(e){$id('ne-e').textContent=e.message}}
 
 /* =================== Pengguna (Direktur) =================== */
+/* Pengingat dari Owner: muncul di tengah layar penerima sampai ditekan 'Saya mengerti'. Hanya penerima dan Owner yang bisa membacanya. */
+const pgPenerima=()=>S.D.users.filter(u=>u.aktif!==false&&['pic','kapos'].includes(u.peran));
+async function pgMuat(){const el=()=>$id('pglist');try{const L=(await DB.all('lap_pengingat')).filter(x=>x.aktif).sort((a,b)=>a.created_at<b.created_at?1:-1).slice(0,20);if(el())el().innerHTML=L.map(x=>`<div class="pgr"><div><b>${esc(nm(x.ke))}</b><small>${esc(x.judul)}</small></div><span class="${x.dibaca_at?'ok':'blm'}">${x.dibaca_at?'Dibaca '+esc(wjam(x.dibaca_at)):'Belum dibaca'}</span><button class="btn alt sm" data-act="pgtarik" data-id="${x.id}">Tarik</button></div>`).join('')||'<p class="note">Belum ada pengingat.</p>'}catch(e){if(el())el().innerHTML='<p class="note">Pengingat belum bisa dimuat. Muat ulang halaman ini.</p>'}}
+function pgKartu(){return`<section class="card"><p class="lab">Pengingat</p><h2 style="margin:8px 0 12px">Kirim pengingat ke PIC dan Kapos</h2><label class="field"><span>Untuk</span><select class="inp" id="pgke"><option value="">Semua PIC dan Kapos</option>${pgPenerima().map(u=>`<option value="${esc(u.email)}">${esc(u.nama)}</option>`).join('')}</select></label><label class="field" style="margin-top:12px"><span>Judul</span><input class="inp" id="pgj" maxlength="120"></label><label class="field" style="margin-top:12px"><span>Isi pengingat</span><textarea class="inp ta" id="pgi" maxlength="1000"></textarea></label><p class="err" id="pgerr"></p><button class="btn" style="margin-top:14px" data-act="pgkirim">Kirim pengingat</button><div id="pglist" style="margin-top:16px"><p class="note">Memuat…</p></div></section>`}
+async function pgTampil(){if(!S.me||S.as||S.me.peran==='dir')return;if(S.pgMe!==S.me.email){const e=S.pgMe=S.me.email;S.pgL=[];try{const L=(await DB.all('lap_pengingat')).filter(x=>x.ke===e&&x.aktif&&!x.dibaca_at).sort((a,b)=>a.created_at<b.created_at?-1:1);if(S.pgMe!==e)return;S.pgL=L}catch(er){S.pgMe=null;return}}
+ pgGambar()}
+function pgGambar(){const o=document.querySelector('.pgm');if(o)o.remove();const x=(S.pgL||[])[0];if(!x||S.as||!S.me||S.me.email!==S.pgMe)return;
+ const m=document.createElement('div');m.className='pgm';m.innerHTML=`<div class="pgb" role="alertdialog" aria-modal="true" aria-labelledby="pgt" aria-describedby="pgd"><p class="lab">Pengingat dari Owner</p><h2 id="pgt">${esc(x.judul)}</h2><p id="pgd">${esc(x.isi)}</p><p class="err" id="pge"></p><button class="btn wide" data-act="pgbaca" data-id="${x.id}">Saya mengerti</button></div>`;document.body.appendChild(m);m.querySelector('button').focus({preventScroll:true})}
+
 /* Siapa yang sudah login (khusus Owner, Benz 23 Des). Data dari fungsi lap_login_terakhir. */
 function lgDemo(){const j=[null,0,3,26,30,50,1,28,53,2,null,31],n=Date.now();return S.D.users.map((u,i)=>({email:u.email,terakhir:j[i%12]==null?null:new Date(n-j[i%12]*36e5).toISOString()}))}
 function lgKartu(L){
@@ -2733,7 +2745,8 @@ async function lgMuat(){const el=()=>$id('lgin');try{const L=DB.demo?lgDemo():aw
 function userView(){
  if(S.me.peran==='dir')setTimeout(lgMuat,0);
  return`<section class="fhead"><div class="card"><p class="lab">Pengguna</p><h1 style="margin:10px 0 8px">${S.D.users.length} akun <span class="lt">terdaftar</span></h1><p class="note">Hanya email di daftar ini yang bisa membuka data. Ganti email contoh dengan email asli masing-masing.</p></div>${asCan()?`<div class="card asc"><p class="lab">Lihat sebagai</p><p class="note">Buka Pusat Laporan persis seperti yang dilihat akun lain. Hanya lihat, data tidak bisa diubah.</p><label class="field"><span>Pilih akun</span><select class="inp" id="asSel">${S.D.users.filter(u=>u.email!==S.me.email&&u.aktif!==false).map(u=>`<option value="${esc(u.email)}">${esc(first(u.nama))} · ${esc(u.jabatan||u.peran)}</option>`).join('')}</select></label><div class="row" style="margin-top:10px"><button class="btn" data-act="asgo" data-id="">Lihat sebagai akun ini</button></div></div>`:''}<div class="card" style="justify-content:center"><p class="lab">Tambah orang</p><div class="row" style="margin-top:10px"><button class="btn gold" data-act="edu" data-id="">Pengguna baru</button></div></div></section>
- ${S.me.peran==='dir'?'<section class="card"><p class="lab">Aktivitas login</p><h2 style="margin:8px 0 12px">Siapa yang sudah login?</h2><div id="lgin"><p class="note">Memuat…</p></div></section>':''}
+ ${S.me.peran==='dir'?pgKartu():''}
+  ${S.me.peran==='dir'?'<section class="card"><p class="lab">Aktivitas login</p><h2 style="margin:8px 0 12px">Siapa yang sudah login?</h2><div id="lgin"><p class="note">Memuat…</p></div></section>':''}
  <section class="card" style="padding:8px 14px"><div class="scroll"><table class="tb"><thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Isi laporan</th><th>Boleh lihat</th><th>Atasan</th><th>WA</th><th></th></tr></thead><tbody>${S.D.users.map(u=>`<tr><td><b>${esc(u.nama)}</b><small>${esc(u.jabatan||'')}</small></td><td>${esc(u.email)}${/ganti\.email|@demo\.id$/.test(u.email)?'<small class="bad">perlu diganti</small>':''}</td><td>${esc(u.peran)}${u.fungsi?' · '+esc(u.fungsi):''}</td><td>${esc((u.cabang||[]).join(', '))}</td><td>${esc((u.lihat||[]).join(', '))}</td><td>${esc(u.atasan?nm(u.atasan):'')}</td><td>${esc(u.wa||'')}</td><td><button class="btn alt sm" data-act="edu" data-id="${esc(u.email)}">Ubah</button>${asCan()&&u.email!==S.me.email&&u.aktif!==false?` <button class="btn alt sm" data-act="asgo" data-id="${esc(u.email)}">Lihat sebagai</button>`:''}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
 function editUser(email){
@@ -2802,6 +2815,9 @@ document.addEventListener('click',async e=>{
   case'jkopen':S.jko=!S.jko;jokoCatat();if(!S.jko)jokoStop();jokoMount();break;
   case'jkplay':jokoSpeak();break;
   case'jktopic':S.jkt=id||'';jokoMount();{const b=$('#joko .jkb2');if(b)b.scrollTop=0}break;
+  case'pgkirim':{const j=$id('pgj').value.trim(),t=$id('pgi').value.trim(),k=$id('pgke').value,E=$id('pgerr');if(j.length<3||t.length<3){E.textContent='Isi judul dan isi pengingatnya dulu.';break}b.disabled=true;E.textContent='';try{const K=k?[k]:pgPenerima().map(u=>u.email);for(const ke of K)await DB.put('lap_pengingat',{ke,judul:j,isi:t,...(DB.demo?{aktif:true,dibaca_at:null,created_at:new Date().toISOString()}:{})});$id('pgj').value='';$id('pgi').value='';toast('Pengingat terkirim ke '+K.length+' orang.');pgMuat()}catch(er){E.textContent='Belum terkirim semua: '+er.message;pgMuat()}b.disabled=false;break}
+  case'pgtarik':{b.disabled=true;try{await DB.update('lap_pengingat',{id:+b.dataset.id},{aktif:false});pgMuat();toast('Pengingat ditarik.')}catch(er){b.disabled=false;toast('Belum bisa ditarik: '+er.message)}break}
+  case'pgbaca':{b.disabled=true;const id=+b.dataset.id;try{if(DB.demo)await DB.update('lap_pengingat',{id},{dibaca_at:new Date().toISOString()});else await DB.rpc('lap_pengingat_baca',{p_id:id});S.pgL=S.pgL.filter(x=>x.id!==id);pgGambar()}catch(er){b.disabled=false;$id('pge').textContent='Belum tersimpan. Cek internet lalu coba lagi.'}break}
   case'jksave':{const t=(($id('jkm')||{}).value||'').trim(),n=$id('jkn');if(t.length<5){n.textContent='Tulis masukannya dulu.';break}if(t.length>2000){n.textContent='Masukan terlalu panjang, maksimal 2000 huruf.';break}
    b.disabled=true;n.textContent='Mengirim…';try{await DB.put('lap_masukan',{dari:S.as?S.realEmail:S.me.email,isi:t});S.jkm='';$id('jkm').value='';n.textContent='Terima kasih, masukan sudah terkirim ke Owner.';if(S.me.peran==='dir'){S.jkM=null;jokoMount();const n2=$id('jkn');if(n2)n2.textContent='Terima kasih, masukan sudah terkirim ke Owner.'}}catch(er){n.textContent='Masukan belum terkirim: '+er.message}b.disabled=false;break}
   case'asgo':if(asCan()){const t=id||($id('asSel')||{}).value;if(!t)break;S.realEmail=S.me.email;S.as=t;S.tab=null;S.jc='all';S.AH=null;closeDw();await render(true);scrollTo(0,0)}break;
