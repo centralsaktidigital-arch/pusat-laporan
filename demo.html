@@ -340,6 +340,11 @@ body.hlock{overflow:hidden}
 .fcv input.bump{animation:fcbump .35s ease}
 @keyframes fcbump{0%{transform:scale(1)}40%{transform:scale(1.14);color:#FF4A66}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.fcn .fcbar i{transition:none;animation:none}.fcv input.bump{animation:none}}
+tr:has(.spn){cursor:pointer;-webkit-tap-highlight-color:transparent}
+tr:has(.spn)>td{height:46px}
+tr .spn{pointer-events:none!important}
+tr:has(.spn):active>td{background:rgba(228,0,43,.09)}
+@media(hover:hover){tr:has(.spn):hover>td{background:rgba(228,0,43,.05)}}
 </style>
 </head>
 <body>
@@ -1557,6 +1562,8 @@ function hHero(){const ref=S.D.ref,mo=BLN[ref.getMonth()],tab=(JP.find(x=>x[0]==
  const BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][ref.getMonth()];
  return`<section class="hhero"><div class="hhl"><p class="hcr">Penjualan / ${esc(tab)}</p><h1>Daily Sales<br>Monitoring Report</h1><p class="hsub">Performa penjualan jaringan Central Sakti · Solo–Wonogiri</p></div>${hRadar()}<div class="hdt"><b>${BL} ${ref.getFullYear()}</b><span>1–${ref.getDate()} ${mo} ${ref.getFullYear()}</span></div></section>`}
 // Nama sales bisa diketuk: buka pop-up grafik (Benz 23 Des, Sales Counter dulu). nm: peta label baris ke {n nama, c cabang, j jabatan, ct catatan}.
+/* Satu baris penuh bisa ditekan untuk membuka kinerja marketing atau mekanik, tidak harus kena namanya. */
+const barisNama=e=>{const t=e.target.closest('tr'),q=window.getSelection&&String(getSelection());return t&&!q&&!e.target.closest('button,a,input,select')?t.querySelector('.spn'):null};
 const spN=(k,nm)=>nm&&nm[k]?`<button type="button" class="spn" data-act="spop" data-id="${esc(nm[k].c+'|'+nm[k].n)}" aria-label="Lihat grafik penjualan ${esc(k)}">${esc(k)}</button>`:`<span>${esc(k)}</span>`;
 const spT=s=>String(s).toLowerCase().replace(/(^|[\s.])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
 async function spAmbil(id){
@@ -2047,7 +2054,7 @@ ${A.ue?tpCard('Per Bengkel',BK,PBK,{h:'Bengkel',uh:'UE'}):`  <section class="car
 ${A.ue?'':`  <section class="card"><div class="tph"><h3>Pendapatan Harian</h3><div class="tplg"><span><i class="k"></i>Jasa</span><span><i class="m"></i>Part</span></div></div>${tpStk(rv,'Pendapatan per hari, juta rupiah')}<p class="note" style="margin:4px 0 0;font-size:11.5px">Angka di atas batang dalam juta rupiah, dibulatkan.</p></section>`}
  </div>
  ${A.ue?'':tpTbl('Per Bengkel',BK,PBK,{h:'Bengkel',uh:'UE'})}
- ${(()=>{const o={h:'Mekanik',uh:'UE',n:S.mkAll?999:10,act:'mkpop',all:'mkall',note:'Ketuk nama mekanik untuk melihat kinerjanya.'},X=S_(R).filter(r=>r.mekanik);if(!lcrAda(X))return tpTbl('Per Mekanik',MK,PMK,o);
+ ${(()=>{const o={h:'Mekanik',uh:'UE',n:S.mkAll?999:10,act:'mkpop',all:'mkall',note:'Ketuk barisnya untuk melihat kinerja mekanik.'},X=S_(R).filter(r=>r.mekanik);if(!lcrAda(X))return tpTbl('Per Mekanik',MK,PMK,o);
   const m=(L,l)=>grp(L.filter(r=>!!r.lcr===l),r=>r.mekanik,uf),ok=P&&lcrAda(S_(P).filter(r=>r.mekanik));return tpTbl('Mekanik: Bukan LCR',rows(m(X,false)),ok?m(S_(P),false):null,o)+tpTbl('Mekanik: LCR',rows(m(X,true)),ok?m(S_(P),true):null,o)})()}
  ${tpTbl('Per SA',SA,PSA,{h:'SA',uh:'UE',n:10})}
  ${tpTbl('Per Tipe Motor',MD,PMD,{h:'Tipe',uh:'UE',n:10})}
@@ -2872,7 +2879,7 @@ const fcOk=(b,e)=>{if(!e||e.detail===0)return true;if(FCT.b!==b)return false;con
 document.addEventListener('click',async e=>{
  if(e.target.id==='dw'){closeDw();return}
  if(!e.target.closest('.who')){const m=$id('avm');if(m&&!m.hidden){m.hidden=true;const v=document.querySelector('.av');if(v)v.setAttribute('aria-expanded','false')}}
- const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+ const b=barisNama(e)||e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
  switch(a){
   case'fpubah':{const x=draft().ang[id];x.ub=true;x.f='';x.ubk='';await render(false);const n=document.querySelector(`[data-fpi="${id}"]`);if(n)n.focus({preventScroll:true});break}
  case'fpbatal':{const x=draft().ang[id];x.ub=false;x.ubk='';x.f=String(Math.round((h1Of(id)||{}).pr||0));await render(false);break}
