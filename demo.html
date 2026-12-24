@@ -370,6 +370,11 @@ body.v9 #app>.login .lb{margin-bottom:24px!important}}
 .omt .low td:nth-child(3){color:#FF8A9B;font-weight:700}.omt .low em{display:inline-block;margin-top:3px;font-style:normal;font-size:12px;font-weight:600;color:#FF8A9B}
 /* Temuan JOKO */
 .jgl{list-style:none;margin:10px 0 0;padding:0}.jg{padding:16px 0;border-top:1px solid rgba(255,255,255,.09)}.jgh{margin:0;display:grid;gap:2px}.jgh b{font-size:17px;line-height:1.35;color:#fff}.jgh span{font-size:14px;color:#A9C6FF}.jgr{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--ink2);overflow-wrap:anywhere}.jg .note{margin:6px 0 0}.jgz{margin-top:18px}.jgz summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#A9C6FF;font-weight:600}
+.rks{margin:12px 0 4px;display:flex}.rks button{flex:1;min-height:44px;white-space:nowrap;padding-inline:6px}
+.rl .rkb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:16px 0}
+.rka{display:grid;grid-template-columns:repeat(3,minmax(48px,auto));gap:0 10px;text-align:right}.rka i{display:block;font:500 12px/1.3 var(--fb,inherit);font-style:normal;color:var(--mut)}.rka b{font:600 19px/1.2 var(--fd);color:var(--ink2,#C9D3E6)}.rka .on b{font-size:23px;font-weight:700;color:#fff}.rka .on i{color:#fff}.rka b.nk{color:#3FE08F}.rka b.tr{color:#FF6B7D}
+.rkt{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}.rkt i{display:block;height:100%;border-radius:3px;background:#7F8CA6}.rkt i.g{background:#22C97A}.rkt i.y{background:#F2B33D}.rkt i.r{background:#FF3B57}
+.rkc{grid-column:1/-1;font-size:13.5px;line-height:1.45;color:var(--mut);text-align:left}
 </style>
 </head>
 <body>
@@ -1807,7 +1812,7 @@ async function load(){
 /* JOKO 2.0: panduan tiap menu (contoh dari Benz 22 Des). Halaman uji dulu. */
 const JK=()=>!!DB;
 const GUIDE={
- rapor:['Rapor','Nilai tiap cabang dari 10, dari laporan PIC dan Kapos serta angka tim HO.',['Lampu hijau berarti aman, kuning perlu dikejar, merah bermasalah.','Tekan nama cabang untuk membuka Detail Rapor: kegiatan lapangan, masalah dan tugas, tiket, dan angka cabang.','Semua isi Detail Rapor bisa ditekan untuk melihat rinciannya.']],
+ rapor:['Rapor','Peringkat penjualan tiap cabang, dan KPI kegiatan yang dihitung terpisah.',['Peringkat bisa diurutkan dari unit terjual, pencapaian target, atau naik turunnya dari bulan lalu. Semuanya retail tanpa GC. KPI kegiatan tidak memengaruhi peringkat.','Lampu hijau berarti aman, kuning perlu dikejar, merah bermasalah.','Tekan nama cabang untuk membuka Detail Rapor: kegiatan lapangan, masalah dan tugas, tiket, dan angka cabang.','Semua isi Detail Rapor bisa ditekan untuk melihat rinciannya.']],
  jual:['Penjualan','Angka unit terjual dari Cakra, diperbarui setiap jam.',['Pilih cabang, tipe motor, atau leasing di bagian atas.','Ada lima bagian: monitoring harian, stok, detail, analisa, dan per kuartal.','Unit GC (group customer) ditandai terpisah.']],
  ahass:['AHASS','Angka bengkel AHASS per cabang: omzet, unit entry, dan part.',['Isinya jumlah unit entry. PIC dan Kapos hanya melihat bengkelnya sendiri.','Omzet dan kinerja mekanik terlihat oleh PIC dan Kapos (bengkelnya sendiri), Manager AHASS, dan HRD. Part dan oli hanya untuk Owner dan Distra.']],
  cek:['Periksa','Laporan mingguan PIC dan Kapos yang menunggu dicek.',['Baca laporannya, lalu tekan OK kalau sudah benar.','Tekan Minta revisi kalau ada yang kurang. Permintaan revisi otomatis menjadi tiket.']],
@@ -1933,7 +1938,7 @@ function salesSum(rows,ref,mS,cabang){
  const prev=rows.filter(r=>r.tanggal<d0&&r.tanggal<=prevEnd);
  const agg=(rs,key)=>{const o={};rs.forEach(r=>{const k=key(r);if(k==null||k==='')return;o[k]=(o[k]||0)+(+r.qty||0)});return o};
  const top=(key,cabKey)=>{const a=agg(cur,key),b=agg(prev,key);return Object.entries(a).sort((x,y)=>y[1]-x[1]).slice(0,12).map(([k,v])=>cabKey?[k.split('|')[0],k.split('|')[1],v,v-(b[k]||0)]:[k,v,v-(b[k]||0)])};
- const byCab={};cabang.forEach(c=>{const cr=cur.filter(r=>r.cabang===c.id),pr=prev.filter(r=>r.cabang===c.id);if(cr.length||pr.length)byCab[c.id]={qty:sum(cr.map(r=>r.qty)),gc:sum(cr.filter(r=>r.gc).map(r=>r.qty)),d:sum(cr.map(r=>r.qty))-sum(pr.map(r=>r.qty))}});
+ const byCab={};cabang.forEach(c=>{const cr=cur.filter(r=>r.cabang===c.id),pr=prev.filter(r=>r.cabang===c.id);if(cr.length||pr.length)byCab[c.id]={qty:sum(cr.map(r=>r.qty)),gc:sum(cr.filter(r=>r.gc).map(r=>r.qty)),d:sum(cr.map(r=>r.qty))-sum(pr.map(r=>r.qty)),lr:sum(pr.filter(r=>!r.gc).map(r=>r.qty))}});
  const daily=Array.from({length:lastDay},(_,i)=>sum(cur.filter(r=>pd(r.tanggal).getDate()===i+1).map(r=>r.qty)));
  const gcDays=daily.map((_,i)=>sum(cur.filter(r=>r.gc&&pd(r.tanggal).getDate()===i+1).map(r=>r.qty))>0?i:-1).filter(i=>i>=0);
  return{lastDay,dim,total:sum(cur.map(r=>r.qty)),prevTotal:sum(prev.map(r=>r.qty)),cash:sum(cur.filter(r=>r.bayar==='cash').map(r=>r.qty)),kredit:sum(cur.filter(r=>r.bayar==='kredit').map(r=>r.qty)),byCab,daily,gcDays,
@@ -1945,11 +1950,11 @@ const rt=r=>r>=.9?'g':r>=.7?'y':'r';
 const PACE=()=>S.D.sal.lastDay/S.D.sal.dim;
 const mv=(c,f,k)=>((S.D.met[c]||{})[f]||{})[k];
 const tgt=c=>S.D.target.find(x=>x.cabang===c)||{};
-function h1Of(id){const s=S.D.sal.byCab[id];if(!s)return null;const t=tgt(id),gc=Math.min(s.qty,Math.max(0,(s.gc||0)+(+t.gc||0))),retail=s.qty-gc;return{tot:s.qty,gc,s:retail,t:t.target_retail||null,d:s.d,pr:retail/S.D.sal.lastDay*S.D.sal.dim}}
+function h1Of(id){const s=S.D.sal.byCab[id];if(!s)return null;const t=tgt(id),gc=Math.min(s.qty,Math.max(0,(s.gc||0)+(+t.gc||0))),retail=s.qty-gc;return{tot:s.qty,gc,s:retail,t:t.target_retail||null,d:s.d,lr:s.lr||0,pr:retail/S.D.sal.lastDay*S.D.sal.dim}}
 const WRN=()=>`Warna penjualan cabang memakai perkiraan akhir bulan: retail sejauh ini dibagi ${S.D.sal.lastDay} hari lalu dikali ${S.D.sal.dim} hari. Hijau kalau perkiraan 95% target atau lebih, kuning 80–94%, merah di bawah 80%.`;
 const lapOf=id=>{const os=ownerOf(id);if(!os.length)return null;const o=os[0];return{o,l:S.D.laporan.find(l=>l.email===o.email)}};
 const M={
- lap:{h:'Laporan',sub:'minggu ini',o:'',src:'Pusat Laporan',f:c=>{const x=lapOf(c.id);if(!x)return{v:'—',s:'x'};const st=x.l?x.l.status:null;const m={draft:['Draft','y'],kirim:['Masuk','g','belum dicek'],dicek_pic:['Dicek PIC','g','tunggu Owner'],ok:['OK Owner','g'],revisi:['Revisi','r']};const v=st?m[st]:['Belum masuk','r'];return{v:v[0],s:v[1],u:v[2]||nm(x.o.email),d:`${x.o.jabatan} · ${first(x.o.nama)}`}}},
+ lap:{h:'Laporan',sub:'minggu ini',o:'',src:'Pusat Laporan',f:c=>{const x=lapOf(c.id);if(!x)return{v:'—',s:'x'};const st=x.l?x.l.status:null;if((!st||st==='draft')&&sblmBatas())return{v:st?'Draft':'Belum masuk',s:'n',u:'batas Minggu 21.00',d:`${x.o.jabatan} · ${first(x.o.nama)}. Belum dinilai sampai batas kirim.`};const m={draft:['Draft','y'],kirim:['Masuk','g','belum dicek'],dicek_pic:['Dicek PIC','g','tunggu Owner'],ok:['OK Owner','g'],revisi:['Revisi','r']};const v=st?m[st]:['Belum masuk','r'];return{v:v[0],s:v[1],u:v[2]||nm(x.o.email),d:`${x.o.jabatan} · ${first(x.o.nama)}`}}},
  h1:{h:'Penjualan',sub:'retail / target bulan ini',o:'sales',src:'Dashboard penjualan',f:c=>{if(!c.h1)return{v:'—',s:'x',d:'Pos servis, tanpa penjualan unit.'};const a=h1Of(c.id);if(!a)return{v:'—',s:'n',d:'Belum ada data penjualan.'};const gcNote=DB.demo&&c.id==='PKL'&&!a.gc?' Termasuk GC (group customer) yang belum dipisah.':'';if(!a.t)return{v:`${a.tot} unit`,u:gcNote?'termasuk GC':'tanpa target',s:'n',d:`Terjual ${a.tot} unit (${a.d>=0?'+':''}${a.d} dari periode lalu). Target belum diisi HO.${gcNote}`};const r=a.pr/a.t;return{v:`${a.s}/${a.t}`,u:`perkiraan ${Math.round(a.pr)} (${Math.round(r*100)}%)`,s:r>=.95?'g':r>=.8?'y':'r',d:`${a.gc?`Total ${a.tot}, GC ${a.gc}, retail ${a.s}. `:''}Perkiraan akhir bulan sekitar ${Math.round(a.pr)} unit, ${Math.round(r*100)}% dari target. ${WRN()}`}}},
  live:{h:'Live streaming',sub:'kali minggu ini',o:'atl',src:'EPD ATL',f:c=>{if(!c.h1)return{v:'—',s:'x'};const m=mv(c.id,'atl','live'),lg=S.D.logs.filter(x=>x.cabang===c.id&&x.jenis==='Live').length;const n=m?+m.nilai:lg;if(!m&&!lg)return{v:'—',s:'n',d:'Belum ada data live streaming.'};return{v:`${n} kali`,s:n>=5?'g':n>=2?'y':'r',d:'Hijau kalau live streaming 5 kali atau lebih seminggu, kuning kalau 2–4 kali.'}}},
  mem:{h:'Member AHASS',sub:'bulan ini / target',o:'atl',src:'EPD ATL',f:c=>{const m=mv(c.id,'atl','member');if(!m||!m.target)return{v:'—',s:c.ahass?'n':'x'};const p=m.nilai/m.target;return{v:`${num(m.nilai)}/${num(m.target)}`,u:`${Math.round(p*100)}%`,s:rt(p/PACE()),d:`Sampai hari ini seharusnya sudah ${Math.round(PACE()*100)}% dari target.`}}},
@@ -1961,9 +1966,14 @@ const M={
  btl:{h:'Lapangan',sub:'log minggu ini',o:'btl',src:'Log kegiatan',f:c=>{const l=S.D.logs.filter(x=>x.cabang===c.id);if(!l.length)return{v:'—',s:'n',d:'Belum ada log kegiatan lapangan minggu ini.'};const p=sum(l.map(x=>x.prospek));return{v:`${l.length} kegiatan`,u:`${p} prospek`,s:p?'g':'y',d:`${l.length} kegiatan, ${p} prospek, ${sum(l.map(x=>x.spk))} SPK.`}}}
 };
 const MK=Object.keys(M);
+/* Hasil jualan dan kegiatan dipisah (Benz 24 Des): peringkat murni retail dibanding target, KPI hanya dari lampu kegiatan. Omzet dan UE AHASS tampil, tapi tidak masuk dua-duanya. */
+const KG=['lap','live','mem','rev','pros','val','btl'];
+const sblmBatas=()=>{const b=addD(pd(W()),6);b.setHours(21,0,0,0);return new Date()<b};
+const jualOf=c=>{const a=c.h1&&h1Of(c.id);if(!a)return null;const n=a.s-a.lr;return{s:a.s,t:a.t,gc:a.gc,lr:a.lr,n,np:a.lr?n/a.lr*100:null,p:a.t?a.s/a.t*100:null,pr:a.t?a.pr/a.t*100:null,w:a.t?M.h1.f(c).s:'n'}};
+const kgIsi=c=>cellsOf(c).filter(x=>KG.includes(x.k)&&PT[x.s]!=null).length;
 const cellsOf=c=>MK.map(k=>({k,...M[k].f(c)}));
 const PT={g:10,y:6,r:2};
-const skorOf=c=>{const v=cellsOf(c).filter(x=>PT[x.s]!=null).map(x=>PT[x.s]);return v.length?sum(v)/v.length:null};
+const skorOf=c=>{const v=cellsOf(c).filter(x=>KG.includes(x.k)&&PT[x.s]!=null).map(x=>PT[x.s]);return v.length?sum(v)/v.length:null};
 const skS=v=>v==null?'n':v>=8?'g':v>=6?'y':'r';
 const STL={g:'aman',y:'waspada',r:'merah',n:'belum ada data'};
 const legend=()=>`<p class="legend">${['g','y','r','n'].map(s=>`<span class="${s}"><i class="dot"></i>${STL[s]}</span>`).join('')}</p>`;
@@ -1992,7 +2002,8 @@ function countUp(){if(RM)return;$$('[data-count]').forEach(el=>{const to=+el.dat
 const bn=(v,unit,d,cls)=>`<div class="bn ${cls||''}" data-count="${v}" ${d?`data-dec="${d}"`:''}>${d?dec(v,d):num(v)}${unit?`<small> ${unit}</small>`:''}</div>`;
 const kpi=(v,l,cy)=>`<div class="kpi"><b class="${cy?'cy':''}">${v}</b><span>${l}</span></div>`;
 const st=s=>{const m={draft:['Draft','y'],kirim:['Terkirim','c'],dicek_pic:['Dicek PIC','g'],ok:['OK Owner','g'],revisi:['Revisi','r'],buka:['Terbuka','r'],proses:['Diproses','y'],selesai:['Selesai','g'],tunggu:['Menunggu','au'],setuju:['Disetujui','g'],tolak:['Ditolak','r'],data:['Minta data','y'],jalan:['Jalan','c'],macet:['Macet','r'],belum:['Belum','y']}[s]||[s,'n'];return`<span class="st ${m[1]}">${m[0]}</span>`};
-const skorBox=v=>`<div class="sk ${skS(v)}"><b class="num">${v==null?'—':dec(v)}</b><small>dari 10</small></div>`;
+const skorBox=v=>`<div class="sk ${skS(v)}"><b class="num">${v==null?'—':dec(v)}</b><small>KPI dari 10</small></div>`;
+const jualBox=c=>{const j=jualOf(c);return j?`<div class="sk ${j.w}"><b class="num">${num(j.s)}</b><small>${j.t?`dari ${num(j.t)}`:'unit'}</small></div>`:''};
 
 /* =================== Shell =================== */
 function tabs(){
@@ -2226,7 +2237,7 @@ function loginView(msg){
    <p class="note">Tautan masuk dikirim ke email kamu. Tidak perlu kata sandi.</p></div>`}
  </div><p class="foot">© 2026 Central Sakti Group · Surakarta–Wonogiri</p></div>
  <div class="shot"><div class="kz" aria-hidden="true"><picture><source srcset="aset/kanji-kaizen.webp" type="image/webp"><img class="kzi" src="aset/kanji-kaizen.png" alt="" width="1200" height="604"></picture><picture class="kzs"><source srcset="aset/stempel-hissho.webp" type="image/webp"><img src="aset/stempel-hissho.png" alt="" width="220" height="223"></picture></div>${DB.demo?`<div class="card tower" aria-label="Peringkat cabang">
-  <div class="tw-h"><div><b>Tiga teratas minggu ini</b><small id="twSub">Menyiapkan rapor minggu ini…</small></div><span class="twd">${wk}</span></div>
+  <div class="tw-h"><div><b>KPI kegiatan teratas</b><small id="twSub">Menyiapkan rapor minggu ini…</small></div><span class="twd">${wk}</span></div>
   <ol class="tw" id="tw">${cabs.map((c,i)=>`<li class="tw-r" data-id="${c.id}" style="transform:translateY(${i*50}px)"><span class="pos">${i+1}</span><i class="sp"></i><span class="nm">${esc(c.nama.replace(/^Pos (Servis )?/,''))}<small>${c.id}</small></span><span class="lp">${Array.from({length:8},()=>'<i></i>').join('')}</span><b class="vl">—</b></li>`).join('')}</ol>
  </div>`:''}</div></section>`;
  startTower();
@@ -2268,23 +2279,24 @@ async function startTower(){
 /* =================== Rapor =================== */
 function matrix(rows){
  const srt=S.sort==='skor'?rows.slice().sort((a,b)=>(skorOf(a)??11)-(skorOf(b)??11)):rows;
- return`<div class="scroll mxw"><table class="mx"><thead><tr><th class="cab">Cabang</th><th>Nilai<small>dari 10</small></th>${MK.map(k=>`<th class="${mine(k)?'mine':''}">${M[k].h}<small>${M[k].sub}</small></th>`).join('')}</tr></thead><tbody>${srt.map(c=>`<tr data-act="cab" data-id="${c.id}" tabindex="0"><td class="cab"><b>${esc(c.nama)}</b><small>${c.alias&&c.alias[0]?esc(c.alias[0])+' · ':''}${ownerOf(c.id).map(u=>esc(nm(u.email))).join(', ')||'—'}</small></td><td>${skorBox(skorOf(c))}</td>${cellsOf(c).map(x=>`<td class="${x.s}${mine(x.k)?' mine':''}"><div class="led"><b class="num">${esc(x.v)}</b>${x.u?`<small>${esc(x.u)}</small>`:''}</div></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ return`<div class="scroll mxw"><table class="mx"><thead><tr><th class="cab">Cabang</th><th>KPI kegiatan<small>dari 10</small></th>${MK.map(k=>`<th class="${mine(k)?'mine':''}">${M[k].h}<small>${M[k].sub}</small></th>`).join('')}</tr></thead><tbody>${srt.map(c=>`<tr data-act="cab" data-id="${c.id}" tabindex="0"><td class="cab"><b>${esc(c.nama)}</b><small>${c.alias&&c.alias[0]?esc(c.alias[0])+' · ':''}${ownerOf(c.id).map(u=>esc(nm(u.email))).join(', ')||'—'}</small></td><td>${skorBox(skorOf(c))}</td>${cellsOf(c).map(x=>`<td class="${x.s}${mine(x.k)?' mine':''}"><div class="led"><b class="num">${esc(x.v)}</b>${x.u?`<small>${esc(x.u)}</small>`:''}</div></td>`).join('')}</tr>`).join('')}</tbody></table></div>
  <div class="cards">${srt.map(c=>{const cs=cellsOf(c),r=cs.filter(x=>x.s==='r').length;return`<article class="card ccard" data-act="cab" data-id="${c.id}"><div class="hd"><div><b>${esc(c.nama)}</b><small>${ownerOf(c.id).map(u=>esc(nm(u.email))).join(', ')||'—'}${r?` · ${r} merah`:''}</small></div>${skorBox(skorOf(c))}</div><div class="minis">${cs.filter(x=>x.s!=='x').map(x=>`<div class="${x.s}"><div class="led"><i>${M[x.k].h}</i><b class="num">${esc(x.v)}</b></div></div>`).join('')}</div></article>`}).join('')}</div>`;
 }
-const sortSeg=()=>`<div class="seg" role="group" aria-label="Urutkan">${[['cab','Urut cabang'],['skor','Nilai terendah dulu']].map(([v,l])=>`<button class="${S.sort===v?'on':''}" data-act="sort" data-id="${v}" aria-pressed="${S.sort===v}">${l}</button>`).join('')}</div>`;
+const sortSeg=()=>`<div class="seg" role="group" aria-label="Urutkan">${[['cab','Urut cabang'],['skor','KPI terendah dulu']].map(([v,l])=>`<button class="${S.sort===v?'on':''}" data-act="sort" data-id="${v}" aria-pressed="${S.sort===v}">${l}</button>`).join('')}</div>`;
 function rapor(){
  const p=S.me.peran,rows=S.D.cabang.filter(c=>myView().includes(c.id)),own=p==='pic'||p==='kapos';
  const sks=rows.map(skorOf).filter(v=>v!=null),gs=sks.length?sum(sks)/sks.length:null;
  const hasT=rows.filter(c=>c.h1&&h1Of(c.id)&&h1Of(c.id).t),pr=sum(hasT.map(c=>h1Of(c.id).pr)),tt=sum(hasT.map(c=>h1Of(c.id).t));
  const sold=sum(hasT.map(c=>h1Of(c.id).s)),left=S.D.sal.dim-S.D.sal.lastDay,need=Math.max(0,tt-sold);
  const short=n=>esc(String(n||'').replace(/^Pos (Servis )?/,''));
- const ranked=rows.map(c=>({c,v:skorOf(c)})).sort((a,b)=>(b.v??-1)-(a.v??-1));
- const rankCard=`<div class="sec"><div class="sech"><h2>Peringkat cabang</h2><span>Nilai dari 10</span></div><div class="card rank"><ol class="rl">${ranked.map((x,i)=>`<li><button data-act="cab" data-id="${x.c.id}"><span class="no ${i===0&&x.v!=null?'p1':''}">${i+1}</span><span class="nm"><b>${short(x.c.nama)}</b><small>${ownerOf(x.c.id).map(u=>esc(nm(u.email))).join(', ')||'—'}</small></span><i class="dot ${skS(x.v)}"></i><b class="v ${skS(x.v)==='r'?'r':''}">${x.v==null?'—':dec(x.v)}</b></button></li>`).join('')}</ol></div></div>`;
+ const RS=S.rs||'unit',BLP=BLN[(S.D.ref.getMonth()+11)%12],kunci={unit:j=>j.s,target:j=>j.p??-1,naik:j=>j.np??-999}[RS];
+ const ranked=rows.map(c=>({c,j:jualOf(c)})).filter(x=>x.j).sort((a,b)=>kunci(b.j)-kunci(a.j)||b.j.s-a.j.s);
+ const rankCard=`<div class="sec"><div class="sech"><h2>Peringkat penjualan</h2><span>1–${S.D.sal.lastDay} ${BLN[S.D.ref.getMonth()]}</span></div><div class="card rank"><div class="seg rks" role="group" aria-label="Urutkan peringkat">${[['unit','Unit terjual'],['target','Capai target'],['naik',`Naik dari ${BLP}`]].map(([v,l])=>`<button class="${RS===v?'on':''}" data-act="rkurut" data-id="${v}" aria-pressed="${RS===v}">${l}</button>`).join('')}</div><ol class="rl">${ranked.map((x,i)=>{const j=x.j;return`<li><button class="rkb" data-act="cab" data-id="${x.c.id}"><span class="no ${i===0?'p1':''}">${i+1}</span><span class="nm"><b>${short(x.c.nama)}</b><small>${ownerOf(x.c.id).map(u=>esc(nm(u.email))).join(', ')||'—'}</small></span><span class="rka"><span class="${RS==='unit'?'on':''}"><i>Terjual</i><b>${num(j.s)}</b></span><span class="${RS==='target'?'on':''}"><i>Target</i><b>${j.t?num(j.t):'—'}</b></span><span class="${RS==='naik'?'on':''}"><i>vs ${BLP}</i><b class="${j.n>0?'nk':j.n<0?'tr':''}">${j.n>0?'+':j.n<0?'−':''}${num(Math.abs(j.n))}</b></span></span><span class="rkt"><i class="${j.w}" style="width:${Math.min(100,j.p||0)}%"></i></span><small class="rkc">${j.t?`${Math.round(j.p)}% dari target, perkiraan akhir bulan ${Math.round(j.pr)}%`:'Target belum diisi'} · ${BLP} ${num(j.lr)} unit${j.gc?` · GC ${num(j.gc)} unit terpisah`:''}</small></button></li>`}).join('')||'<li class="note" style="padding:14px 0">Belum ada penjualan.</li>'}</ol><p class="note" style="padding:12px 0 14px">Terjual = retail tanpa GC. ${BLP} dihitung di tanggal yang sama (1–${S.D.sal.lastDay}). Garis menunjukkan target yang sudah tercapai, warnanya dari perkiraan akhir bulan.</p></div></div>`;
  const pct=tt?Math.round(pr/tt*100):null,tc=pct>=100?'g':'y';
  const targetCard=`<div class="card tcard"><p class="lab">Perkiraan akhir bulan</p>${tt?`<div class="trow"><b>${num(Math.round(pr))} dari ${num(tt)} unit</b><em class="${tc}">${pct}%</em></div><div class="tbar"><i class="${tc}" style="width:${Math.min(100,pct)}%"></i></div><p class="note">${pct>=100?'Perkiraan sudah tembus target.':(left?`Sisa ${num(need)} unit lagi (target ${num(tt)} dikurangi retail terjual ${num(sold)}) dalam ${left} hari (${S.D.sal.lastDay+1}–${S.D.sal.dim} ${BLN[S.D.ref.getMonth()]}), jadi butuh sekitar ${num(Math.ceil(need/left))} unit per hari supaya tembus target.`:`Kurang ${num(need)} unit untuk tembus target, dan bulan ini sudah habis.`)}</p><p class="note" style="font-size:12px;margin-top:8px;opacity:.85">${WRN()}</p>`:'<p class="note">Target bulan ini belum diisi HO.</p>'}</div>`;
  const wk=(()=>{const h=new Date().getHours();return h<11?'pagi':h<15?'siang':h<18?'sore':'malam'})();
  const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
- const rinci=open=>`<details class="card rinci" ${open?'open':''} data-rinci><summary><span><b>Rincian nilai per bagian</b><small>Tabel lengkap tiap cabang. Ketuk cabang untuk asal angkanya.</small></span>${chev}</summary><div class="rin"><div class="sh"><div>${legend()}</div>${sortSeg()}</div>${matrix(rows)}</div></details>`;
+ const rinci=open=>`<details class="card rinci" ${open?'open':''} data-rinci><summary><span><b>KPI kegiatan per cabang</b><small>Laporan, live, member, review, prospek, dan lapangan. Tidak memengaruhi peringkat penjualan.</small></span>${chev}</summary><div class="rin">${rows.length&&sum(rows.map(kgIsi))/rows.length<4?`<p class="note" style="margin:0 0 12px">Baru sekitar ${num(Math.round(sum(rows.map(kgIsi))/rows.length))} dari ${KG.length} kegiatan yang ada angkanya, jadi KPI ini belum bisa dipakai menilai.</p>`:''}<div class="sh"><div>${legend()}</div>${sortSeg()}</div>${matrix(rows)}</div></details>`;
  if(own){
   return`<section class="greet"><p class="lab">Rapor wilayah · Minggu ${weekLabel()}</p><h1><span class="lt">Halo ${esc(first(S.me.nama))},</span><br>${esc(areaName(rows.map(c=>c.id)))}.</h1><p class="note">Angka merah dan kuning muncul di Laporan dan wajib ditanggapi.</p></section>
   <section class="dash"><div class="col">${targetCard}</div><div class="col">${rankCard}</div></section>
@@ -2320,7 +2332,7 @@ function rapor(){
  ${rinci(!!S.rinci)}
  <section><div class="boxes">
   <div class="card y" id="bx1"><h3>Belum lapor atau revisi <b class="num">${late.length}</b></h3><ul>${late.map(x=>`<li><b>${esc(x.u.nama)} · ${esc((x.u.cabang||[]).map(cn).join(', '))}</b><small>${x.l?x.l.status==='revisi'?'Diminta revisi':'Masih draft':'Belum ada laporan minggu ini'}</small><div class="row"><a class="btn alt sm" target="_blank" rel="noopener" href="https://wa.me/${esc(waNo(x.u.wa))}?text=${encodeURIComponent(`Pak ${nm(x.u.email)}, laporan mingguan ${(x.u.cabang||[]).map(cn).join(', ')} belum masuk. Mohon diisi di Pusat Laporan sebelum Minggu 21.00. Terima kasih.`)}">Ingatkan lewat WA</a></div></li>`).join('')||'<li>Semua laporan sudah masuk.</li>'}</ul></div>
-  <div class="card r" id="bx2"><h3>Merah di banyak laporan <b class="num">${hot.length}</b></h3><ul>${hot.map(x=>`<li data-act="cab" data-id="${x.c.id}"><b>${esc(x.c.nama)} · ${x.r.length} merah · nilai ${dec(skorOf(x.c))}</b><small>${x.r.map(y=>M[y.k].h).join(', ')}</small></li>`).join('')||'<li>Tidak ada.</li>'}</ul></div>
+  <div class="card r" id="bx2"><h3>Merah di banyak laporan <b class="num">${hot.length}</b></h3><ul>${hot.map(x=>`<li data-act="cab" data-id="${x.c.id}"><b>${esc(x.c.nama)} · ${x.r.length} merah</b><small>${x.r.map(y=>M[y.k].h).join(', ')}</small></li>`).join('')||'<li>Tidak ada.</li>'}</ul></div>
   <div class="card au" id="bx3"><h3>Perlu keputusan <b class="num">${kp.length}</b></h3><ul>${S.D.kep.slice(0,8).map(k=>`<li><b>${esc(k.judul)}</b><small>${esc(k.isi||'')}</small><small>Dari ${who(k.dari)} · ${esc(k.sumber||'')}</small>${k.status==='tunggu'?(S.me.peran==='dir'?`<input class="inp" id="kn-${k.id}" placeholder="Catatan (opsional)" aria-label="Catatan keputusan" style="margin-top:6px"><div class="row" style="margin-top:6px"><button class="btn sm" data-act="kep" data-id="${k.id}|setuju">Setujui</button><button class="btn alt sm" data-act="kep" data-id="${k.id}|tolak">Tolak</button><button class="btn alt sm" data-act="kep" data-id="${k.id}|data">Minta data</button></div>`:'<small>Menunggu Owner.</small>'):`<div class="row">${st(k.status)}<small>${esc(k.catatan||'')}</small></div>`}</li>`).join('')||'<li>Tidak ada.</li>'}</ul></div>
  </div></section>
  ${ringkas(rows)}`;
@@ -2351,10 +2363,10 @@ function ringkas(rows){
  const over=hasT.filter(c=>{const f=fcOf(c.id),a=h1Of(c.id);return f!=null&&f>a.pr*1.25&&f-a.pr>=2}).map(c=>c.nama);
  const kr=[];S.D.laporan.forEach(l=>((l.isi||{}).kredit||[]).forEach(k=>kr.push(k)));const kra={};kr.forEach(k=>kra[k.alasan]=(kra[k.alasan]||0)+(+k.jumlah||1));
  const ah=rows.filter(c=>{const m=mv(c.id,'ahass','rev');return m&&m.target}),T0=sum(ah.map(c=>mv(c.id,'ahass','rev').target)),T1=sum(ah.map(c=>mv(c.id,'ahass','rev').nilai));
- const fin=s.finco&&s.finco[0],low=rows.map(c=>({c,v:skorOf(c)})).filter(x=>x.v!=null).sort((a,b)=>a.v-b.v).slice(0,2);
+ const fin=s.finco&&s.finco[0],low=rows.map(c=>({c,j:jualOf(c)})).filter(x=>x.j&&x.j.t).sort((a,b)=>a.j.p-b.j.p).slice(0,2);
  const it=[
   `<b>Penjualan:</b> ${num(s.total)} unit sampai tanggal ${s.lastDay}${s.prevTotal?`, ${s.total>=s.prevTotal?'naik':'turun'} ${Math.abs(Math.round(gr(s.prevTotal,s.total)))}% dari periode sama bulan lalu`:''}; cash ${num(s.cash)}, kredit ${num(s.kredit)}${fin?`, ${fin[0]} memegang ${Math.round(fin[1]/Math.max(1,s.kredit)*100)}% kredit`:''}. ${t?`Cabang dengan target mengarah ke ${Math.round(pr)} dari ${t} unit (${Math.round(pr/t*100)}%).`:''}${over.length?` Perkiraan ${over.join(', ')} jauh di atas proyeksi.`:''}${noT.length?` Target ${noT.join(', ')} belum diisi.`:''}`,
-  low.length?`<b>Nilai terendah:</b> ${low.map(x=>`${x.c.nama} ${dec(x.v)}`).join(', ')}.`:'',
+  low.length?`<b>Penjualan terendah dibanding target:</b> ${low.map(x=>`${x.c.nama} ${num(x.j.s)} dari ${num(x.j.t)} unit (${Math.round(x.j.p)}%)`).join(', ')}.`:'',
   kr.length?`<b>Kredit ditolak</b> yang dilaporkan: ${Object.entries(kra).map(([a,n])=>`${a} ${n}`).join(', ')}.`:'',
   T0?`<b>AHASS</b> tanpa LCR ${pf(gr(T0,T1))} dibanding bulan lalu di tanggal yang sama.`:'',
   `<b>Tiket</b> terbuka ${S.D.tiket.filter(x=>x.status!=='selesai').length}, terlambat ${S.D.tiket.filter(x=>x.status!=='selesai'&&dueTxt(x.batas)[1]==='r').length}.`].filter(Boolean);
@@ -2364,7 +2376,7 @@ function fcOf(id){for(const l of S.D.laporan){const a=l.isi&&l.isi.ang&&l.isi.an
 function openCab(id){
  const c=CB(id),cs=cellsOf(c),os=ownerOf(id),tk=S.D.tiket.filter(t=>t.cabang===id&&t.status!=='selesai'),pr=S.D.tugas.filter(t=>t.cabang===id&&t.status!=='selesai'),sk=skorOf(c);
  $id('dwb').innerHTML=`<p class="lab">${esc(c.id)}${(c.alias||[]).length?' · disebut juga '+esc(c.alias.join(', ')):''}</p><h2 style="margin:6px 0">${esc(c.nama)}</h2><p class="note">${os.map(u=>`${esc(u.jabatan)} · ${esc(first(u.nama))}`).join(', ')}</p>
- <div class="row" style="gap:16px;margin-top:14px">${skorBox(sk)}<p class="note" style="max-width:40ch">Nilai = rata-rata lampu: hijau 10, kuning 6, merah 2. Lampu abu-abu tidak dihitung.</p></div>
+ <div class="row" style="gap:16px;margin-top:14px">${jualBox(c)}${skorBox(sk)}<p class="note" style="max-width:40ch">KPI = rata-rata lampu kegiatan: hijau 10, kuning 6, merah 2. Yang abu-abu tidak dihitung.</p></div>
  <div class="dl">${cs.map(x=>`<div class="dlr ${x.s}"><div><b>${M[x.k].h}</b><small>${M[x.k].src}</small></div><div class="v num">${esc(x.v)}${x.u?`<small>${esc(x.u)}</small>`:''}</div>${x.d?`<p>${esc(x.d)}</p>`:''}</div>`).join('')}</div>
  <h3>Masalah dan tugas yang belum selesai</h3>${pr.length?`<ol class="rl">${pr.map(x=>`<li><b>${esc(x.judul)}</b><br><span class="note">${esc(x.hasil||x.langkah||'')}</span></li>`).join('')}</ol>`:'<p class="empty">Belum ada.</p>'}
  <h3 style="margin-top:18px">Tiket terbuka</h3>${tk.length?tk.map(t=>`<p class="lg"><b>${esc(t.judul)}</b><br><small class="note">${who(t.dari)} → ${who(t.ke)} · ${dueTxt(t.batas)[0]}</small></p>`).join(''):'<p class="empty">Tidak ada.</p>'}`;
@@ -2401,7 +2413,7 @@ function cabV10(c,cs,os,tk,pr,sk){
   return`<details class="v10c v10t ${st}"><summary>${W10(ic,'v10ci')}<span class="v10ct"><b>${esc(x.judul)}</b>${x.hasil||x.langkah?`<small>${esc(x.hasil||x.langkah)}</small>`:''}</span>${tdue(x)}<span class="v10cv2" aria-hidden="true"></span></summary>${det.length?`<dl>${det.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}</details>`}).join(''):empty('Belum ada masalah atau tugas yang terbuka.');
  const tik=tk.length?tk.map(t=>{const[d,s]=dtn(t.batas);return`<button type="button" class="v10c v10ti" data-act="v10tk" data-id="${t.id}|${c.id}">${W10('tiket','v10ci')}<div class="v10ct"><b>${esc(t.judul)}</b><small>${who(t.dari)} → ${who(t.ke)}</small></div><span class="v10b ${s}">${W10('kalender','v10bi')}${esc(d)}</span><span class="v10cv2" aria-hidden="true"></span></button>`}).join(''):empty('Tidak ada tiket terbuka.');
  return`<div class="v10dh" data-dt="Detail Rapor"><p class="lab">${esc(c.id)}${(c.alias||[]).length?' · disebut juga '+esc(c.alias.join(', ')):''}</p><h2>${esc(c.nama)}</h2><p class="note">${os.map(u=>`${esc(u.jabatan)} · ${esc(first(u.nama))}`).join(', ')||'Belum ada penanggung jawab'}</p></div>
- <div class="v10top">${skorBox(sk)}<p class="note">Nilai cabang dari 10. Hijau aman, kuning perlu dikejar, merah bermasalah.</p></div>
+ <div class="v10top">${jualBox(c)}${skorBox(sk)}<p class="note">Kiri: retail terjual dan targetnya. Kanan: KPI kegiatan, dihitung terpisah.</p></div>
  ${sec('info','lapangan','Lapangan','Log kegiatan',lg.length||null,lap)}
  ${sec('problem','peringatan','Masalah &amp; Tugas',pr.length?'Tekan untuk lihat detail':'',pr.length,tug)}
  ${sec('info','tiket','Tiket Terbuka','',tk.length||null,tik)}
@@ -2971,6 +2983,7 @@ document.addEventListener('click',async e=>{
   case'close':closeDw();break;
   case'jump':{const t=$id(id);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});break}
   case'sort':S.sort=id;await render(false);break;
+  case'rkurut':{S.rs=id;const y=scrollY;await render(false);scrollTo(0,y);break}
   case'seg':{const i=id.lastIndexOf('|'),k=id.slice(0,i),v=id.slice(i+1);setP(draft(),k,v);b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});if(k==='log.jenis'&&KV()){await render(false);break}refreshSteps();break}
   case'jkopen':if(J2()){JOKO2.chat();break}S.jko=!S.jko;jokoCatat();if(!S.jko)jokoStop();jokoMount();break;
   case'jkplay':jokoSpeak();break;
