@@ -447,7 +447,15 @@ section{margin:26px 0 40px}
 @media (max-width:860px){.login{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:12px}.login h1{font-size:clamp(38px,10vw,52px)}}
 @media (max-width:480px){.lights{gap:4px;padding:6px 7px}.lights i{width:12px;height:12px}.tw-h b{font-size:19px}.tw-r .lp{display:none}.tw-r{grid-template-columns:38px 3px minmax(0,1fr) 48px;gap:10px}}
 </style>
-<main id="app" class="wrap"><p class="note" style="padding:48px 0">Menyalakan panel…</p></main>
+<main id="app" class="wrap"><p class="note" id="nyala" style="padding:48px 0">Menyalakan panel…</p></main>
+<script>
+/* Penjaga layar awal: berdiri sendiri, jadi tetap jalan walau skrip utama macet. Lewat 8 detik, tampilkan tombol, jangan diam. */
+(function(){function bantu(){var n=document.getElementById('nyala');if(!n||n.getAttribute('data-b'))return;n.setAttribute('data-b','1');
+ n.innerHTML='<b style="display:block;font-size:20px;margin-bottom:8px">Agak lama terbuka</b>Coba muat ulang dulu. Kalau masih sama, tekan Masuk ulang lalu minta email masuk yang baru.<span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button type="button" class="btn" id="nyUlang">Muat ulang</button><button type="button" class="btn alt" id="nyMasuk">Masuk ulang</button></span>';
+ document.getElementById('nyUlang').onclick=function(){location.replace(location.pathname+'?m='+Date.now()+location.hash)};
+ document.getElementById('nyMasuk').onclick=function(){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('cs-pusat-laporan-auth')===0)localStorage.removeItem(k)})}catch(e){}location.replace(location.pathname+'?m='+Date.now())}}
+ window.nyalaBantu=bantu;setTimeout(bantu,8000)})();
+</script>
 
 <style>
 /* ---------- Rapor ---------- */
@@ -1145,7 +1153,7 @@ body{background:radial-gradient(900px 520px at 8% -6%,rgba(47,209,90,.10),transp
 <div id="dw" class="dw" aria-hidden="true"><div class="dwp" role="dialog" aria-modal="true" aria-label="Detail"><button class="btn alt sm x" data-act="close">Tutup</button><div id="dwb"></div></div></div>
 <div id="toast" role="status"></div>
 
-<script src="aset/joko/joko2.js?v=4"></script>
+<script async src="aset/joko/joko2.js?v=4" onload="dispatchEvent(new Event('joko2siap'))"></script>
 <script>
 {
 'use strict';
@@ -2983,7 +2991,7 @@ async function afterAuth(email){
 const SB_SRC=['supabase.js?v=2.120.1','https://unpkg.com/@supabase/supabase-js@2.120.1/dist/umd/supabase.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js'];
 async function loadSupabase(){
  for(const src of SB_SRC){
-  try{await new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{s.remove();rej()};document.head.appendChild(s)});if(window.supabase&&window.supabase.createClient)return}catch(e){}
+  try{await new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;const t=setTimeout(rej,7000);s.onload=()=>{clearTimeout(t);res()};s.onerror=()=>{clearTimeout(t);s.remove();rej()};document.head.appendChild(s)});if(window.supabase&&window.supabase.createClient)return}catch(e){}
  }
  throw new Error('Pustaka Supabase gagal dimuat. Muat ulang halaman, atau coba jaringan lain (Wi-Fi atau operator lain).');
 }
@@ -2993,7 +3001,8 @@ async function boot(){
  DB=supaDB();asGuard();const em=await DB.session();if(em)await afterAuth(em);else loginView();
  DB.sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_IN'&&ses&&!S.me)afterAuth(ses.user.email.toLowerCase())});
 }
-boot();
+addEventListener('joko2siap',()=>{if(S.me&&S.D)jokoMount()});
+boot().catch(e=>{console.error(e);if($id('nyala'))nyalaBantu()});
 }
 </script>
 <script>window.V9_DEFAULT=true</script>
