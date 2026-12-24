@@ -351,6 +351,8 @@ tr:has(.spn):active>td{background:rgba(228,0,43,.09)}
 body.v9 #app>.login .lpanel{padding:32px 32px 28px clamp(32px,6vw,110px)!important}
 body.v9 #app>.login h1.kj{font-size:clamp(52px,min(6vw,11vh),92px)!important;white-space:nowrap}
 body.v9 #app>.login .lb{margin-bottom:24px!important}}
+.sthd{position:sticky;z-index:4;overflow:hidden;pointer-events:none;box-shadow:0 8px 12px -10px rgba(0,0,0,.8)}
+.sthd table{table-layout:fixed;margin:0!important;min-width:0!important}.sthd th{position:static!important;box-sizing:border-box;background:#141820!important}
 </style>
 </head>
 <body>
@@ -1684,6 +1686,16 @@ function jStok(){
  ${habis.length?`<p class="note" style="margin-top:12px">Laku 30 hari terakhir tapi stoknya habis: ${habis.map(([k,v])=>`${esc(k)} (${num(v)} terjual)`).join(', ')}.</p>`:''}</section>`;
 }
 
+/* Baris nama cabang di Stok tetap kelihatan waktu digulir ke bawah (usul Dani, 24 Des). Salinan kepala tabel menempel di bawah saringan dan ikut geser kanan kiri. */
+let stRO=null;
+function stKepala(){
+ if(stRO){stRO.disconnect();stRO=null}const t=document.querySelector('#app table.jst');if(!t||!t.tHead)return;
+ const w=t.closest('.scroll'),h=document.createElement('div'),c=document.createElement('table');h.className='sthd';h.setAttribute('aria-hidden','true');c.className=t.className;c.appendChild(t.tHead.cloneNode(true));h.appendChild(c);w.before(h);
+ const geser=()=>{c.style.transform=`translateX(${-w.scrollLeft}px)`},ukur=()=>{const j=document.querySelector('#app .jf'),tp=$('.top'),a=[...t.tHead.rows[0].cells],b=[...c.tHead.rows[0].cells],r=t.tHead.getBoundingClientRect();
+  a.forEach((x,i)=>{b[i].style.width=b[i].style.minWidth=b[i].style.maxWidth=x.getBoundingClientRect().width+'px'});c.style.width=t.getBoundingClientRect().width+'px';h.style.height=r.height+'px';h.style.marginBottom=-r.height+'px';
+  h.style.top=(j&&getComputedStyle(j).position==='sticky'?(parseFloat(getComputedStyle(j).top)||0)+j.offsetHeight:(tp?tp.offsetHeight:0))-1+'px';geser()};
+ w.addEventListener('scroll',geser,{passive:true});stRO=new ResizeObserver(ukur);[t,w,document.querySelector('#app .jf')].forEach(x=>x&&stRO.observe(x));ukur()}
+
 /* 3. Detail penjualan */
 function jDet(){
  const p=perRange(),C=S.JD.cur||[],P=S.JD.prev,sel=jualSel();if(!C.length)return'<section><p class="empty">Memuat…</p></section>';
@@ -2158,7 +2170,7 @@ async function render(re){
  if(S.tab==='jual')await jualPrep();
  if(re)S.AH=null;if(S.tab==='ahass')await ahPrep();
  const V={rapor,ahass:ahassView,jual:jualView,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView,tel:telView};
- app.innerHTML=asBar()+V[S.tab]();tint(app);
+ app.innerHTML=asBar()+V[S.tab]();tint(app);stKepala();
  if(S.tab==='user'&&S.me.peran==='dir'){pgMuat();j2Muat()}pgTampil();
  spin();countUp();jokoMount(); /* JOKO tidak membuka sendiri lagi (Benz 23 Des), hanya lewat tombolnya */
 }
