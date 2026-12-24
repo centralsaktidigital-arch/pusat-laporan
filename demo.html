@@ -1242,7 +1242,7 @@ function seed(){
  const W='2026-12-14';
  const cabang=[['YOS','Yos Sudarso',['Kratonan'],null,1,1],['KRA','Pos Servis Karangasem',['Karangasem','KRS'],'YOS',0,1],['PKL','Pakel',['Agratama'],null,1,1],['NSK','Nusukan',[],null,1,1],['MJ9','Mojosongo',['MJS'],null,1,1],['WNG','Wonogiri',[],null,1,1],['BTR','Pos Baturetno',['Batu'],null,1,1],['PRC','Pos Pracimantoro',[],null,1,0],['TRT','Pos Tirtomoyo',['Tirto'],null,1,0],['PRT','Purwantoro',['PWT'],null,1,1]].map((c,i)=>({id:c[0],nama:c[1],alias:c[2],induk:c[3],h1:!!c[4],ahass:!!c[5],urut:i+1}));
  const U=(email,nama,peran,fungsi,jabatan,cab,lihat,atasan)=>({email,nama,peran,fungsi,jabatan,cabang:cab,lihat,atasan,wa:'',aktif:true});
- const users=[U('benz@demo.id','Owner','dir',null,'Owner',[],[]),U('dani@demo.id','Dani Yulianto','pic',null,'PIC',['YOS','KRA','PKL'],['YOS','KRA','PKL']),U('adit@demo.id','Adhit (Wahyu Aditya)','pic',null,'PIC',['NSK'],['NSK','MJ9']),U('indra@demo.id','Indra Provianto','pic',null,'PIC',['WNG','BTR','PRC','TRT'],['WNG','BTR','PRC','TRT','PRT']),U('danu@demo.id','Danu','kapos',null,'Kapos',['MJ9'],['MJ9'],'adit@demo.id'),U('rianto@demo.id','Rianto','kapos',null,'Kapos',['PRT'],['PRT'],'indra@demo.id'),U('gilar@demo.id','M. Gilar','ho','atl','EPD ATL',[],[]),U('barly@demo.id','Barly','ho','btl','EPD BTL',[],[]),U('cindi@demo.id','Cindi','ho','crm','CRM',[],[]),U('distra@demo.id','Distra','ho','ahass','SPV AHASS',[],[]),U('riski@demo.id','Riski','sup','sales','GA',[],[]),U('nadia@demo.id','Nadia','sup','hrd','HRD',[],[])];
+ const users=[U('benz@demo.id','Owner','dir',null,'Owner',[],[]),U('dani@demo.id','Dani Yulianto','pic',null,'PIC',['YOS','KRA','PKL'],['YOS','KRA','PKL']),U('adit@demo.id','Adhit (Wahyu Aditya)','pic',null,'PIC',['NSK'],['NSK','MJ9']),U('indra@demo.id','Indra Provianto','pic',null,'PIC',['WNG','BTR','PRC','TRT'],['WNG','BTR','PRC','TRT','PRT']),U('danu@demo.id','Danu','kapos',null,'Kapos',['MJ9'],['MJ9'],'adit@demo.id'),U('rianto@demo.id','Rianto','kapos',null,'Kapos',['PRT'],['PRT'],'indra@demo.id'),U('gilar@demo.id','M. Gilar','ho','atl','EPD ATL',[],[]),U('barly@demo.id','Barly','ho','btl','EPD BTL',[],[]),U('cindi@demo.id','Cindi','ho','crm','CRM',[],[]),{...U('distra@demo.id','Distra','ho','ahass','SPV AHASS',[],[]),rp_ahass:true},U('budi@demo.id','Budi Yulianto','ho','ahass','Manager AHASS',[],[]),U('riski@demo.id','Riski','sup','sales','GA',[],[]),U('nadia@demo.id','Nadia','sup','hrd','HRD',[],[])];
  const target=Object.entries({PKL:125,YOS:125,NSK:110,MJ9:50,WNG:60,PRT:50,BTR:30,PRC:20,TRT:10}).map(([c,t])=>({bulan:'2026-12-01',cabang:c,target_retail:t,gc:0}));
  const metric=[];const M=(c,f,k,v,t)=>metric.push({minggu:W,cabang:c,fungsi:f,kunci:k,nilai:v,target:t??null,catatan:null});
  Object.entries({YOS:0,PKL:3,NSK:1,MJ9:5,WNG:7,BTR:0,PRC:0,TRT:2,PRT:0}).forEach(([c,v])=>M(c,'atl','live',v));
@@ -1370,6 +1370,7 @@ function supaDB(){
   async update(t,m,patch){let q=sb.from(t).update(patch);for(const[k,v]of Object.entries(m))q=q.eq(k,v);chk(await q)},
   async upsert(t,rows,keys){chk(await sb.from(t).upsert(rows,{onConflict:keys}))},
   async rpc(n,a){return chk(await sb.rpc(n,a))},
+  async rpcAll(n,a){let out=[];for(let i=0;i<30000;i+=1000){const d=chk(await sb.rpc(n,a).range(i,i+999))||[];out=out.concat(d);if(d.length<1000)break}return out},
   async upload(f){const p=`${(await this.session())}/${Date.now()}-${f.name.replace(/[^\w.\-]/g,'_')}`;chk(await sb.storage.from('lap-bukti').upload(p,f));return p},
   async url(p){const{data}=await sb.storage.from('lap-bukti').createSignedUrl(p,3600);return data?data.signedUrl:null}}
 }
@@ -1394,8 +1395,9 @@ const who=e=>e==='sistem'?'Sistem (cek otomatis)':(U(e)?`${esc(nm(e))}${jab(U(e)
 const CB=id=>S.D.cabang.find(c=>c.id===id);
 const cn=id=>CB(id)?CB(id).nama:(id||'Grup');
 const isHO=()=>['dir','ho','sup'].includes(S.me.peran);
-/* EPD, CRM, HRD dan GA: AHASS hanya jumlah unit entry, tanpa rupiah (database yang mengunci) */
-const ahUE=()=>!!S.me&&['ho','sup'].includes(S.me.peran)&&['atl','btl','crm','hrd','sales'].includes(S.me.fungsi);
+/* Rupiah AHASS hanya untuk Owner dan akun yang diberi tanda rp_ahass (Distra). Yang lain, termasuk PIC dan Kapos, hanya jumlah unit entry (Benz 24 Des, database yang mengunci) */
+const ahRp=()=>!!S.me&&(S.me.peran==='dir'||S.me.rp_ahass===true);
+const ahUE=()=>!!S.me&&!ahRp()&&(['pic','kapos'].includes(S.me.peran)||(['ho','sup'].includes(S.me.peran)&&['atl','btl','crm','hrd','sales','ahass'].includes(S.me.fungsi)));
 const myView=()=>isHO()?S.D.cabang.map(c=>c.id):[...new Set([...(S.me.cabang||[]),...(S.me.lihat||[])])];
 const ownerOf=id=>S.D.users.filter(u=>(u.peran==='pic'||u.peran==='kapos')&&(u.cabang||[]).includes(id));
 const areaName=ids=>ids.length<=2?ids.map(cn).join(' dan '):`${cn(ids[0])} dan ${ids.length-1} pos`;
@@ -1807,7 +1809,7 @@ const JK=()=>!!DB;
 const GUIDE={
  rapor:['Rapor','Nilai tiap cabang dari 10, dari laporan PIC dan Kapos serta angka tim HO.',['Lampu hijau berarti aman, kuning perlu dikejar, merah bermasalah.','Tekan nama cabang untuk membuka Detail Rapor: kegiatan lapangan, masalah dan tugas, tiket, dan angka cabang.','Semua isi Detail Rapor bisa ditekan untuk melihat rinciannya.']],
  jual:['Penjualan','Angka unit terjual dari Cakra, diperbarui setiap jam.',['Pilih cabang, tipe motor, atau leasing di bagian atas.','Ada lima bagian: monitoring harian, stok, detail, analisa, dan per kuartal.','Unit GC (group customer) ditandai terpisah.']],
- ahass:['AHASS','Angka bengkel AHASS per cabang: omzet, unit entry, dan part.',['Owner, SPV AHASS, PIC dan Kapos melihat angka rupiah untuk cabang yang boleh dilihat.','Tim HO lain hanya melihat unit entry, tanpa rupiah.']],
+ ahass:['AHASS','Angka bengkel AHASS per cabang: omzet, unit entry, dan part.',['Semua akun melihat jumlah unit entry, PIC dan Kapos untuk bengkelnya sendiri.','Angka rupiah, part, dan oli hanya untuk Owner dan Distra.']],
  cek:['Periksa','Laporan mingguan PIC dan Kapos yang menunggu dicek.',['Baca laporannya, lalu tekan OK kalau sudah benar.','Tekan Minta revisi kalau ada yang kurang. Permintaan revisi otomatis menjadi tiket.']],
  data:['Data','Tempat tim HO mengisi angka mingguan tiap cabang.',['Contohnya live streaming, member AHASS, Google Review, dan prospek.','Angka bisa diisi langsung di kotak, atau lewat file Excel lalu diunggah.','Angka ini yang membuat lampu di Rapor menjadi hijau, kuning, atau merah.']],
  tiket:['Tiket','Permintaan bantuan atau tugas antara cabang dan HO, lengkap dengan batas waktu.',['Tekan Buat permintaan untuk meminta bantuan ke siapa pun.','Penerima menulis tindakan atau jawabannya. Tiket hanya bisa ditutup dengan jawaban.','Tiket yang lewat batas waktu ditandai merah.']],
@@ -1821,7 +1823,7 @@ const FAQ=[
  ['Kenapa saya tidak bisa melihat cabang lain?','Setiap akun hanya melihat cabang yang menjadi tanggung jawabnya. Stok motor bisa dilihat semua cabang. Kalau perlu akses tambahan, minta ke Owner.'],
  ['Apa arti lampu hijau, kuning, dan merah?','Hijau berarti aman, kuning perlu dikejar, merah bermasalah. Lampu abu-abu berarti angkanya belum diisi dan tidak ikut dihitung. Untuk penjualan, warnanya memakai perkiraan akhir bulan (retail sejauh ini dibagi jumlah hari yang sudah lewat, dikali jumlah hari sebulan): hijau 95% target atau lebih, kuning 80–94%, merah di bawah 80%.'],
  ['Kapan angka penjualan diperbarui?','Setiap jam, langsung dari Cakra. Tidak perlu diketik.'],
- ['Kenapa di AHASS tidak ada angka rupiah?','Tim HO selain Owner dan SPV AHASS hanya melihat unit entry. Angka rupiah AHASS hanya untuk Owner, SPV AHASS, serta PIC dan Kapos untuk cabangnya.'],
+ ['Kenapa di AHASS tidak ada angka rupiah?','Angka rupiah AHASS hanya untuk Owner dan Distra. Akun lain, termasuk PIC dan Kapos, melihat jumlah unit entry.'],
  ['Kapan batas kirim laporan mingguan?','Minggu pukul 21.00. Kalau belum selesai, tekan Simpan dulu, lanjut nanti.'],
  ['Laporan saya diminta revisi, lalu bagaimana?','Permintaan revisi masuk ke menu Tiket. Perbaiki bagian yang diminta di menu Laporan, lalu kirim lagi.'],
  ['Bagaimana cara menjawab tiket?','Buka menu Tiket, tulis tindakan atau jawabannya, lalu tekan Selesai. Tiket hanya bisa ditutup dengan jawaban.'],
@@ -1911,10 +1913,10 @@ function jokoAuto(){const e=S.as?S.realEmail:S.me&&S.me.email;if(!JK()||!e||S.jk
  const wait=()=>{const L=document.querySelector('.login,#login,.lgn');if(!document.body.classList.contains('in')||(L&&L.offsetParent))return setTimeout(wait,200);(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(go)),RM?150:1100))};wait()}
 /* Owner: lihat sebagai akun lain. Hanya di layar Owner, hanya lihat; data disaring dengan aturan yang sama seperti database. */
 function asRule(u){const ho=['dir','ho','sup'].includes(u.peran),own=c=>(u.cabang||[]).includes(c)||(u.lihat||[]).includes(c),pk=['pic','kapos'].includes(u.peran);
- return{ho,L:c=>ho||own(c),AH:c=>u.peran==='dir'||u.fungsi==='ahass'||(pk&&own(c)),HR:u.peran==='dir'||u.fungsi==='hrd',HP:c=>u.peran==='dir'||u.fungsi==='crm'||(pk&&own(c))}}
+ return{ho,L:c=>ho||own(c),AH:c=>u.peran==='dir'||u.rp_ahass===true,UE:c=>(pk&&own(c))||u.fungsi==='ahass',HR:u.peran==='dir'||u.fungsi==='hrd',HP:c=>u.peran==='dir'||u.fungsi==='crm'||(pk&&own(c))}}
 function asFilter(X,u,users){const r=asRule(u);
  X.sales=X.sales.filter(x=>r.L(x.cabang));X.logs=X.logs.filter(x=>r.L(x.cabang));
- X.metric=X.metric.filter(m=>r.L(m.cabang)&&(m.fungsi!=='ahass'||r.AH(m.cabang))&&(m.fungsi!=='hrd'||r.HR));
+ X.metric=X.metric.filter(m=>r.L(m.cabang)&&(m.fungsi!=='ahass'||r.AH(m.cabang)||(m.kunci==='ue'&&r.UE(m.cabang)))&&(m.fungsi!=='hrd'||r.HR));
  X.tiket=X.tiket.filter(t=>t.dari===u.email||t.ke===u.email||r.ho||(t.cabang&&r.L(t.cabang)));const tk=new Set(X.tiket.map(t=>t.id));X.tlog=X.tlog.filter(x=>tk.has(x.tiket_id));
  X.tugas=X.tugas.filter(t=>t.email===u.email||r.ho||(t.cabang&&r.L(t.cabang)));
  X.laporan=X.laporan.filter(l=>l.email===u.email||r.ho||users.some(x=>x.email===l.email&&x.atasan===u.email));const lp=new Set(X.laporan.map(l=>l.id));X.periksa=X.periksa.filter(p=>lp.has(p.laporan_id));
@@ -2000,7 +2002,7 @@ function tabs(){
  if(p==='dir'||p==='pic'||p==='kapos'||p==='ho'||p==='sup')T.push(['jual','Penjualan','jual']);
  if((p==='dir'||p==='pic'||p==='kapos'||S.me.fungsi==='ahass'||ahUE())&&ahVis().length)T.push(['ahass','AHASS','ahass']);
  if(p==='dir'||(p==='pic'&&S.D.users.some(u=>u.atasan===S.me.email)))T.push(['cek','Periksa','cek']);
- if(p==='dir'||p==='ho'||(p==='sup'&&FN[S.me.fungsi]))T.push(['data','Data','data']);
+ if(p==='dir'||(p==='ho'&&(S.me.fungsi!=='ahass'||ahRp()))||(p==='sup'&&FN[S.me.fungsi]))T.push(['data','Data','data']);
  T.push(['tiket','Tiket','tiket']);
  if(KV()&&S.me.fungsi==='crm')T.push(['tel','Cek Telepon','user']);
  if(p==='dir')T.push(['user','Pengguna','user']);
@@ -2028,7 +2030,7 @@ const ahVis=()=>{const v=myView();return S.D.cabang.filter(c=>c.ahass&&v.include
 async function ahPrep(){
  const ref=S.D.ref,d0=iso(new Date(ref.getFullYear(),ref.getMonth()-1,1)),d1=iso(ref),k=d0+'|'+d1;
  if(S.AH&&S.AH.k===k)return;
- try{if(ahUE()){const[t0,pos]=await Promise.all([DB.demo||S.as?DB.all('lap_ahass_trx',{gte:{tanggal:d0},lte:{tanggal:d1}}):DB.rpc('lap_ahass_ue',{p_dari:d0,p_sampai:d1}),DB.all('lap_ahass_pos').catch(()=>[])]);
+ try{if(ahUE()){const[t0,pos]=await Promise.all([DB.demo||S.as?DB.all('lap_ahass_trx',{gte:{tanggal:d0},lte:{tanggal:d1}}):DB.rpcAll('lap_ahass_ue',{p_dari:d0,p_sampai:d1}),DB.all('lap_ahass_pos').catch(()=>[])]);
    const trx=(t0||[]).map(r=>{const{jasa,part,...o}=r;return o});S.AH={k,trx,item:[],pos,ue:1};return}
   const[trx,item,pos]=await Promise.all([DB.all('lap_ahass_trx',{gte:{tanggal:d0},lte:{tanggal:d1}}),DB.all('lap_ahass_item',{gte:{tanggal:d0},lte:{tanggal:d1}}),DB.all('lap_ahass_pos').catch(()=>[])]);
   if(S.as){const r=asRule(S.me);S.AH={k,trx:trx.filter(x=>r.AH(x.cabang||'')),item:item.filter(x=>r.AH(x.cabang||'')),pos};return}
@@ -2322,7 +2324,7 @@ function rapor(){
  ${ringkas(rows)}`;
 }
 function hoRapor(rows,wk,targetCard){
- const me=S.me,fn=me.fungsi,F=FN[fn],keys=Object.keys(M).filter(k=>M[k].o===fn),nmF=F?F.t:(me.jabatan||'bagianmu');
+ const me=S.me,fn=me.fungsi,F=FN[fn],keys=Object.keys(M).filter(k=>M[k].o===fn&&(k!=='ahr'||ahRp())),nmF=F?F.t:(me.jabatan||'bagianmu');
  const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
  const mineT=S.D.tiket.filter(t=>t.ke===me.email&&t.status!=='selesai'),lateT=mineT.filter(t=>dueTxt(t.batas)[1]==='r');
  const cells=rows.map(c=>({c,x:keys.map(k=>({k,...M[k].f(c)})).filter(x=>x.s!=='x')})).filter(o=>o.x.length);
@@ -2332,7 +2334,7 @@ function hoRapor(rows,wk,targetCard){
  const its=[];
  if(mineT.length)its.push(go('tab','tiket',lateT.length?'r':'y',I3('tiket'),`${mineT.length} tiket untuk kamu`,lateT.length?`${lateT.length} sudah lewat batas waktu`:'Jawab lalu tekan Selesai'));
  if(red.length)its.push(go('jump','fncard','r',I3('peringatan'),`${red.length} cabang merah di ${esc(nmF)}`,red.slice(0,5).map(o=>short(o.c.nama)).join(', ')));
- if(F&&fn!=='sales'&&empty.length)its.push(go('tab','data','y',I3('dokumen'),`${empty.length} cabang belum ada angka`,'Isi di menu Data'));
+ if(F&&fn!=='sales'&&(fn!=='ahass'||ahRp())&&empty.length)its.push(go('tab','data','y',I3('dokumen'),`${empty.length} cabang belum ada angka`,'Isi di menu Data'));
  if(!its.length)its.push(go('tab','tiket','zero',I3('lencana'),'Semua beres','Tidak ada tiket atau angka merah untuk bagianmu'));
  const resp=[];S.D.laporan.forEach(l=>{const u=U(l.email);if(!u)return;Object.entries((l.isi||{}).ho||{}).forEach(([id,o])=>keys.forEach(k=>{const v=o&&o[k];if(v&&String(v).trim())resp.push({u,id,k,v:String(v).trim(),l})}))});
  const fncard=keys.length?`<div class="sec" id="fncard"><div class="sech"><h2>Angka ${esc(nmF)} per cabang</h2><span>${legendMini()}</span></div><div class="card rank"><ol class="rl fnl">${cells.map(o=>`<li><button data-act="cab" data-id="${o.c.id}"><span class="nm"><b>${short(o.c.nama)}</b><small>${ownerOf(o.c.id).map(u=>esc(nm(u.email))).join(', ')||'—'}</small></span><span class="fv">${o.x.map(x=>`<span class="st ${x.s}">${esc(M[x.k].h)} · ${esc(x.v)}</span>`).join('')}</span></button></li>`).join('')||'<li class="note" style="padding:12px 0">Belum ada cabang.</li>'}</ol></div></div>`:'';
@@ -2909,6 +2911,7 @@ function editUser(email){
  $id('dwb').innerHTML=`<p class="lab">Pengguna</p><h2 style="margin:6px 0 4px">${u.email?esc(u.nama):'Pengguna baru'}</h2>
  <label class="field"><span>Email</span><input class="inp" id="eu-email" type="email" value="${esc(u.email)}"></label><label class="field"><span>Nama</span><input class="inp" id="eu-nama" value="${esc(u.nama)}"></label><label class="field"><span>Jabatan</span><input class="inp" id="eu-jab" value="${esc(u.jabatan||'')}"></label>
  <div class="g2"><label class="field"><span>Peran</span><select class="inp" id="eu-peran">${[['dir','Owner'],['pic','PIC'],['kapos','Kapos'],['ho','Staff HO'],['sup','Pendukung (GA/HRD/data)']].map(([v,l])=>`<option value="${v}" ${u.peran===v?'selected':''}>${l}</option>`).join('')}</select></label><label class="field"><span>Fungsi</span><select class="inp" id="eu-fn"><option value="">—</option>${['atl','btl','crm','ahass','sales','ga','hrd'].map(v=>`<option ${u.fungsi===v?'selected':''}>${v}</option>`).join('')}</select></label></div>
+  <label class="field"><span>Rupiah AHASS</span><select class="inp" id="eu-rp"><option value="">Tidak boleh lihat</option><option value="1" ${u.rp_ahass?'selected':''}>Boleh lihat</option></select></label>
  <div class="field"><span>Cabang yang ia isi laporannya</span><div class="row">${ck('c',u.cabang||[])}</div></div><div class="field"><span>Cabang yang boleh ia lihat</span><div class="row">${ck('l',u.lihat||[])}</div></div>
  <label class="field"><span>Atasan (untuk Kapos)</span><select class="inp" id="eu-at"><option value="">—</option>${S.D.users.filter(x=>x.peran==='pic').map(x=>`<option value="${esc(x.email)}" ${u.atasan===x.email?'selected':''}>${esc(x.nama)}</option>`).join('')}</select></label>
  <label class="field"><span>Nomor WA</span><input class="inp" id="eu-wa" inputmode="tel" value="${esc(u.wa||'')}" placeholder="628…"></label>
@@ -2917,7 +2920,7 @@ function editUser(email){
 }
 async function saveUser(old){
  const email=$id('eu-email').value.trim().toLowerCase(),nama=$id('eu-nama').value.trim();if(!/^\S+@\S+\.\S+$/.test(email)||!nama){$id('eu-e').textContent='Isi email dan nama dengan benar.';return}
- const row={email,nama,jabatan:$id('eu-jab').value.trim()||null,peran:$id('eu-peran').value,fungsi:$id('eu-fn').value||null,cabang:$$('[data-c]').filter(x=>x.checked).map(x=>x.dataset.c),lihat:$$('[data-l]').filter(x=>x.checked).map(x=>x.dataset.l),atasan:$id('eu-at').value||null,wa:$id('eu-wa').value.trim()||null,aktif:$id('eu-ak').checked};
+ const row={email,nama,jabatan:$id('eu-jab').value.trim()||null,peran:$id('eu-peran').value,fungsi:$id('eu-fn').value||null,rp_ahass:$id('eu-rp').value==='1',cabang:$$('[data-c]').filter(x=>x.checked).map(x=>x.dataset.c),lihat:$$('[data-l]').filter(x=>x.checked).map(x=>x.dataset.l),atasan:$id('eu-at').value||null,wa:$id('eu-wa').value.trim()||null,aktif:$id('eu-ak').checked};
  row.lihat=[...new Set([...row.lihat,...row.cabang])];
  try{if(old)await DB.update('lap_users',{email:old},row);else await DB.insert('lap_users',row);closeDw();await render(true);toast('Pengguna tersimpan.')}catch(e){$id('eu-e').textContent=e.message}
 }
