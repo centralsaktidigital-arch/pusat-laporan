@@ -1397,7 +1397,7 @@ const cn=id=>CB(id)?CB(id).nama:(id||'Grup');
 const isHO=()=>['dir','ho','sup'].includes(S.me.peran);
 /* Rupiah AHASS hanya untuk Owner dan akun yang diberi tanda rp_ahass (Distra). Yang lain, termasuk PIC dan Kapos, hanya jumlah unit entry (Benz 24 Des, database yang mengunci) */
 const rpOk=u=>u.peran==='dir'||(u.rp_ahass===undefined?u.fungsi==='ahass':u.rp_ahass===true),ahRp=()=>!!S.me&&rpOk(S.me);
-const ahUE=()=>!!S.me&&!ahRp()&&(['pic','kapos'].includes(S.me.peran)||(['ho','sup'].includes(S.me.peran)&&['atl','btl','crm','hrd','sales','ahass'].includes(S.me.fungsi)));
+const ahUE=()=>!!S.me&&!ahRp()&&(['pic','kapos'].includes(S.me.peran)||(['ho','sup'].includes(S.me.peran)&&['atl','crm','hrd','ahass'].includes(S.me.fungsi)));
 const myView=()=>isHO()?S.D.cabang.map(c=>c.id):[...new Set([...(S.me.cabang||[]),...(S.me.lihat||[])])];
 const ownerOf=id=>S.D.users.filter(u=>(u.peran==='pic'||u.peran==='kapos')&&(u.cabang||[]).includes(id));
 const areaName=ids=>ids.length<=2?ids.map(cn).join(' dan '):`${cn(ids[0])} dan ${ids.length-1} pos`;
@@ -1809,7 +1809,7 @@ const JK=()=>!!DB;
 const GUIDE={
  rapor:['Rapor','Nilai tiap cabang dari 10, dari laporan PIC dan Kapos serta angka tim HO.',['Lampu hijau berarti aman, kuning perlu dikejar, merah bermasalah.','Tekan nama cabang untuk membuka Detail Rapor: kegiatan lapangan, masalah dan tugas, tiket, dan angka cabang.','Semua isi Detail Rapor bisa ditekan untuk melihat rinciannya.']],
  jual:['Penjualan','Angka unit terjual dari Cakra, diperbarui setiap jam.',['Pilih cabang, tipe motor, atau leasing di bagian atas.','Ada lima bagian: monitoring harian, stok, detail, analisa, dan per kuartal.','Unit GC (group customer) ditandai terpisah.']],
- ahass:['AHASS','Angka bengkel AHASS per cabang: omzet, unit entry, dan part.',['Semua akun melihat jumlah unit entry, PIC dan Kapos untuk bengkelnya sendiri.','Angka rupiah, part, dan oli hanya untuk Owner dan Distra.']],
+ ahass:['AHASS','Angka bengkel AHASS per cabang: omzet, unit entry, dan part.',['Isinya jumlah unit entry. PIC dan Kapos hanya melihat bengkelnya sendiri.','Angka rupiah, part, dan oli hanya untuk Owner dan Distra.']],
  cek:['Periksa','Laporan mingguan PIC dan Kapos yang menunggu dicek.',['Baca laporannya, lalu tekan OK kalau sudah benar.','Tekan Minta revisi kalau ada yang kurang. Permintaan revisi otomatis menjadi tiket.']],
  data:['Data','Tempat tim HO mengisi angka mingguan tiap cabang.',['Contohnya live streaming, member AHASS, Google Review, dan prospek.','Angka bisa diisi langsung di kotak, atau lewat file Excel lalu diunggah.','Angka ini yang membuat lampu di Rapor menjadi hijau, kuning, atau merah.']],
  tiket:['Tiket','Permintaan bantuan atau tugas antara cabang dan HO, lengkap dengan batas waktu.',['Tekan Buat permintaan untuk meminta bantuan ke siapa pun.','Penerima menulis tindakan atau jawabannya. Tiket hanya bisa ditutup dengan jawaban.','Tiket yang lewat batas waktu ditandai merah.']],
@@ -1823,7 +1823,7 @@ const FAQ=[
  ['Kenapa saya tidak bisa melihat cabang lain?','Setiap akun hanya melihat cabang yang menjadi tanggung jawabnya. Stok motor bisa dilihat semua cabang. Kalau perlu akses tambahan, minta ke Owner.'],
  ['Apa arti lampu hijau, kuning, dan merah?','Hijau berarti aman, kuning perlu dikejar, merah bermasalah. Lampu abu-abu berarti angkanya belum diisi dan tidak ikut dihitung. Untuk penjualan, warnanya memakai perkiraan akhir bulan (retail sejauh ini dibagi jumlah hari yang sudah lewat, dikali jumlah hari sebulan): hijau 95% target atau lebih, kuning 80–94%, merah di bawah 80%.'],
  ['Kapan angka penjualan diperbarui?','Setiap jam, langsung dari Cakra. Tidak perlu diketik.'],
- ['Kenapa di AHASS tidak ada angka rupiah?','Angka rupiah AHASS hanya untuk Owner dan Distra. Akun lain, termasuk PIC dan Kapos, melihat jumlah unit entry.'],
+ ['Kenapa di AHASS tidak ada angka rupiah?','Angka rupiah AHASS hanya untuk Owner dan Distra. Akun lain yang punya menu AHASS, termasuk PIC dan Kapos, hanya melihat jumlah unit entry.'],
  ['Kapan batas kirim laporan mingguan?','Minggu pukul 21.00. Kalau belum selesai, tekan Simpan dulu, lanjut nanti.'],
  ['Laporan saya diminta revisi, lalu bagaimana?','Permintaan revisi masuk ke menu Tiket. Perbaiki bagian yang diminta di menu Laporan, lalu kirim lagi.'],
  ['Bagaimana cara menjawab tiket?','Buka menu Tiket, tulis tindakan atau jawabannya, lalu tekan Selesai. Tiket hanya bisa ditutup dengan jawaban.'],
