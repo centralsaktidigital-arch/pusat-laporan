@@ -353,6 +353,12 @@ body.v9 #app>.login h1.kj{font-size:clamp(52px,min(6vw,11vh),92px)!important;whi
 body.v9 #app>.login .lb{margin-bottom:24px!important}}
 .sthd{position:sticky;z-index:4;overflow:hidden;pointer-events:none;box-shadow:0 8px 12px -10px rgba(0,0,0,.8)}
 .sthd table{table-layout:fixed;margin:0!important;min-width:0!important}.sthd th{position:static!important;box-sizing:border-box;background:#141820!important}
+/* Stok: kolom Varian menempel di kiri waktu tabel digeser */
+.jst .vr{position:sticky;left:0;z-index:2;background:#13202D!important}.jst .sgh .vr{background:#1B2734!important}.jst .jtot .vr{background:#1B2734!important}
+.jst .vr.ul{color:transparent}body #app table.jst.tb td.vr.ul{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}.gsr .vr.ul{color:#8FA3B8}
+.gsr .vr,.sthd.gsr th:first-child{box-shadow:10px 0 12px -10px rgba(0,0,0,.95)}
+.sthd th:first-child{position:relative!important;z-index:2}
+@media(max-width:700px){.jst .vr,.jst thead th:first-child{width:122px;min-width:122px!important;max-width:122px!important;white-space:normal!important;line-height:1.25;overflow-wrap:break-word}.jst td.vr:not(:has(button)){font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -1677,12 +1683,12 @@ function jStok(){
  const habis=!lk30||f.kd||f.warna||f.st?[]:Object.entries(L30).filter(([k,v])=>v>=3&&!tipeStok[k]&&(!f.seri||seriOf(k)===f.seri)).sort((a,b)=>b[1]-a[1]).slice(0,8);
  const sl=(k,v,opts,lab)=>`<label class="jfs"><span>${lab}</span><select data-jf="${k}">${opts.map(([a,b])=>`<option value="${esc(a)}" ${String(v)===String(a)?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
  const row=(o,prev)=>{const t=tot(o),l=lk30?(L30[o.t]||0):0,low=l>0&&t<l/30*7,sameV=prev&&prev.t===o.t,sameK=sameV&&prev.kd===o.kd;
-  return`<tr${sameV?'':' class="nv"'}><td class="w2">${sameV?'':esc(o.t||'—')}</td><td>${sameK?'':esc(o.kd||'')}</td><td>${esc(o.w||'')}</td><td>${o.y||''}</td>${cols.map(c=>cell(o.c[c[0]]||0)).join('')}<td class="num ${low?'kr':''}"><b>${num(t)}</b>${low?' <span class="warn" title="Stok kurang dari jualan seminggu">menipis</span>':''}</td>${lk30?`<td class="num">${l?num(l):'—'}</td>`:''}</tr>`};
+  return`<tr${sameV?'':' class="nv"'}><td class="w2 vr${sameV?' ul':''}"${sameV?' aria-hidden="true"':''}>${esc(o.t||'—')}</td><td>${sameK?'':esc(o.kd||'')}</td><td>${esc(o.w||'')}</td><td>${o.y||''}</td>${cols.map(c=>cell(o.c[c[0]]||0)).join('')}<td class="num ${low?'kr':''}"><b>${num(t)}</b>${low?' <span class="warn" title="Stok kurang dari jualan seminggu">menipis</span>':''}</td>${lk30?`<td class="num">${l?num(l):'—'}</td>`:''}</tr>`};
  return`<section class="card"><div class="sh"><div><h2>Stok unit</h2><p class="note">Stok sekarang: <b>${num(all)} unit</b>, sudah termasuk Samiluwes dan Marcel. Stok semua cabang bisa dilihat semua akun, supaya bisa ambil unit dari cabang lain. ${lk30?'Laku 30 hari = terjual 30 hari terakhir. Tanda merah = stok kurang dari jualan seminggu.':'Kolom laku 30 hari muncul kalau pilih cabangmu sendiri.'}</p></div><div class="jfr">${sl('kd',f.kd||'',[['','Semua kode'],...KD.map(w=>[w,w])],'Kode tipe')}${sl('warna',f.warna,[['','Semua warna'],...WN.map(w=>[w,w])],'Warna')}${sl('st',f.st,[['','Semua tahun'],...TH.map(t=>[t,String(t)])],'Tahun')}</div></div>
  ${groups.length?`<div class="scroll"><table class="tb jst"><thead><tr><th>Varian</th><th>Kode</th><th>Warna</th><th>Tahun</th>${cols.map(c=>`<th class="num">${esc(c[1])}</th>`).join('')}<th class="num">Total</th>${lk30?'<th class="num">Laku 30 hari</th>':''}</tr></thead>
- ${groups.map(g=>{const lk=sum([...new Set(g.L.map(o=>o.t))].map(t=>L30[t]||0)),shut=(S.sgc||{})[g.s];return`<tbody class="sg"><tr class="sgh"><td colspan="4"><button class="sgb" data-act="sg" data-id="${esc(g.s)}" aria-expanded="${!shut}">${shut?'▸':'▾'} ${esc(g.s)}</button></td>${cols.map(c=>{const v=sum(g.L.map(o=>o.c[c[0]]||0));return v?`<td class="num"><b>${num(v)}</b></td>`:'<td class="num z">·</td>'}).join('')}<td class="num"><b>${num(g.n)}</b></td>${lk30?`<td class="num">${num(lk)}</td>`:''}</tr>
+ ${groups.map(g=>{const lk=sum([...new Set(g.L.map(o=>o.t))].map(t=>L30[t]||0)),shut=(S.sgc||{})[g.s];return`<tbody class="sg"><tr class="sgh"><td class="vr"><button class="sgb" data-act="sg" data-id="${esc(g.s)}" aria-expanded="${!shut}">${shut?'▸':'▾'} ${esc(g.s)}</button></td><td colspan="3"></td>${cols.map(c=>{const v=sum(g.L.map(o=>o.c[c[0]]||0));return v?`<td class="num"><b>${num(v)}</b></td>`:'<td class="num z">·</td>'}).join('')}<td class="num"><b>${num(g.n)}</b></td>${lk30?`<td class="num">${num(lk)}</td>`:''}</tr>
  ${shut?'':g.L.map((o,i)=>row(o,g.L[i-1])).join('')}</tbody>`}).join('')}
- <tfoot><tr class="jtot"><td colspan="4"><b>Total</b></td>${cols.map(c=>cell(colSum(c[0]))).join('')}<td class="num"><b>${num(all)}</b></td>${lk30?`<td class="num">${num(sum([...new Set(groups.flatMap(g=>g.L.map(o=>o.t)))].map(t=>L30[t]||0)))}</td>`:''}</tr></tfoot></table></div>`:'<p class="empty">Tidak ada stok untuk pilihan ini.</p>'}
+ <tfoot><tr class="jtot"><td class="vr"><b>Total</b></td><td colspan="3"></td>${cols.map(c=>cell(colSum(c[0]))).join('')}<td class="num"><b>${num(all)}</b></td>${lk30?`<td class="num">${num(sum([...new Set(groups.flatMap(g=>g.L.map(o=>o.t)))].map(t=>L30[t]||0)))}</td>`:''}</tr></tfoot></table></div>`:'<p class="empty">Tidak ada stok untuk pilihan ini.</p>'}
  ${habis.length?`<p class="note" style="margin-top:12px">Laku 30 hari terakhir tapi stoknya habis: ${habis.map(([k,v])=>`${esc(k)} (${num(v)} terjual)`).join(', ')}.</p>`:''}</section>`;
 }
 
@@ -1691,7 +1697,7 @@ let stRO=null;
 function stKepala(){
  if(stRO){stRO.disconnect();stRO=null}const t=document.querySelector('#app table.jst');if(!t||!t.tHead)return;
  const w=t.closest('.scroll'),h=document.createElement('div'),c=document.createElement('table');h.className='sthd';h.setAttribute('aria-hidden','true');c.className=t.className;c.appendChild(t.tHead.cloneNode(true));h.appendChild(c);w.before(h);
- const geser=()=>{c.style.transform=`translateX(${-w.scrollLeft}px)`},ukur=()=>{const j=document.querySelector('#app .jf'),tp=$('.top'),a=[...t.tHead.rows[0].cells],b=[...c.tHead.rows[0].cells],r=t.tHead.getBoundingClientRect();
+ const geser=()=>{c.style.transform=`translateX(${-w.scrollLeft}px)`;c.tHead.rows[0].cells[0].style.transform=`translateX(${w.scrollLeft}px)`;w.classList.toggle('gsr',w.scrollLeft>4);h.classList.toggle('gsr',w.scrollLeft>4)},ukur=()=>{const j=document.querySelector('#app .jf'),tp=$('.top'),a=[...t.tHead.rows[0].cells],b=[...c.tHead.rows[0].cells],r=t.tHead.getBoundingClientRect();
   a.forEach((x,i)=>{b[i].style.width=b[i].style.minWidth=b[i].style.maxWidth=x.getBoundingClientRect().width+'px'});c.style.width=t.getBoundingClientRect().width+'px';h.style.height=r.height+'px';h.style.marginBottom=-r.height+'px';
   h.style.top=(j&&getComputedStyle(j).position==='sticky'?(parseFloat(getComputedStyle(j).top)||0)+j.offsetHeight:(tp?tp.offsetHeight:0))-1+'px';geser()};
  w.addEventListener('scroll',geser,{passive:true});stRO=new ResizeObserver(ukur);[t,w,document.querySelector('#app .jf')].forEach(x=>x&&stRO.observe(x));ukur()}
