@@ -2811,13 +2811,15 @@ const pmCab=t=>{const x=String(t||'').toUpperCase();const c=S.D.cabang.find(c=>c
 const pmHp=v=>{let h=String(typeof v==='number'?Math.round(v):v??'').replace(/\D/g,'');if(h.startsWith('0'))h='62'+h.slice(1);else if(h.startsWith('8'))h='62'+h;return/^628\d{7,11}$/.test(h)?h:null};
 async function pmMuat(){if(S.pm||S.pmL)return;S.pmL=1;try{S.pm=await DB.all('lap_pameran')}catch(e){S.pm=[];S.pmE='Data pameran belum bisa dimuat: '+e.message}S.pmL=0;if(S.tab==='data')render(false)}
 const pmTgl=v=>{if(v instanceof Date)return isNaN(v)?null:v.toISOString().slice(0,10);if(typeof v==='number')return new Date(Math.round((v-25569)*864e5)).toISOString().slice(0,10);const s=String(v??''),a=s.match(/(\d{4})-(\d\d)-(\d\d)/),m=s.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/),t=a?a[0]:m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:null;return t&&!isNaN(new Date(t))?t:null};
+/* Tanggal jaga yang salah ketik (lebih dari 45 hari dari tanggal kirim, misalnya tahun 0026) diganti tanggal kirimnya. */
+const pmJaga=(j,k)=>{const a=pmTgl(j),b=pmTgl(k);return a&&(!b||Math.abs(new Date(a)-new Date(b))<=45*864e5)?a:b||iso(TODAY)};
 async function pmUp(file){S.pmE='';try{const r=await needXL('r'),res=await r(file),R=Array.isArray(res)&&Array.isArray(res[0])?res:(res&&res[0]&&res[0].data)||(res&&res.data)||[];
   const H=(R[0]||[]).map(x=>String(x??'').trim().toUpperCase()),ix=n=>H.findIndex(h=>h===n||h.startsWith(n)),iM=ix('NAMA MARKETING'),iC=ix('CABANG'),iL=ix('LOKASI PAMERAN'),iT=ix('TANGGAL JAGA'),iJ=ix('JABATAN');
   if(iM<0||iC<0||iL<0)throw new Error('Ini bukan file jawaban Google Form pameran. Kolom Nama Marketing, Cabang, dan Lokasi Pameran tidak ketemu.');
   const G=H.map((h,i)=>/^NOMOR HP/.test(h)?i:-1).filter(i=>i>0),lihat=new Set(),K=[],O=[];
   const ada=new Set();for(const row of R.slice(1)){if(!row||!row[iM])continue;const wk=row[0] instanceof Date?row[0].toISOString():String(row[0]??''),mk=String(row[iM]).trim().replace(/\s+/g,' ').toUpperCase(),k=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pm|'+wk+'|'+mk)))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32);
    if(ada.has(k))continue;ada.add(k);
-   const o={k,waktu:row[0] instanceof Date?wk:new Date().toISOString(),tanggal:pmTgl(row[iT])||pmTgl(row[0])||iso(TODAY),marketing:mk,jabatan:String(row[iJ]??'').trim().toUpperCase()||null,cabang:pmCab(row[iC]),lokasi:String(row[iL]).trim().toUpperCase(),n:0,hot:0,med:0,low:0,dobel:0,salah:0,valid:0,tidak:0};
+   const o={k,waktu:row[0] instanceof Date?wk:new Date().toISOString(),tanggal:pmJaga(row[iT],row[0]),marketing:mk,jabatan:String(row[iJ]??'').trim().toUpperCase()||null,cabang:pmCab(row[iC]),lokasi:String(row[iL]).trim().toUpperCase(),n:0,hot:0,med:0,low:0,dobel:0,salah:0,valid:0,tidak:0};
    G.forEach(i=>{const v=row.slice(i-1,i+3);if(!v.some(x=>x!=null&&String(x).trim()!==''))return;o.n++;const h=pmHp(v[1]),s=String(v[3]??'').trim().toUpperCase();if(s==='HOT')o.hot++;else if(s==='MEDIUM')o.med++;else o.low++;if(!h)o.salah++;else{if(lihat.has(h))o.dobel++;else O.push({k,hp:h});lihat.add(h)}});
    const l=(S.pm||[]).find(x=>x.k===k);if(l){o.valid=l.valid||0;o.tidak=l.tidak||0}K.push(o)}
   if(!K.length)throw new Error('Belum ada jawaban di file ini.');
