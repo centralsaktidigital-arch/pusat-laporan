@@ -1242,7 +1242,7 @@ function seed(){
  const W='2026-12-14';
  const cabang=[['YOS','Yos Sudarso',['Kratonan'],null,1,1],['KRA','Pos Servis Karangasem',['Karangasem','KRS'],'YOS',0,1],['PKL','Pakel',['Agratama'],null,1,1],['NSK','Nusukan',[],null,1,1],['MJ9','Mojosongo',['MJS'],null,1,1],['WNG','Wonogiri',[],null,1,1],['BTR','Pos Baturetno',['Batu'],null,1,1],['PRC','Pos Pracimantoro',[],null,1,0],['TRT','Pos Tirtomoyo',['Tirto'],null,1,0],['PRT','Purwantoro',['PWT'],null,1,1]].map((c,i)=>({id:c[0],nama:c[1],alias:c[2],induk:c[3],h1:!!c[4],ahass:!!c[5],urut:i+1}));
  const U=(email,nama,peran,fungsi,jabatan,cab,lihat,atasan)=>({email,nama,peran,fungsi,jabatan,cabang:cab,lihat,atasan,wa:'',aktif:true});
- const users=[U('benz@demo.id','Owner','dir',null,'Owner',[],[]),U('dani@demo.id','Dani Yulianto','pic',null,'PIC',['YOS','KRA','PKL'],['YOS','KRA','PKL']),U('adit@demo.id','Adhit (Wahyu Aditya)','pic',null,'PIC',['NSK'],['NSK','MJ9']),U('indra@demo.id','Indra Provianto','pic',null,'PIC',['WNG','BTR','PRC','TRT'],['WNG','BTR','PRC','TRT','PRT']),U('danu@demo.id','Danu','kapos',null,'Kapos',['MJ9'],['MJ9'],'adit@demo.id'),U('rianto@demo.id','Rianto','kapos',null,'Kapos',['PRT'],['PRT'],'indra@demo.id'),U('gilar@demo.id','M. Gilar','ho','atl','EPD ATL',[],[]),U('barly@demo.id','Barly','ho','btl','EPD BTL',[],[]),U('cindi@demo.id','Cindi','ho','crm','CRM',[],[]),{...U('distra@demo.id','Distra','ho','ahass','SPV AHASS',[],[]),rp_ahass:true},{...U('budi@demo.id','Budi Yulianto','ho','ahass','Manager AHASS',[],[]),rp_ahass:false},U('riski@demo.id','Riski','sup','sales','GA',[],[]),U('nadia@demo.id','Nadia','sup','hrd','HRD',[],[])];
+ const users=[U('benz@demo.id','Owner','dir',null,'Owner',[],[]),U('dani@demo.id','Dani Yulianto','pic',null,'PIC',['YOS','KRA','PKL'],['YOS','KRA','PKL']),U('adit@demo.id','Adhit (Wahyu Aditya)','pic',null,'PIC',['NSK'],['NSK','MJ9']),U('indra@demo.id','Indra Provianto','pic',null,'PIC',['WNG','BTR','PRC','TRT'],['WNG','BTR','PRC','TRT','PRT']),U('danu@demo.id','Danu','kapos',null,'Kapos',['MJ9'],['MJ9'],'adit@demo.id'),U('rianto@demo.id','Rianto','kapos',null,'Kapos',['PRT'],['PRT'],'indra@demo.id'),U('gilar@demo.id','M. Gilar','ho','atl','EPD ATL',[],[]),U('barly@demo.id','Barly','ho','btl','EPD BTL',[],[]),U('cindi@demo.id','Cindi','ho','crm','CRM',[],[]),{...U('distra@demo.id','Distra','ho','ahass','SPV AHASS',[],[]),rp_ahass:true},{...U('budi@demo.id','Budi Yulianto','ho','ahass','Manager AHASS',[],[]),rp_ahass:false,omzet_ahass:true},U('riski@demo.id','Riski','sup','sales','GA',[],[]),U('nadia@demo.id','Nadia','sup','hrd','HRD',[],[])];users.forEach(u=>{if(u.peran==='pic'||u.fungsi==='hrd')u.omzet_ahass=true});
  const target=Object.entries({PKL:125,YOS:125,NSK:110,MJ9:50,WNG:60,PRT:50,BTR:30,PRC:20,TRT:10}).map(([c,t])=>({bulan:'2026-12-01',cabang:c,target_retail:t,gc:0}));
  const metric=[];const M=(c,f,k,v,t)=>metric.push({minggu:W,cabang:c,fungsi:f,kunci:k,nilai:v,target:t??null,catatan:null});
  Object.entries({YOS:0,PKL:3,NSK:1,MJ9:5,WNG:7,BTR:0,PRC:0,TRT:2,PRT:0}).forEach(([c,v])=>M(c,'atl','live',v));
@@ -1395,9 +1395,9 @@ const who=e=>e==='sistem'?'Sistem (cek otomatis)':(U(e)?`${esc(nm(e))}${jab(U(e)
 const CB=id=>S.D.cabang.find(c=>c.id===id);
 const cn=id=>CB(id)?CB(id).nama:(id||'Grup');
 const isHO=()=>['dir','ho','sup'].includes(S.me.peran);
-/* Rupiah AHASS hanya untuk Owner dan akun yang diberi tanda rp_ahass (Distra). Yang lain, termasuk PIC dan Kapos, hanya jumlah unit entry (Benz 24 Des, database yang mengunci) */
-const rpOk=u=>u.peran==='dir'||(u.rp_ahass===undefined?u.fungsi==='ahass':u.rp_ahass===true),ahRp=()=>!!S.me&&rpOk(S.me);
-const ahUE=()=>!!S.me&&!ahRp()&&(['pic','kapos'].includes(S.me.peran)||(['ho','sup'].includes(S.me.peran)&&['atl','crm','hrd','ahass'].includes(S.me.fungsi)));
+/* AHASS (Benz 24 Des, database yang mengunci): rp_ahass = semua rupiah, part, oli (Distra). omzet_ahass = omzet dan kinerja mekanik saja (PIC untuk bengkelnya, Budi, Nadia). Yang lain hanya jumlah unit entry. */
+const rpOk=u=>u.peran==='dir'||(u.rp_ahass===undefined?u.fungsi==='ahass':u.rp_ahass===true),ahRp=()=>!!S.me&&rpOk(S.me),ahOm=()=>!!S.me&&!ahRp()&&S.me.omzet_ahass===true;
+const ahUE=()=>!!S.me&&!ahRp()&&!ahOm()&&(['pic','kapos'].includes(S.me.peran)||(['ho','sup'].includes(S.me.peran)&&['atl','crm','hrd','ahass'].includes(S.me.fungsi)));
 const myView=()=>isHO()?S.D.cabang.map(c=>c.id):[...new Set([...(S.me.cabang||[]),...(S.me.lihat||[])])];
 const ownerOf=id=>S.D.users.filter(u=>(u.peran==='pic'||u.peran==='kapos')&&(u.cabang||[]).includes(id));
 const areaName=ids=>ids.length<=2?ids.map(cn).join(' dan '):`${cn(ids[0])} dan ${ids.length-1} pos`;
@@ -1809,7 +1809,7 @@ const JK=()=>!!DB;
 const GUIDE={
  rapor:['Rapor','Nilai tiap cabang dari 10, dari laporan PIC dan Kapos serta angka tim HO.',['Lampu hijau berarti aman, kuning perlu dikejar, merah bermasalah.','Tekan nama cabang untuk membuka Detail Rapor: kegiatan lapangan, masalah dan tugas, tiket, dan angka cabang.','Semua isi Detail Rapor bisa ditekan untuk melihat rinciannya.']],
  jual:['Penjualan','Angka unit terjual dari Cakra, diperbarui setiap jam.',['Pilih cabang, tipe motor, atau leasing di bagian atas.','Ada lima bagian: monitoring harian, stok, detail, analisa, dan per kuartal.','Unit GC (group customer) ditandai terpisah.']],
- ahass:['AHASS','Angka bengkel AHASS per cabang: omzet, unit entry, dan part.',['Isinya jumlah unit entry. PIC dan Kapos hanya melihat bengkelnya sendiri.','Angka rupiah, part, dan oli hanya untuk Owner dan Distra.']],
+ ahass:['AHASS','Angka bengkel AHASS per cabang: omzet, unit entry, dan part.',['Isinya jumlah unit entry. PIC dan Kapos hanya melihat bengkelnya sendiri.','Omzet dan kinerja mekanik terlihat oleh PIC (bengkelnya sendiri), Manager AHASS, dan HRD. Part dan oli hanya untuk Owner dan Distra.']],
  cek:['Periksa','Laporan mingguan PIC dan Kapos yang menunggu dicek.',['Baca laporannya, lalu tekan OK kalau sudah benar.','Tekan Minta revisi kalau ada yang kurang. Permintaan revisi otomatis menjadi tiket.']],
  data:['Data','Tempat tim HO mengisi angka mingguan tiap cabang.',['Contohnya live streaming, member AHASS, Google Review, dan prospek.','Angka bisa diisi langsung di kotak, atau lewat file Excel lalu diunggah.','Angka ini yang membuat lampu di Rapor menjadi hijau, kuning, atau merah.']],
  tiket:['Tiket','Permintaan bantuan atau tugas antara cabang dan HO, lengkap dengan batas waktu.',['Tekan Buat permintaan untuk meminta bantuan ke siapa pun.','Penerima menulis tindakan atau jawabannya. Tiket hanya bisa ditutup dengan jawaban.','Tiket yang lewat batas waktu ditandai merah.']],
@@ -1823,7 +1823,7 @@ const FAQ=[
  ['Kenapa saya tidak bisa melihat cabang lain?','Setiap akun hanya melihat cabang yang menjadi tanggung jawabnya. Stok motor bisa dilihat semua cabang. Kalau perlu akses tambahan, minta ke Owner.'],
  ['Apa arti lampu hijau, kuning, dan merah?','Hijau berarti aman, kuning perlu dikejar, merah bermasalah. Lampu abu-abu berarti angkanya belum diisi dan tidak ikut dihitung. Untuk penjualan, warnanya memakai perkiraan akhir bulan (retail sejauh ini dibagi jumlah hari yang sudah lewat, dikali jumlah hari sebulan): hijau 95% target atau lebih, kuning 80–94%, merah di bawah 80%.'],
  ['Kapan angka penjualan diperbarui?','Setiap jam, langsung dari Cakra. Tidak perlu diketik.'],
- ['Kenapa di AHASS tidak ada angka rupiah?','Angka rupiah AHASS hanya untuk Owner dan Distra. Akun lain yang punya menu AHASS, termasuk PIC dan Kapos, hanya melihat jumlah unit entry.'],
+ ['Kenapa di AHASS tidak ada angka rupiah?','Omzet AHASS hanya untuk Owner, Distra, Manager AHASS, HRD, serta PIC untuk bengkelnya. Part dan oli hanya untuk Owner dan Distra. Akun lain yang punya menu AHASS hanya melihat jumlah unit entry.'],
  ['Kapan batas kirim laporan mingguan?','Minggu pukul 21.00. Kalau belum selesai, tekan Simpan dulu, lanjut nanti.'],
  ['Laporan saya diminta revisi, lalu bagaimana?','Permintaan revisi masuk ke menu Tiket. Perbaiki bagian yang diminta di menu Laporan, lalu kirim lagi.'],
  ['Bagaimana cara menjawab tiket?','Buka menu Tiket, tulis tindakan atau jawabannya, lalu tekan Selesai. Tiket hanya bisa ditutup dengan jawaban.'],
@@ -1913,7 +1913,7 @@ function jokoAuto(){const e=S.as?S.realEmail:S.me&&S.me.email;if(!JK()||!e||S.jk
  const wait=()=>{const L=document.querySelector('.login,#login,.lgn');if(!document.body.classList.contains('in')||(L&&L.offsetParent))return setTimeout(wait,200);(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(go)),RM?150:1100))};wait()}
 /* Owner: lihat sebagai akun lain. Hanya di layar Owner, hanya lihat; data disaring dengan aturan yang sama seperti database. */
 function asRule(u){const ho=['dir','ho','sup'].includes(u.peran),own=c=>(u.cabang||[]).includes(c)||(u.lihat||[]).includes(c),pk=['pic','kapos'].includes(u.peran);
- return{ho,L:c=>ho||own(c),AH:c=>rpOk(u),UE:c=>(pk&&own(c))||u.fungsi==='ahass',HR:u.peran==='dir'||u.fungsi==='hrd',HP:c=>u.peran==='dir'||u.fungsi==='crm'||(pk&&own(c))}}
+ return{ho,L:c=>ho||own(c),AH:c=>rpOk(u),OM:c=>rpOk(u)||(u.omzet_ahass===true&&(ho||own(c))),UE:c=>(pk&&own(c))||u.fungsi==='ahass',HR:u.peran==='dir'||u.fungsi==='hrd',HP:c=>u.peran==='dir'||u.fungsi==='crm'||(pk&&own(c))}}
 function asFilter(X,u,users){const r=asRule(u);
  X.sales=X.sales.filter(x=>r.L(x.cabang));X.logs=X.logs.filter(x=>r.L(x.cabang));
  X.metric=X.metric.filter(m=>r.L(m.cabang)&&(m.fungsi!=='ahass'||r.AH(m.cabang)||(m.kunci==='ue'&&r.UE(m.cabang)))&&(m.fungsi!=='hrd'||r.HR));
@@ -2000,7 +2000,7 @@ function tabs(){
  if(p==='pic'||p==='kapos')T.push(['form','Laporan','form'],['log','Kegiatan','log']);
  T.push(['rapor','Rapor','rapor']);
  if(p==='dir'||p==='pic'||p==='kapos'||p==='ho'||p==='sup')T.push(['jual','Penjualan','jual']);
- if((p==='dir'||p==='pic'||p==='kapos'||S.me.fungsi==='ahass'||ahUE())&&ahVis().length)T.push(['ahass','AHASS','ahass']);
+ if((p==='dir'||p==='pic'||p==='kapos'||S.me.fungsi==='ahass'||ahOm()||ahUE())&&ahVis().length)T.push(['ahass','AHASS','ahass']);
  if(p==='dir'||(p==='pic'&&S.D.users.some(u=>u.atasan===S.me.email)))T.push(['cek','Periksa','cek']);
  if(p==='dir'||(p==='ho'&&S.me.fungsi!=='ahass')||(p==='sup'&&FN[S.me.fungsi]))T.push(['data','Data','data']);
  T.push(['tiket','Tiket','tiket']);
@@ -2033,6 +2033,7 @@ async function ahPrep(){
  try{if(ahUE()){const[t0,pos]=await Promise.all([DB.demo||S.as?DB.all('lap_ahass_trx',{gte:{tanggal:d0},lte:{tanggal:d1}}):DB.rpcAll('lap_ahass_ue',{p_dari:d0,p_sampai:d1}),DB.all('lap_ahass_pos').catch(()=>[])]);
    const t1=(t0||[]).length||!['pic','kapos'].includes(S.me.peran)?t0:await DB.all('lap_ahass_trx',{gte:{tanggal:d0},lte:{tanggal:d1}});
    const trx=(t1||[]).map(r=>{const{jasa,part,...o}=r;return o});S.AH={k,trx,item:[],pos,ue:1};return}
+  if(ahOm()){const[t,pos]=await Promise.all([DB.all('lap_ahass_trx',{gte:{tanggal:d0},lte:{tanggal:d1}}),DB.all('lap_ahass_pos').catch(()=>[])]),r=asRule(S.me);S.AH={k,trx:(t||[]).filter(x=>r.OM(x.cabang||'')),item:[],pos,om:1};return}
   const[trx,item,pos]=await Promise.all([DB.all('lap_ahass_trx',{gte:{tanggal:d0},lte:{tanggal:d1}}),DB.all('lap_ahass_item',{gte:{tanggal:d0},lte:{tanggal:d1}}),DB.all('lap_ahass_pos').catch(()=>[])]);
   if(S.as){const r=asRule(S.me);S.AH={k,trx:trx.filter(x=>r.AH(x.cabang||'')),item:item.filter(x=>r.AH(x.cabang||'')),pos};return}
   S.AH={k,trx,item,pos}}catch(e){S.AH={k,err:e.message,trx:[],item:[],pos:[]}}
@@ -2062,7 +2063,7 @@ function ahassView(){
  const js=v(R,'jasa'),pt=v(R,'part'),tot=js+pt,pjs=P?v(P,'jasa'):null,ppt=P?v(P,'part'):null,ptot=P?pjs+ppt:null;
  const csm=n(S_(R).filter(r=>/^CSM$/i.test(r.asal||''))),non=ue-csm;
  const sel2=(k,val,opts,lab)=>`<label class="jfs"><span>${lab}</span><select data-ah="${k}">${opts.map(([a,b])=>`<option value="${esc(a)}" ${String(val)===String(a)?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
- const filt=`<div class="jf"><div class="jfr">${vis.length>1?sel2('cab',S.ac||'all',[['all','Semua bengkel'],...vis.map(c=>[c.id,shortCab(c.id)])],'Bengkel'):''}${sel2('per',f.per,[['ini','Bulan ini'],['lalu','Bulan lalu']],'Periode')}${A.ue?'':'<button class="jrs" data-act="ahxl">Unduh data Excel</button>'}</div></div>`;
+ const filt=`<div class="jf"><div class="jfr">${vis.length>1?sel2('cab',S.ac||'all',[['all','Semua bengkel'],...vis.map(c=>[c.id,shortCab(c.id)])],'Bengkel'):''}${sel2('per',f.per,[['ini','Bulan ini'],['lalu','Bulan lalu']],'Periode')}${A.ue||A.om?'':'<button class="jrs" data-act="ahxl">Unduh data Excel</button>'}</div></div>`;
  if(A.err)return`${filt}<section><div class="errbox"><b>Data AHASS belum bisa dimuat.</b><br>${esc(A.err)}</div></section>`;
  if(!(A.trx||[]).length)return`${filt}<section class="card"><h2>Data AHASS</h2><p class="note">Data AHASS ditarik otomatis dari program Cakra setiap malam, karena server Cakra hanya mengizinkan satu tarikan tiap 30 menit. Tarikan pertama sedang berjalan.</p></section>`;
  const day=Array.from({length:g.days},(_,i)=>{const tg=iso(new Date(g.y,g.m,i+1)),rs=S_(R).filter(r=>r.tanggal===tg);return{u:n(rs),c:n(rs.filter(r=>/^CSM$/i.test(r.asal||'')))}}),mx=Math.max(1,...day.map(d=>d.u));
@@ -2105,9 +2106,9 @@ ${A.ue?'':`  <section class="card"><div class="tph"><h3>Pendapatan Harian</h3><d
   const m=(L,l)=>grp(L.filter(r=>!!r.lcr===l),r=>r.mekanik,uf),ok=P&&lcrAda(S_(P).filter(r=>r.mekanik));return tpTbl('Mekanik: Bukan LCR',rows(m(X,false)),ok?m(S_(P),false):null,o)+tpTbl('Mekanik: LCR',rows(m(X,true)),ok?m(S_(P),true):null,o)})()}
  ${A.ue?'':mkOmzet(S_(R),bk,g)}
  ${tpTbl('Per Tipe Motor',MD,PMD,{h:'Tipe',uh:'UE',n:10})}
- ${A.ue?'':tpTbl('Jasa per Kelompok',JK,PJK,{h:'Kelompok',uh:'Rp jt',fmt:jm,n:10,sm:1})}
- ${A.ue?'':tpTbl('Part per Kelompok',PK,PPK,{h:'Kelompok',uh:'Rp jt',fmt:jm,n:10,sm:1})}`)}
- ${A.ue?'':ahPartOli({R,P,RI,PI,g,bk,grp,rows,v,n,jt,jm,tp3,cov})}
+ ${A.ue||A.om?'':tpTbl('Jasa per Kelompok',JK,PJK,{h:'Kelompok',uh:'Rp jt',fmt:jm,n:10,sm:1})}
+ ${A.ue||A.om?'':tpTbl('Part per Kelompok',PK,PPK,{h:'Kelompok',uh:'Rp jt',fmt:jm,n:10,sm:1})}`)}
+ ${A.ue||A.om?'':ahPartOli({R,P,RI,PI,g,bk,grp,rows,v,n,jt,jm,tp3,cov})}
  <p class="note jnote">UE = unit entry servis (transaksi servis, tidak termasuk DSP, yaitu penjualan part langsung dari kasir tanpa jasa). Δ = selisih dengan ${g.plab||'periode lalu'}. Data dari program Cakra, ditarik tiap malam, tanpa nama, HP, dan nopol konsumen.${A.ue?' Akun ini hanya melihat jumlah unit entry, tanpa angka rupiah.':''}${unk.length?` Kode bengkel ${unk.map(esc).join(', ')} belum dipasangkan ke cabang.`:''}</p>`;
 }
 /* Kinerja satu mekanik untuk pop-up (Benz 23 Des). Memakai data dan filter yang sedang tampil, jadi hak lihatnya ikut. */
@@ -2912,7 +2913,7 @@ function editUser(email){
  $id('dwb').innerHTML=`<p class="lab">Pengguna</p><h2 style="margin:6px 0 4px">${u.email?esc(u.nama):'Pengguna baru'}</h2>
  <label class="field"><span>Email</span><input class="inp" id="eu-email" type="email" value="${esc(u.email)}"></label><label class="field"><span>Nama</span><input class="inp" id="eu-nama" value="${esc(u.nama)}"></label><label class="field"><span>Jabatan</span><input class="inp" id="eu-jab" value="${esc(u.jabatan||'')}"></label>
  <div class="g2"><label class="field"><span>Peran</span><select class="inp" id="eu-peran">${[['dir','Owner'],['pic','PIC'],['kapos','Kapos'],['ho','Staff HO'],['sup','Pendukung (GA/HRD/data)']].map(([v,l])=>`<option value="${v}" ${u.peran===v?'selected':''}>${l}</option>`).join('')}</select></label><label class="field"><span>Fungsi</span><select class="inp" id="eu-fn"><option value="">—</option>${['atl','btl','crm','ahass','sales','ga','hrd'].map(v=>`<option ${u.fungsi===v?'selected':''}>${v}</option>`).join('')}</select></label></div>
-  <label class="field"><span>Rupiah AHASS</span><select class="inp" id="eu-rp"><option value="">Tidak boleh lihat</option><option value="1" ${u.rp_ahass?'selected':''}>Boleh lihat</option></select></label>
+  <label class="field"><span>Rupiah AHASS</span><select class="inp" id="eu-rp"><option value="">Tidak boleh lihat</option><option value="1" ${u.omzet_ahass&&!u.rp_ahass?'selected':''}>Omzet dan kinerja mekanik</option><option value="2" ${u.rp_ahass?'selected':''}>Semua, termasuk part dan oli</option></select></label>
  <div class="field"><span>Cabang yang ia isi laporannya</span><div class="row">${ck('c',u.cabang||[])}</div></div><div class="field"><span>Cabang yang boleh ia lihat</span><div class="row">${ck('l',u.lihat||[])}</div></div>
  <label class="field"><span>Atasan (untuk Kapos)</span><select class="inp" id="eu-at"><option value="">—</option>${S.D.users.filter(x=>x.peran==='pic').map(x=>`<option value="${esc(x.email)}" ${u.atasan===x.email?'selected':''}>${esc(x.nama)}</option>`).join('')}</select></label>
  <label class="field"><span>Nomor WA</span><input class="inp" id="eu-wa" inputmode="tel" value="${esc(u.wa||'')}" placeholder="628…"></label>
@@ -2921,7 +2922,7 @@ function editUser(email){
 }
 async function saveUser(old){
  const email=$id('eu-email').value.trim().toLowerCase(),nama=$id('eu-nama').value.trim();if(!/^\S+@\S+\.\S+$/.test(email)||!nama){$id('eu-e').textContent='Isi email dan nama dengan benar.';return}
- const row={email,nama,jabatan:$id('eu-jab').value.trim()||null,peran:$id('eu-peran').value,fungsi:$id('eu-fn').value||null,...(S.D.users.some(x=>'rp_ahass'in x)?{rp_ahass:$id('eu-rp').value==='1'}:{}),cabang:$$('[data-c]').filter(x=>x.checked).map(x=>x.dataset.c),lihat:$$('[data-l]').filter(x=>x.checked).map(x=>x.dataset.l),atasan:$id('eu-at').value||null,wa:$id('eu-wa').value.trim()||null,aktif:$id('eu-ak').checked};
+ const row={email,nama,jabatan:$id('eu-jab').value.trim()||null,peran:$id('eu-peran').value,fungsi:$id('eu-fn').value||null,...(S.D.users.some(x=>'rp_ahass'in x)?{rp_ahass:$id('eu-rp').value==='2',omzet_ahass:$id('eu-rp').value==='1'}:{}),cabang:$$('[data-c]').filter(x=>x.checked).map(x=>x.dataset.c),lihat:$$('[data-l]').filter(x=>x.checked).map(x=>x.dataset.l),atasan:$id('eu-at').value||null,wa:$id('eu-wa').value.trim()||null,aktif:$id('eu-ak').checked};
  row.lihat=[...new Set([...row.lihat,...row.cabang])];
  try{if(old)await DB.update('lap_users',{email:old},row);else await DB.insert('lap_users',row);closeDw();await render(true);toast('Pengguna tersimpan.')}catch(e){$id('eu-e').textContent=e.message}
 }
