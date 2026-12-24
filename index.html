@@ -1823,8 +1823,8 @@ function jkTanya(){if(S.me&&!S.as&&!jkAI())return jkMasuk();if(S.as)return'<div 
  return`<div class="jkc2 jktn"><p class="lab">Tanya JOKO</p>${C.length?`<div class="jkch" aria-live="polite">${C.map(x=>`<div class="jkg2 ${x.r}">${esc(x.t)}${x.q&&!jkDir()?`<br><button class="btn alt sm" style="margin-top:8px" data-act="jkmasuk">Kirim ke Owner saja</button>`:''}</div>`).join('')}${S.jkw?'<div class="jkg2 a tunggu">JOKO sedang mencari…</div>':''}</div>`:'<b>Mau tanya apa?</b><p>Arti istilah, cara pakai, atau angka cabangmu. Contoh: UE Nusukan bulan ini berapa?</p>'}<textarea class="inp ta" id="jkm" aria-label="Tulis pertanyaan" maxlength="1000" placeholder="Tulis pertanyaanmu" ${S.jkw?'disabled':''}>${esc(S.jkm||'')}</textarea><div id="jksg">${C.length?'':jkSaran(S.jkm||'')}</div><button class="btn sm" data-act="jksave" ${S.jkw?'disabled':''}>Tanya</button><p class="note" id="jkn">${a&&a.sisa!=null?`Sisa ${a.sisa} pertanyaan hari ini. `:''}Dijawab AI dan bisa salah, cek lagi angka penting di menunya. Pertanyaanmu tersimpan dan bisa dibaca Owner.</p></div>`}
 function jkRiwayat(){if(!jkDir()||S.as)return'';if(S.jkM==null)return'<div class="jkc2"><p>Memuat…</p></div>';if(S.jkM.err)return'<div class="jkc2"><p>Masukan belum bisa dimuat. Tutup lalu buka lagi JOKO.</p></div>';
  return`<div class="jkc2"><p class="lab">Masukan dari tim</p>${S.jkM.slice(0,30).map(m=>`<div class="jkm"><b>${esc(nm(m.dari))}</b><small>${jkWk(m.created_at)}</small><p>${esc(m.isi)}</p></div>`).join('')||'<p>Belum ada masukan.</p>'}</div>`}
-/* JOKO 2.0 (aset/joko/joko2.js). Versi tim: khusus Owner dulu (Benz 24 Des); staf tetap memakai panel lama. */
-const J2=()=>!!window.JOKO2&&!!S.me&&!S.as&&S.me.peran==='dir';
+/* JOKO 2.0 (aset/joko/joko2.js) untuk semua peran (Benz 24 Des). Panel lama hanya cadangan kalau filenya gagal dimuat. */
+const J2=()=>!!window.JOKO2&&!!S.me&&!S.as;
 const j2Contoh=()=>{const f=S.me.fungsi;return f==='ahass'?['Bagaimana caranya menambah UE bengkel?','Konsumen jarang servis lagi, enaknya di-WA apa?','Mekanik mana yang paling ramai bulan ini?']:f==='hrd'?['Di mana cari marketing yang bagus?','Buatkan pertanyaan wawancara untuk calon marketing','Siapa yang paling banyak jualan bulan ini?']:['Gimana caranya jualan naik?','Konsumen bilang masih pikir-pikir, saya jawab apa?','Target bulan ini kurang berapa, sehari harus jual berapa?']};
 async function j2Sisa(e){if(DB.demo)return;try{const d=new Date(Date.now()+7*36e5).toISOString().slice(0,10),L=(await DB.all('lap_joko_log',{gte:{created_at:d+'T00:00:00+07:00'}})).filter(x=>x.email===e&&x.status!=='gagal');if(JOKO2.akun()===e)JOKO2.atur({sisa:20-L.length})}catch(_){}}
 function j2Atur(){const e=S.me.email;if(JOKO2.akun()===e)return;const T=tabs().map(t=>t[0]).filter(k=>GUIDE[k]);
@@ -2816,7 +2816,10 @@ async function pgMuat(){const el=()=>$id('pglist');try{const L=(await DB.all('la
 function pgKartu(){return`<section class="card"><p class="lab">Pengingat</p><h2 style="margin:8px 0 12px">Kirim pengingat ke PIC dan Kapos</h2><label class="field"><span>Untuk</span><select class="inp" id="pgke"><option value="">Semua PIC dan Kapos</option>${pgPenerima().map(u=>`<option value="${esc(u.email)}">${esc(u.nama)}</option>`).join('')}</select></label><label class="field" style="margin-top:12px"><span>Judul</span><input class="inp" id="pgj" maxlength="120"></label><label class="field" style="margin-top:12px"><span>Isi pengingat</span><textarea class="inp ta" id="pgi" maxlength="1000"></textarea></label><p class="err" id="pgerr"></p><button class="btn" style="margin-top:14px" data-act="pgkirim">Kirim pengingat</button><div id="pglist" style="margin-top:16px"><p class="note">Memuat…</p></div></section>`}
 async function pgTampil(){if(!S.me||S.as||S.me.peran==='dir')return;if(S.pgMe!==S.me.email){const e=S.pgMe=S.me.email;S.pgL=[];try{const L=(await DB.all('lap_pengingat')).filter(x=>x.ke===e&&x.aktif&&!x.dibaca_at).sort((a,b)=>a.created_at<b.created_at?-1:1);if(S.pgMe!==e)return;S.pgL=L}catch(er){S.pgMe=null;return}}
  pgGambar()}
+/* Pengumuman JOKO 2.0: dikirim lewat lap_pengingat (judul diawali 'JOKO 2.0'), jadi hanya muncul sekali per orang di semua HP. */
+function jk2Popup(x){if(S.j2p===x.id||!J2())return;S.j2p=x.id;j2Atur();JOKO2.pengumuman(async()=>{S.j2p=null;try{if(DB.demo)await DB.update('lap_pengingat',{id:x.id},{dibaca_at:new Date().toISOString()});else await DB.rpc('lap_pengingat_baca',{p_id:x.id});S.pgL=S.pgL.filter(y=>y.id!==x.id)}catch(_){}})}
 function pgGambar(){const o=document.querySelector('.pgm');if(o)o.remove();const x=(S.pgL||[])[0];if(!x||S.as||!S.me||S.me.email!==S.pgMe)return;
+ if(/^JOKO 2\.0/.test(x.judul))return jk2Popup(x);
  const m=document.createElement('div');m.className='pgm';m.innerHTML=`<div class="pgb" role="alertdialog" aria-modal="true" aria-labelledby="pgt" aria-describedby="pgd"><p class="lab">Pengingat dari Owner</p><h2 id="pgt">${esc(x.judul)}</h2><p id="pgd">${esc(x.isi)}</p><p class="err" id="pge"></p><button class="btn wide" data-act="pgbaca" data-id="${x.id}">Saya mengerti</button></div>`;document.body.appendChild(m);m.querySelector('button').focus({preventScroll:true})}
 
 /* Siapa yang sudah login (khusus Owner, Benz 23 Des). Data dari fungsi lap_login_terakhir. */
@@ -3001,7 +3004,7 @@ async function boot(){
  DB=supaDB();asGuard();const em=await DB.session();if(em)await afterAuth(em);else loginView();
  DB.sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_IN'&&ses&&!S.me)afterAuth(ses.user.email.toLowerCase())});
 }
-addEventListener('joko2siap',()=>{if(S.me&&S.D){shell();jokoMount()}});
+addEventListener('joko2siap',()=>{if(S.me&&S.D){shell();jokoMount();if((S.pgL||[]).length)pgGambar()}});
 boot().catch(e=>{console.error(e);if($id('nyala'))nyalaBantu()});
 }
 </script>

@@ -3008,7 +3008,7 @@ async function boot(){
  DB=supaDB();asGuard();const em=await DB.session();if(em)await afterAuth(em);else loginView();
  DB.sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_IN'&&ses&&!S.me)afterAuth(ses.user.email.toLowerCase())});
 }
-addEventListener('joko2siap',()=>{if(S.me&&S.D){shell();jokoMount()}});
+addEventListener('joko2siap',()=>{if(S.me&&S.D){shell();jokoMount();if((S.pgL||[]).length)pgGambar()}});
 boot().catch(e=>{console.error(e);if($id('nyala'))nyalaBantu()});
 }
 </script>
