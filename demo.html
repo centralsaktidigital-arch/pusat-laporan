@@ -345,6 +345,12 @@ tr:has(.spn)>td{height:46px}
 tr .spn{pointer-events:none!important}
 tr:has(.spn):active>td{background:rgba(228,0,43,.09)}
 @media(hover:hover){tr:has(.spn):hover>td{background:rgba(228,0,43,.05)}}
+/* Halaman masuk selebar layar: wadah tidak boleh memotong panel (Benz 24 Des) */
+#app:has(>.login){max-width:none!important;padding-left:0!important;padding-right:0!important;overflow:visible!important}
+@media(min-width:861px){body.v9 #app>.login.moto{margin:0!important;width:100%!important;grid-template-columns:minmax(520px,40vw) minmax(0,1fr)!important}
+body.v9 #app>.login .lpanel{padding:32px 32px 28px clamp(32px,6vw,110px)!important}
+body.v9 #app>.login h1.kj{font-size:clamp(52px,min(6vw,11vh),92px)!important;white-space:nowrap}
+body.v9 #app>.login .lb{margin-bottom:24px!important}}
 </style>
 </head>
 <body>
