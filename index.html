@@ -3075,9 +3075,12 @@ async function loadSupabase(){
  throw new Error('Pustaka Supabase gagal dimuat. Muat ulang halaman, atau coba jaringan lain (Wi-Fi atau operator lain).');
 }
 async function boot(){
+ /* izin masuk sekali pakai: dibaca lalu langsung dihapus dari alamat */
+ const iz=(/[#&]masuk=([\w-]{20,200})/.exec(location.hash)||[])[1];if(iz)history.replaceState(null,'',location.pathname+location.search);
  if(DEMO){DB=demoDB();asGuard();const h=new URLSearchParams(location.hash.slice(1));if(h.get('demo')){await DB.demoLogin(h.get('demo'));S.me={email:h.get('demo')};S.tab=h.get('tab')||null;if(h.get('jp'))S.jp=h.get('jp');await render(true);return}loginView();return}
  try{await loadSupabase()}catch(e){app.innerHTML=`<section><div class="errbox">${esc(e.message)}</div></section>`;return}
- DB=supaDB();asGuard();const em=await DB.session();if(em)await afterAuth(em);else loginView();
+ DB=supaDB();asGuard();let em=await DB.session(),izE='';if(iz&&!/\.invalid$/.test(em||''))try{await DB.tokenMasuk({token_hash:iz,email:''});em=await DB.session()}catch(e){izE='Tautan masuk sudah tidak berlaku. Masuk seperti biasa.'}
+ if(em)await afterAuth(em);else loginView(izE);
  DB.sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_IN'&&ses&&!S.me)afterAuth(ses.user.email.toLowerCase())});
 }
 addEventListener('joko2siap',()=>{if(S.me&&S.D){shell();jokoMount();if((S.pgL||[]).length)pgGambar()}});
