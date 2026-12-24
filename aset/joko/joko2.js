@@ -42,10 +42,15 @@
  function ngomong(){if(!au)return;const t=au.currentTime*14,i=Math.floor(t),a=+GERAK[i]||0,b=+GERAK[i+1]||0,v=au.paused?0:(a+(b-a)*(t-i))/9;mulut+=(v-mulut)*.55;gambarBibir(mulut);document.querySelectorAll('.jk-dialog[open]').forEach(d=>d.style.setProperty('--ucap',mulut.toFixed(2)));raf=requestAnimationFrame(ngomong)}
  function tanda(on){$('jk-voice').setAttribute('aria-pressed',on?'true':'false');$('jk-voice-bar').hidden=!on;const b=$('jk-ann-voice');b.textContent=on?'Hentikan pidato':'Dengarkan pidato JOKO';b.classList.toggle('jk-main',on);DL.forEach(d=>d.classList.toggle('jk-bicara',on))}
  function henti(){if(au){au.pause();au=null}cancelAnimationFrame(raf);mulut=0;document.querySelectorAll('.jk-bibir').forEach(p=>p.setAttribute('d',bibir(0)));tanda(false)}
- async function suara(otomatis){if(au){henti();return}if(!B.suara)return;const a=au=new Audio(B.suara),bar=$('jk-voice-bar');a.ontimeupdate=()=>{if(a.duration)bar.querySelector('i').style.setProperty('--w',a.currentTime/a.duration*100+'%')};a.onended=()=>{if(au===a)henti()};
+ /* Rekaman diunduh begitu popup muncul, supaya tidak ada jeda saat mulai bicara. */
+ let rek=null;const siap=()=>{if(!rek||rek.dataset.s!==B.suara){rek=new Audio();rek.preload='auto';rek.src=B.suara;rek.dataset.s=B.suara;rek.load()}rek.currentTime=0;return rek};
+ async function suara(otomatis){if(au){henti();return}if(!B.suara)return;const a=au=siap(),bar=$('jk-voice-bar');a.ontimeupdate=()=>{if(a.duration)bar.querySelector('i').style.setProperty('--w',a.currentTime/a.duration*100+'%')};a.onended=()=>{if(au===a)henti()};
   try{await a.play();if(au!==a){a.pause();return}tanda(true);if(!halus)raf=requestAnimationFrame(ngomong)}catch(e){if(au!==a)return;henti();if(otomatis===true){tungguSentuh();return}const p='Pidato belum bisa diputar. Cek internet dan volume HP, lalu coba lagi.';if($('jk-chat').open)pesan('a',p);else $('jk-ann-voice').textContent=p}}
  /* Browser HP menahan suara sampai layar disentuh. Sentuhan pertama di popup (selain tombol) langsung memutar pidatonya. */
- function tungguSentuh(){const d=$('jk-announcement'),b=$('jk-ann-voice');b.textContent='Ketuk di sini, JOKO mau pidato';b.classList.add('jk-ajak');const f=e=>{if(!d.open){lepas();return}const k=e.target.closest('button');if(k&&k!==b){lepas();return}if(k===b){lepas();return}lepas();if(!au)suara()},lepas=()=>{d.removeEventListener('click',f,true);b.classList.remove('jk-ajak')};d.addEventListener('click',f,true)}
+ function tungguSentuh(){const d=$('jk-announcement'),b=$('jk-ann-voice');b.textContent='Sentuh layar, JOKO langsung bicara';b.classList.add('jk-ajak');const EV=['pointerup','click','keydown'];
+  const f=e=>{if(!d.open){lepas();return}if(e.type==='keydown'&&(e.key==='Escape'||e.key==='Tab'))return;const k=e.target.closest&&e.target.closest('button');if(k&&k!==b){if(e.type!=='pointerup')lepas();return}if(e.type==='pointerup'&&e.pointerType==='touch'&&geser)return;lepas();if(k===b){e.preventDefault();e.stopPropagation();if(e.type!=='click')d.addEventListener('click',x=>{if(x.target.closest('#jk-ann-voice'))x.stopPropagation()},{capture:true,once:true})}if(!au)suara(true)};
+  let y0=0,geser=false;const mulai=e=>{y0=e.clientY;geser=false},gerak=e=>{if(Math.abs(e.clientY-y0)>10)geser=true},lepas=()=>{EV.forEach(n=>removeEventListener(n,f,true));removeEventListener('pointerdown',mulai,true);removeEventListener('pointermove',gerak,true);b.classList.remove('jk-ajak')};
+  addEventListener('pointerdown',mulai,true);addEventListener('pointermove',gerak,true);EV.forEach(n=>addEventListener(n,f,true))}
  /* Keyboard HP: ruang chat mengikuti sisa layar supaya kolom ketik tidak tertutup. */
  const vv=window.visualViewport;function muatLayar(){const d=$('jk-chat');if(!vv||!d.open)return;const k=window.innerHeight-vv.height>120;d.style.cssText=k?`top:${vv.offsetTop+6}px;bottom:auto;margin:0 auto;height:${vv.height-12}px;max-height:none`:'';if(k)bawah()}
  if(vv){vv.addEventListener('resize',muatLayar);vv.addEventListener('scroll',muatLayar)}
@@ -55,11 +60,7 @@
   d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)tutup(d)})});
  $('jk-input').addEventListener('input',()=>{tinggi();kuota()});$('jk-input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();kirim(e.currentTarget.value)}});
  $('jk-compose').addEventListener('submit',e=>{e.preventDefault();kirim($('jk-input').value)});
- /* Popup dan pidato harus mulai bersamaan. Browser menahan suara sebelum layar pernah disentuh, jadi kalau suaranya masih ditahan, popup menunggu sentuhan pertama di mana saja, lalu muncul langsung bersuara. */
- let nanti=null;
- function pengumuman(f){if(nanti)return;const tampil=()=>{saatTutup=f||null;buka('jk-announcement');suara(true)};if(!B.suara){tampil();return}
-  const ua=navigator.userActivation;if(ua&&ua.hasBeenActive){tampil();return}
-  const t=new Audio(B.suara);t.volume=0.01;nanti=e=>{if(e&&e.type==='keydown'&&e.key==='Escape')return;lepas();if(!DL.some(d=>d.open))tampil()};const EV=['click','keydown'],lepas=()=>{EV.forEach(n=>removeEventListener(n,nanti,true));nanti=null};EV.forEach(n=>addEventListener(n,nanti,true));
-  t.play().then(()=>{t.pause();if(nanti)nanti()}).catch(()=>{})}
+ /* Popup langsung muncul dan mencoba bicara. Kalau browser menahan suara, sentuhan pertama di mana saja memulainya. */
+ function pengumuman(f){saatTutup=f||null;buka('jk-announcement');suara(true)}
  window.JOKO2={atur,chat:()=>buka('jk-chat'),panduan:()=>buka('jk-guide'),pengumuman,terbuka:()=>DL.some(d=>d.open),akun:()=>akun};
 })();
