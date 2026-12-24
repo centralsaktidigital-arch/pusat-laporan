@@ -41,3 +41,4 @@
 @media(prefers-reduced-motion:reduce){.jk-masuk .ms-rek [data-m=rbatal]{justify-self:end}.jk-masuk .ms-rek i{animation:none}}
 .jk-masuk .ms-st.kirim{background:#33456B}
 .jk-dialog.jk-masuk:focus,.jk-dialog.jk-masuk:focus-visible,.jk-masuk h1:focus{outline:0!important}
+.jk-masuk a{color:#A9C8FF;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}

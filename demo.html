@@ -1185,7 +1185,7 @@ body{background:radial-gradient(900px 520px at 8% -6%,rgba(47,209,90,.10),transp
 <div id="dw" class="dw" aria-hidden="true"><div class="dwp" role="dialog" aria-modal="true" aria-label="Detail"><button class="btn alt sm x" data-act="close">Tutup</button><div id="dwb"></div></div></div>
 <div id="toast" role="status"></div>
 
-<link rel="stylesheet" href="aset/joko/masukan.css?v=1"><script async src="aset/joko/masukan.js?v=1"></script><script async src="aset/joko/joko2t.js?v=2" onload="window.dispatchEvent(new Event('joko2siap'))"></script>
+<link rel="stylesheet" href="aset/joko/masukan.css?v=2"><script async src="aset/joko/masukan.js?v=2"></script><script async src="aset/joko/joko2t.js?v=2" onload="window.dispatchEvent(new Event('joko2siap'))"></script>
 <script>
 {
 'use strict';
@@ -1886,7 +1886,7 @@ function msDemo(){const t=h=>new Date(Date.now()-h*36e5).toISOString();return[
  {id:9001,dari:'cindi@demo.id',isi:'Pak, saya butuh daftar konsumen yang sudah 3 bulan tidak servis, dipisah per cabang. Formatnya saya tulis di file.',lampiran:[{nama:'Format follow up servis.docx',jenis:'file',ukuran:24600},{nama:'Contoh tabel.xlsx',jenis:'file',ukuran:18200}],status:'baru',created_at:t(2)},
  {id:9002,dari:'dani@demo.id',isi:'Angka di layar ini beda dengan catatan saya, mohon dicek.',lampiran:[{nama:'Tangkapan layar.png',jenis:'gambar',ukuran:182000,contoh:'g'}],status:'baru',created_at:t(5)},
  {id:9003,dari:'dani@demo.id',isi:'',lampiran:[{nama:'Rekaman 09.12.m4a',jenis:'suara',ukuran:96000,detik:3,contoh:'s'}],status:'dikerjakan',balasan:'Sudah saya dengar, sedang disiapkan.',created_at:t(27)},
- {id:9004,dari:'gilar@demo.id',isi:'Minta tombol untuk mengunduh rekap live per minggu.',lampiran:[],status:'selesai',balasan:'Sudah ada di menu Data.',created_at:t(70)}]}
+ {id:9004,dari:'gilar@demo.id',isi:'Minta tombol untuk mengunduh rekap live per minggu. Pilihan tim saya kumpulkan di https://docs.google.com/forms/contoh?a=1&b=2.',lampiran:[],status:'selesai',balasan:'Sudah ada di menu Data.',created_at:t(70)}]}
 function msContoh(k){if(k==='g')return'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="720" height="460"><rect width="720" height="460" fill="#EEF2F9"/><rect width="720" height="64" fill="#0B1530"/><text x="28" y="42" font-family="Arial" font-size="26" font-weight="700" fill="#fff">Contoh tangkapan layar</text><rect x="28" y="96" width="664" height="150" rx="14" fill="#fff"/><text x="56" y="150" font-family="Arial" font-size="24" fill="#33415C">Terjual bulan ini</text><text x="56" y="214" font-family="Arial" font-size="54" font-weight="700" fill="#0B1530">42 unit</text><ellipse cx="156" cy="194" rx="118" ry="44" fill="none" stroke="#E4002B" stroke-width="7"/><rect x="28" y="272" width="664" height="150" rx="14" fill="#fff"/><text x="56" y="330" font-family="Arial" font-size="24" fill="#33415C">Catatan cabang: 44 unit</text></svg>');
  const n=8000*3,b=new DataView(new ArrayBuffer(44+n)),w=(o,x)=>[...x].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');b.setUint32(4,36+n,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,8000,true);b.setUint32(28,8000,true);b.setUint16(32,1,true);b.setUint16(34,8,true);w(36,'data');b.setUint32(40,n,true);for(let i=0;i<n;i++)b.setUint8(44+i,128+30*Math.sin(i/8000*6.283*(i%8000<4000?440:554))*Math.max(0,1-(i%4000)/3600));return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
 const MS=()=>!!window.MASUKAN&&!!S.me&&!S.as;
