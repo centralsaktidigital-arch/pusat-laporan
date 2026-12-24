@@ -2002,7 +2002,7 @@ function tabs(){
  if(p==='dir'||p==='pic'||p==='kapos'||p==='ho'||p==='sup')T.push(['jual','Penjualan','jual']);
  if((p==='dir'||p==='pic'||p==='kapos'||S.me.fungsi==='ahass'||ahUE())&&ahVis().length)T.push(['ahass','AHASS','ahass']);
  if(p==='dir'||(p==='pic'&&S.D.users.some(u=>u.atasan===S.me.email)))T.push(['cek','Periksa','cek']);
- if(p==='dir'||(p==='ho'&&(S.me.fungsi!=='ahass'||ahRp()))||(p==='sup'&&FN[S.me.fungsi]))T.push(['data','Data','data']);
+ if(p==='dir'||(p==='ho'&&S.me.fungsi!=='ahass')||(p==='sup'&&FN[S.me.fungsi]))T.push(['data','Data','data']);
  T.push(['tiket','Tiket','tiket']);
  if(KV()&&S.me.fungsi==='crm')T.push(['tel','Cek Telepon','user']);
  if(p==='dir')T.push(['user','Pengguna','user']);
@@ -2335,7 +2335,7 @@ function hoRapor(rows,wk,targetCard){
  const its=[];
  if(mineT.length)its.push(go('tab','tiket',lateT.length?'r':'y',I3('tiket'),`${mineT.length} tiket untuk kamu`,lateT.length?`${lateT.length} sudah lewat batas waktu`:'Jawab lalu tekan Selesai'));
  if(red.length)its.push(go('jump','fncard','r',I3('peringatan'),`${red.length} cabang merah di ${esc(nmF)}`,red.slice(0,5).map(o=>short(o.c.nama)).join(', ')));
- if(F&&fn!=='sales'&&(fn!=='ahass'||ahRp())&&empty.length)its.push(go('tab','data','y',I3('dokumen'),`${empty.length} cabang belum ada angka`,'Isi di menu Data'));
+ if(F&&fn!=='sales'&&fn!=='ahass'&&empty.length)its.push(go('tab','data','y',I3('dokumen'),`${empty.length} cabang belum ada angka`,'Isi di menu Data'));
  if(!its.length)its.push(go('tab','tiket','zero',I3('lencana'),'Semua beres','Tidak ada tiket atau angka merah untuk bagianmu'));
  const resp=[];S.D.laporan.forEach(l=>{const u=U(l.email);if(!u)return;Object.entries((l.isi||{}).ho||{}).forEach(([id,o])=>keys.forEach(k=>{const v=o&&o[k];if(v&&String(v).trim())resp.push({u,id,k,v:String(v).trim(),l})}))});
  const fncard=keys.length?`<div class="sec" id="fncard"><div class="sech"><h2>Angka ${esc(nmF)} per cabang</h2><span>${legendMini()}</span></div><div class="card rank"><ol class="rl fnl">${cells.map(o=>`<li><button data-act="cab" data-id="${o.c.id}"><span class="nm"><b>${short(o.c.nama)}</b><small>${ownerOf(o.c.id).map(u=>esc(nm(u.email))).join(', ')||'—'}</small></span><span class="fv">${o.x.map(x=>`<span class="st ${x.s}">${esc(M[x.k].h)} · ${esc(x.v)}</span>`).join('')}</span></button></li>`).join('')||'<li class="note" style="padding:12px 0">Belum ada cabang.</li>'}</ol></div></div>`:'';
