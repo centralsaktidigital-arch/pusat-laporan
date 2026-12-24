@@ -1,0 +1,43 @@
+/* Kirim masukan dan Folder masukan (Benz 24 Des 2026). Dikurung di .jk-masuk, memakai warna .jk-dialog. */
+.jk-dialog.jk-masuk{width:min(calc(100% - 24px),560px);height:min(780px,calc(100dvh - 24px))}
+.jk-masuk .ms-isi{padding:18px 16px 24px;background:linear-gradient(150deg,#0D1934,var(--jk-bg))}
+.jk-masuk header h1{font:700 28px/1.1 var(--jk-heading);margin:0;min-width:0;overflow-wrap:anywhere}
+.jk-masuk header .ms-j{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.jk-masuk .ms-l{display:block;font-weight:700;font-size:16px;margin:0 0 6px}
+.jk-masuk .ms-k{color:var(--jk-muted);font-size:14.5px;line-height:1.55;margin:0 0 14px}
+.jk-masuk textarea{display:block;width:100%;min-height:112px;resize:vertical;padding:12px;border:1px solid #405982;border-radius:12px;background:#0B1530;color:var(--jk-text);font-size:16px;line-height:1.5}
+.jk-masuk textarea::placeholder{color:#ADBCD6}
+.jk-masuk .ms-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.jk-masuk .ms-t button{min-height:74px;display:grid;justify-items:center;align-content:center;gap:6px;padding:8px 4px;border:1px solid #40567C;border-radius:12px;background:var(--jk-surface);font-size:14.5px;font-weight:650;line-height:1.2}
+.jk-masuk .ms-t svg{width:24px;height:24px;color:#9DBBFF}
+.jk-masuk .ms-rek{margin:12px 0 0;display:grid;grid-template-columns:12px auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px;border:1px solid #B8304B;border-radius:12px;background:#2B1B34}
+.jk-masuk .ms-rek b{font-size:20px;font-variant-numeric:tabular-nums;min-width:52px}.jk-masuk .ms-rek span{grid-column:1/-1;grid-row:1;font-size:14.5px;line-height:1.4;color:#FFDCE4}
+.jk-masuk .ms-rek [data-m=rbatal]{justify-self:end}.jk-masuk .ms-rek i{width:12px;height:12px;border-radius:50%;background:#FF4164;animation:ms-kedip 1s infinite}@keyframes ms-kedip{50%{opacity:.25}}
+.jk-masuk .ms-s{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #40567C;background:var(--jk-surface);font-size:14.5px;font-weight:650}
+.jk-masuk .ms-s.on{background:var(--jk-blue);border-color:#7FA5FF}.jk-masuk .ms-s.m{background:var(--jk-red);border-color:var(--jk-red)}
+.jk-masuk .ms-lp{display:grid;gap:8px;margin:12px 0 0}
+.jk-masuk .ms-b{display:flex;align-items:center;gap:10px;min-width:0;width:100%;padding:8px;border:1px solid #344A70;border-radius:11px;background:#132341;text-align:left;font-size:14.5px;min-height:56px}
+.jk-masuk .ms-b .ms-n{flex:1;min-width:0;line-height:1.35}.jk-masuk .ms-b .ms-n b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}.jk-masuk .ms-b small{color:var(--jk-muted);font-size:13.5px}
+.jk-masuk .ms-ic{flex:0 0 44px;height:44px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#fff;background:#3A4E75;object-fit:cover;width:44px}
+.jk-masuk .ms-ic.doc{background:#2458B8}.jk-masuk .ms-ic.xls{background:#1B7A4B}.jk-masuk .ms-ic.ppt{background:#B94A22}.jk-masuk .ms-ic.pdf{background:#A81E32}
+.jk-masuk .ms-x{flex:0 0 44px;width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;padding:0}
+.jk-masuk .ms-su{padding:8px;border:1px solid #344A70;border-radius:11px;background:#132341;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:14.5px}.jk-masuk .ms-su audio{grid-column:1/-1;width:100%;height:42px}
+.jk-masuk .ms-gb{padding:0;border:1px solid #344A70;border-radius:11px;overflow:hidden;background:#0B1530;width:100%;display:block}.jk-masuk .ms-gb img{display:block;width:100%;max-height:300px;object-fit:contain}
+.jk-masuk .ms-e{margin:10px 0 0;color:#FFB4C4;font-size:14.5px;line-height:1.5}.jk-masuk .ms-e:empty{display:none}
+.jk-masuk .ms-h{font:700 22px/1.15 var(--jk-heading);margin:26px 0 10px}
+.jk-masuk .ms-c{border:1px solid #344A70;border-radius:14px;background:#13233F;padding:13px;margin:0 0 12px}
+.jk-masuk .ms-c>p{margin:8px 0 0;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.jk-masuk .ms-a{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--jk-muted)}
+.jk-masuk .ms-st{padding:3px 10px;border-radius:20px;font-size:13.5px;font-weight:700;background:#33456B;color:#fff;white-space:nowrap}.jk-masuk .ms-st.baru{background:var(--jk-red)}.jk-masuk .ms-st.dikerjakan{background:#F2B632;color:#1C1503}.jk-masuk .ms-st.selesai{background:#1F8A55}
+.jk-masuk .ms-bl{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#1B2F57;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}.jk-masuk .ms-bl b{display:block;font-size:14px;color:#A9C0FF}
+.jk-masuk .ms-ak{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.jk-masuk .ms-c textarea{min-height:76px;margin-top:10px}
+.jk-masuk .ms-f{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 12px;margin:0 0 8px;border:1px solid #344A70;border-radius:13px;background:#13233F;text-align:left}
+.jk-masuk .ms-f svg{flex:0 0 32px;width:32px;height:32px;color:#8FB1FF}.jk-masuk .ms-f span{flex:1;min-width:0;line-height:1.35}.jk-masuk .ms-f b{display:block;font-size:16px}.jk-masuk .ms-f small{font-size:14px;color:var(--jk-muted)}
+.jk-masuk .ms-f em{font-style:normal;flex:0 0 auto;padding:3px 10px;border-radius:20px;background:var(--jk-red);font-size:13.5px;font-weight:700}
+.jk-masuk .ms-kc{display:block;width:10px;height:10px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateX(2px) rotate(45deg)}
+.jk-masuk .jk-footer{padding:12px 16px max(14px,env(safe-area-inset-bottom,0px))}
+.jk-dialog .jk-tempel{width:49px;height:49px;min-height:49px;flex:0 0 49px;display:grid;place-items:center;border:1px solid #40567C;border-radius:12px;background:var(--jk-surface);padding:0;position:relative}.jk-dialog .jk-tempel svg{width:23px;height:23px}
+.jk-dialog .jk-ajakm{width:100%;min-height:48px;margin-top:2px;padding:10px 12px;border:1px dashed #6E90D8;border-radius:10px;background:transparent;font-size:15px;font-weight:650;color:#DCE7FF;line-height:1.4}
+@media(prefers-reduced-motion:reduce){.jk-masuk .ms-rek [data-m=rbatal]{justify-self:end}.jk-masuk .ms-rek i{animation:none}}
+.jk-masuk .ms-st.kirim{background:#33456B}
+.jk-dialog.jk-masuk:focus,.jk-dialog.jk-masuk:focus-visible,.jk-masuk h1:focus{outline:0!important}
