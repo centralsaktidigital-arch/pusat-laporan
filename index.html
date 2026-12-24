@@ -357,6 +357,17 @@ body.v9 #app>.login .lb{margin-bottom:24px!important}}
 .gsr .vr,.sthd.gsr th:first-child{box-shadow:10px 0 12px -10px rgba(0,0,0,.95)}
 .sthd th:first-child{position:relative!important;z-index:2}
 @media(max-width:700px){.jst .vr,.jst thead th:first-child{width:122px;min-width:122px!important;max-width:122px!important;white-space:normal!important;line-height:1.25;overflow-wrap:break-word}.jst td.vr:not(:has(button)){font-size:12.5px}}
+/* Omzet per mekanik */
+.omw{grid-column:span 2!important}.oms{margin:0 0 12px}
+.omt{width:100%;border-collapse:collapse;font:500 14px/1.35 var(--fd)}.omt thead th{font-size:12.5px;font-weight:600;color:var(--mut);text-align:right;padding:0 6px 8px;vertical-align:bottom}.omt thead th:first-child{text-align:left;padding-left:0}.omt thead small{display:block;font-size:11px;font-weight:500;opacity:.85}
+.omt td{padding:8px 6px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.omt td:first-child{text-align:left;padding-left:0;white-space:normal}.omt td b{font-size:16px;color:#fff}.omt td small{display:block;font-size:12.5px;color:var(--mut)}
+.omt td small{white-space:nowrap;letter-spacing:-.01em}@media(max-width:480px){.omt td small{font-size:12px}.omt td,.omt thead th{padding-left:3px!important;padding-right:3px!important}.omt td:first-child,.omt thead th:first-child{padding-left:0!important}}
+@media(min-width:861px){.tpcv .omx{max-height:560px;overflow:auto;overscroll-behavior:contain;padding-right:8px;scrollbar-width:thin}.tpcv .omx thead th{position:sticky;top:0;background:#13202D;z-index:1}}
+.omt .spn{all:unset;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:rgba(121,182,255,.6);text-underline-offset:3px}.omt .spn:focus-visible{outline:2px solid #79b6ff;outline-offset:2px}
+.omb th{text-align:left;padding:14px 8px 7px 0;font-size:14px;font-weight:700;color:#A9C6FF}.omb th span{float:right;font-variant-numeric:tabular-nums;color:var(--ink2);font-weight:600}
+.omt .low td:nth-child(3){color:#FF8A9B;font-weight:700}.omt .low em{display:inline-block;margin-top:3px;font-style:normal;font-size:12px;font-weight:600;color:#FF8A9B}
+/* Temuan JOKO */
+.jgl{list-style:none;margin:10px 0 0;padding:0}.jg{padding:16px 0;border-top:1px solid rgba(255,255,255,.09)}.jgh{margin:0;display:grid;gap:2px}.jgh b{font-size:17px;line-height:1.35;color:#fff}.jgh span{font-size:14px;color:#A9C6FF}.jgr{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--ink2);overflow-wrap:anywhere}.jg .note{margin:6px 0 0}.jgz{margin-top:18px}.jgz summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#A9C6FF;font-weight:600}
 </style>
 </head>
 <body>
@@ -1786,6 +1797,8 @@ async function load(){
  let prospek=V10?await q('lap_prospek').catch(()=>[]):[];if(AU)prospek=prospek.filter(p=>asRule(AU).HP(p.cabang));
  S.D={cabang,users,target,met,metric,laporan,periksa,tugas,tiket,tlog,kep,logs,events,sal,sales,stok:stok||[],ref,month:iso(mS),prospek};
  S.real=real||null;S.me=AU||real||S.me;
+ S.JG=S.me.peran==='dir'&&!S.as?await Promise.all([q('lap_janggal'),q('lap_cek_log')]).then(([L,G])=>({L,at:G.reduce((m,x)=>x.at>m?x.at:m,'')})).catch(()=>null):null;
+ S.PK=S.me.peran==='dir'&&!S.as?await q('lap_perangkat').catch(()=>null):null;
 }
 /* JOKO 1.0: panduan tiap menu (contoh dari Benz 22 Des). Halaman uji dulu. */
 const JK=()=>!!DB;
@@ -2052,7 +2065,6 @@ function ahassView(){
  const uf=r=>r.trx==='SERVICE'?(+r.n_trx||0):0;
  const BK=rows(grp(R,bk,uf)),PBK=P?grp(P,bk,uf):null;
  const MK=rows(grp(R,r=>r.mekanik,uf)),PMK=P?grp(P,r=>r.mekanik,uf):null;
- const SA=rows(grp(R,r=>r.sa,uf)),PSA=P?grp(P,r=>r.sa,uf):null;
  const MD=rows(grp(R,r=>r.model,uf)),PMD=P?grp(P,r=>r.model,uf):null;
  const JK=rows(grp(RI.filter(r=>r.grup==='JASA'),r=>r.kelompok||'Lainnya',r=>+r.total||0)),PJK=PI?grp(PI.filter(r=>r.grup==='JASA'),r=>r.kelompok||'Lainnya',r=>+r.total||0):null;
  const PK=rows(grp(RI.filter(r=>r.grup==='PART'),r=>r.kelompok||'Lainnya',r=>+r.total||0)),PPK=PI?grp(PI.filter(r=>r.grup==='PART'),r=>r.kelompok||'Lainnya',r=>+r.total||0):null;
@@ -2085,7 +2097,7 @@ ${A.ue?'':`  <section class="card"><div class="tph"><h3>Pendapatan Harian</h3><d
  ${A.ue?'':tpTbl('Per Bengkel',BK,PBK,{h:'Bengkel',uh:'UE'})}
  ${(()=>{const o={h:'Mekanik',uh:'UE',n:S.mkAll?999:10,act:'mkpop',all:'mkall',note:'Ketuk barisnya untuk melihat kinerja mekanik.'},X=S_(R).filter(r=>r.mekanik);if(!lcrAda(X))return tpTbl('Per Mekanik',MK,PMK,o);
   const m=(L,l)=>grp(L.filter(r=>!!r.lcr===l),r=>r.mekanik,uf),ok=P&&lcrAda(S_(P).filter(r=>r.mekanik));return tpTbl('Mekanik: Bukan LCR',rows(m(X,false)),ok?m(S_(P),false):null,o)+tpTbl('Mekanik: LCR',rows(m(X,true)),ok?m(S_(P),true):null,o)})()}
- ${tpTbl('Per SA',SA,PSA,{h:'SA',uh:'UE',n:10})}
+ ${A.ue?'':mkOmzet(S_(R),bk,g)}
  ${tpTbl('Per Tipe Motor',MD,PMD,{h:'Tipe',uh:'UE',n:10})}
  ${A.ue?'':tpTbl('Jasa per Kelompok',JK,PJK,{h:'Kelompok',uh:'Rp jt',fmt:jm,n:10,sm:1})}
  ${A.ue?'':tpTbl('Part per Kelompok',PK,PPK,{h:'Kelompok',uh:'Rp jt',fmt:jm,n:10,sm:1})}`)}
@@ -2094,6 +2106,17 @@ ${A.ue?'':`  <section class="card"><div class="tph"><h3>Pendapatan Harian</h3><d
 }
 /* Kinerja satu mekanik untuk pop-up (Benz 23 Des). Memakai data dan filter yang sedang tampil, jadi hak lihatnya ikut. */
 const lcrAda=L=>L.length>0&&L.every(r=>r.lcr!=null);
+/* Omzet per mekanik, pengganti tabel Per SA (Benz dan Nadia, 24 Des). Dikelompokkan per bengkel. Tanda terendah memakai rata-rata per hari masuk,
+   hanya untuk yang masuk 8 hari atau lebih, supaya yang baru atau hanya membantu tidak dicap terendah. */
+function mkOmzet(L,bk,g){
+ const o={};L.forEach(r=>{if(!r.mekanik)return;const b=bk(r),k=b+'|'+r.mekanik,x=o[k]=o[k]||{b,m:r.mekanik,ue:0,rp:0,h:new Set()};x.ue+=+r.n_trx||0;x.rp+=(+r.jasa||0)+(+r.part||0);x.h.add(r.tanggal)});
+ const M=Object.values(o).map(x=>({...x,h:x.h.size})).filter(x=>x.ue>0);if(!M.length)return'';
+ const naik=S.omu!=='t',per=x=>x.rp/x.h,G={};M.forEach(x=>(G[x.b]=G[x.b]||[]).push(x));
+ const B=Object.entries(G).map(([b,X])=>{const C=X.filter(x=>x.h>=8),low=C.length>1?C.reduce((a,x)=>per(x)<per(a)?x:a):null;return{b,rp:sum(X.map(x=>x.rp)),low,X:X.sort((a,b)=>naik?a.rp-b.rp:b.rp-a.rp)}}).sort((a,b)=>b.rp-a.rp);
+ const jt=n=>dec(n/1e6,1),rb=n=>num(Math.round(n/1e3));
+ return`<div class="tpt omw"><section class="card tpc"><h3>Omzet per Mekanik</h3><div class="seg oms" role="group" aria-label="Urutkan">${[['r','Terendah dulu'],['t','Tertinggi dulu']].map(([v,l])=>`<button class="${(naik?'r':'t')===v?'on':''}" data-act="omu" data-id="${v}" aria-pressed="${(naik?'r':'t')===v}">${l}</button>`).join('')}</div>
+ <div class="omx"><table class="omt"><thead><tr><th>Mekanik</th><th>Omzet<small>Rp juta</small></th><th>Per hari<small>Rp ribu</small></th><th>Per motor<small>Rp ribu</small></th></tr></thead>${B.map(q=>`<tbody><tr class="omb"><th colspan="4" scope="colgroup">${esc(q.b)}<span>${jt(q.rp)} jt</span></th></tr>${q.X.map(x=>`<tr${x===q.low?' class="low"':''}><td><button type="button" class="spn" data-act="mkpop" data-id="${esc(x.m)}" aria-label="Lihat kinerja ${esc(x.m)}">${esc(x.m)}</button><small>${num(x.ue)} motor · ${num(x.h)} hari</small>${x===q.low?'<em>Per hari terendah</em>':''}</td><td><b>${jt(x.rp)}</b></td><td>${rb(per(x))}</td><td>${rb(x.rp/x.ue)}</td></tr>`).join('')}</tbody>`).join('')}</table></div>
+ <p class="note" style="margin-top:10px">Omzet = jasa ditambah part dari servis, ${esc(g.lab)}, termasuk LCR. Per hari dihitung dari hari mekanik itu mengerjakan motor. Tanda terendah hanya untuk yang masuk 8 hari atau lebih. Ketuk barisnya untuk rinciannya.</p></section></div>`}
 function mkAmbil(nama){const A=S.AH||{},g=ahRange(),own=ahVis().map(c=>c.id),sel=S.ac&&S.ac!=='all'&&own.includes(S.ac)?[S.ac]:own,L=(A.trx||[]).filter(r=>r.trx==='SERVICE'&&(r.cabang?sel.includes(r.cabang):isHO()&&(!S.ac||S.ac==='all')));
  const n=X=>sum(X.map(r=>+r.n_trx||0)),v=(X,k)=>sum(X.map(r=>+r[k]||0)),inR=(a,b)=>r=>r.tanggal>=a&&r.tanggal<=b,by=(X,k)=>Object.entries(X.reduce((o,r)=>{const q=r[k]||'Lainnya';o[q]=(o[q]||0)+(+r.n_trx||0);return o},{})).sort((a,b)=>b[1]-a[1]);
  const N=L.filter(inR(g.d0,g.d1)),R=N.filter(r=>r.mekanik===nama);if(!R.length)return null;
@@ -2276,6 +2299,8 @@ function rapor(){
  const belum=late.filter(x=>!x.l||x.l.status==='draft'),revi=late.filter(x=>x.l&&x.l.status==='revisi');
  const dan=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' dan '+a[a.length-1],nmL=a=>esc(dan(a.map(x=>first(x.u.nama))));
  const its=[];
+ {const P=(S.PK||[]).filter(x=>x.status==='baru');if(P.length)its.push(`<button class="ai a" data-act="pkbuka"><span class="ic">${I3('pengguna')}</span><span><b>${num(P.length)} perangkat baru membuka laporan</b><small>${esc([...new Set(P.map(x=>first(nm(x.email))))].slice(0,4).join(', '))} · cek apakah Bapak kenal</small></span><span class="cv">${chev}</span></button>`)}
+ {const J=S.JG&&S.JG.L.filter(x=>x.status==='baru');if(J&&J.length)its.push(`<button class="ai a" data-act="jgbuka"><span class="ic">${I3('peringatan')}</span><span><b>JOKO menemukan ${num(J.length)} hal janggal</b><small>${esc([...new Set(J.sort(jgUrut).map(x=>JGN[x.jenis]||x.judul))].slice(0,3).join(', '))}</small></span><span class="cv">${chev}</span></button>`)}
  if(belum.length)its.push(ai('bx1','y',I3('jam'),`${belum.length} orang belum lapor`,`${nmL(belum)} belum mengirim laporan minggu ini`));
  if(revi.length)its.push(ai('bx1','y',I3('dokumen'),`${revi.length} laporan diminta revisi`,`${nmL(revi)} sedang membenahi laporannya`));
  kp.slice(0,3).forEach((k,i)=>its.push(ai('bx3',i?'n':'a',I3('palu'),esc(k.judul||'Usulan'),`Usulan ${k.dari==='sistem'?'sistem':esc(nm(k.dari))} · menunggu keputusan`)));
@@ -2376,6 +2401,21 @@ function cabV10(c,cs,os,tk,pr,sk){
  ${sec('info','target','Angka Cabang','Lampu minggu ini',null,ang)}`;
 }
 let dwT=0;
+/* Perangkat yang membuka laporan (Benz 24 Des): perangkat baru hanya dikabarkan ke Owner, tidak diblokir. */
+async function pkCatat(){if(DB.demo)return;let k;try{k=localStorage.getItem('cs-perangkat');if(!k){k=crypto.randomUUID?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('cs-perangkat',k)}}catch(e){k='tanpa-penyimpanan'}
+ let m=null;try{const u=navigator.userAgentData;if(u&&u.getHighEntropyValues)m=(await u.getHighEntropyValues(['model'])).model||null}catch(e){}
+ try{await DB.rpc('lap_catat_perangkat',{p_kunci:k,p_model:m})}catch(e){}}
+function pkBuka(){const L=S.PK||[],wk=t=>`${fd(wib(t))} ${wjam(t)}`,B=L.filter(x=>x.status==='baru').sort((a,b)=>a.pertama_at<b.pertama_at?1:-1),Z=L.filter(x=>x.status!=='baru').sort((a,b)=>nm(a.email).localeCompare(nm(b.email))||(a.terakhir_at<b.terakhir_at?1:-1));
+ $id('dwb').innerHTML=`<div data-dt="Perangkat tim"><h2 style="margin:0 0 6px">${B.length?`${num(B.length)} perangkat baru`:'Tidak ada perangkat baru'}</h2><p class="note">Perangkat baru tetap bisa membuka laporan, Bapak hanya dikabari. Ganti browser atau hapus data browser juga terbaca sebagai perangkat baru, jadi tanyakan dulu ke orangnya.</p>${B.length?`<ul class="jgl">${B.map(x=>`<li class="jg"><p class="jgh"><b>${esc(nm(x.email))}</b><span>${esc(x.nama)}</span></p><p class="jgr">Pertama masuk ${esc(wk(x.pertama_at))}, terakhir ${esc(wk(x.terakhir_at))}. IP ${esc(x.ip_akhir||'-')}.</p><div class="row" style="gap:8px;margin-top:10px"><button class="btn alt sm" data-act="pkset" data-id="${x.id}|dikenal">Saya kenal</button><button class="btn alt sm" data-act="pkset" data-id="${x.id}|asing">Tidak kenal</button></div></li>`).join('')}</ul>`:''}<h3 style="margin:22px 0 0">Semua perangkat</h3><ul class="jgl">${Z.map(x=>`<li class="jg" style="padding:12px 0"><p class="jgh"><b>${esc(nm(x.email))}${x.status==='asing'?' <span class="bad" style="display:inline">· tidak dikenal</span>':''}</b><span>${esc(x.nama)}</span></p><p class="note">Terakhir ${esc(wk(x.terakhir_at))} · IP ${esc(x.ip_akhir||'-')}</p>${x.status==='asing'?`<button class="btn alt sm" style="margin-top:8px" data-act="pkset" data-id="${x.id}|dikenal">Ternyata saya kenal</button>`:''}</li>`).join('')}</ul></div>`;openDw()}
+/* Pemeriksaan malam JOKO: transaksi janggal dari lap_janggal, hanya untuk Owner (Benz 24 Des). */
+const JGN={promo_lama:'kode promo lama',promo_hari:'promo salah hari',jasa_nol:'jasa Rp0',jasa_diskon:'potongan jasa tanpa promo',part_rugi:'barang di bawah modal',barang_nol:'barang keluar Rp0',data_kosong:'bengkel tanpa data',sales_asing:'nama sales belum terdaftar',jual_ubah:'penjualan lama berubah'},JGS={dicek:'Sudah dicek',wajar:'Wajar',beres:'Sudah dibetulkan'};
+const jgUrut=(a,b)=>(+b.nilai||0)-(+a.nilai||0)||(a.tanggal<b.tanggal?1:-1);
+const jgRp=x=>+x.nilai>0?` · Rp${num(Math.round(+x.nilai))}`:'';
+function jgBuka(){const L=(S.JG&&S.JG.L||[]).slice().sort(jgUrut),B=L.filter(x=>x.status==='baru'),Z=L.filter(x=>x.status!=='baru').sort((a,b)=>(a.ditandai_at||'')<(b.ditandai_at||'')?1:-1);
+ const it=(x,sel)=>`<li class="jg"><p class="jgh"><b>${esc(x.judul)}</b><span>${esc(shortCab(x.cabang)||'—')} · ${esc(fd(x.tanggal))}${jgRp(x)}</span></p><p class="jgr">${esc(x.rincian)}</p>${sel?`<p class="note">${JGS[x.status]||''}</p>`:`${x.saran?`<p class="note">${esc(x.saran)}</p>`:''}<div class="row" style="gap:8px;margin-top:10px"><button class="btn alt sm" data-act="jgset" data-id="${x.id}|dicek">Sudah dicek</button><button class="btn alt sm" data-act="jgset" data-id="${x.id}|wajar">Wajar</button></div>`}</li>`;
+ $id('dwb').innerHTML=`<div data-dt="Temuan JOKO"><h2 style="margin:0 0 6px">${B.length?`${num(B.length)} hal perlu dicek`:'Tidak ada yang janggal'}</h2><p class="note">Diperiksa tiap malam pukul 23.35 dari data Cakra bulan berjalan.${S.JG&&S.JG.at?` Terakhir ${esc(fd(wib(S.JG.at)))} pukul ${esc(wjam(S.JG.at))}.`:''} Janggal belum tentu salah.</p>${B.length?`<button class="btn sm" style="margin:14px 0 4px" data-act="jgsalin">Salin untuk tim</button><ul class="jgl">${B.map(x=>it(x)).join('')}</ul>`:''}${Z.length?`<details class="jgz"><summary>Sudah ditandai (${num(Z.length)})</summary><ul class="jgl">${Z.slice(0,40).map(x=>it(x,1)).join('')}</ul></details>`:''}</div>`;openDw()}
+function jgTeks(){const G={};(S.JG&&S.JG.L||[]).filter(x=>x.status==='baru').sort(jgUrut).forEach(x=>(G[shortCab(x.cabang)||'Lainnya']=G[shortCab(x.cabang)||'Lainnya']||[]).push(x));
+ return'Mohon dicek ya, ini hasil pemeriksaan data Cakra:\n'+Object.entries(G).map(([c,X])=>`\n*${c}*\n`+X.map(x=>`- ${x.judul} (${fd(x.tanggal)}): ${String(x.rincian||'').replace(/[.\s]*$/,'.')} ${(x.saran||'').replace('tandai wajar','kabari saja')}`.trim()).join('\n')).join('\n')+'\n\nKalau memang benar, balas alasannya. Kalau salah input, tolong dibetulkan di Cakra. Terima kasih.'}
 function openDw(){clearTimeout(dwT);{const bt=$('#dw .v10bt'),h=$('#dwb [data-dt]');if(bt)bt.textContent=h?h.dataset.dt:'Detail'}tint($id('dwb'));const d=$id('dw');d.classList.add('on');d.setAttribute('aria-hidden','false');const pp=$('#dw .dwp');if(pp)pp.scrollTop=0;void d.offsetWidth;requestAnimationFrame(()=>d.classList.add('in'));$('#dw .x').focus({preventScroll:true})}
 function closeDw(){const d=$id('dw');if(!d.classList.contains('on'))return;d.classList.remove('in');d.setAttribute('aria-hidden','true');clearTimeout(dwT);if(RM)d.classList.remove('on');else dwT=setTimeout(()=>{if(!d.classList.contains('in'))d.classList.remove('on')},240)}
 
@@ -2858,7 +2898,7 @@ function userView(){
  if(S.me.peran==='dir')setTimeout(lgMuat,0);
  return`<section class="fhead"><div class="card"><p class="lab">Pengguna</p><h1 style="margin:10px 0 8px">${S.D.users.length} akun <span class="lt">terdaftar</span></h1><p class="note">Hanya email di daftar ini yang bisa membuka data. Ganti email contoh dengan email asli masing-masing.</p></div>${asCan()?`<div class="card asc"><p class="lab">Lihat sebagai</p><p class="note">Buka Pusat Laporan persis seperti yang dilihat akun lain. Hanya lihat, data tidak bisa diubah.</p><label class="field"><span>Pilih akun</span><select class="inp" id="asSel">${S.D.users.filter(u=>u.email!==S.me.email&&u.aktif!==false).map(u=>`<option value="${esc(u.email)}">${esc(first(u.nama))} · ${esc(u.jabatan||u.peran)}</option>`).join('')}</select></label><div class="row" style="margin-top:10px"><button class="btn" data-act="asgo" data-id="">Lihat sebagai akun ini</button></div></div>`:''}<div class="card" style="justify-content:center"><p class="lab">Tambah orang</p><div class="row" style="margin-top:10px"><button class="btn gold" data-act="edu" data-id="">Pengguna baru</button></div></div></section>
  ${S.me.peran==='dir'?j2Kartu()+pgKartu():''}
-  ${S.me.peran==='dir'?'<section class="card"><p class="lab">Aktivitas login</p><h2 style="margin:8px 0 12px">Siapa yang sudah login?</h2><div id="lgin"><p class="note">Memuat…</p></div></section>':''}
+  ${S.me.peran==='dir'?'<section class="card"><p class="lab">Aktivitas login</p><h2 style="margin:8px 0 12px">Siapa yang sudah login?</h2><div id="lgin"><p class="note">Memuat…</p></div><button class="btn alt" style="margin-top:14px" data-act="pkbuka">Lihat perangkat tim</button></section>':''}
  <section class="card" style="padding:8px 14px"><div class="scroll"><table class="tb"><thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Isi laporan</th><th>Boleh lihat</th><th>Atasan</th><th>WA</th><th></th></tr></thead><tbody>${S.D.users.map(u=>`<tr><td><b>${esc(u.nama)}</b><small>${esc(u.jabatan||'')}</small></td><td>${esc(u.email)}${/ganti\.email|@demo\.id$/.test(u.email)?'<small class="bad">perlu diganti</small>':''}</td><td>${esc(u.peran)}${u.fungsi?' · '+esc(u.fungsi):''}</td><td>${esc((u.cabang||[]).join(', '))}</td><td>${esc((u.lihat||[]).join(', '))}</td><td>${esc(u.atasan?nm(u.atasan):'')}</td><td>${esc(u.wa||'')}</td><td><button class="btn alt sm" data-act="edu" data-id="${esc(u.email)}">Ubah</button>${asCan()&&u.email!==S.me.email&&u.aktif!==false?` <button class="btn alt sm" data-act="asgo" data-id="${esc(u.email)}">Lihat sebagai</button>`:''}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
 function editUser(email){
@@ -2947,6 +2987,12 @@ document.addEventListener('click',async e=>{
   case'hpop':hPop(id);break;
   case'spop':openSalesPopup(()=>spAmbil(id));break;
   case'mkpop':{const d=mkAmbil(id);if(d)openMekanikPopup(d);break}
+  case'omu':S.omu=id;await render();break;
+  case'jgbuka':jgBuka();break;
+  case'pkbuka':pkBuka();break;
+  case'pkset':{const[i,st]=id.split('|'),x=(S.PK||[]).find(y=>String(y.id)===i);if(!x)break;b.disabled=true;const p={status:st,ditandai_at:new Date().toISOString()};try{await DB.update('lap_perangkat',{id:x.id},p);Object.assign(x,p);await render(false);pkBuka();toast(st==='asing'?'Ditandai tidak dikenal. Hubungi '+first(nm(x.email))+', dan kalau perlu matikan akunnya di menu Pengguna.':'Ditandai dikenal.')}catch(er){b.disabled=false;toast('Belum tersimpan: '+er.message)}break}
+  case'jgsalin':{const t=jgTeks();try{await navigator.clipboard.writeText(t);toast('Sudah disalin. Tinggal tempel di WhatsApp.')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();toast(ok?'Sudah disalin. Tinggal tempel di WhatsApp.':'Belum bisa disalin di browser ini.')}break}
+  case'jgset':{const[i,st]=id.split('|'),x=S.JG.L.find(y=>String(y.id)===i);if(!x)break;b.disabled=true;const p={status:st,jumlah_dicek:x.jumlah,oleh:S.me.email,ditandai_at:new Date().toISOString()};try{await DB.update('lap_janggal',{id:x.id},p);Object.assign(x,p);const y=$('#dw .dwp').scrollTop;await render(false);jgBuka();$('#dw .dwp').scrollTop=y;toast('Ditandai '+JGS[st].toLowerCase()+'.')}catch(er){b.disabled=false;toast('Belum tersimpan: '+er.message)}break}
   case'mkall':S.mkAll=!S.mkAll;await render();break;
   case'hpx':hPopX();break;
   case'more':{const x=document.querySelector('.msheet');if(x){x.remove();break}const m=document.createElement('div');m.className='msheet';m.innerHTML=S.MORE||'';document.body.appendChild(m);break}
@@ -3011,6 +3057,7 @@ async function login(){
 async function afterAuth(email){
  S.me={email};
  try{await load()}catch(e){loginView('Gagal memuat: '+e.message);return}
+ pkCatat();
  if(!S.D.users.find(u=>u.email===email)){await DB.signOut();S.me=null;loginView('Email ini belum terdaftar. Minta Owner menambahkannya di menu Pengguna.');return}
  S.tab=null;S.jc='all';await render(false);
 }
