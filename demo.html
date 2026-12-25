@@ -2486,7 +2486,7 @@ const vg=t=>{for(const[r,m]of VG)if(r.test(t||''))return m;return''};
 const qLevel=t=>{t=(t||'').trim();if(!t)return 0;if(vg(t)||t.length<20)return 1;return /\d/.test(t)&&t.length>=30?3:2};
 const QL=['','Kurang jelas','Tambah angka atau nama','Sudah jelas'];
 const qMeter=(k,v)=>{const l=qLevel(v);return`<div class="q" data-q="${k}" data-l="${l}"><i></i><i></i><i></i><span>${QL[l]||'Belum diisi'}</span></div>`};
-const LEAS=['FIF','OTO','Adira','KSM','MUF','BMF','Lainnya'],ALS=['Data muter','Hasil survei','Riwayat kredit / SLIK','Kemampuan bayar','Cek lingkungan','Dokumen kurang','Lainnya'];
+const LEAS=['FIF','OTO','Adira','BCAF','MUF','MEGA','WOM','KSM','BMF','Lainnya'],ALS=['Data muter','Hasil survei','Riwayat kredit / SLIK','Kemampuan bayar','Cek lingkungan','Dokumen kurang','Lainnya'];
 const FN_TO=()=>S.D.users.filter(u=>['ho','sup'].includes(u.peran)).map(u=>[u.email,`${nm(u.email)} · ${u.jabatan}`]);
 function draft(){
  const e=S.me.email;if(S.dr[e]&&S.dr[e].week===W())return S.dr[e];
