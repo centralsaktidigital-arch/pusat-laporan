@@ -145,7 +145,7 @@ body.v10 #dwb .card.tk{margin:0}
 .asbar{position:sticky;top:var(--toph,64px);z-index:30;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#3a2a07;border:1px solid #FFB52E;color:#FFE7B8;font-size:14px;line-height:1.35;box-shadow:0 8px 20px rgba(0,0,0,.4)}
 .asbar b{color:#fff}
 
-/* JOKO 1.0 panduan */
+/* JOKO */
 #joko .jkb{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:16px;border:1px solid rgba(143,178,213,.3);background:linear-gradient(135deg,#172534,#0c141d);color:#F1F5FA;font:700 14px/1 inherit;letter-spacing:.06em;box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 2px 0 rgba(244,44,75,.6);cursor:pointer}
 #joko .jkr{position:relative;width:30px;height:30px;border-radius:50%;border:1.5px solid #2458F7;background:radial-gradient(circle,#13233a,#08101a);box-shadow:0 0 10px rgba(36,88,247,.45);flex:none;overflow:hidden}
 #joko .jkr:before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(36,88,247,.55)}

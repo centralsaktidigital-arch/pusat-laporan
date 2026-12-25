@@ -1194,7 +1194,7 @@ body{background:radial-gradient(900px 520px at 8% -6%,rgba(47,209,90,.10),transp
 <div id="dw" class="dw" aria-hidden="true"><div class="dwp" role="dialog" aria-modal="true" aria-label="Detail"><button class="btn alt sm x" data-act="close">Tutup</button><div id="dwb"></div></div></div>
 <div id="toast" role="status"></div>
 
-<link rel="stylesheet" href="aset/joko/masukan.css?v=3"><script async src="aset/joko/masukan.js?v=4"></script><script async src="aset/joko/joko2.js?v=7" onload="window.dispatchEvent(new Event('joko2siap'))"></script>
+<link rel="stylesheet" href="aset/joko/masukan.css?v=3"><script async src="aset/joko/masukan.js?v=4"></script><script async src="aset/joko/joko2.js?v=7" onload="window.dispatchEvent(new Event('joko2siap'))" onerror="window.J2G=1"></script>
 <script>
 {
 'use strict';
@@ -1827,7 +1827,7 @@ async function load(){
  S.JG=S.me.peran==='dir'&&!S.as?await Promise.all([q('lap_janggal'),q('lap_cek_log')]).then(([L,G])=>({L,at:G.reduce((m,x)=>x.at>m?x.at:m,'')})).catch(()=>null):null;
  S.PK=S.me.peran==='dir'&&!S.as?await q('lap_perangkat').catch(()=>null):null;
 }
-/* JOKO 1.0: panduan tiap menu (contoh dari Benz 22 Des). Halaman uji dulu. */
+/* JOKO: panduan tiap menu (contoh dari Benz 22 Des). Halaman uji dulu. */
 const JK=()=>!!DB;
 const GUIDE={
  rapor:['Rapor','Peringkat penjualan tiap cabang, dan KPI kegiatan yang dihitung terpisah.',['Peringkat bisa diurutkan dari unit terjual, pencapaian target, atau naik turunnya dari bulan lalu. Semuanya retail tanpa GC. KPI kegiatan tidak memengaruhi peringkat.','Lampu hijau berarti aman, kuning perlu dikejar, merah bermasalah.','Tekan nama cabang untuk membuka Detail Rapor: kegiatan lapangan, masalah dan tugas, tiket, dan angka cabang.','Semua isi Detail Rapor bisa ditekan untuk melihat rinciannya.']],
@@ -1890,7 +1890,7 @@ function jkTanya(){if(S.me&&!S.as&&!jkAI())return jkMasuk();if(S.as)return'<div 
  return`<div class="jkc2 jktn"><p class="lab">Tanya JOKO</p>${C.length?`<div class="jkch" aria-live="polite">${C.map(x=>`<div class="jkg2 ${x.r}">${esc(x.t)}${x.q&&!jkDir()?`<br><button class="btn alt sm" style="margin-top:8px" data-act="jkmasuk">Kirim ke Owner saja</button>`:''}</div>`).join('')}${S.jkw?'<div class="jkg2 a tunggu">JOKO sedang mencari…</div>':''}</div>`:'<b>Mau tanya apa?</b><p>Arti istilah, cara pakai, atau angka cabangmu. Contoh: UE Nusukan bulan ini berapa?</p>'}<textarea class="inp ta" id="jkm" aria-label="Tulis pertanyaan" maxlength="1000" placeholder="Tulis pertanyaanmu" ${S.jkw?'disabled':''}>${esc(S.jkm||'')}</textarea><div id="jksg">${C.length?'':jkSaran(S.jkm||'')}</div><button class="btn sm" data-act="jksave" ${S.jkw?'disabled':''}>Tanya</button><p class="note" id="jkn">${a&&a.sisa!=null?`Sisa ${a.sisa} pertanyaan hari ini. `:''}Dijawab AI dan bisa salah, cek lagi angka penting di menunya. Pertanyaanmu tersimpan dan bisa dibaca Owner.</p></div>`}
 function jkRiwayat(){if(!jkDir()||S.as)return'';if(S.jkM==null)return'<div class="jkc2"><p>Memuat…</p></div>';if(S.jkM.err)return'<div class="jkc2"><p>Masukan belum bisa dimuat. Tutup lalu buka lagi JOKO.</p></div>';
  return`<div class="jkc2"><p class="lab">Masukan dari tim</p>${S.jkM.slice(0,30).map(m=>`<div class="jkm"><b>${esc(nm(m.dari))}</b><small>${jkWk(m.created_at)}</small><p>${esc(m.isi)}</p></div>`).join('')||'<p>Belum ada masukan.</p>'}</div>`}
-/* JOKO 2.0 (aset/joko/joko2.js) untuk semua peran (Benz 24 Des). Panel lama hanya cadangan kalau filenya gagal dimuat. */
+/* JOKO 2.0 (aset/joko/joko2.js) untuk semua peran (Benz 24 Des). */
 const J2=()=>!!window.JOKO2&&!!S.me&&!S.as;
 const j2Contoh=()=>{const f=S.me.fungsi,pic=['pic','kapos'].includes(S.me.peran);return[...(pic?['Bonus target dan Skor KPI dihitung bagaimana?','Reward flash sale itu apa dan siapa yang dapat?','Marketing saya dapat poin dari apa saja?']:['Portal Marketing itu apa?','Cara dapat dan menukar poin bagaimana?','Reward flash sale itu apa dan siapa yang dapat?']),...(f==='ahass'?['Bagaimana caranya menambah UE bengkel?','Mekanik mana yang paling ramai bulan ini?']:f==='hrd'?['Di mana cari marketing yang bagus?','Siapa yang paling banyak jualan bulan ini?']:['Gimana caranya jualan naik?','Target bulan ini kurang berapa, sehari harus jual berapa?'])]};
 async function j2Sisa(e){if(DB.demo)return;try{const d=new Date(Date.now()+7*36e5).toISOString().slice(0,10),L=(await DB.all('lap_joko_log',{gte:{created_at:d+'T00:00:00+07:00'}})).filter(x=>x.email===e&&x.status!=='gagal');if(JOKO2.akun()===e)JOKO2.atur({sisa:20-L.length})}catch(_){}}
@@ -1914,39 +1914,19 @@ async function j2Muat(){const el=()=>$id('j2l');try{const[A,M]=await Promise.all
 /* Saat Owner melihat sebagai orang lain, tombolnya tampil sama seperti di akun orang itu, tapi tidak bisa dipakai (26 Des). */
 const JKAS='Ini hanya tampilan akunnya. Tekan Kembali ke Owner untuk memakai JOKO.';
 function jokoMount(){
- if((J2()||(S.as&&window.JOKO2&&S.me))&&S.D){if(!S.as){j2Atur();msAtur()}S.jko=0;let w=$id('joko');if(!w){w=document.createElement('div');w.id='joko';document.body.appendChild(w)}if(w.dataset.v!=='2'){w.dataset.v='2';w.innerHTML='<button class="jkb" data-act="jkopen" aria-haspopup="dialog" aria-label="Buka JOKO 2.0"><span class="jkr" aria-hidden="true"><i></i></span><strong>JOKO 2.0</strong></button>'}document.body.classList.remove('jkon');return}
- {const w=$id('joko');if(w)delete w.dataset.v}
- if(!JK()||!S.me||!S.D){const o=$id('joko');if(o)o.remove();return}
- let w=$id('joko');if(!w){w=document.createElement('div');w.id='joko';document.body.appendChild(w)}
- const open=!!S.jko,T=tabs().map(t=>t[0]).filter(k=>GUIDE[k]),cur=GUIDE[S.tab]?S.tab:T[0];
- const g=k=>{const[t,d,L]=GUIDE[k];return`<p class="lab">Panduan menu</p><h4>${esc(t)}</h4><p>${esc(d)}</p><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`};
- const tp=String(S.jkt||''),top=tp.startsWith('g:')&&GUIDE[tp.slice(2)]?g(tp.slice(2)):tp.startsWith('f:')&&FAQ[+tp.slice(2)]?`<p class="lab">Pertanyaan</p><h4>${esc(FAQ[+tp.slice(2)][0])}</h4><p>${esc(FAQ[+tp.slice(2)][1])}</p>`:'';
- if(open&&jkDir())jkMuat();
- const sc=w.querySelector('.jkb2'),st=sc?sc.scrollTop:0,fresh=open&&!w.querySelector('.jkp');
- w.innerHTML=`${open?`<div class="jks${fresh?' in':''}" data-act="jkopen" aria-hidden="true"></div>`:''}<button class="jkb" data-act="jkopen" aria-expanded="${open}" aria-label="${open?'Tutup':'Buka'} JOKO">${open?'<span class="jkx" aria-hidden="true">×</span>':'<span class="jkr" aria-hidden="true"><i></i></span>'}<strong>JOKO 2.0</strong></button>
- ${open?`<section class="jkp${fresh?' in':''}" role="dialog" aria-label="JOKO 2.0"><header><div><strong>JOKO 2.0</strong><small>${jkAI()?'Asisten AI Central Sakti':'Asisten Central Sakti'}</small></div><button class="jkc" data-act="jkopen" aria-label="Tutup JOKO">×</button></header>
- <div class="jkv"><button class="btn alt sm" data-act="jkplay">${S.jks?'■ Berhenti':'▶ Putar sapaan'}</button><small>${S.jkw?'Sentuh layar sekali untuk mendengar sapaan JOKO.':'Sapaan suara JOKO.'}</small></div>
- <div class="jkb2"><div class="jkhi"><span class="jkr big" aria-hidden="true"><i></i></span><p class="lab">Network Intelligence</p><h3>Halo, ${esc(first(S.me.nama))}! Saya JOKO.</h3><p>${jkAI()?'Asisten AI':'Asisten'} yang ditugaskan Pak Benny untuk membantu Bapak Ibu sekalian.</p></div>
- ${top?'':jkTanya()+jkRiwayat()}
- ${top?`<div class="jkc2 jkt"><button class="btn alt sm" data-act="jktopic" data-id="">‹ Kembali</button>${top}</div>`:`<div class="jkc2"><p class="lab">Panduan menu</p><div class="jkg">${T.map(k=>`<button class="jkq${k===cur?' on':''}" data-act="jktopic" data-id="g:${k}">${esc(GUIDE[k][0])}${k===cur?'<small>menu ini</small>':''}</button>`).join('')}</div></div>
- <div class="jkc2"><p class="lab">Pertanyaan yang sering ditanyakan</p><div class="jkl">${FAQ.map(([q],i)=>`<button class="jkq" data-act="jktopic" data-id="f:${i}">${esc(q)}<span aria-hidden="true">›</span></button>`).join('')}</div></div>`}
- </div></section>`:''}`;
- if(open&&!fresh){const n=w.querySelector('.jkb2');if(n&&st)n.scrollTop=st}
- document.body.classList.toggle('jkon',open)
+ const o=$id('joko');if(!JK()||!S.me||!S.D){if(o)o.remove();return}
+ if(J2()){j2Atur();msAtur()}
+ let w=o;if(!w){w=document.createElement('div');w.id='joko';document.body.appendChild(w)}
+ if(!w.firstChild)w.innerHTML='<button class="jkb" data-act="jkopen" aria-haspopup="dialog" aria-label="Buka JOKO 2.0"><span class="jkr" aria-hidden="true"><i></i></span><strong>JOKO 2.0</strong></button>';
 }
-let JKA=null;
-function jokoStop(){if(JKA){JKA.pause();JKA=null}if(window.speechSynthesis)speechSynthesis.cancel();S.jks=0}
-function jokoSpeak(){if(S.jks){jokoStop();jokoMount();return}
- const done=()=>{S.jks=0;JKA=null;jokoMount()};
- const tts=()=>{const ss=window.speechSynthesis;if(!ss)return done();const u=new SpeechSynthesisUtterance(`Halo ${first(S.me.nama)}, saya JOKO, anak buah JARVIS yang ditugaskan oleh Pak Benny untuk membantu Bapak Ibu sekalian.`);u.lang='id-ID';const vs=ss.getVoices().filter(v=>/^id/i.test(v.lang));u.voice=vs.find(v=>/female|wanita|damayanti|gadis|google/i.test(v.name))||vs[0]||null;u.onend=u.onerror=done;ss.cancel();ss.speak(u)};
- /* sapaan memakai rekaman suara JOKO (aset/joko/sapaan.mp3); kalau HP menahan suara, diputar pada sentuhan pertama */
- JKA=new Audio('aset/joko/sapaan.mp3');JKA.onended=done;JKA.onerror=()=>{JKA=null;tts()};
- const a=JKA;Promise.resolve().then(()=>a.play()).then(()=>{S.jkw=0;jokoMount()}).catch(er=>{if(er&&er.name==='NotAllowedError'){S.jkw=1;S.jks=0;jokoMount();const go=ev=>{document.removeEventListener('pointerdown',go,true);if(!S.jko||JKA!==a||(ev.target.closest&&ev.target.closest('[data-act="jkopen"],[data-act="jkplay"]')))return;S.jkw=0;S.jks=1;Promise.resolve().then(()=>a.play()).then(()=>jokoMount()).catch(()=>{S.jks=0;jokoMount()})};document.addEventListener('pointerdown',go,true)}else if(JKA===a){JKA=null;tts()}});S.jks=1;jokoMount()}
-/* JOKO menyapa sendiri hanya sekali per akun di tiap HP/laptop (Benz 23 Des). Sesudah itu hanya terbuka kalau tombolnya diketuk. */
-function jokoCatat(){const e=S.as?S.realEmail:S.me&&S.me.email;if(e)try{localStorage.setItem('cs-joko-s:'+e,'1')}catch(_){}}
-function jokoAuto(){const e=S.as?S.realEmail:S.me&&S.me.email;if(!JK()||!e||S.jkA===e)return;S.jkA=e;const k='cs-joko-s:'+e;let seen=0;try{seen=localStorage.getItem(k)||sessionStorage.getItem(k)}catch(_){}if(seen)return;
- const go=()=>{if(!S.me||document.querySelector('#dw.on')||S.jko)return;jokoCatat();jokoStop();S.jkt='';S.jko=true;jokoMount();jokoSpeak()};
- const wait=()=>{const L=document.querySelector('.login,#login,.lgn');if(!document.body.classList.contains('in')||(L&&L.offsetParent))return setTimeout(wait,200);(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(go)),RM?150:1100))};wait()}
+/* Hanya ada JOKO 2.0 (Benz 26 Des). Kalau filenya belum selesai dimuat, tunggu atau muat ulang, lalu buka sendiri. */
+let J2N=null;
+function j2Buka(ke){
+ if(S.as){toast(JKAS);return}
+ if(J2()){J2N=null;JOKO2[ke]();return}
+ J2N=ke;toast('JOKO 2.0 sedang dimuat. Tunggu sebentar.');
+ if(window.J2G){window.J2G=0;const s=document.createElement('script');s.src='aset/joko/joko2.js?v=7&u='+Date.now();s.onload=()=>dispatchEvent(new Event('joko2siap'));s.onerror=()=>{window.J2G=1;J2N=null;toast('JOKO 2.0 belum bisa dimuat. Cek internet lalu tekan lagi.')};document.head.appendChild(s)}
+}
 /* Owner: lihat sebagai akun lain. Hanya di layar Owner, hanya lihat; data disaring dengan aturan yang sama seperti database. */
 function asRule(u){const ho=['dir','ho','sup'].includes(u.peran),own=c=>(u.cabang||[]).includes(c)||(u.lihat||[]).includes(c),pk=['pic','kapos'].includes(u.peran);
  return{ho,L:c=>ho||own(c),AH:c=>rpOk(u),OM:c=>rpOk(u)||(u.omzet_ahass===true&&(ho||own(c))),UE:c=>(pk&&own(c))||u.fungsi==='ahass',HR:u.peran==='dir'||u.fungsi==='hrd',HP:c=>u.peran==='dir'||u.fungsi==='crm'||(pk&&own(c))}}
@@ -2066,7 +2046,7 @@ function shell(){
  $('#sub').textContent=`${S.tab==='jual'&&S.D.sal?`Bulan ini (MTD) · 1–${S.D.sal.lastDay} ${BLN[S.D.ref.getMonth()]} ${S.D.ref.getFullYear()}`:`Minggu laporan ${weekLabel()}`}${DB.demo?' · demo':''}`;
  const tl=T.find(t=>t[0]===S.tab);$('#ttl').textContent=tl?tl[1]:'Pusat Laporan';
  const ini=(S.me.peran==='dir'?'Owner':first(S.me.nama)||nm(S.me.email)||'?').trim().charAt(0).toUpperCase();
- $('#who').innerHTML=`${DB.demo?`<select class="inp" id="demoRole" aria-label="Ganti peran demo" style="min-height:40px;padding:6px 12px;max-width:40vw;font:600 14px var(--fd)">${S.D.users.map(u=>`<option value="${u.email}" ${u.email===S.me.email?'selected':''}>${esc(nm(u.email))}${jab(u)?' · '+esc(jab(u)):''}</option>`).join('')}</select>`:''}${J2()||(S.as&&window.JOKO2)?'<button type="button" class="pnb" data-act="pnbuka" aria-haspopup="dialog">Panduan</button>':''}<button class="av" data-act="avm" aria-label="Akun ${S.me.peran==='dir'?'Owner':esc(nm(S.me.email))}" aria-expanded="false">${esc(ini)}</button><div class="avm" id="avm" hidden><b>${S.me.peran==='dir'?'Owner':esc(nm(S.me.email))}</b><small>${S.me.peran!=='dir'&&jab(S.me)?esc(jab(S.me))+' · ':''}${esc(S.me.email)}</small>${!DB.demo&&S.me.peran==='dir'&&S.me.wa?`<details class="pinf"><summary>Ganti PIN owner</summary><input type="hidden" id="pnh" value="${esc(String(S.me.wa).split(/[,;\/]/)[0].trim())}"><label class="field"><span>PIN baru (6–8 angka)</span><input class="inp" id="pn1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label><label class="field"><span>Ulangi PIN</span><input class="inp" id="pn2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label><p class="err" id="pnerr"></p><button class="btn sm wide" data-act="pinset">Simpan PIN</button></details>`:''}${S.as?`<button class="btn sm wide" data-act="asback">Kembali ke Owner</button>`:`<button class="btn alt sm wide" data-act="logout">${MI('keluar')}Keluar</button>`}</div>`;
+ $('#who').innerHTML=`${DB.demo?`<select class="inp" id="demoRole" aria-label="Ganti peran demo" style="min-height:40px;padding:6px 12px;max-width:40vw;font:600 14px var(--fd)">${S.D.users.map(u=>`<option value="${u.email}" ${u.email===S.me.email?'selected':''}>${esc(nm(u.email))}${jab(u)?' · '+esc(jab(u)):''}</option>`).join('')}</select>`:''}${S.me?'<button type="button" class="pnb" data-act="pnbuka" aria-haspopup="dialog">Panduan</button>':''}<button class="av" data-act="avm" aria-label="Akun ${S.me.peran==='dir'?'Owner':esc(nm(S.me.email))}" aria-expanded="false">${esc(ini)}</button><div class="avm" id="avm" hidden><b>${S.me.peran==='dir'?'Owner':esc(nm(S.me.email))}</b><small>${S.me.peran!=='dir'&&jab(S.me)?esc(jab(S.me))+' · ':''}${esc(S.me.email)}</small>${!DB.demo&&S.me.peran==='dir'&&S.me.wa?`<details class="pinf"><summary>Ganti PIN owner</summary><input type="hidden" id="pnh" value="${esc(String(S.me.wa).split(/[,;\/]/)[0].trim())}"><label class="field"><span>PIN baru (6–8 angka)</span><input class="inp" id="pn1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label><label class="field"><span>Ulangi PIN</span><input class="inp" id="pn2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label><p class="err" id="pnerr"></p><button class="btn sm wide" data-act="pinset">Simpan PIN</button></details>`:''}${S.as?`<button class="btn sm wide" data-act="asback">Kembali ke Owner</button>`:`<button class="btn alt sm wide" data-act="logout">${MI('keluar')}Keluar</button>`}</div>`;
 }
 /* =================== AHASS (dari API Cakra, hanya angka gabungan) =================== */
 ICON.ahass=V10?W10('ahass','mi'):SV('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/>');
@@ -3231,9 +3211,9 @@ document.addEventListener('click',async e=>{
   case'sort':S.sort=id;await render(false);break;
   case'rkurut':{S.rs=id;const y=scrollY;await render(false);scrollTo(0,y);break}
   case'seg':{const i=id.lastIndexOf('|'),k=id.slice(0,i),v=id.slice(i+1);setP(draft(),k,v);b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});if(k==='log.jenis'&&KV()){await render(false);break}refreshSteps();break}
-  case'jkopen':if(S.as&&window.JOKO2){toast(JKAS);break}if(J2()){JOKO2.chat();break}S.jko=!S.jko;jokoCatat();if(!S.jko)jokoStop();jokoMount();break;
-  case'pnbuka':if(S.as){toast('Ini hanya tampilan akunnya. Tekan Kembali ke Owner untuk membuka Panduan.');break}if(J2())JOKO2.panduan();break;
-  case'jkplay':jokoSpeak();break;
+  case'jkopen':j2Buka('chat');break;
+  case'pnbuka':if(S.as){toast('Ini hanya tampilan akunnya. Tekan Kembali ke Owner untuk membuka Panduan.');break}j2Buka('panduan');break;
+  
   case'jktopic':S.jkt=id||'';jokoMount();{const b=$('#joko .jkb2');if(b)b.scrollTop=0}break;
   case'jkmasuk':{const x=jkObrol().filter(y=>y.q).pop();if(!x||S.as)break;b.disabled=true;try{await DB.put('lap_masukan',{dari:S.me.email,isi:x.q,...(DB.demo?{created_at:new Date().toISOString()}:{})});x.q=null;x.r='a';x.t='Pertanyaanmu sudah dikirim ke Owner.';S.jkM=null;jokoMount()}catch(er){b.disabled=false;toast('Belum terkirim: '+er.message)}break}
   case'pgkirim':{const j=$id('pgj').value.trim(),t=$id('pgi').value.trim(),k=$id('pgke').value,E=$id('pgerr');if(j.length<3||t.length<3){E.textContent='Isi judul dan isi pengingatnya dulu.';break}b.disabled=true;E.textContent='';try{const K=k?[k]:pgPenerima().map(u=>u.email);for(const ke of K)await DB.put('lap_pengingat',{ke,judul:j,isi:t,...(DB.demo?{aktif:true,dibaca_at:null,created_at:new Date().toISOString()}:{})});$id('pgj').value='';$id('pgi').value='';toast('Pengingat terkirim ke '+K.length+' orang.');pgMuat()}catch(er){E.textContent='Belum terkirim semua: '+er.message;pgMuat()}b.disabled=false;break}
@@ -3366,7 +3346,7 @@ async function boot(){
  if(em)await afterAuth(em);else loginView(izE);
  DB.sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_IN'&&ses&&!S.me)afterAuth(ses.user.email.toLowerCase())});
 }
-addEventListener('joko2siap',()=>{if(S.me&&S.D){shell();jokoMount();if((S.pgL||[]).length)pgGambar()}});
+addEventListener('joko2siap',()=>{if(S.me&&S.D){shell();jokoMount();if((S.pgL||[]).length)pgGambar();if(J2N&&J2())j2Buka(J2N)}});
 boot().catch(e=>{console.error(e);if($id('nyala'))nyalaBantu()});
 }
 </script>

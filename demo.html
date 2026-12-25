@@ -1196,7 +1196,7 @@ body{background:radial-gradient(900px 520px at 8% -6%,rgba(47,209,90,.10),transp
 <div id="dw" class="dw" aria-hidden="true"><div class="dwp" role="dialog" aria-modal="true" aria-label="Detail"><button class="btn alt sm x" data-act="close">Tutup</button><div id="dwb"></div></div></div>
 <div id="toast" role="status"></div>
 
-<link rel="stylesheet" href="aset/joko/masukan.css?v=3"><script async src="aset/joko/masukan.js?v=4"></script><script async src="aset/joko/joko2t.js?v=5" onload="window.dispatchEvent(new Event('joko2siap'))"></script>
+<link rel="stylesheet" href="aset/joko/masukan.css?v=3"><script async src="aset/joko/masukan.js?v=4"></script><script async src="aset/joko/joko2t.js?v=5" onload="window.dispatchEvent(new Event('joko2siap'))" onerror="window.J2G=1"></script>
 <script>
 {
 'use strict';
@@ -1949,36 +1949,19 @@ async function j2Muat(){const el=()=>$id('j2l');try{const[A,M]=await Promise.all
 /* Saat Owner melihat sebagai orang lain, tombolnya tampil sama seperti di akun orang itu, tapi tidak bisa dipakai (26 Des). */
 const JKAS='Ini hanya tampilan akunnya. Tekan Kembali ke Owner untuk memakai JOKO.';
 function jokoMount(){
- if((J2()||(S.as&&window.JOKO2&&S.me))&&S.D){if(!S.as){j2Atur();msAtur()}S.jko=0;let w=$id('joko');if(!w){w=document.createElement('div');w.id='joko';document.body.appendChild(w)}if(w.dataset.v!=='2'){w.dataset.v='2';w.innerHTML='<button class="jkb" data-act="jkopen" aria-haspopup="dialog" aria-label="Buka JOKO 2.0"><span class="jkr" aria-hidden="true"><i></i></span><strong>JOKO 2.0</strong></button>'}document.body.classList.remove('jkon');return}
- {const w=$id('joko');if(w)delete w.dataset.v}
- if(!JK()||!S.me||!S.D){const o=$id('joko');if(o)o.remove();return}
- let w=$id('joko');if(!w){w=document.createElement('div');w.id='joko';document.body.appendChild(w)}
- const open=!!S.jko;
- if(open&&jkDir())jkMuat();
- const sc=w.querySelector('.jkb2'),st=sc?sc.scrollTop:0,fresh=open&&!w.querySelector('.jkp');
- w.innerHTML=`${open?`<div class="jks${fresh?' in':''}" data-act="jkopen" aria-hidden="true"></div>`:''}<button class="jkb" data-act="jkopen" aria-expanded="${open}" aria-label="${open?'Tutup':'Buka'} JOKO">${open?'<span class="jkx" aria-hidden="true">×</span>':'<span class="jkr" aria-hidden="true"><i></i></span>'}<strong>JOKO 2.0</strong></button>
- ${open?`<section class="jkp${fresh?' in':''}" role="dialog" aria-label="JOKO 2.0"><header><div><strong>JOKO 2.0</strong><small>${jkAI()?'Asisten AI Central Sakti':'Asisten Central Sakti'}</small></div><button class="jkc" data-act="jkopen" aria-label="Tutup JOKO">×</button></header>
- <div class="jkv"><button class="btn alt sm" data-act="jkplay">${S.jks?'■ Berhenti':'▶ Putar sapaan'}</button><small>${S.jkw?'Sentuh layar sekali untuk mendengar sapaan JOKO.':'Sapaan suara JOKO.'}</small></div>
- <div class="jkb2">${jkObrol().length?'':`<div class="jkhi"><span class="jkr big" aria-hidden="true"><i></i></span><p class="lab">Network Intelligence</p><h3>Halo, ${esc(first(S.me.nama))}! Saya JOKO.</h3><p>${jkAI()?'Asisten AI':'Asisten'} yang ditugaskan Pak Benny untuk membantu Bapak Ibu sekalian.</p></div>`}
- ${jkTanya()+jkRiwayat()}
- <button type="button" class="pnl" data-act="pnbuka">Cari cara pakai aplikasi? Buka Panduan</button>
- </div></section>`:''}`;
- if(open&&!fresh){const n=w.querySelector('.jkb2');if(n&&st)n.scrollTop=st}
- document.body.classList.toggle('jkon',open)
+ const o=$id('joko');if(!JK()||!S.me||!S.D){if(o)o.remove();return}
+ if(J2()){j2Atur();msAtur()}
+ let w=o;if(!w){w=document.createElement('div');w.id='joko';document.body.appendChild(w)}
+ if(!w.firstChild)w.innerHTML='<button class="jkb" data-act="jkopen" aria-haspopup="dialog" aria-label="Buka JOKO 2.0"><span class="jkr" aria-hidden="true"><i></i></span><strong>JOKO 2.0</strong></button>';
 }
-let JKA=null;
-function jokoStop(){if(JKA){JKA.pause();JKA=null}if(window.speechSynthesis)speechSynthesis.cancel();S.jks=0}
-function jokoSpeak(){if(S.jks){jokoStop();jokoMount();return}
- const done=()=>{S.jks=0;JKA=null;jokoMount()};
- const tts=()=>{const ss=window.speechSynthesis;if(!ss)return done();const u=new SpeechSynthesisUtterance(`Halo ${first(S.me.nama)}, saya JOKO, anak buah JARVIS yang ditugaskan oleh Pak Benny untuk membantu Bapak Ibu sekalian.`);u.lang='id-ID';const vs=ss.getVoices().filter(v=>/^id/i.test(v.lang));u.voice=vs.find(v=>/female|wanita|damayanti|gadis|google/i.test(v.name))||vs[0]||null;u.onend=u.onerror=done;ss.cancel();ss.speak(u)};
- /* sapaan memakai rekaman suara JOKO (aset/joko/sapaan.mp3); kalau HP menahan suara, diputar pada sentuhan pertama */
- JKA=new Audio('aset/joko/sapaan.mp3');JKA.onended=done;JKA.onerror=()=>{JKA=null;tts()};
- const a=JKA;Promise.resolve().then(()=>a.play()).then(()=>{S.jkw=0;jokoMount()}).catch(er=>{if(er&&er.name==='NotAllowedError'){S.jkw=1;S.jks=0;jokoMount();const go=ev=>{document.removeEventListener('pointerdown',go,true);if(!S.jko||JKA!==a||(ev.target.closest&&ev.target.closest('[data-act="jkopen"],[data-act="jkplay"]')))return;S.jkw=0;S.jks=1;Promise.resolve().then(()=>a.play()).then(()=>jokoMount()).catch(()=>{S.jks=0;jokoMount()})};document.addEventListener('pointerdown',go,true)}else if(JKA===a){JKA=null;tts()}});S.jks=1;jokoMount()}
-/* JOKO menyapa sendiri hanya sekali per akun di tiap HP/laptop (Benz 23 Des). Sesudah itu hanya terbuka kalau tombolnya diketuk. */
-function jokoCatat(){const e=S.as?S.realEmail:S.me&&S.me.email;if(e)try{localStorage.setItem('cs-joko-s:'+e,'1')}catch(_){}}
-function jokoAuto(){const e=S.as?S.realEmail:S.me&&S.me.email;if(!JK()||!e||S.jkA===e)return;S.jkA=e;const k='cs-joko-s:'+e;let seen=0;try{seen=localStorage.getItem(k)||sessionStorage.getItem(k)}catch(_){}if(seen)return;
- const go=()=>{if(!S.me||document.querySelector('#dw.on')||S.jko)return;jokoCatat();jokoStop();S.jkt='';S.jko=true;jokoMount();jokoSpeak()};
- const wait=()=>{const L=document.querySelector('.login,#login,.lgn');if(!document.body.classList.contains('in')||(L&&L.offsetParent))return setTimeout(wait,200);(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(go)),RM?150:1100))};wait()}
+/* Hanya ada JOKO 2.0 (Benz 26 Des). Kalau filenya belum selesai dimuat, tunggu atau muat ulang, lalu buka sendiri. */
+let J2N=null;
+function j2Buka(ke){
+ if(S.as){toast(JKAS);return}
+ if(J2()){J2N=null;JOKO2[ke]();return}
+ J2N=ke;toast('JOKO 2.0 sedang dimuat. Tunggu sebentar.');
+ if(window.J2G){window.J2G=0;const s=document.createElement('script');s.src='aset/joko/joko2t.js?v=5&u='+Date.now();s.onload=()=>dispatchEvent(new Event('joko2siap'));s.onerror=()=>{window.J2G=1;J2N=null;toast('JOKO 2.0 belum bisa dimuat. Cek internet lalu tekan lagi.')};document.head.appendChild(s)}
+}
 /* Owner: lihat sebagai akun lain. Hanya di layar Owner, hanya lihat; data disaring dengan aturan yang sama seperti database. */
 function asRule(u){const ho=['dir','ho','sup'].includes(u.peran),own=c=>(u.cabang||[]).includes(c)||(u.lihat||[]).includes(c),pk=['pic','kapos'].includes(u.peran);
  return{ho,L:c=>ho||own(c),AH:c=>rpOk(u),OM:c=>rpOk(u)||(u.omzet_ahass===true&&(ho||own(c))),UE:c=>(pk&&own(c))||u.fungsi==='ahass',HR:u.peran==='dir'||u.fungsi==='hrd',HP:c=>u.peran==='dir'||u.fungsi==='crm'||(pk&&own(c))}}
@@ -3261,15 +3244,15 @@ document.addEventListener('click',async e=>{
   case'sort':S.sort=id;await render(false);break;
   case'rkurut':{S.rs=id;const y=scrollY;await render(false);scrollTo(0,y);break}
   case'seg':{const i=id.lastIndexOf('|'),k=id.slice(0,i),v=id.slice(i+1);setP(draft(),k,v);b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});if(k==='log.jenis'&&KV()){await render(false);break}refreshSteps();break}
-  case'jkopen':if(S.as&&window.JOKO2){toast(JKAS);break}if(J2()){JOKO2.chat();break}S.jko=!S.jko;jokoCatat();if(!S.jko)jokoStop();jokoMount();break;
-  case'jkplay':jokoSpeak();break;
-  case'pnbuka':if(J2()){JOKO2.panduan();break}S.jko&&(S.jko=!1,jokoStop(),jokoMount());pnBuka();break;
+  case'jkopen':j2Buka('chat');break;
+  
+  case'pnbuka':j2Buka('panduan');break;
   case'pntutup':pnTutup();break;
-  case'pnjoko':pnTutup();S.jko=1;jokoMount();{const t=$id('jkm');if(t){t.scrollIntoView({block:'center'});t.focus()}}break;
+  
   case'jkmasuk':{const x=jkObrol().filter(y=>y.q).pop();if(!x||S.as)break;b.disabled=true;try{await DB.put('lap_masukan',{dari:S.me.email,isi:x.q,...(DB.demo?{created_at:new Date().toISOString()}:{})});x.q=null;x.r='a';x.t='Pertanyaanmu sudah dikirim ke Owner.';S.jkM=null;jokoMount()}catch(er){b.disabled=false;toast('Belum terkirim: '+er.message)}break}
   case'pgkirim':{const j=$id('pgj').value.trim(),t=$id('pgi').value.trim(),k=$id('pgke').value,E=$id('pgerr');if(j.length<3||t.length<3){E.textContent='Isi judul dan isi pengingatnya dulu.';break}b.disabled=true;E.textContent='';try{const K=k?[k]:pgPenerima().map(u=>u.email);for(const ke of K)await DB.put('lap_pengingat',{ke,judul:j,isi:t,...(DB.demo?{aktif:true,dibaca_at:null,created_at:new Date().toISOString()}:{})});$id('pgj').value='';$id('pgi').value='';toast('Pengingat terkirim ke '+K.length+' orang.');pgMuat()}catch(er){E.textContent='Belum terkirim semua: '+er.message;pgMuat()}b.disabled=false;break}
   case'pgtarik':{b.disabled=true;try{await DB.update('lap_pengingat',{id:+b.dataset.id},{aktif:false});pgMuat();toast('Pengingat ditarik.')}catch(er){b.disabled=false;toast('Belum bisa ditarik: '+er.message)}break}
-  case'jk2':{b.disabled=true;const i=+b.dataset.id,q=b.dataset.q||'';try{if(DB.demo)await DB.update('lap_pengingat',{id:i},{dibaca_at:new Date().toISOString()});else await DB.rpc('lap_pengingat_baca',{p_id:i});S.pgL=S.pgL.filter(x=>x.id!==i);pgGambar();S.jko=1;S.jkt='';S.jkm=q;jokoMount();const t=$id('jkm');if(t){t.scrollIntoView({block:'center'});if(!q)t.focus()}}catch(er){b.disabled=false;$id('pge').textContent='Belum tersimpan. Cek internet lalu coba lagi.'}break}
+  case'jk2':{b.disabled=true;const i=+b.dataset.id,q=b.dataset.q||'';try{if(DB.demo)await DB.update('lap_pengingat',{id:i},{dibaca_at:new Date().toISOString()});else await DB.rpc('lap_pengingat_baca',{p_id:i});S.pgL=S.pgL.filter(x=>x.id!==i);pgGambar();const o=document.querySelector('.pgm');if(o)o.remove();j2Buka('chat')}catch(er){b.disabled=false;$id('pge').textContent='Belum tersimpan. Cek internet lalu coba lagi.'}break}
   case'pgbaca':{const I=String(b.dataset.id||'').split(',').filter(Boolean).map(Number);if(!I.length){const o=document.querySelector('.pgm');if(o)o.remove();pgGambar();break}b.disabled=true;try{for(const id of I){if(DB.demo)await DB.update('lap_pengingat',{id},{dibaca_at:new Date().toISOString()});else await DB.rpc('lap_pengingat_baca',{p_id:id})}S.pgL=S.pgL.filter(x=>!I.includes(x.id));if(b.dataset.tanya&&J2()){const o=document.querySelector('.pgm');if(o)o.remove();JOKO2.chat()}else pgGambar()}catch(er){b.disabled=false;$id('pge').textContent='Belum tersimpan. Cek internet lalu coba lagi.'}break}
   case'jksave':{if(S.as||S.jkw)break;const t=(($id('jkm')||{}).value||'').trim();if(t.length<3){$id('jkn').textContent='Tulis pertanyaannya dulu.';break}
    await jkKirim(t);break}
@@ -3397,7 +3380,7 @@ async function boot(){
  if(em)await afterAuth(em);else loginView(izE);
  DB.sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_IN'&&ses&&!S.me)afterAuth(ses.user.email.toLowerCase())});
 }
-addEventListener('joko2siap',()=>{if(S.me&&S.D){shell();jokoMount();if((S.pgL||[]).length)pgGambar()}});
+addEventListener('joko2siap',()=>{if(S.me&&S.D){shell();jokoMount();if((S.pgL||[]).length)pgGambar();if(J2N&&J2())j2Buka(J2N)}});
 boot().catch(e=>{console.error(e);if($id('nyala'))nyalaBantu()});
 }
 </script>
