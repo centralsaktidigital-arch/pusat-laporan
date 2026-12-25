@@ -2243,16 +2243,9 @@ function gsInit(){if(!(window.matchMedia&&matchMedia('(max-width:760px)').matche
 let gsT=0;function gsLater(){cancelAnimationFrame(gsT);gsT=requestAnimationFrame(gsInit)}
 (()=>{const m=document.getElementById('app')||document.body;new MutationObserver(gsLater).observe(m,{childList:true,subtree:true});gsLater()})();
 window.addEventListener('resize',gsLater);
-/* Tanda air (Benz 25 Des): nama, jabatan, dan jam pembuka tercetak samar di semua layar selain Owner, jadi tangkapan layar bisa dilacak. Website tidak bisa memblokir tangkapan layar. */
-function tandaAir(){let t=document.getElementById('tair');const m=S.real||S.me;if(!m||m.peran==='dir'){if(t)t.remove();const l=document.getElementById('tairL');if(l)l.remove();document.documentElement.classList.remove('adaTair');return}
- const w=new Date(Date.now()+252e5),jam=`${w.getUTCDate()}/${w.getUTCMonth()+1}/${w.getUTCFullYear()} ${String(w.getUTCHours()).padStart(2,'0')}.${String(w.getUTCMinutes()).padStart(2,'0')}`,x=v=>esc(String(v||'').slice(0,34)),
- g=`<svg xmlns="http://www.w3.org/2000/svg" width="190" height="130"><g transform="rotate(-24 95 65)" font-family="Arial,sans-serif" text-anchor="middle" fill="#fff" fill-opacity=".15" stroke="#000" stroke-opacity=".10" stroke-width=".6"><text x="95" y="60" font-size="16" font-weight="700">${x(m.nama)}</text><text x="95" y="78" font-size="12.500">${x(jam)}</text></g></svg>`;
- if(!t){t=document.createElement('style');t.id='tair';document.head.append(t)}if(!document.getElementById('tairL')){const l=document.createElement('div');l.id='tairL';l.setAttribute('aria-hidden','true');document.documentElement.append(l)}
- t.textContent=`#tairL,html.adaTair dialog::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:url("data:image/svg+xml,${encodeURIComponent(g)}") 0 0/190px 130px repeat}@media print{html.adaTair body{display:none!important}}`;document.documentElement.classList.add('adaTair')}
-setInterval(()=>{if(document.documentElement.classList.contains('adaTair'))tandaAir()},60000);
 async function render(re){
  if(re){S.JR={};try{await load()}catch(e){app.innerHTML=`<section><div class="errbox"><b>Gagal memuat data.</b><br>${esc(e.message)}</div></section>`;return}}
- tandaAir();svTutup();shell();document.body.classList.toggle('fm',S.tab==='form');
+ svTutup();shell();document.body.classList.toggle('fm',S.tab==='form');
  document.documentElement.style.setProperty('--toph',(($('.top')||{}).offsetHeight||64)+'px');
  if(S.tab==='jual')await jualPrep();
  if(re)S.AH=null;if(S.tab==='ahass')await ahPrep();
