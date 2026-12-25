@@ -168,7 +168,13 @@ function tukarV(){const L=DB.tukar.slice().sort((a,b)=>(b.cocok==='tidak')-(a.co
 /* ---------- gambar ---------- */
 /* jumlah baris per halaman diingat, supaya tidak ada isi yang terlewat saat pindah halaman */
 const ingat={};
-function gambar(){const kk=()=>[peran,saya&&saya.id,tab,kbuka,minKe,stKe,poinKe,innerWidth,innerHeight].join();kurang=ingat[kk()]||0;susun();for(let m=$('main');m&&kurang<6&&m.scrollHeight>m.clientHeight+1&&$('.pg,.sk .d,.tb,.gt',m);m=$('main')){kurang++;susun()}if($('.pg'))ingat[kk()]=kurang;pasang()}
+/* Contoh saja: penukaran disimpan sehari di HP ini, supaya halaman marketing dan halaman admin saling melihat. */
+const SIMP='cs-contoh-tukar-1';
+function muatT(){try{const o=JSON.parse(localStorage.getItem(SIMP)||'null');if(!o||Date.now()-o.w>864e5||!Array.isArray(o.t))return;DB.tukar=o.t;DB.voucher=o.v;idn=Math.max(idn,o.i)}catch(_){}}
+function simpanT(){try{const j=JSON.stringify([DB.tukar,DB.voucher]);if(j===simpanT.j)return;const awal=simpanT.j==null;simpanT.j=j;if(!awal)localStorage.setItem(SIMP,JSON.stringify({w:Date.now(),t:DB.tukar,v:DB.voucher,i:idn}))}catch(_){}}
+const segar=()=>{const a=JSON.stringify([DB.tukar,DB.voucher]);muatT();const b=JSON.stringify([DB.tukar,DB.voucher]);if(a===b)return;simpanT.j=b;if(!$('dialog')&&!$('.kam'))gambar()};
+addEventListener('storage',e=>{if(e.key===SIMP)segar()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)segar()});
+function gambar(){simpanT();const kk=()=>[peran,saya&&saya.id,tab,kbuka,minKe,stKe,poinKe,innerWidth,innerHeight].join();kurang=ingat[kk()]||0;susun();for(let m=$('main');m&&kurang<6&&m.scrollHeight>m.clientHeight+1&&$('.pg,.sk .d,.tb,.gt',m);m=$('main')){kurang++;susun()}if($('.pg'))ingat[kk()]=kurang;pasang()}
 function susun(){
  if(peran==='marketing'&&!saya)return masuk();
  const N=peran==='marketing'?NAV:NAVK[peran];if(!N.some(x=>x[0]===tab))tab=N[0][0];
@@ -232,6 +238,7 @@ setInterval(()=>{const j=$('#jam');if(j)j.textContent=jm(kini())},5000);
 document.addEventListener('change',e=>{if(e.target.id==='pr'){peran=e.target.value;form=null;kbuka=null;tab='';$$('dialog').forEach(d=>d.close());gambar();popProgram()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.dataset.i,T=()=>DB.tukar.find(x=>x.id===i);switch(b.dataset.a){
  case'tab':tab=b.dataset.t;cari='';poinKe='hadiah';form=null;kbuka=null;gambar();scrollTo(0,0);popProgram();break;
+ case'ulangi':try{localStorage.removeItem(SIMP)}catch(_){}location.reload();break;
  case'flash':popFlash(true);break;
  case'tugas':dlg(tugasH(),{k:'sdt fs'});break;
  case'tfoto':{const t=PIC.tugas[i],l=t[2]==='tidak';t[2]=l?'telat':'selesai';b.closest('dialog').close();gambar();dlg(tugasH(),{k:'sdt fs'});kabar(l?'Foto terkirim. Potongan turun dari 5 menjadi 2.':'Foto terkirim. Tugas selesai.');break}
@@ -265,8 +272,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  case'aubah':form={...ak(i)};gambar();scrollTo(0,0);break;case'abatal':form=null;gambar();break;
  case'apin':{const a=ak(i);tanya(`Reset PIN ${esc(a.nama)}?`,'PIN lama tidak berlaku lagi. Orangnya membuat PIN baru saat masuk berikutnya.','Ya, reset',()=>{a.pin=null;setTimeout(gambar);kabar('PIN sudah direset.')});break}
  case'aaktif':{const a=ak(i);a.aktif=!a.aktif;gambar();kabar(`${a.nama} ${a.aktif?'aktif lagi':'dinonaktifkan'}.`);break}
- case'akun':{const m=peran==='marketing',d=dlg(`<div class="di">${m?kartuM(`<div class="nm"><b class="${nm(saya.nama).length>9?'pj':''}">${esc(nm(saya.nama))}</b><span>${JB(saya)}, ${esc(saya.cabang)}</span></div><span class="no">CS ${String(saya.id).padStart(4,'0')}</span><div class="pn"><span class="a">${num(saldo(saya.id))}</span><span>poin</span></div>`):`<h2>${peran==='pic'?'PIC '+PIC.cabang:peran==='admin'?'Admin '+CADM:peran==='hrd'?'Nadia, HRD':peran==='dirut'?'Direktur Utama':'Owner'}</h2>`}<div style="margin-top:20px">${pilihPr()}</div></div><div class="db">${m?`<button class="t u p" id="kl" autofocus>${I.bintang}Lihat poin</button><button class="t p" id="ky">${I.pulang}Keluar</button>`:'<button class="t p" data-x>Tutup</button>'}</div>`);if(m){$('#kl',d).onclick=()=>{d.close();tab='poin';kbuka=null;gambar()};$('#ky',d).onclick=()=>{d.close();saya=null;langkah='hp';hpMasuk='';gambar()}}break}}});
+ case'akun':{const m=peran==='marketing',d=dlg(`<div class="di">${m?kartuM(`<div class="nm"><b class="${nm(saya.nama).length>9?'pj':''}">${esc(nm(saya.nama))}</b><span>${JB(saya)}, ${esc(saya.cabang)}</span></div><span class="no">CS ${String(saya.id).padStart(4,'0')}</span><div class="pn"><span class="a">${num(saldo(saya.id))}</span><span>poin</span></div>`):`<h2>${peran==='pic'?'PIC '+PIC.cabang:peran==='admin'?'Admin '+CADM:peran==='hrd'?'Nadia, HRD':peran==='dirut'?'Direktur Utama':'Owner'}</h2>`}<div style="margin-top:20px">${pilihPr()}</div></div><div class="db">${m?`<button class="t u p" id="kl" autofocus>${I.bintang}Lihat poin</button><button class="t p" id="ky">${I.pulang}Keluar</button>`:`${peran==='admin'?'<button class="t p" data-a="ulangi" style="margin-bottom:10px">Ulangi contoh dari awal</button>':''}<button class="t p" data-x>Tutup</button>`}</div>`);if(m){$('#kl',d).onclick=()=>{d.close();tab='poin';kbuka=null;gambar()};$('#ky',d).onclick=()=>{d.close();saya=null;langkah='hp';hpMasuk='';gambar()}}break}}});
 if(LIHAT==='flash'){saya=DB.akun[0];DB.jual.forEach(j=>j.baru=false);const d=kini();d.setDate(d.getDate()+3);DB.flash={tipe:'Vario 125 Street',sub:'Khusus warna hitam putih, sisa 7 unit',syarat:'kredit',hadiah:'Jaket',pMarketing:20,pCounter:10,bPic:0,uPic:2,pesan:'Ayo kita habiskan Vario 125 Street warna hitam putih!',sampai:d.toISOString(),baca:[]}}
-if(LIHAT==='pic'||LIHAT==='dirut')peran=LIHAT;
+if(LIHAT==='pic'||LIHAT==='dirut'||LIHAT==='admin')peran=LIHAT;muatT();
 gambar();if(LIHAT==='flash')popProgram();
 })();
