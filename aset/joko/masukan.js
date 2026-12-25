@@ -70,6 +70,6 @@
    case'lihat':{const l=cari(b.dataset.u),w=window.open('','_blank');try{const u=l&&await B.url(l,true);if(!u)throw 0;if(w){w.opener=null;w.location=u}else location.href=u}catch(_){if(w)w.close();if(B.info)B.info(B.contoh?'Ini lampiran contoh, tidak ada isinya.':'Lampiran belum bisa dibuka.')}break}}});
  d.addEventListener('close',()=>{henti(true);d.querySelectorAll('audio').forEach(a=>a.pause());buka_=null});
  function atur(o){if(o.akun!==undefined&&o.akun!==B.akun){henti(true);berkas.forEach(x=>URL.revokeObjectURL(x.url));berkas=[];teks='';L=null;buka_=null;galat='';balas={};if(d.open)d.close()}Object.assign(B,o)}
- window.MASUKAN={atur,buka:e=>{buka_=e||null;galat='';if(!d.open)d.showModal();delete d.dataset.v;gambar();muat()},muat,akun:()=>B.akun,terbuka:()=>d.open};
+ window.MASUKAN={atur,buka:(e,awal)=>{buka_=e||null;galat='';if(awal&&!teks.trim())teks=awal;if(!d.open)d.showModal();delete d.dataset.v;gambar();muat()},muat,akun:()=>B.akun,terbuka:()=>d.open};
  window.dispatchEvent(new Event('masukansiap'));
 })();
