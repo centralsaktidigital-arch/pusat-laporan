@@ -1282,7 +1282,7 @@ function seed(){
  const laporan=[
   L('adit@demo.id','kirim',{ang:{NSK:{f:91,alasan:'Peringkat portal turun karena banyak jual unit cabang lain; fokus unit Nusukan sendiri dan tahan konsumen WIC.'}},kredit:[],promo:[],ho:{}}),
   L('indra@demo.id','kirim',{ang:{WNG:{f:50,alasan:'Tambah FU RO 30 data per hari dan event Pasar Manyaran.'},BTR:{f:30},PRC:{f:20},TRT:{f:10}},kredit:[{leasing:'Lainnya',jumlah:'',alasan:'Lainnya',solusi:'Kualitas sumber order; fokus data offline'}],promo:[{nama:'Program November DP 10%',target:'',hasil:''}],ho:{}}),
-  L('danu@demo.id','kirim',{ang:{MJ9:{f:37,alasan:'Target 2 unit per hari lewat kanvassing, live dan FU hot prospek.'}},kredit:[{leasing:'FIF',jumlah:1,alasan:'Cek lingkungan',solusi:'Dipindah ke OTO, BCAF atau Adira'}],promo:[{nama:'Vario Street DP Rp0 di pasar tradisional',target:'2 unit per bulan',hasil:''}],ho:{}})];
+  L('danu@demo.id','kirim',{ang:{MJ9:{f:37,alasan:'Target 2 unit per hari lewat kanvassing, live dan FU hot prospek.'}},kredit:[{leasing:'FIF',jumlah:1,alasan:'Cek lingkungan',solusi:'Dipindah ke OTO atau Adira'}],promo:[{nama:'Vario Street DP Rp0 di pasar tradisional',target:'2 unit per bulan',hasil:''}],ho:{}})];
  const tk=(id,dari,ke,cab,judul,isi,batas,status,sumber)=>({id,dari,ke,cabang:cab,judul,isi,batas,status,sumber,created_at:'2026-12-19T18:00:00'});
  const tiket=[
   tk(1,'cindi@demo.id','dani@demo.id','PKL','26 nomor HP reguler tidak valid di Pakel','Validasi 12 Des: 26 dari 101 nomor reguler tidak valid. Di laporan CRM tertulis 17%, hitungan sistem 26%.','2026-12-24','buka','CRM · validasi 12 Des'),
@@ -2486,7 +2486,7 @@ const vg=t=>{for(const[r,m]of VG)if(r.test(t||''))return m;return''};
 const qLevel=t=>{t=(t||'').trim();if(!t)return 0;if(vg(t)||t.length<20)return 1;return /\d/.test(t)&&t.length>=30?3:2};
 const QL=['','Kurang jelas','Tambah angka atau nama','Sudah jelas'];
 const qMeter=(k,v)=>{const l=qLevel(v);return`<div class="q" data-q="${k}" data-l="${l}"><i></i><i></i><i></i><span>${QL[l]||'Belum diisi'}</span></div>`};
-const LEAS=['FIF','OTO','Adira','BCAF','Lainnya'],ALS=['Cek lingkungan','Riwayat kredit / SLIK','Kemampuan bayar','Dokumen kurang','Lainnya'];
+const LEAS=['FIF','OTO','Adira','KSM','MUF','BMF','Lainnya'],ALS=['Data muter','Hasil survei','Riwayat kredit / SLIK','Kemampuan bayar','Cek lingkungan','Dokumen kurang','Lainnya'];
 const FN_TO=()=>S.D.users.filter(u=>['ho','sup'].includes(u.peran)).map(u=>[u.email,`${nm(u.email)} · ${u.jabatan}`]);
 function draft(){
  const e=S.me.email;if(S.dr[e]&&S.dr[e].week===W())return S.dr[e];
@@ -2574,7 +2574,7 @@ function validate(){
  hoItems().forEach(([id,k,m])=>{const v=(((d.ho[id]||{})[k])||'').trim();if(m.s==='r'&&v.length<10)P(2,`${cn(id)} · ${M[k].h}: masih merah, tulis mau diapakan`);chk(2,v,`${cn(id)} · ${M[k].h}`)});
  const used=d.pri.filter(x=>(x.judul+x.langkah+x.hasil).trim());if(!used.length)P(3,'Tulis minimal satu kendala');
  d.pri.forEach((x,i)=>{if(!(x.judul+x.langkah+x.hasil).trim())return;if(!x.judul.trim()||!x.langkah.trim())P(3,`Masalah ${i+1}: isi masalah dan langkahnya`);['judul','langkah','hasil'].forEach(k=>chk(3,x[k],`Masalah ${i+1}`));if(x.status==='selesai'&&!(x.bukti||[]).length)P(3,`Masalah ${i+1}: status selesai butuh bukti foto`)});
- d.kredit.forEach((x,i)=>{if(!x.jumlah&&!x.solusi)return;if(!(+x.jumlah>0))P(4,`Kredit ditolak ${i+1}: isi jumlah kasus`)});
+ d.kredit.forEach((x,i)=>{if(!x.jumlah&&!x.solusi)return;if(!(+x.jumlah>0))P(4,`Kredit ditolak ${i+1}: isi jumlah kasus`);if(!x.leasing)P(4,`Kredit ditolak ${i+1}: pilih leasingnya`);if(!x.alasan)P(4,`Kredit ditolak ${i+1}: pilih alasannya`)});
  d.tugas.forEach((x,i)=>{if(!x.judul.trim())return;if(!pd(x.batas))P(5,`Tugas ${i+1}: pilih tanggal selesai`);chk(5,x.judul,`Tugas ${i+1}`)});
  d.help.forEach((x,i)=>{if(!x.isi.trim())return;if(!x.ke)P(5,`Bantuan ${i+1}: pilih untuk siapa`);if(!pd(x.batas))P(5,`Bantuan ${i+1}: isi batas waktu`);chk(5,x.isi,`Bantuan ${i+1}`)});
  return e;
@@ -3175,7 +3175,7 @@ document.addEventListener('click',async e=>{
   case'kep':{const[k,v]=id.split('|'),n=$id('kn-'+k);try{await DB.update('lap_keputusan',{id:+k},{status:v,catatan:n?n.value.trim()||null:null,oleh:S.me.email,at:new Date().toISOString()});await render(true);toast('Keputusan tercatat.')}catch(er){toast(er.message)}break}
   case'addpri':draft().pri.push({id:null,jenis:'prioritas',judul:'',langkah:'',siapa:'',target:'',hasil:'',status:'jalan',bukti:[],cabang:S.me.cabang[0]});await render(false);break;
   case'addtugas':draft().tugas.push({id:null,jenis:'tugas',judul:'',siapa:'',batas:'',status:'belum',cabang:S.me.cabang[0]});await render(false);break;
-  case'addkr':draft().kredit.push({leasing:'FIF',jumlah:'',alasan:'Cek lingkungan',solusi:''});await render(false);break;
+  case'addkr':draft().kredit.push({leasing:'',jumlah:'',alasan:'',solusi:''});await render(false);break;
   case'addpromo':draft().promo.push({nama:'',target:'',hasil:''});await render(false);break;
   case'addhelp':draft().help.push({ke:'',cabang:S.me.cabang[0],isi:'',batas:''});await render(false);break;
   case'savedraft':await saveReport(false);break;
