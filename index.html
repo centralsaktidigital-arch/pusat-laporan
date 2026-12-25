@@ -44,6 +44,9 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .pnb{all:unset;flex:none;box-sizing:border-box;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid rgba(143,178,213,.4);background:#13233A;color:#fff;font:600 14px var(--fd);display:inline-flex;align-items:center;cursor:pointer;white-space:nowrap}.pnb:focus-visible{outline:2px solid #79B6FF;outline-offset:2px}
 .cps,.cpp,.cpr{list-style:none;margin:14px 0 0;padding:0}.cps li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}.cps b{font-weight:600}.cps span{color:var(--mut)}.cps .w span{color:#ffc46b}@media(max-width:700px){#app .cpk .kp{grid-template-columns:repeat(2,minmax(0,1fr))!important}}.cpk .kpi small{color:var(--mut);font-size:13px;font-weight:400}.cpp li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 48px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.3}.cpp i{height:8px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}.cpp em{display:block;height:100%;border-radius:9px;background:var(--cy)}.cpp b{text-align:right;font-variant-numeric:tabular-nums}.cph{margin:20px 0 0;font:600 16px/1.3 var(--fd)}.cpr{margin-bottom:12px}.cpr li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}.cpr small{color:var(--mut);font-size:13.5px}.cpr .btn{flex:none}
 #app .jfr.jfx{display:none!important}
+.mpl{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}.mpk{border:1px solid var(--line);border-radius:10px;padding:14px;font-size:15px;line-height:1.45;min-width:0;display:flex;flex-direction:column}.mpk.lwt{border-color:rgba(255,196,107,.55)}.mpk p{margin:4px 0 0;overflow-wrap:anywhere}.mph{display:flex;justify-content:space-between;align-items:center;gap:10px}.mph b{font-size:16px}.mpc{font-weight:600}.mpt{color:#ffc46b}.mpn{border-left:3px solid var(--line2);padding-left:10px}.mpb{margin-top:auto;padding-top:12px;gap:8px;flex-wrap:wrap}.mpfo{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:8px 0}.mpfo img{width:100%;height:auto;border-radius:8px;display:block}#mpf .seg{display:flex}.mpfb{margin:14px 0 6px;cursor:pointer}.mpfi{position:absolute;width:1px;height:1px;opacity:0}.mpfi:focus-visible+.note{outline:2px solid var(--cy)}
+@media(min-width:861px) and (max-width:1439px){body.v9 #tabsTop:has(.tab:nth-child(8)) .tab svg{display:none}body.v9 #tabsTop:has(.tab:nth-child(8)) .tab{padding-left:7px;padding-right:7px;letter-spacing:0;font-size:14px;gap:4px}body.v9 #tabsTop:has(.tab:nth-child(8)) .cnt{position:static;margin-left:2px}}
+@media(max-width:860px){body.v9 #tabsBot:has(.tab:nth-child(8)) .tab{font-size:8.6px;letter-spacing:0;padding-left:1px;padding-right:1px}}
 .tll{list-style:none;margin:12px 0;padding:0}.tll li{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}.tll li>div{min-width:0}.tll p{margin:3px 0 0;font-size:14.5px;color:var(--ink2);overflow-wrap:anywhere}.tll .ok2{color:#5fe0ae}.tll .no2{color:#ffc46b}.tll .btn{flex:none}.tlg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}.tlg .card{margin:0}#tlf .seg{display:flex}
 .wao{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.wao .btn{margin-top:8px}
 .roh{display:grid;grid-template-columns:repeat(2,minmax(0,200px));gap:12px;margin:14px 0}.pmh{margin:22px 0 10px}.wa-j{margin-top:10px}.wa-jc .wa-j{display:grid;grid-template-columns:1fr 1.25fr}.wa-jc .wa-j button{min-height:48px;white-space:normal;line-height:1.25}#svb{position:fixed;left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:61;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;border-radius:16px;background:#FFC928;color:#1B1400;font:650 15px/1.35 var(--fd);box-shadow:0 14px 34px rgba(0,0,0,.5)}#svb .btn{min-height:46px;margin:0}body.svon #joko .jkb{display:none}.gco{display:block;margin-top:5px;color:var(--mut)}@media(min-width:900px){#svb{left:auto;right:24px;bottom:24px;gap:22px}}
@@ -1825,6 +1828,7 @@ async function load(){
 const JK=()=>!!DB;
 const GUIDE={
  rapor:['Rapor','Peringkat penjualan tiap cabang, dan KPI kegiatan yang dihitung terpisah.',['Peringkat bisa diurutkan dari unit terjual, pencapaian target, atau naik turunnya dari bulan lalu. Semuanya retail tanpa GC. KPI kegiatan tidak memengaruhi peringkat.','Lampu hijau berarti aman, kuning perlu dikejar, merah bermasalah.','Tekan nama cabang untuk membuka Detail Rapor: kegiatan lapangan, masalah dan tugas, tiket, dan angka cabang.','Semua isi Detail Rapor bisa ditekan untuk melihat rinciannya.']],
+ mp:['Matprom','Permintaan dan pemasangan bahan promosi.',['PIC dan Kapos: tekan Minta matprom, isi jenis, jumlah, dan keperluannya.','Barang datang: tekan Sudah diterima. Setelah terpasang, tekan Kirim foto terpasang.','Gilar: tekan Kirim untuk menjawab permintaan, atau Kirim ke cabang untuk beberapa cabang sekaligus.','Yang lewat batas pasang diberi tanda.']],
  jual:['Penjualan','Angka unit terjual dari Cakra, diperbarui setiap jam.',['Pilih cabang, tipe motor, atau leasing di bagian atas.','Ada lima bagian: monitoring harian, stok, detail, analisa, dan per kuartal.','Unit GC (group customer) ditandai terpisah.','PIC dan Kapos mencatat konsumen yang kreditnya ditolak di bagian Kredit Ditolak.']],
  ahass:['AHASS','Angka bengkel AHASS per cabang: omzet, unit entry, dan part.',['Isinya jumlah unit entry. PIC dan Kapos hanya melihat bengkelnya sendiri.','Omzet dan kinerja mekanik terlihat oleh PIC dan Kapos (bengkelnya sendiri), Manager AHASS, dan HRD. Part dan oli hanya untuk Owner dan Distra.']],
  cek:['Periksa','Laporan mingguan PIC dan Kapos yang menunggu dicek.',['Baca laporannya, lalu tekan OK kalau sudah benar.','Tekan Minta revisi kalau ada yang kurang. Permintaan revisi otomatis menjadi tiket.']],
@@ -2038,6 +2042,7 @@ function tabs(){
  if(p==='dir'||(p==='pic'&&S.D.users.some(u=>u.atasan===S.me.email)))T.push(['cek','Periksa','cek']);
  if(p==='dir'||(p==='ho'&&S.me.fungsi!=='ahass')||(p==='sup'&&FN[S.me.fungsi]))T.push(['data','Data','data']);
  if(p==='ho'&&S.me.fungsi==='atl')T.push(['cp','Cek Promo','data']);
+ if(mpTab())T.push(['mp','Matprom','data']);
  T.push(['tiket','Tiket','tiket']);
  if(KV()&&S.me.fungsi==='crm')T.push(['tel','Cek Telepon','user']);
  if(p==='dir')T.push(['user','Pengguna','user']);
@@ -2046,10 +2051,10 @@ function tabs(){
 function shell(){
  document.body.classList.add('in');
  const T=tabs();if(!T.some(t=>t[0]===S.tab))S.tab=T[0][0];
- const open=S.D.tiket.filter(t=>t.ke===S.me.email&&t.status!=='selesai').length,cek=pendingCek().length;
- const h=T.map(([k,l,i])=>`<button class="tab ${S.tab===k?'on':''}" data-act="tab" data-id="${k}" ${S.tab===k?'aria-current="page"':''}>${ICON[i]}<span>${l}</span>${k==='tiket'&&open?`<span class="cnt">${open}</span>`:''}${k==='cek'&&cek?`<span class="cnt">${cek}</span>`:''}</button>`).join('');
+ const open=S.D.tiket.filter(t=>t.ke===S.me.email&&t.status!=='selesai').length,cek=pendingCek().length,mpH=mpTab()?(mpPerlu(),mpHit()):0;
+ const h=T.map(([k,l,i])=>`<button class="tab ${S.tab===k?'on':''}" data-act="tab" data-id="${k}" ${S.tab===k?'aria-current="page"':''}>${ICON[i]}<span>${l}</span>${k==='tiket'&&open?`<span class="cnt">${open}</span>`:''}${k==='cek'&&cek?`<span class="cnt">${cek}</span>`:''}${k==='mp'&&mpH?`<span class="cnt">${mpH}</span>`:''}</button>`).join('');
  $('#tabsTop').innerHTML=h;
- {const B=T.length>5?T.slice(0,4):T,M=T.length>5?T.slice(4):[],bt=([k,l,i],x)=>`<button class="tab ${x||''} ${S.tab===k?'on':''}" data-act="tab" data-id="${k}">${ICON[i]}<span>${l}</span>${k==='tiket'&&open?`<span class="cnt">${open}</span>`:''}${k==='cek'&&cek?`<span class="cnt">${cek}</span>`:''}</button>`;
+ {const B=T.length>5?T.slice(0,4):T,M=T.length>5?T.slice(4):[],bt=([k,l,i],x)=>`<button class="tab ${x||''} ${S.tab===k?'on':''}" data-act="tab" data-id="${k}">${ICON[i]}<span>${l}</span>${k==='tiket'&&open?`<span class="cnt">${open}</span>`:''}${k==='cek'&&cek?`<span class="cnt">${cek}</span>`:''}${k==='mp'&&mpH?`<span class="cnt">${mpH}</span>`:''}</button>`;
  S.MORE=M.map(t=>bt(t)).join('');const mOn=M.some(t=>t[0]===S.tab);
  $('#tabsBot').innerHTML=B.map(t=>bt(t)).join('')+(M.length?`<button class="tab tabmore ${mOn?'on':''}" data-act="more" aria-label="Menu lainnya"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg><span>${mOn?esc((M.find(t=>t[0]===S.tab)||[])[1]):'Lainnya'}</span></button>`:'');
  const ms=document.querySelector('.msheet');if(ms)ms.remove();}
@@ -2236,8 +2241,8 @@ async function render(re){
  svTutup();shell();document.body.classList.toggle('fm',S.tab==='form');
  document.documentElement.style.setProperty('--toph',(($('.top')||{}).offsetHeight||64)+'px');
  if(S.tab==='jual')await jualPrep();
- if(re){S.AH=null;S.cp=null;S.TL=null}if(S.tab==='ahass')await ahPrep();
- const V={rapor,ahass:ahassView,jual:jualView,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView,tel:telView,cp:cpView};
+ if(re){S.AH=null;S.cp=null;S.TL=null;S.MP=null}if(S.tab==='ahass')await ahPrep();
+ const V={rapor,ahass:ahassView,jual:jualView,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView,tel:telView,cp:cpView,mp:mpView};
  app.innerHTML=asBar()+V[S.tab]();tint(app);stKepala();
  msTanda();if(S.tab==='user'&&S.me.peran==='dir'){pgMuat();j2Muat()}pgTampil();
  spin();countUp();jokoMount(); /* JOKO tidak membuka sendiri lagi (Benz 23 Des), hanya lewat tombolnya */
@@ -2512,6 +2517,58 @@ function jTolak(){tlPerlu();if(!S.TL)return'<section class="card"><h2>Kredit dit
  ${S.TL.err?`<p class="err">Belum bisa dimuat: ${esc(S.TL.err)}</p>`:''}<div class="kp">${kpi(num(L.length),'kasus ditolak',1)}${kpi(num(acc),'jadi ACC leasing lain')}${kpi(num(csh),'jadi cash')}${kpi(num(L.length-acc-csh),'belum ACC')}</div></section>
  ${L.length?`<div class="tlg"><section class="card"><h2>Leasing yang menolak</h2>${bar(hit(x=>x.ditolak))}</section><section class="card"><h2>Alasan</h2>${bar(hit(x=>[x.alasan]))}</section></div>`:''}
  <section class="card"><h2>Daftar kasus, ${nb(bl)}</h2>${L.length?`<ul class="tll">${N.map(x=>tlBrs(x,1)).join('')}</ul>${L.length>N.length?`<button class="btn alt sm" data-act="tlsemua">Tampilkan semua (${num(L.length)})</button>`:''}`:`<p class="empty">Belum ada kasus di bulan ini.${tlIsi()?' Tekan Tambah kasus untuk mencatat.':''}</p>`}</section>`}
+/* Matprom (usul Gilar, disetujui Benz 25 Des). Alur: cabang minta atau Promosi kirim langsung, cabang menerima, lalu kirim foto terpasang. Semua perubahan lewat fungsi lap_matprom_aksi. Belum dihitung ke KPI. */
+const MPJ=['Spanduk','X-banner','Poster','Brosur','Umbul-umbul','Stiker','Dekorasi','Display','Lainnya'],MPS={minta:['Diminta','y'],proses:['Disiapkan','c'],kirim:['Dikirim','c'],terima:['Belum terpasang','y'],pasang:['Terpasang','g'],tolak:['Tidak bisa','r'],batal:['Dibatalkan','n']},MPA={minta:'Diminta',siapkan:'Disiapkan',kirim:'Dikirim',kirim_langsung:'Dikirim Promosi',terima:'Diterima cabang',pasang:'Foto terpasang dikirim',ulang:'Diminta foto ulang',tolak:'Tidak bisa dipenuhi',batal:'Dibatalkan'};
+const mpAtl=()=>S.me.peran==='ho'&&S.me.fungsi==='atl',mpCab=()=>['pic','kapos'].includes(S.me.peran),mpTab=()=>mpAtl()||mpCab();
+const mpHr=()=>iso(TODAY),mpDi=x=>['kirim','terima'].includes(x.status),mpLt=x=>x.batas&&(mpDi(x)?x.batas<mpHr():x.status==='pasang'&&iso(pd(wib(x.pasang_at).slice(0,10)))>x.batas);
+const mpHit=()=>!S.MP?0:S.MP.L.filter(x=>mpAtl()?x.status==='minta':mpCab()?mpDi(x):false).length;
+async function mpMuat(){if(S.MP||S.mpL)return;S.mpL=1;try{const L=await DB.all('lap_matprom');S.MP={L:L.sort((a,b)=>b.id-a.id)}}catch(e){S.MP={L:[],err:e.message}}S.mpL=0}
+const mpPerlu=()=>{if(!S.MP&&!S.mpL)setTimeout(()=>mpMuat().then(()=>{shell();if(S.tab==='mp'||(S.tab==='data'&&S.fn==='atl'&&S.me.peran==='dir'))render(false)}),0)};
+function mpKartu(x){const A=mpAtl(),B=mpCab(),m=MPS[x.status]||[x.status,'n'],lt=mpLt(x),bt=(k,l,c)=>`<button class="btn ${c||'alt'} sm" data-act="mpaksi" data-id="${k}|${x.id}">${l}</button>`,T=[];
+ if(A&&x.status==='minta')T.push(bt('kirim','Kirim',' '),bt('siapkan','Siapkan'),bt('tolak','Tidak bisa'));
+ if(A&&x.status==='proses')T.push(bt('kirim','Kirim',' '),bt('tolak','Tidak bisa'));
+ if(A&&x.status==='kirim'&&x.asal==='atl')T.push(bt('batal','Batalkan'));
+ if(A&&x.status==='pasang')T.push(bt('ulang','Minta foto ulang'));
+ if(B&&x.status==='minta'&&x.asal==='cabang')T.push(bt('batal','Batalkan'));
+ if(B&&x.status==='kirim')T.push(bt('terima','Sudah diterima',' '));
+ if(B&&mpDi(x))T.push(bt('pasang','Kirim foto terpasang',x.status==='terima'?' ':'alt'));
+ return`<li class="mpk ${lt&&mpDi(x)?'lwt':''}"><div class="mph"><b>${esc(x.jenis)} · ${num(x.jumlah)}</b><span class="st ${m[1]}">${m[0]}</span></div><p class="mpc">${esc(cn(x.cabang))}</p><p>${esc(x.untuk)}</p>${x.ket?`<p class="note">${esc(x.ket)}</p>`:''}
+ <p class="note">${x.asal==='atl'?'Dari Promosi':`Diminta ${esc(nm(x.oleh))}`}, ${esc(fd(wib(x.created_at)))}${x.perlu&&['minta','proses'].includes(x.status)?` · dibutuhkan ${esc(fd(x.perlu))}`:''}${x.batas&&(mpDi(x)||x.status==='pasang')?` · batas pasang ${esc(fd(x.batas))}`:''}${x.pasang_at&&x.status==='pasang'?` · terpasang ${esc(fd(wib(x.pasang_at)))}`:''}</p>
+ ${lt?`<p class="mpt">${mpDi(x)?`Lewat batas ${num(Math.round((pd(mpHr())-pd(x.batas))/864e5))} hari`:'Terpasang setelah lewat batas'}</p>`:''}${x.catatan?`<p class="mpn">${esc(x.catatan)}</p>`:''}
+ <div class="row mpb">${T.join('')}<button class="btn alt sm" data-act="mprinci" data-id="${x.id}">${(x.foto||[]).length?'Lihat foto':'Riwayat'}</button></div></li>`}
+function mpView(){mpPerlu();if(!S.MP)return'<section class="card"><h2>Matprom</h2><p class="note">Memuat…</p></section>';
+ const A=mpAtl(),B=mpCab(),cb=S.mpC||'',vis=S.D.cabang.filter(c=>B?myView().includes(c.id):true),X=S.MP.L.filter(x=>x.status!=='batal'&&(!cb||x.cabang===cb)),f=(...s)=>X.filter(x=>s.includes(x.status)),urut=(a,b)=>String(a.batas||'9')<String(b.batas||'9')?-1:1;
+ const mt=f('minta','proses').reverse(),di=f('kirim','terima').sort(urut),sl=f('pasang','tolak'),lt=di.filter(mpLt).length,N=S.mpS?sl:sl.slice(0,6),sek=(h,L,k)=>`<section class="card"><h2>${h}${L.length?` · ${num(L.length)}`:''}</h2>${L.length?`<ul class="mpl">${L.map(mpKartu).join('')}</ul>`:`<p class="empty">${k}</p>`}</section>`;
+ const s1=sek(B?'Menunggu Promosi':A?'Permintaan cabang':'Permintaan yang belum dikirim',mt,'Tidak ada permintaan.'),s2=sek(B?'Perlu kamu pasang':'Belum terpasang di cabang',di,B?'Semua sudah terpasang.':'Tidak ada yang tertunda.');
+ const d30=iso(addD(TODAY,-30)),R=vis.filter(c=>!cb||c.id===cb).map(c=>{const L=S.MP.L.filter(x=>x.cabang===c.id&&x.kirim_at&&wib(x.kirim_at).slice(0,10)>=d30&&x.status!=='batal'),p=L.filter(x=>x.status==='pasang'),h=p.map(x=>(new Date(x.pasang_at)-new Date(x.kirim_at))/864e5);return{c,n:L.length,p:p.length,l:L.filter(mpLt).length,h:h.length?sum(h)/h.length:null}}).filter(r=>r.n);
+ return`<section class="card cpk"><div class="sh"><div><h2>Matprom</h2><p class="note">${B?'Minta spanduk, poster, dan bahan promosi lain. Setelah terpasang, kirim fotonya.':A?'Jawab permintaan cabang, atau kirim langsung ke beberapa cabang sekaligus.':'Permintaan cabang, pengiriman Gilar, dan bukti pasangnya.'}</p></div>${B?'<button class="btn" data-act="mpminta">Minta matprom</button>':A?'<button class="btn" data-act="mpkirim">Kirim ke cabang</button>':''}</div>
+ ${vis.length>1?`<div class="roh"><label class="field"><span>Cabang</span><select class="inp" data-mpc="1"><option value="">Semua cabang</option>${vis.map(c=>`<option value="${c.id}" ${c.id===cb?'selected':''}>${esc(c.nama)}</option>`).join('')}</select></label></div>`:''}
+ ${S.MP.err?`<p class="err">Belum bisa dimuat: ${esc(S.MP.err)}</p>`:''}<div class="kp">${kpi(num(mt.length),B?'menunggu Promosi':'permintaan',A)}${kpi(num(di.length),'belum terpasang',!A)}${kpi(num(lt),'lewat batas')}${kpi(num(f('pasang').length),'terpasang')}</div></section>
+ ${B?s2+s1:s1+s2}
+ ${!B&&R.length?`<section class="card"><h2>Per cabang, 30 hari terakhir</h2><div class="scroll" style="margin-top:12px"><table class="tb mtb"><thead><tr><th>Cabang</th><th class="num">Dikirim</th><th class="num">Terpasang</th><th class="num">Lewat batas</th><th class="num">Rata-rata lama pasang</th></tr></thead><tbody>${R.map(r=>`<tr><td><b>${esc(r.c.nama)}</b></td><td class="num" data-l="Dikirim">${num(r.n)}</td><td class="num" data-l="Terpasang">${num(r.p)}</td><td class="num" data-l="Lewat batas">${num(r.l)}</td><td class="num" data-l="Rata-rata lama pasang">${r.h==null?'—':dec(r.h,1)+' hari'}</td></tr>`).join('')}</tbody></table></div><p class="note" style="margin-top:12px">Belum dihitung ke KPI.</p></section>`:''}
+ <section class="card"><h2>Selesai</h2>${sl.length?`<ul class="mpl">${N.map(mpKartu).join('')}</ul>${sl.length>N.length?`<button class="btn alt sm" data-act="mpsemua">Tampilkan semua (${num(sl.length)})</button>`:''}`:'<p class="empty">Belum ada.</p>'}</section>`}
+const mpSeg=(g,l,opts,val,multi)=>tlSeg(g,l,opts,val,multi);
+const mpNilai=g=>$$(`#mpf [data-tl="${g}"] button.on`).map(b=>b.dataset.id);
+function mpForm(k,id){const x=id?S.MP.L.find(y=>String(y.id)===String(id)):null,bt=iso(addD(TODAY,3)),inp=(i,l,t,v,ex)=>`<label class="field"><span>${l}</span><input class="inp" id="mp-${i}" type="${t}" value="${esc(v==null?'':v)}" ${ex||''}></label>`,ket=(l,p)=>`<label class="field"><span>${l}</span><textarea class="inp ta" id="mp-ket" maxlength="300" placeholder="${p||''}"></textarea></label>`;S.mpF=[];
+ const cbs=(S.me.cabang||[]).filter(CB),judul={minta:'Minta matprom',kirim_langsung:'Kirim ke cabang',kirim:'Kirim matprom',tolak:'Tidak bisa dipenuhi',pasang:'Kirim foto terpasang',ulang:'Minta foto ulang'}[k];
+ const isi={minta:()=>`<label class="field"><span>Cabang</span><select class="inp" id="mp-cab">${cbs.map(i=>`<option value="${i}">${esc(cn(i))}</option>`).join('')}</select></label>${mpSeg('jenis','Jenis',MPJ,null)}${inp('jml','Jumlah','number',1,'inputmode="numeric" min="1"')}${inp('untuk','Untuk apa?','text','','maxlength="200" placeholder="Contoh: pameran di Pasar Nusukan"')}${inp('perlu','Dibutuhkan tanggal','date','',`min="${iso(TODAY)}"`)}${ket('Ukuran atau catatan (boleh kosong)','Contoh: spanduk 3 x 1 meter')}`,
+  kirim_langsung:()=>`<div class="row" style="margin:4px 0 -6px"><button class="btn alt sm" data-act="mpsem">Pilih semua cabang</button></div>${mpSeg('cab','Cabang (boleh lebih dari satu)',S.D.cabang.map(c=>[c.id,shortCab(c.id)]),[],1)}${mpSeg('jenis','Jenis',MPJ,null)}${inp('jml','Jumlah per cabang','number',1,'inputmode="numeric" min="1"')}${inp('untuk','Untuk apa?','text','','maxlength="200" placeholder="Contoh: dekor akhir tahun"')}${inp('batas','Batas pasang','date',bt,`min="${iso(TODAY)}"`)}${ket('Petunjuk pasang (boleh kosong)','Contoh: pasang di kaca depan')}`,
+  kirim:()=>`${inp('jml','Jumlah yang dikirim','number',x.jumlah,'inputmode="numeric" min="1"')}${inp('batas','Batas pasang','date',bt,`min="${iso(TODAY)}"`)}${ket('Catatan (boleh kosong)','')}`,
+  tolak:()=>ket('Alasannya','Contoh: stok habis, cetak lagi minggu depan'),
+  pasang:()=>`<label class="btn alt mpfb" for="mp-foto">Ambil foto</label><input class="mpfi" type="file" accept="image/*" capture="environment" id="mp-foto"><p class="note">Paling banyak 5 foto. Tekan lagi untuk menambah.</p><div class="mpfo" id="mp-fo"></div>${ket('Catatan (boleh kosong)','')}`,
+  ulang:()=>ket('Apa yang kurang?','Contoh: foto terlalu gelap')}[k]();
+ $id('dwb').innerHTML=`<div data-dt="${judul}" id="mpf" data-k="${k}" data-eid="${x?x.id:''}"><h2 style="margin:0 0 4px">${judul}</h2>${x?`<p class="note">${esc(x.jenis)} · ${esc(cn(x.cabang))} · ${esc(x.untuk)}</p>`:''}${isi}<p class="err" id="mp-e"></p><div class="row" style="margin-top:14px"><button class="btn wide" data-act="mpsimpan">${{minta:'Kirim permintaan',kirim_langsung:'Kirim',kirim:'Kirim',tolak:'Simpan',pasang:'Kirim foto',ulang:'Kirim'}[k]}</button></div></div>`;openDw()}
+async function mpFoto(f){const e=$id('mp-e');e.textContent='';if(S.mpF.length>=5){e.textContent='Paling banyak 5 foto.';return}try{const u=URL.createObjectURL(f),im=new Image();await new Promise((o,x)=>{im.onload=o;im.onerror=()=>x(new Error('Foto tidak bisa dibuka. Coba lagi.'));im.src=u});const b=await fotoKecil(im,im.naturalWidth,im.naturalHeight);URL.revokeObjectURL(u);S.mpF.push(new File([b],`matprom-${Date.now()}.jpg`,{type:'image/jpeg'}));$id('mp-fo').innerHTML=S.mpF.map(y=>`<img src="${URL.createObjectURL(y)}" alt="Foto terpasang">`).join('')}catch(er){e.textContent=er.message}}
+async function mpKirim(k,id,p){await DB.rpc('lap_matprom_aksi',{p_aksi:k,p_id:id?+id:null,p:p||{}});S.MP=null;await mpMuat();closeDw();shell();await render(false);toast({minta:'Permintaan terkirim ke Promosi.',siapkan:'Ditandai sedang disiapkan.',kirim:'Tercatat dikirim. Cabang diberi tahu.',kirim_langsung:'Tercatat dikirim. Cabang diberi tahu.',terima:'Tercatat sudah diterima.',pasang:'Foto terkirim.',tolak:'Alasan terkirim ke cabang.',ulang:'Permintaan foto ulang terkirim.',batal:'Dibatalkan.'}[k]||'Tersimpan.')}
+async function mpSimpan(b){const F=$id('mpf'),k=F.dataset.k,id=F.dataset.eid,v=i=>{const x=$id('mp-'+i);return x?x.value.trim():''},E=t=>{$id('mp-e').textContent=t;$id('mp-e').scrollIntoView({block:'center'})},p={ket:v('ket')||null},ada=i=>!!$id('mp-'+i);
+ if(k==='minta'||k==='kirim_langsung'){const j=mpNilai('jenis')[0];if(k==='kirim_langsung'){p.cabang=mpNilai('cab');if(!p.cabang.length)return E('Pilih cabangnya.')}else p.cabang=v('cab');if(!j)return E('Pilih jenisnya.');p.jenis=j;p.untuk=v('untuk');if(p.untuk.length<3)return E('Tulis untuk apa.');if(j==='Lainnya'&&!p.ket)return E('Tulis jenis barangnya di catatan.');p.perlu=v('perlu')||null}
+ if(ada('jml')){p.jumlah=+v('jml');if(!(p.jumlah>=1&&p.jumlah<=10000&&Number.isInteger(p.jumlah)))return E('Isi jumlahnya, minimal 1.')}
+ if(ada('batas')){p.batas=v('batas');if(!p.batas||p.batas<iso(TODAY))return E('Batas pasang tidak boleh lewat dari hari ini.')}
+ if((k==='tolak'||k==='ulang')&&!p.ket)return E(k==='tolak'?'Tulis alasannya.':'Tulis apa yang kurang.');if(k==='pasang'&&!S.mpF.length)return E('Ambil fotonya dulu.');
+ b.disabled=true;const t=b.textContent;b.textContent='Mengirim…';try{if(k==='pasang'){p.foto=[];for(const f of S.mpF)p.foto.push(await DB.upload(f))}await mpKirim(k,id,p)}catch(e){b.disabled=false;b.textContent=t;E('Belum terkirim: '+e.message)}}
+async function mpAksi(b,id){const[k,i]=id.split('|');if(['kirim','tolak','pasang','ulang'].includes(k))return mpForm(k,i);if(k==='batal'&&!confirm('Batalkan ini?'))return;b.disabled=true;try{await mpKirim(k,i)}catch(e){b.disabled=false;toast(e.message)}}
+function mpRinci(id){const x=S.MP.L.find(y=>String(y.id)===String(id));if(!x)return;$id('dwb').innerHTML=`<div data-dt="Matprom"><h2 style="margin:0 0 4px">${esc(x.jenis)} · ${num(x.jumlah)}</h2><p class="note">${esc(cn(x.cabang))} · ${esc(x.untuk)}</p><div class="mpfo" id="mp-lihat">${(x.foto||[]).length?'<p class="note">Memuat foto…</p>':''}</div><h3 style="margin:18px 0 4px">Riwayat</h3><ul class="rl">${(x.riwayat||[]).map(r=>`<li><b>${esc(MPA[r.aksi]||r.aksi)}</b><br><span class="note">${esc(fd(wib(r.at)))} ${esc(wjam(r.at))} · ${esc(nm(r.oleh))}${r.ket?' · '+esc(r.ket):''}</span></li>`).join('')}</ul></div>`;openDw();
+ if((x.foto||[]).length)Promise.all(x.foto.map(p=>DB.url(p).catch(()=>null))).then(U=>{const e=$id('mp-lihat');if(e)e.innerHTML=U.some(Boolean)?U.filter(Boolean).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Foto terpasang"></a>`).join(''):`<p class="note">${DEMO?'Halaman contoh: foto tidak ditampilkan.':'Foto belum bisa dibuka. Coba lagi.'}</p>`})}
 function draft(){
  const e=S.me.email;if(S.dr[e]&&S.dr[e].week===W())return S.dr[e];
  const l=S.D.laporan.find(x=>x.email===e),isi=l?JSON.parse(JSON.stringify(l.isi||{})):{};
@@ -2822,7 +2879,7 @@ function dataView(){
  const pills=p==='dir'?`<div class="pills" style="margin-top:22px">${Object.entries(FN).map(([k,v])=>`<button class="pill ${fn===k?'on':''}" data-act="fn" data-id="${k}">${v.t} · ${v.who}</button>`).join('')}</div>`:'';
  if(!FN[fn])return`<section><p class="empty">Tidak ada data fungsi untuk peranmu.</p></section>`;
  const can=p==='dir'||S.me.fungsi===fn;
- return pills+(fn==='sales'?salesView(can):fn==='btl'?btlView(can)+pmView(p==='dir'):(fn==='crm'?crmPilih()+(waJ()==='h2'?'':pmView(can))+waView(can):'')+(p==='dir'&&fn==='atl'?cpView():'')+metricView(fn,can)+(fn==='atl'?pmView(p==='dir'):''));
+ return pills+(fn==='sales'?salesView(can):fn==='btl'?btlView(can)+pmView(p==='dir'):(fn==='crm'?crmPilih()+(waJ()==='h2'?'':pmView(can))+waView(can):'')+(p==='dir'&&fn==='atl'?mpView()+cpView():'')+metricView(fn,can)+(fn==='atl'?pmView(p==='dir'):''));
 }
 /* Cek Promosi (permintaan Gilar, Benz 25 Des). Angkanya ditarik fungsi lap-cek-promosi dari Google Sheets tim Promosi tiap jam. Tanpa nama, alamat, atau nomor HP konsumen. Hanya Owner dan Promosi ATL yang boleh membaca (RLS). */
 const CPN={member:'Member',klaim:'Klaim promo member',review:'Google Review',promo:'Promo AHASS'};
@@ -3122,6 +3179,7 @@ app.addEventListener('input',e=>{if(e.target.dataset&&(e.target.dataset.tg||e.ta
 /* isian di jendela Kredit ditolak ada di luar #app */
 $id('dw').addEventListener('change',e=>{
  const el=e.target;
+ if(el.id==='mp-foto'&&el.files.length){const f=el.files[0];mpFoto(f).then(()=>{el.value=''});return}
  if(el.id==='tl-cab'){$id('tl-dsales').innerHTML=tlSales(el.value).map(n=>`<option value="${esc(n)}">`).join('');return}
  if(el.id==='tl-tipe'){const o=$id('tl-otr'),h=tlOtr(el.value);if(h&&(!o.value||o.dataset.oto)){o.value=num(h);o.dataset.oto='1'}return}
  if(el.id==='tl-otr'){delete el.dataset.oto;const n=+el.value.replace(/\D/g,'');el.value=n?num(n):'';return}
@@ -3130,6 +3188,7 @@ app.addEventListener('change',async e=>{
  const el=e.target;
  if(el.dataset.rot||el.dataset.rob){if($id('svb')&&!confirm('Ada isian yang belum disimpan. Pindah tanpa menyimpan?')){await render(false);return}if(el.dataset.rot){S.roT=el.value;S.roB=''}else S.roB=el.value;await render(false);return}
  if(el.dataset.cpb||el.dataset.cpc){if(el.dataset.cpb)S.cpB=el.value;else S.cpC=el.value;S.cpS=0;await render(false);return}
+ if(el.dataset.mpc){S.mpC=el.value;await render(false);return}
  if(el.dataset.tlb||el.dataset.tlf){if(el.dataset.tlb)S.tlB=el.value;else S.tlF=el.value;S.tlS=0;await render(false);return}
  if(el.dataset.ah){const k=el.dataset.ah;if(k==='cab')S.ac=el.value;else AHF()[k]=el.value;await render(false);return}
  if(el.dataset.jf){const k=el.dataset.jf;if(k==='cab')S.jc=el.value;else{JF()[k]=/^(thn|thA)$/.test(k)?+el.value:el.value;if(k==='seri')JF().kd=''}await render(false);return}
@@ -3210,6 +3269,13 @@ document.addEventListener('click',async e=>{
   case'kep':{const[k,v]=id.split('|'),n=$id('kn-'+k);try{await DB.update('lap_keputusan',{id:+k},{status:v,catatan:n?n.value.trim()||null:null,oleh:S.me.email,at:new Date().toISOString()});await render(true);toast('Keputusan tercatat.')}catch(er){toast(er.message)}break}
   case'addpri':draft().pri.push({id:null,jenis:'prioritas',judul:'',langkah:'',siapa:'',target:'',hasil:'',status:'jalan',bukti:[],cabang:S.me.cabang[0]});await render(false);break;
   case'addtugas':draft().tugas.push({id:null,jenis:'tugas',judul:'',siapa:'',batas:'',status:'belum',cabang:S.me.cabang[0]});await render(false);break;
+  case'mpminta':mpForm('minta');break;
+  case'mpkirim':mpForm('kirim_langsung');break;
+  case'mpaksi':await mpAksi(b,id);break;
+  case'mpsimpan':await mpSimpan(b);break;
+  case'mprinci':mpRinci(id);break;
+  case'mpsemua':S.mpS=1;await render(false);break;
+  case'mpsem':$$('#mpf [data-tl="cab"] button').forEach(y=>{y.classList.add('on');y.setAttribute('aria-pressed','true')});break;
   case'tlbaru':if(!S.TL)await tlMuat();tlForm();break;
   case'tlubah':tlForm(id);break;
   case'tlsimpan':await tlSimpan(b);break;
@@ -3300,7 +3366,7 @@ boot().catch(e=>{console.error(e);if($id('nyala'))nyalaBantu()});
 }
 </script>
 <script>window.V9_DEFAULT=true</script>
-<script src="aset/v9/v9.js?v=21"></script>
+<script src="aset/v9/v9.js?v=22"></script>
 <script src="aset/sales/sales.js?v=1"></script>
 <script src="aset/sales/mekanik.js?v=3"></script>
 </body>
