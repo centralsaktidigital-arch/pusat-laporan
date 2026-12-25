@@ -1946,8 +1946,10 @@ addEventListener('masukansiap',()=>{if(S.me&&S.D)msAtur()});
 const j2Kartu=()=>`<section class="card"><p class="lab">JOKO 2.0</p><h2 style="margin:8px 0 12px">Masukan dan pertanyaan tim</h2><p class="note" id="msn">Memuat…</p><button class="btn" style="margin:10px 0 18px" data-act="msbuka">Buka folder masukan</button><div id="j2l"><p class="note">Memuat…</p></div></section>`;
 async function j2Muat(){const el=()=>$id('j2l');try{const[A,M]=await Promise.all([DB.all('lap_joko_log').catch(()=>[]),DB.all('lap_masukan').catch(()=>[])]),L=[...A.map(x=>({o:x.email,q:x.tanya,a:x.jawab,t:x.created_at})),...(window.MASUKAN?[]:M).map(x=>({o:x.dari,q:x.isi,m:1,t:x.created_at}))].sort((a,b)=>a.t<b.t?1:-1).slice(0,40),rp=sum(A.map(x=>+x.biaya_usd||0));
  if(el())el().innerHTML=(A.length?`<p class="note" style="margin-bottom:8px">${num(A.length)} pertanyaan tercatat, biaya sekitar Rp${num(Math.round(rp*18500))}.</p>`:'')+(L.map(x=>`<details class="j2r"><summary><b>${esc(nm(x.o))}</b><small>${jkWk(x.t)}${x.m?' · masukan':''}</small><span>${esc(x.q)}</span></summary>${x.m?'':`<p>${esc(x.a||'Belum terjawab.')}</p>`}</details>`).join('')||'<p class="note">Belum ada pertanyaan atau masukan.</p>')}catch(e){if(el())el().innerHTML='<p class="note">Belum bisa dimuat. Muat ulang halaman ini.</p>'}}
+/* Saat Owner melihat sebagai orang lain, tombolnya tampil sama seperti di akun orang itu, tapi tidak bisa dipakai (26 Des). */
+const JKAS='Ini hanya tampilan akunnya. Tekan Kembali ke Owner untuk memakai JOKO.';
 function jokoMount(){
- if(J2()&&S.D){j2Atur();msAtur();S.jko=0;let w=$id('joko');if(!w){w=document.createElement('div');w.id='joko';document.body.appendChild(w)}if(w.dataset.v!=='2'){w.dataset.v='2';w.innerHTML='<button class="jkb" data-act="jkopen" aria-haspopup="dialog" aria-label="Buka JOKO 2.0"><span class="jkr" aria-hidden="true"><i></i></span><strong>JOKO 2.0</strong></button>'}document.body.classList.remove('jkon');return}
+ if((J2()||(S.as&&window.JOKO2&&S.me))&&S.D){if(!S.as){j2Atur();msAtur()}S.jko=0;let w=$id('joko');if(!w){w=document.createElement('div');w.id='joko';document.body.appendChild(w)}if(w.dataset.v!=='2'){w.dataset.v='2';w.innerHTML='<button class="jkb" data-act="jkopen" aria-haspopup="dialog" aria-label="Buka JOKO 2.0"><span class="jkr" aria-hidden="true"><i></i></span><strong>JOKO 2.0</strong></button>'}document.body.classList.remove('jkon');return}
  {const w=$id('joko');if(w)delete w.dataset.v}
  if(!JK()||!S.me||!S.D){const o=$id('joko');if(o)o.remove();return}
  let w=$id('joko');if(!w){w=document.createElement('div');w.id='joko';document.body.appendChild(w)}
@@ -3259,7 +3261,7 @@ document.addEventListener('click',async e=>{
   case'sort':S.sort=id;await render(false);break;
   case'rkurut':{S.rs=id;const y=scrollY;await render(false);scrollTo(0,y);break}
   case'seg':{const i=id.lastIndexOf('|'),k=id.slice(0,i),v=id.slice(i+1);setP(draft(),k,v);b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});if(k==='log.jenis'&&KV()){await render(false);break}refreshSteps();break}
-  case'jkopen':if(J2()){JOKO2.chat();break}S.jko=!S.jko;jokoCatat();if(!S.jko)jokoStop();jokoMount();break;
+  case'jkopen':if(S.as&&window.JOKO2){toast(JKAS);break}if(J2()){JOKO2.chat();break}S.jko=!S.jko;jokoCatat();if(!S.jko)jokoStop();jokoMount();break;
   case'jkplay':jokoSpeak();break;
   case'pnbuka':if(J2()){JOKO2.panduan();break}S.jko&&(S.jko=!1,jokoStop(),jokoMount());pnBuka();break;
   case'pntutup':pnTutup();break;
