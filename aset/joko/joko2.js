@@ -21,7 +21,9 @@
  function buka(id){DL.forEach(d=>{if(d.open&&d.id!==id)tutup(d)});const d=$(id);if(!d.open)d.showModal();if(id==='jk-chat'){kuota();muatLayar();bawah()}}
  const tinggi=()=>{const i=$('jk-input');i.style.height='49px';i.style.height=Math.max(49,Math.min(112,i.scrollHeight))+'px'};
  function kuota(){const q=$('jk-quota'),i=$('jk-input'),h=sisa===0;q.textContent=sisa==null?'':h?'Jatah pertanyaan hari ini habis. Besok bisa bertanya lagi.':'Sisa '+sisa+' pertanyaan hari ini.';q.hidden=sisa==null;q.classList.toggle('jk-exhausted',h);i.disabled=h;i.placeholder=h?'Jatah hari ini habis.':'Tulis pertanyaanmu…';$('jk-send').disabled=sibuk||h||i.value.trim().length<3;document.querySelectorAll('#jk-chat .jk-question,.jk-retry').forEach(b=>b.disabled=sibuk||h)}
- function isi(t){const f=document.createDocumentFragment();let L=null;for(const b of String(t).split(/\r?\n/).filter(x=>x.trim())){const m=/^\s*(\d+)[.)]\s+(.*)$/.exec(b),p=/^\s*[-•]\s+(.*)$/.exec(b);if(m){if(!L||L.tagName!=='OL'){L=el('ol');L.start=+m[1];f.append(L)}L.append(el('li',null,m[2]))}else if(p){if(!L||L.tagName!=='UL'){L=el('ul');f.append(L)}L.append(el('li',null,p[1]))}else{L=null;f.append(el('p',null,b))}}return f}
+ /* alamat https di jawaban bisa diketuk */
+ function taut(t,x){const n=el(t);String(x).split(/(https:\/\/[^\s<>"')]+[^\s<>"').,;:!?])/).forEach((s,i)=>{if(i%2){const a=el('a',null,s);a.href=s;a.target='_blank';a.rel='noopener';a.style.cssText='color:inherit;text-decoration:underline;overflow-wrap:anywhere';n.append(a)}else if(s)n.append(s)});return n}
+ function isi(t){const f=document.createDocumentFragment();let L=null;for(const b of String(t).split(/\r?\n/).filter(x=>x.trim())){const m=/^\s*(\d+)[.)]\s+(.*)$/.exec(b),p=/^\s*[-•]\s+(.*)$/.exec(b);if(m){if(!L||L.tagName!=='OL'){L=el('ol');L.start=+m[1];f.append(L)}L.append(taut('li',m[2]))}else if(p){if(!L||L.tagName!=='UL'){L=el('ul');f.append(L)}L.append(taut('li',p[1]))}else{L=null;f.append(taut('p',b))}}return f}
  function pesan(k,c,g){$('jk-empty').hidden=true;const m=el('div','jk-message'+(k==='u'?' jk-mine':''));if(k!=='u')m.insertAdjacentHTML('beforeend',robot('jk-small-avatar'));const b=el('div','jk-bubble'+(g?' jk-error':''));b.append(typeof c==='string'?(k==='u'?el('p',null,c):isi(c)):c);m.append(b);$('jk-chat-flow').append(m);bawah();return{m,b}}
  function tunggu(){const x=el('div','jk-thinking');x.append(el('span',null,'Sedang mencari jawaban…'));const d=el('span','jk-dots');d.setAttribute('aria-hidden','true');for(let i=0;i<3;i++)d.append(el('i'));x.append(d);return x}
  async function kirim(q,ulang){q=String(q||'').trim();if(q.length<3||sibuk||sisa===0||!B.tanya){kuota();return}const g=giliran;
@@ -63,5 +65,5 @@
  $('jk-compose').addEventListener('submit',e=>{e.preventDefault();kirim($('jk-input').value)});
  /* Popup langsung muncul dan mencoba bicara. Kalau browser menahan suara, sentuhan pertama di mana saja memulainya. */
  function pengumuman(f){saatTutup=f||null;buka('jk-announcement');suara(true)}
- window.JOKO2={atur,chat:()=>buka('jk-chat'),panduan:()=>buka('jk-guide'),pengumuman,terbuka:()=>DL.some(d=>d.open),akun:()=>akun};
+ window.JOKO2={atur,chat:()=>buka('jk-chat'),panduan:()=>buka('jk-guide'),pengumuman,terbuka:()=>DL.some(d=>d.open),akun:()=>akun,wajah:()=>`<svg viewBox="14 6 172 146">${kepala}</svg>`};
 })();
