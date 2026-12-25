@@ -113,3 +113,5 @@ dialog{border:0;padding:0;width:min(calc(100% - 36px),420px);max-height:calc(100
 .gt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding-top:6px}.gt button{border:0;border-radius:14px;padding:8px 6px 9px;min-height:122px;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--lp);box-shadow:var(--halus)}.gt button:active{transform:translateY(1px)}.gt .hdk,.gt .hdk:has(.gb){width:62px;height:58px;flex:0 0 58px;background:none;box-shadow:none}.gt .hdk svg{width:44px;height:44px;stroke-width:1.300}.gt .hdk .gb{width:66px}.gt b{font-size:14.500px;line-height:1.15;letter-spacing:-.03em;margin-top:3px;min-height:2.300em;display:grid;place-items:center}.gt small{font-size:14.500px;color:var(--ink2);margin-top:2px}.gt .ok small{color:#A3000D;font-weight:800}
 .ikb{width:112px;height:104px;margin:0 auto 14px;border-radius:22px;display:grid;place-items:center;background:var(--lp);box-shadow:var(--halus)}.ikb svg{width:68px;height:68px;stroke-width:1.200}
 .pg span{white-space:nowrap}
+
+.ctb{text-align:left!important;line-height:1.35}
