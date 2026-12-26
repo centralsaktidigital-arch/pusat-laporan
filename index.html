@@ -2065,12 +2065,14 @@ function shell(){
    Dilihat Owner, akun divisi, dan admin sparepart; yang membatasi adalah database (lap_aks_ok). Tanpa angka modal dan laba. */
 ICON.aks=SV('<path d="M8 4 3.5 7l2 4L8 10v10h8V10l2.500 1 2-4L16 4c-.8 1.500-2.300 2.300-4 2.300S8.800 5.500 8 4z"/>');
 const akDiv=u=>!!u&&u.peran==='div'&&u.fungsi==='aks';
-const AKJ=['Aparel','Aksesoris','Kampas rem dan seal'],AKC=['#F5B544','#4FB3FF','#8A97A8'];
-const akJenis=n=>/^\s*(BRAKE SHOE|SEAL SET)/i.test(n||'')?AKJ[2]:/SHIRT|KAOS|JAKET|JACKET|BLOUSON|HOODIE|POLO|HELM|SARUNG TANGAN|GLOVE|TAS |\bBAG\b|BUFF|TOPI|\bTS\b|CELANA|RAIN|\bVEST\b/i.test(n||'')?AKJ[0]:AKJ[1];
+const AKJ=['Aparel','Aksesoris'],AKC=['#F5B544','#4FB3FF'];
+/* ACCEC di Cakra juga memuat sparepart (kampas rem, seal, coolant); itu tidak ikut halaman ini, tetap ada di menu AHASS */
+const akPart=x=>/^\s*(BRAKE SHOE|SEAL SET)|\bCOOLANT\b/i.test(x.nama||'');
+const akJenis=n=>/SHIRT|KAOS|JAKET|JACKET|BLOUSON|HOODIE|POLO|HELM|SARUNG TANGAN|GLOVE|TAS |\bBAG\b|BUFF|TOPI|\bTS\b|CELANA|RAIN|\bVEST\b/i.test(n||'')?AKJ[0]:AKJ[1];
 const AKF=()=>S.akf||(S.akf={sum:'cakra',gt:'ada',gn:20,per:'ini',cab:'all',jen:'all',q:'',ada:'1',n:10,m:20});
 async function akPrep(){if(S.AK)return;const r=S.D.ref,a=iso(new Date(r.getFullYear(),r.getMonth()-2,1)),b=iso(r);
  try{const[jual,stok,gift]=await Promise.all([DB.demo?DB.all('lap_aks_jual'):DB.rpcAll('lap_aks_jual',{p_dari:a,p_sampai:b}),DB.all('lap_stok_aks'),DB.all('lap_aks_gift')]),isi=x=>({...x,jenis:akJenis(x.nama)});
-  S.AK={jual:jual.map(isi).sort((x,y)=>x.tanggal<y.tanggal?1:x.tanggal>y.tanggal?-1:y.id-x.id),stok:stok.map(isi),gift:gift.map(x=>{const B=(x.bulan||[]).slice().sort((p,q)=>p.b<q.b?-1:1),z=B[B.length-1]||{};return{...x,bulan:B,sisa:+z.s||0,laku:sum(B.map(m=>+m.l||0)),bg:+x.dealer||0}})}
+  S.AK={jual:jual.filter(x=>!akPart(x)).map(isi).sort((x,y)=>x.tanggal<y.tanggal?1:x.tanggal>y.tanggal?-1:y.id-x.id),stok:stok.filter(x=>!akPart(x)).map(isi),gift:gift.map(x=>{const B=(x.bulan||[]).slice().sort((p,q)=>p.b<q.b?-1:1),z=B[B.length-1]||{};return{...x,bulan:B,sisa:+z.s||0,laku:sum(B.map(m=>+m.l||0)),bg:+x.dealer||0}})}
  }catch(e){S.AK={err:e.message,jual:[],stok:[],gift:[]}}}
 function akData(){const f=AKF(),r=S.D.ref,y=r.getFullYear(),m=r.getMonth(),g=f.per==='lalu'?{a:iso(new Date(y,m-1,1)),b:iso(new Date(y,m,0)),l:`${BLN[(m+11)%12]} ${m?y:y-1}`}:f.per==='3'?{a:iso(new Date(y,m-2,1)),b:iso(r),l:'3 bulan terakhir'}:{a:iso(new Date(y,m,1)),b:iso(r),l:`1–${r.getDate()} ${BLN[m]}`};
  const ck=x=>(f.jen==='all'||x.jenis===AKJ[+f.jen])&&(f.cab==='all'||x.cabang===f.cab);
@@ -2103,7 +2105,7 @@ function aksView(){
  ${kartu('Riwayat Terjual','Barang apa, kapan, dan di cabang mana.',J.length?`<ul class="akl" id="ak-r">${J.slice(0,f.n).map(r=>`<li><div><b>${esc(r.nama)}</b><small>${fd(r.tanggal)} · ${esc(shortCab(r.cabang)||'—')} · ${AKW(r)}</small></div><span class="num">${rp(+r.total)}<small>${num(+r.qty)} buah</small></span></li>`).join('')}</ul>${J.length>f.n?`<button class="btn alt sm" style="margin-top:12px" data-act="aklagi">Tampilkan ${num(Math.min(20,J.length-f.n))} lagi</button>`:''}`:'<p class="empty">Belum ada penjualan untuk pilihan ini.</p>')}
  ${tpWrap(tpTbl('Terjual per Cabang',kel(r=>shortCab(r.cabang)||'—'),null,{h:'Cabang',uh:'Buah'})+tpTbl('Barang Terlaris',kel(r=>r.nama),null,{h:'Barang',uh:'Buah'}))}
  ${kartu('Stok',`${num(sum(ada.map(r=>+r.stok)))} barang tersisa, nilai harga jual ${rp(sum(ada.map(r=>r.stok*(r.het||0))))}.${at?` Data stok ${fd(wib(at))} pukul ${wjam(at)}.`:''}`,`<div class="row" style="gap:8px"><button class="btn ${f.ada==='1'?'':'alt'} sm" data-act="akada" data-id="1" aria-pressed="${f.ada==='1'}">Masih ada</button><button class="btn ${f.ada==='0'?'':'alt'} sm" data-act="akada" data-id="0" aria-pressed="${f.ada==='0'}">Habis</button></div><label class="field"><span>Cari barang</span><input class="inp" id="akq" type="search" autocomplete="off" value="${esc(f.q)}" placeholder="Contoh: jaket"></label><div id="akst">${akStokIsi()}</div>`)}
- <p class="note jnote">Semua angka diambil dari Cakra, kategori HGA, Accesories Honda, PACC, dan ACCEC. Penjualan dan stok diperbarui tiap malam. Kategori ACCEC juga berisi kampas rem dan seal, jadi dipisah sendiri.</p>`}
+ <p class="note jnote">Semua angka diambil dari Cakra, kategori HGA, Accesories Honda, PACC, dan ACCEC. Penjualan dan stok diperbarui tiap malam. Sparepart seperti kampas rem dan seal tidak dihitung di sini.</p>`}
 document.addEventListener('input',e=>{if(e.target.id==='akq'){AKF().q=e.target.value;AKF().m=20;$id('akst').innerHTML=akStokIsi()}else if(e.target.id==='akgq'){AKF().gq=e.target.value;AKF().gn=20;$id('akgs').innerHTML=akGiftIsi()}});
 /* =================== AHASS (dari API Cakra, hanya angka gabungan) =================== */
 ICON.ahass=V10?W10('ahass','mi'):SV('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/>');
