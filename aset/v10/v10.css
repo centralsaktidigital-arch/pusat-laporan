@@ -209,3 +209,12 @@ body.v10 .asc .v9sel{width:100%;max-width:420px}
 body.v10 .jtab .pill svg.v10pk{width:22px;height:22px}
 body.v10 .jtab .pill.on svg.v10pk g{stroke:#fff}
 body.v10 .jtab .pill.on svg.v10pk{filter:none}
+/* Kartu angka di Detail Rapor: nama dan nilai sebaris, penjelasan selebar kartu (Benz 26 Des) */
+body.v10 .v10k{display:grid;grid-template-columns:38px minmax(0,1fr) auto auto;align-items:center;gap:0 12px;width:100%}
+body.v10 .v10k>.v10ct{display:contents}
+body.v10 .v10k>.v10ct>b{grid-column:2;grid-row:1;font-size:16px}
+body.v10 .v10k>.v10ci{grid-column:1;grid-row:1}
+body.v10 .v10k>.v10cv{grid-column:3;grid-row:1;max-width:none}
+body.v10 .v10k>.v10cv2{grid-column:4;grid-row:1}
+body.v10 .v10k>.v10ct>small{grid-column:1/-1;grid-row:2;margin-top:10px}
+body.v10 .v10k>.v10ct>p{grid-column:1/-1;grid-row:3;margin-top:4px;font-size:15px;line-height:1.55}
