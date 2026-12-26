@@ -1402,7 +1402,9 @@ function demoDB(){
 }
 async function demoWa2(b){await new Promise(o=>setTimeout(o,500));if(b.sub==='wng'&&!S.dw2){S.dw2=1;throw new Error('Cakra belum bisa diambil lagi, tunggu 30 menit.')}const C={yos:['YOS','KRA'],pkl:['PKL'],nsk:['NSK','MJ9'],wng:['WNG','BTR','PRT']}[b.sub],rows=[];let d=pd(b.dari),i=0;while(iso(d)<=b.sampai){C.forEach(c=>{for(let j=0;j<4;j++){i++;rows.push({jns:i%9===0?'H3':'H2',k:'h2'+b.sub+iso(d)+c+j,tg:iso(d),cab:c,tipe:['BEAT CBS','VARIO 125','SCOOPY'][i%3],sales:'SA '+'AB'[i%2],bayar:null,hp:i%13===0?null:'62813000'+String(2000+i),ada:i%26!==0})}});d=addD(d,1)}return{ok:true,rows,gagal:[]}}
 function supaDB(){
- const sb=window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY,{auth:{storageKey:'cs-pusat-laporan-auth',persistSession:true,autoRefreshToken:true}});
+ /* Ingat saya: dicentang disimpan di perangkat, tidak dicentang hilang saat ditutup (Benz 26 Des) */
+ const INGAT={getItem:k=>{try{return localStorage.getItem(k)??sessionStorage.getItem(k)}catch(e){return null}},setItem:(k,v)=>{try{const t=localStorage.getItem('cs-ingat')!=='0';(t?localStorage:sessionStorage).setItem(k,v);(t?sessionStorage:localStorage).removeItem(k)}catch(e){}},removeItem:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}};
+ const sb=window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY,{auth:{storageKey:'cs-pusat-laporan-auth',persistSession:true,autoRefreshToken:true,storage:INGAT}});
  const chk=({data,error})=>{if(error)throw new Error(error.message);return data};
  return{demo:false,sb,
   async session(){const{data}=await sb.auth.getSession();return data.session?data.session.user.email.toLowerCase():null},
@@ -2511,7 +2513,7 @@ function loginView(msg){
    <label class="field"><span>Email kantor</span><span class="iw">${MAIL}<input id="lem" type="text" autocomplete="username" inputmode="email" placeholder="nama@gmail.com"></span></label><div id="lpinw" style="display:none"><label class="field" style="margin-top:12px"><span>PIN</span><input id="lpin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••••" style="letter-spacing:.4em;font-size:22px;font-weight:300"></label><div id="lpin2w" style="display:none"><div class="ok" style="margin-top:12px">PIN owner belum pernah dibuat. Ketik PIN yang sama sekali lagi untuk menyimpannya. Setelah itu PIN ini berlaku untuk semua nomor owner.</div><label class="field"><span>Ulangi PIN</span><input id="lpin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="••••••" style="letter-spacing:.4em;font-size:22px;font-weight:300"></label></div></div>
    <div id="lcode" style="display:none"><div class="ok" style="margin-top:14px">Kode masuk sudah dikirim ke email kamu, dari <b>Pusat Laporan Central Sakti</b>. Ketik 8 angkanya di bawah, atau tekan tombol <b>Masuk sekarang</b> di email itu. Kalau belum ada, cek folder Spam.</div><label class="field"><span>Kode dari email</span><input id="lcd" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••••" style="letter-spacing:.4em;font-size:22px;font-weight:300"></label></div>
    <p class="err" id="lerr">${esc(msg||'')}</p>
-   <button class="btn wide" data-act="sendcode" id="lbtn"><span id="lbt">Kirim email masuk</span>${ARR}</button>
+   <label class="chk" style="margin:2px 0 14px"><input type="checkbox" id="lingat" checked> Ingat saya di perangkat ini</label><button class="btn wide" data-act="sendcode" id="lbtn"><span id="lbt">Kirim email masuk</span>${ARR}</button>
    <p class="note">Tautan masuk dikirim ke email kamu. Tidak perlu kata sandi.</p>${APPDLM?'<div class="ok" style="margin-top:12px">Supaya tidak diminta kode terus, buka <b>laporan.centralsaktimotor.com</b> di <b>Safari</b>, bukan di aplikasi Google. Di sana cukup sekali masuk.</div>':''}</div>`}
  </div><p class="foot">© 2026 Central Sakti Group · Surakarta–Wonogiri</p></div>
  <div class="shot"><div class="kz" aria-hidden="true"><picture><source srcset="aset/kanji-kaizen.webp" type="image/webp"><img class="kzi" src="aset/kanji-kaizen.png" alt="" width="1200" height="604"></picture><picture class="kzs"><source srcset="aset/stempel-hissho.webp" type="image/webp"><img src="aset/stempel-hissho.png" alt="" width="220" height="223"></picture></div>${DB.demo?`<div class="card tower" aria-label="Peringkat cabang">
@@ -2519,6 +2521,7 @@ function loginView(msg){
   <ol class="tw" id="tw">${cabs.map((c,i)=>`<li class="tw-r" data-id="${c.id}" style="transform:translateY(${i*50}px)"><span class="pos">${i+1}</span><i class="sp"></i><span class="nm">${esc(c.nama.replace(/^Pos (Servis )?/,''))}<small>${c.id}</small></span><span class="lp">${Array.from({length:8},()=>'<i></i>').join('')}</span><b class="vl">—</b></li>`).join('')}</ol>
  </div>`:''}</div></section>`;
  startTower();
+ {const c=$('#lingat');if(c){try{localStorage.setItem('cs-ingat','1')}catch(e){}c.onchange=()=>{try{localStorage.setItem('cs-ingat',c.checked?'1':'0')}catch(e){}}}}
 }
 function demoScores(){
  /* demoDB menjawab seketika, jadi tidak ada klik lain yang bisa menyela di tengah perhitungan ini */
