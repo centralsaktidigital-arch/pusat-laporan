@@ -50,6 +50,7 @@ form:'<path d="M12 21H6V3h8l4 4v4"/><path d="M14 3v4h4"/><path d="M9 11.5h5M9 15
 tel:'<path d="M21 16.4v2.8a1.9 1.9 0 0 1-2.1 1.9 18.7 18.7 0 0 1-8.1-2.9 18.4 18.4 0 0 1-5.7-5.7A18.7 18.7 0 0 1 2.2 4.4 1.9 1.9 0 0 1 4.1 2.3h2.8a1.9 1.9 0 0 1 1.9 1.6c.1.9.4 1.7.7 2.5a1.9 1.9 0 0 1-.4 2l-1.2 1.2a15 15 0 0 0 5.7 5.7l1.2-1.2a1.9 1.9 0 0 1 2-.4c.8.3 1.6.6 2.5.7a1.9 1.9 0 0 1 1.6 1.9z"/>',
 af:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h4"/>',
 mp:'<path d="M4 4h16v10H4z"/><path d="M8 14v6M16 14v6M6 20h4M14 20h4"/><path d="M8 9h8"/>',
+crm:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.6 2.4-5.6 6-5.6s6 2 6 5.6"/><path d="M15.6 5.2a3.2 3.2 0 0 1 0 5.9M17.6 14.4c2.2.7 3.4 2.4 3.4 5.1"/>',
 cp:'<path d="M4 10v4h3l8 4.5v-13L7 10z"/><path d="M8 14.3l1.3 5.2h2.4L10.6 15.6"/><path d="M18 9.2a4 4 0 0 1 0 5.6"/><path d="M20.3 6.8a7.4 7.4 0 0 1 0 10.4"/>'};
 function nic(id){return'<svg class="cs-icon v10nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAV[id]+'</svg>'}
 function icons(){
