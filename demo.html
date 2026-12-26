@@ -2083,7 +2083,7 @@ function tabs(){
  T.push(['rapor','Rapor','rapor']);
  if(p==='dir'||p==='pic'||p==='kapos'||p==='ho'||p==='sup')T.push(['jual','Penjualan','jual']);
  if((p==='dir'||p==='pic'||p==='kapos'||S.me.fungsi==='ahass'||ahOm()||ahUE())&&ahVis().length)T.push(['ahass','AHASS','ahass']);
- if(p==='dir')T.push(['aks','Aksesoris','aks']);
+ if(p==='dir'||(S.me.rp_ahass===true&&S.me.fungsi==='ahass'))T.push(['aks','Aksesoris','aks']);
  if(p==='dir'||(p==='pic'&&S.D.users.some(u=>u.atasan===S.me.email)))T.push(['cek','Periksa','cek']);
  if(p==='dir'||(p==='ho'&&S.me.fungsi!=='ahass')||(p==='sup'&&FN[S.me.fungsi]))T.push(['data','Data','data']);
  if(p==='ho'&&S.me.fungsi==='atl')T.push(['cp','Cek Promo','data']);
@@ -2111,7 +2111,7 @@ function shell(){
 }
 /* =================== Aksesoris dan aparel (Benz 26 Des) ===================
    Akun divisi hanya melihat halaman ini. Barang berbayar dari Cakra (kategori HGA, Accesories Honda, PACC, ACCEC), direct gift dari lembar kerja divisi.
-   Yang membatasi adalah database (lap_aks_ok). Tanpa angka modal dan laba. */
+   Dilihat Owner, akun divisi, dan admin sparepart; yang membatasi adalah database (lap_aks_ok). Tanpa angka modal dan laba. */
 ICON.aks=SV('<path d="M8 4 3.5 7l2 4L8 10v10h8V10l2.500 1 2-4L16 4c-.8 1.500-2.300 2.300-4 2.300S8.800 5.500 8 4z"/>');
 const akDiv=u=>!!u&&u.peran==='div'&&u.fungsi==='aks';
 const AKJ=['Aparel','Aksesoris','Kampas rem dan seal'],AKC=['#F5B544','#4FB3FF','#8A97A8'];
