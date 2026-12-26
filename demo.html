@@ -81,6 +81,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .jl{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 13.5px var(--fc);color:var(--mut);margin-top:6px}
 .jl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--red2)}.jl i.g{background:#eef2f8}
 :root{--cash:#C9CED8;--kre:#FF2A4D}
+.gjl li{cursor:pointer}.gjl .gjo{color:#5fd39a}.gjl .gjh{color:#ff8b8b}.gjr .gjs b,.gjr .gjs span{color:var(--ink);font-weight:700}.gjr .gjt{border-top:2px solid var(--line2)}.gjr .gjt b,.gjr .gjt span{font-size:19px}.gjr li>span{white-space:nowrap}.gj3 b{font-size:clamp(15px,4.300vw,22px)!important}.gjc{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.gjc label:last-child{grid-column:1/-1}.gjx{margin:14px 0}.gjx summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}@media(min-width:760px){.gjc{grid-template-columns:1fr 1fr 2fr}.gjc label:last-child{grid-column:auto}}
 .akl{list-style:none;margin:0;padding:0}.akl li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.akl li:first-child{border-top:0}.akl li>div{min-width:0}.akl b{overflow-wrap:anywhere}.akl small{display:block;font-size:13.5px;line-height:1.55;color:var(--mut)}.akl small b{color:var(--ink)}.akl li>span{flex:none;text-align:right;font-weight:700}.akl li>span small{font-weight:500}.akb{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}.akb i{display:block;height:100%;border-radius:9px}.akp{display:flex;gap:8px;margin-top:18px}.akp .btn{flex:1;max-width:220px}.aks{display:grid;gap:14px;margin-top:18px}.aks p{display:flex;justify-content:space-between;gap:10px;margin:0 0 6px;font-size:15px}@media(max-width:700px){body .jf:has(.akf){position:static!important}body .jf .jfr.akf{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}body .jf .jfr.akf .jfs{grid-column:auto!important;width:auto!important;min-width:0!important;margin:0!important}body .jf .jfr.akf .jfs:first-child{grid-column:1/-1!important}body .jf .jfr.akf .jfs select{width:100%!important;max-width:none!important}}
 .jf{position:sticky;top:var(--toph,64px);z-index:25;margin:18px -4px 0;padding:10px 4px 12px;background:rgba(28,31,36,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .jtab{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.jtab::-webkit-scrollbar{display:none}.jtab .pill{flex:none;min-height:40px}
@@ -1870,6 +1871,7 @@ const GUIDE={
  af:['AFA dan LPJ','Pengajuan biaya promosi dan laporan pemakaiannya.',['Tekan Buat AFA, isi barang, harga, dan jumlah untuk tiap cabang. Total dan pembagian per cabang dihitung sendiri.','Setelah dikirim, AFA menunggu persetujuan Owner.','Kalau diminta revisi, baca catatannya, tekan Perbaiki, lalu kirim lagi.','Setelah barang terpasang, tekan Isi LPJ: biaya sesuai nota, foto nota, foto terpasang, dan hasilnya.']],
  mp:['Matprom','Permintaan dan pemasangan bahan promosi.',['PIC dan Kapos: tekan Minta matprom, isi jenis, jumlah, dan keperluannya.','Barang datang: tekan Sudah diterima. Setelah terpasang, tekan Kirim foto terpasang.','Gilar: tekan Kirim untuk menjawab permintaan, atau Kirim ke cabang untuk beberapa cabang sekaligus.','Yang lewat batas pasang diberi tanda.']],
  jual:['Penjualan','Angka unit terjual dari Cakra, diperbarui setiap jam.',['Pilih cabang, tipe motor, atau leasing di bagian atas.','Ada lima bagian: monitoring harian, stok, detail, analisa, dan per kuartal.','Unit GC (group customer) ditandai terpisah.','PIC dan Kapos mencatat konsumen yang kreditnya ditolak di bagian Kredit Ditolak.']],
+ gaji:['Gaji Marketing','Hitungan gaji, insentif, dan reward marketing tiap bulan. Hanya untuk Owner dan HRD.',['Pilih bulan dan cabang di bagian atas.','Tekan nama marketing untuk melihat rincian hitungan dan unit yang dihitung.','UMR diisi per wilayah di bagian UMR dan Reward, lalu tekan Simpan.','Kalau ada kecurangan, buka namanya lalu tekan Hanguskan reward dan tulis alasannya.','Setelah bulan selesai dan sudah diperiksa, tekan Kunci gaji. Tombol Unduh Excel untuk rekapnya.']],
  aks:['Aksesoris dan Aparel','Barang berbayar dari Cakra dan direct gift dari Astra.',['Tekan Berbayar atau Direct Gift di bagian atas untuk berpindah.','Pilih periode, cabang, atau jenis barang di bagian atas.','Riwayat Terjual menunjukkan barang apa, kapan, dan di cabang mana.','Di bagian Stok, tekan Masih ada atau Habis, atau cari nama barangnya.','Direct Gift menunjukkan jaket yang datang, laku, dikirim ke cabang, dan sisanya. Tombol Belum laku menunjukkan jaket yang tidak bergerak tahun ini.']],
  ahass:['AHASS','Angka bengkel AHASS per cabang: omzet, unit entry, dan part.',['Isinya jumlah unit entry. PIC dan Kapos hanya melihat bengkelnya sendiri.','Omzet dan kinerja mekanik terlihat oleh PIC dan Kapos (bengkelnya sendiri), Manager AHASS, dan HRD. Part dan oli hanya untuk Owner dan Distra.']],
  cek:['Periksa','Laporan mingguan PIC dan Kapos yang menunggu dicek.',['Baca laporannya, lalu tekan OK kalau sudah benar.','Tekan Minta revisi kalau ada yang kurang. Permintaan revisi otomatis menjadi tiket.']],
@@ -2081,6 +2083,7 @@ function tabs(){
  if(akDiv(S.me))return[['aks','Aksesoris & Aparel','aks']];
  if(p==='pic'||p==='kapos')T.push(['form','Laporan','form'],['log','Kegiatan','log']);
  T.push(['rapor','Rapor','rapor']);
+ if(p==='sup'&&gjOk())T.push(['gaji','Gaji','gaji']);
  if(p==='dir'||p==='pic'||p==='kapos'||p==='ho'||p==='sup')T.push(['jual','Penjualan','jual']);
  if((p==='dir'||p==='pic'||p==='kapos'||S.me.fungsi==='ahass'||ahOm()||ahUE())&&ahVis().length)T.push(['ahass','AHASS','ahass']);
  if(p==='dir'||(S.me.rp_ahass===true&&S.me.fungsi==='ahass'))T.push(['aks','Aksesoris','aks']);
@@ -2089,6 +2092,7 @@ function tabs(){
  if(p==='ho'&&S.me.fungsi==='atl')T.push(['cp','Cek Promo','data']);
  if(mpTab())T.push(['mp','Matprom','data']);
  if(afIsi())T.push(['af','AFA & LPJ','data']);
+ if(p==='dir')T.push(['gaji','Gaji','gaji']);
  T.push(['tiket','Tiket','tiket']);
  if(KV()&&S.me.fungsi==='crm')T.push(['tel','Cek Telepon','user']);
  if(p==='dir')T.push(['user','Pengguna','user']);
@@ -2104,7 +2108,7 @@ function shell(){
  S.MORE=M.map(t=>bt(t)).join('');const mOn=M.some(t=>t[0]===S.tab);
  $('#tabsBot').innerHTML=B.map(t=>bt(t)).join('')+(M.length?`<button class="tab tabmore ${mOn?'on':''}" data-act="more" aria-label="Menu lainnya"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg><span>${mOn?esc((M.find(t=>t[0]===S.tab)||[])[1]):'Lainnya'}</span></button>`:'');
  const ms=document.querySelector('.msheet');if(ms)ms.remove();}
- $('#sub').textContent=`${S.tab==='aks'?'Data dari Cakra':S.tab==='jual'&&S.D.sal?`Bulan ini (MTD) · 1–${S.D.sal.lastDay} ${BLN[S.D.ref.getMonth()]} ${S.D.ref.getFullYear()}`:`Minggu laporan ${weekLabel()}`}${DB.demo?' · demo':''}`;
+ $('#sub').textContent=`${S.tab==='gaji'?'Hanya Owner dan HRD':S.tab==='aks'?'Data dari Cakra':S.tab==='jual'&&S.D.sal?`Bulan ini (MTD) · 1–${S.D.sal.lastDay} ${BLN[S.D.ref.getMonth()]} ${S.D.ref.getFullYear()}`:`Minggu laporan ${weekLabel()}`}${DB.demo?' · demo':''}`;
  const tl=T.find(t=>t[0]===S.tab);$('#ttl').textContent=tl?tl[1]:'Pusat Laporan';
  const ini=(S.me.peran==='dir'?'Owner':first(S.me.nama)||nm(S.me.email)||'?').trim().charAt(0).toUpperCase();
  $('#who').innerHTML=`${DB.demo?`<select class="inp" id="demoRole" aria-label="Ganti peran demo" style="min-height:40px;padding:6px 10px;max-width:19vw;font:600 14px var(--fd)">${S.D.users.map(u=>`<option value="${u.email}" ${u.email===S.me.email?'selected':''}>${esc(nm(u.email))}${jab(u)?' · '+esc(jab(u)):''}</option>`).join('')}</select>`:''}<button type="button" class="pnb" data-act="pnbuka" aria-haspopup="dialog">Panduan</button><button class="av" data-act="avm" aria-label="Akun ${S.me.peran==='dir'?'Owner':esc(nm(S.me.email))}" aria-expanded="false">${esc(ini)}</button><div class="avm" id="avm" hidden><b>${S.me.peran==='dir'?'Owner':esc(nm(S.me.email))}</b><small>${S.me.peran!=='dir'&&jab(S.me)?esc(jab(S.me))+' · ':''}${esc(S.me.email)}</small>${!DB.demo&&S.me.peran==='dir'&&S.me.wa?`<details class="pinf"><summary>Ganti PIN owner</summary><input type="hidden" id="pnh" value="${esc(String(S.me.wa).split(/[,;\/]/)[0].trim())}"><label class="field"><span>PIN baru (6–8 angka)</span><input class="inp" id="pn1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label><label class="field"><span>Ulangi PIN</span><input class="inp" id="pn2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></label><p class="err" id="pnerr"></p><button class="btn sm wide" data-act="pinset">Simpan PIN</button></details>`:''}${S.as?`<button class="btn sm wide" data-act="asback">Kembali ke Owner</button>`:`<button class="btn alt sm wide" data-act="logout">${MI('keluar')}Keluar</button>`}</div>`;
@@ -2156,6 +2160,80 @@ function aksView(){
  ${kartu('Stok',`${num(sum(ada.map(r=>+r.stok)))} barang tersisa, nilai harga jual ${rp(sum(ada.map(r=>r.stok*(r.het||0))))}.${at?` Data stok ${fd(wib(at))} pukul ${wjam(at)}.`:''}`,`<div class="row" style="gap:8px"><button class="btn ${f.ada==='1'?'':'alt'} sm" data-act="akada" data-id="1" aria-pressed="${f.ada==='1'}">Masih ada</button><button class="btn ${f.ada==='0'?'':'alt'} sm" data-act="akada" data-id="0" aria-pressed="${f.ada==='0'}">Habis</button></div><label class="field"><span>Cari barang</span><input class="inp" id="akq" type="search" autocomplete="off" value="${esc(f.q)}" placeholder="Contoh: jaket"></label><div id="akst">${akStokIsi()}</div>`)}
  <p class="note jnote">Semua angka diambil dari Cakra, kategori HGA, Accesories Honda, PACC, dan ACCEC. Penjualan dan stok diperbarui tiap malam. Sparepart seperti kampas rem dan seal tidak dihitung di sini.</p>`}
 document.addEventListener('input',e=>{if(e.target.id==='akq'){AKF().q=e.target.value;AKF().m=20;$id('akst').innerHTML=akStokIsi()}else if(e.target.id==='akgq'){AKF().gq=e.target.value;AKF().gn=20;$id('akgs').innerHTML=akGiftIsi()}});
+/* =================== Gaji Marketing (Benz 26 Des, dari surat remunerasi Agustus 2025) ===================
+   Hanya Owner dan HRD. Salesman lapangan (SL): gaji + insentif + reward. Team leader (TL): reward saja. Sales counter tidak ikut.
+   7 unit pertama masuk hitungan gaji, kredit minimal 3 didahulukan; unit di atas 7 dibayar insentif. */
+ICON.gaji=SV('<path d="M3 7a2 2 0 0 1 2-2h13v4M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.500" cy="14" r="1.300"/>');
+const GJ={target:7,minK:3,selisih:1e5,insK:2e5,insC:1e5,rk:[0,5e5,11e5,18e5],rj:[[20,8e5],[15,5e5],[10,2e5]],rj25:5e4};
+const GJW={solo:'Kota Surakarta',wng:'Kab. Wonogiri'},gjWil=c=>['WNG','BTR','PRC','TRT','PRT'].includes(c)?'wng':'solo';
+const GJU={2026:{solo:2570000,wng:2335126},2027:{solo:2796417,wng:2668000}};
+const gjOk=()=>!!S.me&&(S.me.peran==='dir'||(S.me.peran==='sup'&&S.me.fungsi==='hrd'));
+const GF=()=>S.gjf||(S.gjf={bl:'ini',cab:'all',st:'all',k:4,c:3,w:'solo'});
+function gjHit(k,c,umr,o){o=o||{};const n=k+c,T=GJ.target,lebih=Math.max(0,n-T),ek=Math.min(lebih,Math.max(0,k-GJ.minK)),ec=lebih-ek,bk=k-ek,bc=c-ec,sl=(bk-GJ.minK)*GJ.selisih,acuan=umr+sl;
+ const pokok=o.tl?0:Math.max(0,Math.round(n<T?acuan*n/T:acuan)),ins=o.tl?0:ek*GJ.insK+ec*GJ.insC,rw=o.reward&&!o.hangus;
+ const rk0=n>=T?GJ.rk[Math.min(3,Math.floor(k/5))]:0,x=GJ.rj.find(r=>n>=r[0]),rj0=n>=25?n*GJ.rj25:x?x[1]:0,rk=rw?rk0:0,rj=rw?rj0:0;
+ return{n,k,c,ek,ec,bk,bc,sl,acuan,umr,pokok,ins,rk,rj,rk0,rj0,tot:pokok+ins+rk+rj}}
+const gjBln=v=>{const r=S.D.ref,d=new Date(r.getFullYear(),r.getMonth()-(v==='lalu'?1:0),1);return{iso:iso(d),y:d.getFullYear(),l:BLN[d.getMonth()]+' '+d.getFullYear(),b:BLN[d.getMonth()]}};
+async function gjPrep(){if(S.GJ)return;try{S.GJ={L:await DB.all('lap_gaji')}}catch(e){S.GJ={L:[],err:e.message}}}
+const gjAtur=B=>{const x=(S.GJ.L||[]).find(r=>String(r.bulan).slice(0,10)===B.iso)||{};return{bulan:B.iso,umr:x.umr||GJU[B.y]||GJU[2027],reward:x.reward!==false,hangus:x.hangus||{},kunci_at:x.kunci_at||null,kunci_oleh:x.kunci_oleh||null,isi:x.isi||null,ada:!!x.umr}};
+/* Contoh halaman uji: sebelas baris pertama sama dengan contoh di surat */
+function gjContoh(B){const T=['BEAT CBS','SCOOPY FASHION','VARIO 125 CBS','PCX 160 CBS','STYLO 160'],L=[['Surya','YOS',7,3],['Nadya','YOS',3,7],['Raka','PKL',3,4],['Satria','PKL',4,3],['Laras','MJ9',4,1],['Dimas','NSK',1,4],['Bagas','NSK',0,6],['Rama','WNG',0,10],['Yudha','BTR',10,0],['Azka','BTR',1,6],['Arya','PRC',6,1],['Putra','PRT',9,7],['Wahyu','TRT',0,0],['Candra','MJ9',2,0],['Hendra','PKL',5,4,'TL']];
+ return L.map(([n,c,k,q,j])=>({key:c+'|'+n.toUpperCase(),n:n.toUpperCase(),cab:c,j:j||'SL',on:true,k,c:q,gc:n==='Raka'?2:0,jual:Array.from({length:k+q},(_,i)=>({t:B.iso.slice(0,8)+String(1+(i*3)%19).padStart(2,'0'),m:T[(i+k)%5],b:i<k?'kredit':'cash'})).sort((a,b)=>a.t<b.t?-1:1)}))}
+function gjData(B){if(DB.demo)return{L:gjContoh(B),lain:[]};
+ const o={},lain={},rumah={};Object.entries(SDM.k).forEach(([k,m])=>{const c=k.split('|')[0];if(!/^(SL|TL)$/.test(m.j||''))return;const key=c+'|'+m.n;(rumah[m.n]=rumah[m.n]||new Set()).add(c);if(!o[key])o[key]={key,n:m.n,cab:c,j:m.j,on:m.on,k:0,c:0,gc:0,jual:[]};else if(m.on)o[key].on=true});
+ S.D.sales.filter(r=>String(r.tanggal).slice(0,7)===B.iso.slice(0,7)&&r.salesman).forEach(r=>{const m=sdmOf(r.cabang,r.salesman),q=+r.qty||0;if(!m.j){const z=lain[m.n+'|'+r.cabang]=lain[m.n+'|'+r.cabang]||{n:m.n,cab:r.cabang,q:0};z.q+=q;return}if(!/^(SL|TL)$/.test(m.j))return;
+  const h=rumah[m.n],x=o[r.cabang+'|'+m.n]||(h&&o[[...h][0]+'|'+m.n]);if(!x)return;if(r.gc){x.gc+=q;return}x[r.bayar==='kredit'?'k':'c']+=q;x.jual.push({t:r.tanggal,m:r.tipe,b:r.bayar,q})});
+ const L=Object.values(o).filter(x=>x.on||x.k+x.c>0);L.forEach(x=>{x.ganda=[...rumah[x.n]].filter(c=>c!==x.cab&&o[c+'|'+x.n].on)});return{L,lain:Object.values(lain)}}
+function gjBaris(){const f=GF(),B=gjBln(f.bl),A=gjAtur(B),D=A.isi?{L:A.isi,lain:[]}:gjData(B);
+ const R=D.L.map(x=>({...x,h:gjHit(x.k,x.c,+A.umr[gjWil(x.cab)]||0,{tl:x.j==='TL',reward:A.reward,hangus:A.hangus[x.key]}),hg:A.hangus[x.key]||null})).sort((a,b)=>b.h.tot-a.h.tot||b.h.n-a.h.n||a.n.localeCompare(b.n));
+ return{f,B,A,lain:D.lain,semua:R,R:R.filter(x=>(f.cab==='all'||x.cab===f.cab)&&(f.st==='all'||(f.st==='ok'?x.h.n>=GJ.target:x.h.n<GJ.target)))}}
+const gjUnit=(k,c)=>`${num(k)} kredit, ${num(c)} cash`,gjRb=n=>(n<0?'−':'+')+rp(Math.abs(n));
+function gjRinci(h,o){o=o||{};const L=[],r=(a,b,s,c)=>L.push(`<li${c?` class="${c}"`:''}><div><b>${a}</b>${s?`<small>${s}</small>`:''}</div><span class="num">${b}</span></li>`);
+ if(!o.tl){r('UMR',rp(h.umr),o.w?esc(GJW[o.w]):'');
+  if(h.n)r('Selisih unit kredit',h.sl?gjRb(h.sl):'Rp0',`${num(h.bk)} kredit dihitung di gaji, patokannya ${GJ.minK}`);
+  r('Gaji',rp(h.pokok),h.n<GJ.target?`${num(h.n)} ÷ ${GJ.target} × ${rp(h.acuan)}`:`Target ${GJ.target} unit tercapai (${gjUnit(h.bk,h.bc)})`,'gjs');
+  if(h.ek)r('Insentif kredit',rp(h.ek*GJ.insK),`${num(h.ek)} unit di atas target × ${rp(GJ.insK)}`);
+  if(h.ec)r('Insentif cash',rp(h.ec*GJ.insC),`${num(h.ec)} unit di atas target × ${rp(GJ.insC)}`)}
+ if(o.reward){const z=o.hangus?'Hangus':null;
+  if(h.rk0)r('Reward kredit',z||rp(h.rk),`${num(h.k)} unit kredit, kelipatan 5 ke-${Math.min(3,Math.floor(h.k/5))}`);
+  if(h.rj0)r('Reward penjualan',z||rp(h.rj),h.n>=25?`${num(h.n)} unit × ${rp(GJ.rj25)}`:`Total ${num(h.n)} unit`)}
+ r('Total',rp(h.tot),'','gjt');return`<ul class="akl gjr">${L.join('')}</ul>`}
+function gjCoba(){const f=GF(),B=gjBln(f.bl),A=gjAtur(B),h=gjHit(+f.k||0,+f.c||0,+A.umr[f.w]||0,{reward:A.reward});return`<p class="note" style="margin:14px 0 0">${num(h.n)} unit (${gjUnit(h.k,h.c)})</p>${gjRinci(h,{w:f.w,reward:A.reward})}`}
+function gjView(){
+ if(S.GJ.err)return`<section><div class="errbox"><b>Data belum bisa dimuat.</b><br>${esc(S.GJ.err)}</div></section>`;
+ const{f,B,A,lain,semua,R}=gjBaris(),t=k=>sum(R.map(x=>x.h[k])),SL=R.filter(x=>x.j!=='TL'),ok=SL.filter(x=>x.h.n>=GJ.target).length,kc=!!A.kunci_at,dir=S.me.peran==='dir',jalan=f.bl==='ini';
+ const sl=(k,o,lab)=>`<label class="jfs"><span>${lab}</span><select data-gj="${k}">${o.map(([a,b])=>`<option value="${a}" ${f[k]===a?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`,cabs=S.D.cabang.filter(c=>c.h1);
+ const umr=k=>`<label class="field"><span>${GJW[k]}</span><input class="inp" id="gj-${k}" inputmode="numeric" data-gjrp value="${num(A.umr[k])}" ${kc?'disabled':''}></label>`;
+ return`<div class="jf"><div class="jfr akf">${sl('bl',[['ini',gjBln('ini').l],['lalu',gjBln('lalu').l]],'Bulan')}${sl('cab',[['all','Semua cabang'],...cabs.map(c=>[c.id,shortCab(c.id)])],'Cabang')}${sl('st',[['all','Semua'],['ok','Capai 7 unit'],['no','Belum 7 unit']],'Target')}</div></div>
+ <section class="card"><p class="lab">Total gaji marketing · ${B.l}</p><div class="tpbig num" style="margin-top:8px;font-size:min(44px,10.5vw)">${rp(t('tot'))}</div><p class="tpsub">${num(R.length)} orang, ${num(ok)} dari ${num(SL.length)} salesman capai ${GJ.target} unit</p>
+  <div class="tp3 gj3"><div><span>Gaji</span><b class="num">${rp(t('pokok'))}</b></div><div><span>Insentif</span><b class="num">${rp(t('ins'))}</b></div><div class="k"><span>Reward</span><b class="num">${rp(t('rk')+t('rj'))}</b></div></div>
+  <p class="note" style="margin-top:14px">${kc?`Sudah dikunci oleh ${esc(S.D.users.some(u=>u.email===A.kunci_oleh&&u.peran==='dir')?'Owner':nm(A.kunci_oleh))} tanggal ${fd(wib(A.kunci_at))}. Angkanya tidak berubah lagi.`:jalan?`Perkiraan sampai ${S.D.ref.getDate()} ${B.b}. Masih berubah mengikuti penjualan.`:'Bulan ini sudah selesai. Periksa dulu, lalu kunci supaya angkanya tidak berubah.'}</p></section>
+ ${lain.length?`<section class="card"><h2>Perlu Dicek</h2><p class="note" style="margin:4px 0 10px">Nama ini menjual motor tapi belum ada di Data SDM, jadi unitnya belum dihitung.</p><ul class="akl">${lain.map(x=>`<li><div><b>${esc(x.n)}</b><small>${esc(shortCab(x.cab))}</small></div><span class="num">${num(x.q)}<small>unit</small></span></li>`).join('')}</ul></section>`:''}
+ <section class="card"><h2>Gaji per Orang</h2><p class="note" style="margin:4px 0 10px">Tekan namanya untuk melihat rincian hitungan.</p>${R.length?`<ul class="akl gjl">${R.map(x=>`<li data-act="gjd" data-id="${esc(x.key)}" tabindex="0" role="button"><div><b>${esc(spT(x.n))}</b><small>${esc(shortCab(x.cab))}${x.j==='TL'?' · team leader':''}${x.on===false?' · off':''}</small><small>${num(x.h.n)} unit: ${gjUnit(x.k,x.c)}${x.gc?` · GC ${num(x.gc)} tidak dihitung`:''}</small>${x.hg?'<small class="gjh">Reward hangus</small>':''}</div><span class="num">${rp(x.h.tot)}<small class="${x.h.n>=GJ.target?'gjo':''}">${x.h.n>=GJ.target?'Target tercapai':x.j==='TL'?'Reward saja':`Kurang ${num(GJ.target-x.h.n)} unit`}</small></span></li>`).join('')}</ul>`:'<p class="empty">Tidak ada marketing untuk pilihan ini.</p>'}
+  <div class="row" style="gap:8px;margin-top:14px"><button class="btn alt sm" data-act="gjxl">Unduh Excel</button>${kc?(dir?'<button class="btn alt sm" data-act="gjbuka">Buka kunci</button>':''):jalan?'':`<button class="btn sm" data-act="gjkunci">Kunci gaji ${B.b}</button>`}</div></section>
+ <section class="card"><h2>UMR dan Reward</h2><p class="note" style="margin:4px 0 0">Berlaku untuk ${B.l}. Surakarta: Yos Sudarso, Pakel, Nusukan, Mojosongo. Wonogiri: Wonogiri, Baturetno, Pracimantoro, Tirtomoyo, Purwantoro.</p><div class="g2">${umr('solo')}${umr('wng')}</div>
+  <label class="chk" style="margin-top:14px"><input type="checkbox" id="gj-rw" ${A.reward?'checked':''} ${kc?'disabled':''}> Pakai reward kredit dan reward penjualan bulan ini</label><p class="err" id="gj-e"></p>${kc?'':'<button class="btn sm" data-act="gjsimpan">Simpan</button>'}</section>
+ <section class="card"><h2>Coba Hitung</h2><p class="note" style="margin:4px 0 0">Isi unitnya untuk mengecek rumus.</p><div class="gjc"><label class="field"><span>Kredit</span><input class="inp" id="gj-k" type="number" min="0" max="99" inputmode="numeric" value="${f.k}"></label><label class="field"><span>Cash</span><input class="inp" id="gj-c" type="number" min="0" max="99" inputmode="numeric" value="${f.c}"></label><label class="field"><span>Wilayah</span><select class="inp" id="gj-w">${Object.entries(GJW).map(([k,l])=>`<option value="${k}" ${f.w===k?'selected':''}>${l}</option>`).join('')}</select></label></div><div id="gj-h">${gjCoba()}</div></section>
+ <p class="note jnote">Unit diambil dari penjualan Cakra, tanpa GC. Rumusnya dari surat Remunerasi Gaji Salesman Lapangan dan Reward Kredit &amp; Volume Penjualan. Belum termasuk potongan seperti BPJS, kasbon, atau absen.</p>`}
+function gjBuka(key){const{B,A,semua}=gjBaris(),x=semua.find(y=>y.key===key);if(!x)return;const h=x.h,ada=A.reward&&(h.rk0||h.rj0),kc=!!A.kunci_at;
+ $id('dwb').innerHTML=`<div data-dt="Rincian Gaji"><p class="lab">${esc(cn(x.cab))} · ${B.l}</p><h2 style="margin:4px 0">${esc(spT(x.n))}</h2><p class="note">${num(h.n)} unit: ${gjUnit(x.k,x.c)}${x.gc?`. GC ${num(x.gc)} unit tidak dihitung`:''}.${x.j==='TL'?' Team leader hanya mendapat reward.':''}</p>
+ ${x.ganda&&x.ganda.length?`<p class="errbox" style="margin-top:12px">Nama ini juga ada di ${esc(x.ganda.map(shortCab).join(', '))}. Kalau orangnya sama, unitnya perlu digabung.</p>`:''}
+ ${gjRinci(h,{w:gjWil(x.cab),reward:A.reward,hangus:x.hg,tl:x.j==='TL'})}
+ ${x.hg?`<p class="errbox">Reward hangus: ${esc(x.hg)}</p>${kc?'':`<button class="btn alt sm" data-act="gjpulih" data-id="${esc(key)}">Kembalikan reward</button>`}`:ada&&!kc?`<details class="gjx"><summary>Hanguskan reward</summary><p class="note">Untuk titip penjualan, pengakuan penjualan, atau kecurangan lain. Gaji dan insentif tidak berubah.</p><label class="field"><span>Alasan</span><input class="inp" id="gj-al" maxlength="200" placeholder="Contoh: nota titipan tanggal 12"></label><p class="err" id="gj-ae"></p><button class="btn sm" data-act="gjhangus" data-id="${esc(key)}">Hanguskan</button></details>`:''}
+ ${x.jual.length?`<h3 style="margin:22px 0 4px">Unit yang Dihitung</h3><ul class="akl">${x.jual.map(j=>`<li><div><b>${esc(j.m)}</b><small>${fd(j.t)}</small></div><span>${j.b==='kredit'?'Kredit':'Cash'}${(j.q||1)>1?` × ${num(j.q)}`:''}</span></li>`).join('')}</ul>`:''}</div>`;openDw()}
+async function gjTulis(p){const B=gjBln(GF().bl),A=gjAtur(B),row={bulan:B.iso,umr:A.umr,reward:A.reward,hangus:A.hangus,kunci_at:A.kunci_at,kunci_oleh:A.kunci_oleh,isi:A.isi,...p,oleh:S.me.email,updated_at:new Date().toISOString()};await DB.upsert('lap_gaji',[row],'bulan');S.GJ=null;await gjPrep();await render(false)}
+async function gjAksi(a,id){const y=scrollY,B=gjBln(GF().bl),A=gjAtur(B);try{
+ if(a==='gjsimpan'){const g=k=>+$id('gj-'+k).value.replace(/\D/g,''),u={solo:g('solo'),wng:g('wng')};if(u.solo<1e6||u.wng<1e6||u.solo>2e7||u.wng>2e7){$id('gj-e').textContent='Isi UMR dengan angka lengkap, contoh 2.570.000.';return}await gjTulis({umr:u,reward:$id('gj-rw').checked});toast('Tersimpan. Semua gaji dihitung ulang.')}
+ else if(a==='gjkunci'){const D=gjBaris();if(D.lain.length&&!confirm(`Masih ada ${D.lain.length} nama yang belum masuk Data SDM. Tetap kunci?`))return;if(!confirm(`Kunci gaji ${B.l}? Setelah dikunci, hanya Owner yang bisa membukanya.`))return;await gjTulis({kunci_at:new Date().toISOString(),kunci_oleh:S.me.email,isi:D.semua.map(({h,hg,...x})=>x)});toast(`Gaji ${B.l} sudah dikunci.`)}
+ else if(a==='gjbuka'){if(!confirm(`Buka kunci gaji ${B.l}? Angkanya akan mengikuti data penjualan lagi.`))return;await gjTulis({kunci_at:null,kunci_oleh:null,isi:null});toast('Kunci dibuka.')}
+ else if(a==='gjhangus'){const s=$id('gj-al').value.trim();if(!s){$id('gj-ae').textContent='Tulis alasannya dulu.';return}await gjTulis({hangus:{...A.hangus,[id]:s}});gjBuka(id);toast('Reward dihanguskan.')}
+ else if(a==='gjpulih'){const o={...A.hangus};delete o[id];await gjTulis({hangus:o});gjBuka(id);toast('Reward dikembalikan.')}
+ scrollTo(0,y)}catch(e){toast(e.message)}}
+async function gjXl(){try{const w=await needXL('w'),{B,A,R}=gjBaris(),H=c=>({value:c,fontWeight:'bold',backgroundColor:'#F2163F',color:'#FFFFFF',textColor:'#FFFFFF'}),N=v=>({value:+v||0,type:Number,format:'#,##0'});
+ const K=['Nama','Cabang','Jabatan','Kredit','Cash','Total unit','UMR','Gaji','Insentif kredit','Insentif cash','Reward kredit','Reward penjualan','Total','Keterangan'],data=[K.map(H),...R.map(x=>[{value:spT(x.n)},{value:cn(x.cab)},{value:JBT[x.j]||x.j},N(x.k),N(x.c),N(x.h.n),N(x.h.umr),N(x.h.pokok),N(x.h.ek*GJ.insK*(x.j!=='TL')),N(x.h.ec*GJ.insC*(x.j!=='TL')),N(x.h.rk),N(x.h.rj),N(x.h.tot),{value:[x.hg?'Reward hangus: '+x.hg:'',x.gc?`GC ${x.gc} unit tidak dihitung`:'',x.on===false?'Off':''].filter(Boolean).join('. ')}]),
+  [{value:'Total',fontWeight:'bold'},...Array(6).fill({value:''}),...['pokok','ek','ec','rk','rj','tot'].map(k=>({...N(sum(R.map(x=>k==='ek'?x.h.ek*GJ.insK*(x.j!=='TL'):k==='ec'?x.h.ec*GJ.insC*(x.j!=='TL'):x.h[k]))),fontWeight:'bold'})),{value:A.kunci_at?'Sudah dikunci':'Belum dikunci'}]];
+ const name=`Gaji-Marketing-${B.iso.slice(0,7)}.xlsx`,opt={columns:[18,20,14,8,8,10,13,13,14,13,14,16,14,30].map(width=>({width})),sheet:'Gaji Marketing',stickyRowsCount:1},out=w(data,opt);if(out&&typeof out.toFile==='function')await out.toFile(name);else await w(data,{...opt,fileName:name});toast(`Gaji ${B.l} terunduh.`)}catch(e){toast('Gagal membuat Excel: '+e.message)}}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&'gjrp'in t.dataset){const n=+t.value.replace(/\D/g,'');t.value=n?num(n):'';return}if(/^gj-[kcw]$/.test(t.id||'')){GF()[t.id.slice(3)]=t.id==='gj-w'?t.value:Math.max(0,Math.min(99,Math.floor(+t.value||0)));$id('gj-h').innerHTML=gjCoba()}});
 /* =================== AHASS (dari API Cakra, hanya angka gabungan) =================== */
 ICON.ahass=V10?W10('ahass','mi'):SV('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/>');
 const AHF=()=>S.af||(S.af={per:'ini'});
@@ -2340,8 +2418,8 @@ async function render(re){
  svTutup();shell();document.body.classList.toggle('fm',S.tab==='form');
  document.documentElement.style.setProperty('--toph',(($('.top')||{}).offsetHeight||64)+'px');
  if(S.tab==='jual')await jualPrep();
- if(re){S.AH=null;S.cp=null;S.TL=null;S.MP=null;S.AK=null}if(S.tab==='ahass')await ahPrep();if(S.tab==='aks')await akPrep();
- const V={rapor,ahass:ahassView,jual:jualView,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView,tel:telView,cp:cpView,mp:mpView,af:afView,aks:aksView};
+ if(re){S.AH=null;S.cp=null;S.TL=null;S.MP=null;S.AK=null;S.GJ=null}if(S.tab==='gaji')await gjPrep();if(S.tab==='ahass')await ahPrep();if(S.tab==='aks')await akPrep();
+ const V={rapor,ahass:ahassView,jual:jualView,form:formView,log:logView,cek:cekView,data:dataView,tiket:tiketView,user:userView,tel:telView,cp:cpView,mp:mpView,af:afView,aks:aksView,gaji:gjView};
  app.innerHTML=asBar()+V[S.tab]();tint(app);stKepala();
  msTanda();if(S.tab==='user'&&S.me.peran==='dir'){pgMuat();j2Muat()}pgTampil();
  spin();countUp();jokoMount(); /* JOKO tidak membuka sendiri lagi (Benz 23 Des), hanya lewat tombolnya */
@@ -3385,6 +3463,7 @@ app.addEventListener('change',async e=>{
  if(el.dataset.afb){S.afB=el.value;await render(false);return}
  if(el.dataset.mpc){S.mpC=el.value;await render(false);return}
  if(el.dataset.tlb||el.dataset.tlf){if(el.dataset.tlb)S.tlB=el.value;else S.tlF=el.value;S.tlS=0;await render(false);return}
+ if(el.dataset.gj){GF()[el.dataset.gj]=el.value;await render(false);return}
  if(el.dataset.ak){Object.assign(AKF(),{[el.dataset.ak]:el.value,n:10,m:20});await render(false);return}
  if(el.dataset.ah){const k=el.dataset.ah;if(k==='cab')S.ac=el.value;else AHF()[k]=el.value;await render(false);return}
  if(el.dataset.jf){const k=el.dataset.jf;if(k==='cab')S.jc=el.value;else{JF()[k]=/^(thn|thA)$/.test(k)?+el.value:el.value;if(k==='seri')JF().kd=''}await render(false);return}
@@ -3455,6 +3534,9 @@ document.addEventListener('click',async e=>{
   case'hpx':hPopX();break;
   case'more':{const x=document.querySelector('.msheet');if(x){x.remove();break}const m=document.createElement('div');m.className='msheet';m.innerHTML=S.MORE||'';document.body.appendChild(m);break}
   case'jp':S.jp=id;await render(false);scrollTo(0,0);break;
+  case'gjd':gjBuka(id);break;
+  case'gjxl':await gjXl();break;
+  case'gjsimpan':case'gjkunci':case'gjbuka':case'gjhangus':case'gjpulih':b.disabled=true;await gjAksi(b.dataset.act,id);b.disabled=false;break;
   case'aksum':AKF().sum=id;await render(false);scrollTo(0,0);break;
   case'aklagi':case'akstok':case'akada':case'akgt':case'akglagi':{const F=AKF(),y=scrollY,a=b.dataset.act;if(a==='aklagi')F.n+=20;else if(a==='akglagi')F.gn+=40;else if(a==='akgt'){F.gt=id;F.gn=20}else if(a==='akstok')F.m+=40;else{F.ada=id;F.m=20}await render(false);scrollTo(0,y)}break;
   case'ahxl':await ahXl();break;
