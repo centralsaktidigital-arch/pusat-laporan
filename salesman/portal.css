@@ -118,3 +118,4 @@ dialog{border:0;padding:0;width:min(calc(100% - 36px),420px);max-height:calc(100
 
 /* tulisan kurang dan batas ambil berwarna merah (Benz 26 Des); mrg untuk di atas panel hitam */
 #app .mrh,dialog .mrh{color:#C0000F;font-weight:600}dialog .sm.mrh{font-weight:700}#app .kar .mrg{color:#FF5A64;font-weight:600}
+#app.asli .gt .gb{height:56px;width:auto;max-width:100%;object-fit:contain;margin:0 auto}#app.asli .gt .hdk{height:60px}#app.asli .gt b{position:relative}
