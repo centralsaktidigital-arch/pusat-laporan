@@ -65,13 +65,15 @@ function bagi(k,L,per){per=Math.max(1,per-kurang);const n=Math.max(1,Math.ceil(L
 /* ---------- masuk ---------- */
 /* Ingat saya: yang disimpan hanya nomor urut akun contoh, bukan PIN */
 const ingatA=i=>{try{i?localStorage.setItem('cs-contoh-ingat',i):localStorage.removeItem('cs-contoh-ingat')}catch(_){}};
+/* login yang diingat: tanpa PIN, cukup tekan Masuk */
+function sambut(){app.innerHTML=`<div class="msk"><div class="w">${LOGO}<h1>Halo, <b>${esc(nm(saya.nama))}</b></h1><p class="n">${JB(saya)}, ${esc(saya.cabang)}</p><button class="t u p" data-a="lanjut" style="margin-top:24px">Masuk</button><div style="text-align:center;margin-top:8px"><button class="lk" data-a="bukansaya">Bukan ${esc(nm(saya.nama))}? Ganti akun</button></div></div></div>`}
 function masuk(){const br=langkah==='baru';
  const pin=(id,l,ac)=>`<label class="ik">${I.gembok}<input type="password" id="${id}" aria-label="${l}" placeholder="${l}" inputmode="numeric" maxlength="6" autocomplete="${ac}"><button type="button" data-a="lihat" data-u="${id}" aria-label="Lihat ${l}" aria-pressed="false">${I.mata}</button></label>`;
  app.innerHTML=`<div class="msk"><div class="w">${LOGO}<h1>Portal <b>Marketing</b></h1><p class="n">${br?'Buat PIN 6 angka, jangan tanggal lahir':'Masuk untuk melihat penjualan dan poinmu'}</p><form id="fm" novalidate><label class="ik">${I.hp}<input type="tel" id="hp" aria-label="Nomor HP" autocomplete="tel" inputmode="tel" placeholder="Nomor HP" value="${esc(hpMasuk)}"></label>${br?pin('pin','PIN baru','new-password')+pin('pin2','Ulangi PIN','new-password'):pin('pin','PIN','current-password')}<label class="cek"><input type="checkbox" id="igt" checked><span>Ingat saya di HP ini</span></label><p class="e" role="alert"></p><button class="t u p">${br?'Simpan dan masuk':'Masuk'}</button></form><div style="text-align:center;margin-top:8px"><button class="lk" data-a="ganti-l">${br?'Sudah punya PIN? Masuk':'Pertama kali masuk? Buat PIN'}</button>${br?'':'<p class="n">Lupa PIN? <b>Hubungi HRD</b></p>'}</div><div class="ujung"><p class="ctb">${br?'Contoh: ':'Marketing: '}${br?'081200000003':'081200000001<br>PIN 123456<br>Counter: 081200000005<br>PIN 555555'}</p>${pilihPr()}</div></div></div>`;
  $('#hp').oninput=e=>{hpMasuk=e.target.value};
  $('#fm').onsubmit=e=>{e.preventDefault();const g=t=>{$('.e').textContent=t},h=hpN($('#hp').value),p=$('#pin').value;if(!h)return g('Nomor HP belum benar. Contoh: 081234567890.');const a=DB.akun.find(y=>y.hp===h);if(!a||!a.aktif)return g('Nomor ini belum terdaftar atau sudah tidak aktif. Hubungi Bu Nadia (HRD).');if(!/^\d{6}$/.test(p))return g(!br&&!a.pin?'Kamu belum punya PIN. Tekan Buat PIN di bawah.':'PIN harus 6 angka.');
   if(!br){if(!a.pin)return g('Kamu belum punya PIN. Tekan Buat PIN di bawah.');if(p!==a.pin)return g('PIN salah. Lupa? Hubungi Bu Nadia (HRD).')}else{if(a.pin)return g('Nomor ini sudah punya PIN. Lupa? Hubungi Bu Nadia (HRD).');if(/^(\d)\1{5}$/.test(p)||'0123456789876543210'.includes(p))return g('PIN ini terlalu mudah ditebak. Pilih angka lain.');if(p!==$('#pin2').value)return g('Kedua PIN belum sama.');a.pin=p}
-  ingatA($('#igt').checked?a.id:null);saya=a;tab='beranda';bulanke=5;kbuka=null;gambar();pgl=false;menang()}}
+  ingatA($('#igt').checked?a.id:null);saya=a;tab='beranda';bulanke=5;kbuka=null;siapSuara();gambar();pgl=false;menang()}}
 /* ucapan selamat saat ada poin baru, sekali saja */
 const incaran=()=>{const s=saldo(saya.id);return hd(incar[saya.id])||DB.hadiah.find(h=>h.poin>s)||DB.hadiah[0]};
 function menang(){const j=DB.jual.find(x=>x.akun===saya.id&&x.baru&&pJ(x));if(!j)return popProgram();j.baru=false;const s=saldo(saya.id),h=incaran(),kr=Math.max(0,h.poin-s);
@@ -221,13 +223,18 @@ function kejarH(j,i){const l=j==='l',x=l?DB.leasing[i]:DB.habis[i];return`<div c
 const targetH=()=>`<div class="fl2"><h1 tabindex="-1">Target <b>${BL[kini().getMonth()]}</b></h1><p>Isi sekali tiap awal bulan, sesuai target dari leasing.</p></div><div class="di"><div class="tl"><span></span><span>Unit</span><span>Insentif (Rp)</span>${DB.leasing.map((x,i)=>`<b>${esc(x[0])}</b><input type="number" min="0" inputmode="numeric" data-t="${i}" aria-label="Target unit ${esc(x[0])}" value="${x[1]||''}"><input type="number" min="0" inputmode="numeric" data-n="${i}" aria-label="Insentif ${esc(x[0])}" value="${x[3]||''}">`).join('')}</div></div><div class="db"><button class="t u p" data-a="lsimpan">Simpan target</button></div>`;
 function popProgram(){if((peran==='pic'||peran==='marketing'&&saya)&&fAktif()&&!DB.flash.baca.includes(fKu()))return popFlash();if(peran!=='marketing'||!saya)return;const p=progAktif().find(x=>!x.baca.includes(saya.id));if(!p)return popGelang();dlg(isiP(p,'Saya sudah baca'),{wajib:true,tutup:()=>{p.baca.push(saya.id);gambar();popProgram()}})}
 /* poster hadiah baru: muncul tiap kali portal dibuka, tiap masuk, dan saat kembali ke Beranda setelah 10 menit (Benz 26 Des) */
-let pgl=false,pgh=0;
-function popGelang(){if(pgl||peran!=='marketing'||!saya||!hd(16))return;pgl=true;
- /* suara ajakan lalu reff lagu. Browser HP menahan suara sebelum layar disentuh: kalau tertahan, tampil satu tombol Buka hadiah, dan sentuhan itu menjalankan suaranya */
- const au=new Audio('suara/gelang.mp3?v=3');au.preload='auto';au.volume=.85;const d=dlg(`<div class="psg2"><img src="hadiah/poster-gelang.webp" width="960" height="1200" alt="Hadiah baru: Gelang Keberuntungan, tukar 250 poin. Di setiap kilau batu citrine, terselip doa Bu Lia agar rezekimu lancar."><button type="button" class="sra">${I.suara}<span></span></button></div><div class="db"><button class="t p" data-x>Tutup</button><button class="t u p" data-x data-a="gelang" autofocus>Lihat hadiah</button></div>`,{k:'pst',tutup:()=>{au.pause();au.src='';document.removeEventListener('visibilitychange',hd2)}}),
- b=$('.sra',d),ket=()=>{const m=!au.paused;b.classList.toggle('on',m);$('span',b).textContent=m?'Matikan suara':d.classList.contains('kc')?'Buka hadiah dari Bu Lia':'Putar suara'},hd2=()=>{if(document.hidden)au.pause()};
- ['play','pause','ended'].forEach(k=>au.addEventListener(k,ket));document.addEventListener('visibilitychange',hd2);const buka=()=>{d.classList.remove('kc');au.play().catch(()=>{}).then(ket)};b.onclick=e=>{e.stopPropagation();au.paused?buka():au.pause()};$('img',d).onclick=()=>{if(d.classList.contains('kc'))buka()};ket();au.play().catch(e=>{if(e.name==='NotAllowedError'&&d.open){d.classList.add('kc')}ket()})}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pgh=Date.now();return}if(pgh&&Date.now()-pgh>6e5&&saya&&peran==='marketing'&&!form&&!$('dialog')&&!$('.kam')){pgl=false;popGelang()}});
+let pgl=false,pgh=0,pga=false;
+/* Suara popup. Browser HP melarang halaman berbunyi sebelum disentuh, jadi suaranya disiapkan saat orang menekan Masuk, lalu popup dan suara muncul bersamaan */
+const AU=new Audio('suara/gelang.mp3?v=3');AU.preload='auto';AU.volume=.85;
+function siapSuara(){if(pga)return;AU.muted=true;AU.play().then(()=>{if(!pga){AU.pause();AU.currentTime=0}}).catch(()=>{}).then(()=>{AU.muted=false})}
+const bolehSuara=()=>{const a=new Audio('data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA');return Promise.race([a.play().then(()=>true,()=>false),new Promise(o=>setTimeout(()=>o(false),700))])};
+function popGelang(){if(pgl||peran!=='marketing'||!saya||!hd(16))return;pgl=pga=true;
+ const d=dlg(`<div class="psg2"><img src="hadiah/poster-gelang.webp" width="960" height="1200" alt="Hadiah baru: Gelang Keberuntungan, tukar 250 poin. Di setiap kilau batu citrine, terselip doa Bu Lia agar rezekimu lancar."><button type="button" class="sra on">${I.suara}<span></span></button></div><div class="db"><button class="t p" data-x>Tutup</button><button class="t u p" data-x data-a="gelang" autofocus>Lihat hadiah</button></div>`,{k:'pst',tutup:()=>{pga=false;AU.pause();document.removeEventListener('visibilitychange',hd2);document.removeEventListener('pointerup',sentuh);['play','pause','ended'].forEach(k=>AU.removeEventListener(k,ket))}}),
+ b=$('.sra',d),ket=()=>{const m=!AU.paused;b.classList.toggle('dm',!m);$('span',b).textContent=m?'Matikan suara':'Putar suara'},hd2=()=>{if(document.hidden)AU.pause()},main=()=>{AU.muted=false;return AU.play()},
+ /* cadangan: kalau tetap ditahan, sentuhan pertama di mana saja langsung membunyikannya */
+ sentuh=e=>{document.removeEventListener('pointerup',sentuh);if(!e.target.closest('button'))main().catch(ket)};
+ ['play','pause','ended'].forEach(k=>AU.addEventListener(k,ket));document.addEventListener('visibilitychange',hd2);b.onclick=()=>AU.paused?main().catch(ket):AU.pause();try{AU.currentTime=0}catch(_){}ket();main().catch(e=>{if(e.name==='NotAllowedError'&&pga)document.addEventListener('pointerup',sentuh);ket()})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pgh=Date.now();return}if(pgh&&Date.now()-pgh>6e5&&saya&&peran==='marketing'&&!form&&!$('dialog')&&!$('.kam')&&!$('[data-a=lanjut]')){pgl=false;popGelang()}});
 /* ---------- kamera ---------- */
 async function jepret(jenis){const kvs=$('#lk').value==='K',l=kvs||$('#lk').value==='+'?$('#lkt').value.trim():$('#lk').value;if(!l){kabar('Tulis nama lokasinya dulu.');$('#lkt').focus();return}form={lokasi:l,kanvas:kvs};
  const k=document.createElement('div');k.className='kam';k.setAttribute('role','dialog');k.setAttribute('aria-modal','true');k.setAttribute('aria-label','Kamera absen');k.innerHTML=`<div class="ly"><video playsinline autoplay muted></video><canvas hidden></canvas><p class="in" role="status">Membuka kamera dan mencari lokasi…</p></div><div class="ak"></div>`;document.body.append(k);
@@ -245,7 +252,7 @@ async function jepret(jenis){const kvs=$('#lk').value==='K',l=kvs||$('#lk').valu
  if(navigator.geolocation)wt=navigator.geolocation.watchPosition(p=>{gps={lat:p.coords.latitude,lng:p.coords.longitude,akurasi:p.coords.accuracy};info()},cth,{enableHighAccuracy:true,timeout:9000,maximumAge:0});else cth()}
 /* ---------- ketukan ---------- */
 const tanya=(h,isi,ya,f,x='')=>{const d=dlg(`<div class="di"><h2>${h}</h2><p style="margin-top:8px">${isi}</p>${x}<p class="e" role="alert"></p></div><div class="db"><button class="t u p" id="ty">${ya}</button><button class="t p s" data-x>Batal</button></div>`);$('#ty',d).onclick=()=>{const e=f(d);if(e)$('.e',d).textContent=e;else d.close()}};
-let tR;addEventListener('resize',()=>{clearTimeout(tR);tR=setTimeout(()=>{if(!document.activeElement.matches('input,textarea,select')&&!$('dialog')&&!$('.kam')&&kbuka!=='calon'&&(saya||peran!=='marketing'))gambar()},250)});
+let tR;addEventListener('resize',()=>{clearTimeout(tR);tR=setTimeout(()=>{if(!document.activeElement.matches('input,textarea,select')&&!$('dialog')&&!$('.kam')&&!$('[data-a=lanjut]')&&kbuka!=='calon'&&(saya||peran!=='marketing'))gambar()},250)});
 setInterval(()=>{const j=$('#jam');if(j)j.textContent=jm(kini())},5000);
 document.addEventListener('change',e=>{if(e.target.id==='pr'){peran=e.target.value;form=null;kbuka=null;tab='';$$('dialog').forEach(d=>d.close());gambar();popProgram()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.dataset.i,T=()=>DB.tukar.find(x=>x.id===i);switch(b.dataset.a){
@@ -262,6 +269,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  case'lsimpan':{const d=b.closest('dialog'),v=e=>Math.max(0,parseInt(e.value)||0);d.querySelectorAll('[data-t]').forEach(e=>DB.leasing[+e.dataset.t][1]=v(e));d.querySelectorAll('[data-n]').forEach(e=>DB.leasing[+e.dataset.n][3]=v(e));d.close();gambar();kabar('Target tersimpan.');break}
  case'fstop':DB.flash=null;gambar();kabar('Flash sale dihentikan.');break;
  case'lihat':{const e=$('#'+b.dataset.u),l=e.type==='password';e.type=l?'text':'password';b.setAttribute('aria-pressed',l);e.focus();break}
+ case'lanjut':gambar();popGelang();break;case'bukansaya':ingatA(null);saya=null;gambar();break;
  case'ganti-l':langkah=langkah==='baru'?'hp':'baru';masuk();break;
  case'rincian':case'riwayat':case'tukaran':case'katalog':kbuka=b.dataset.a;hal.ktl=0;gambar();break;
  case'kembali':if(kbuka==='calon'&&!$('#c2').hidden){$('#c2').hidden=true;$('#c1').hidden=false;$('#c-b').textContent='Lanjut';break}kbuka=null;tersimpan={};gambar();break;
@@ -312,6 +320,6 @@ async function mulaiAsli(){app.classList.add('asli');pesanA('','Membuka data…'
  catch(e){pesanA('Gagal dibuka','Data belum bisa diambil. Cek sinyal, lalu buka lagi.')}}
 if(LIHAT==='pic'||LIHAT==='dirut'||LIHAT==='admin')peran=LIHAT;muatT();
 if(!LIHAT)try{const a=DB.akun.find(x=>x.id===+localStorage.getItem('cs-contoh-ingat')&&x.aktif);if(a)saya=a}catch(_){}
-if(ASLI)mulaiAsli();else gambar();
-if(saya&&!LIHAT)popGelang();if(LIHAT==='flash')popProgram();
+if(ASLI)mulaiAsli();else if(saya&&!LIHAT)bolehSuara().then(y=>{if(!y)return sambut();gambar();popGelang()});else gambar();
+if(LIHAT==='flash')popProgram();
 })();
