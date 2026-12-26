@@ -2186,7 +2186,7 @@ function gjContoh(B){const T=['BEAT CBS','SCOOPY FASHION','VARIO 125 CBS','PCX 1
  return L.map(([n,c,k,q,j,l,off])=>({key:c+'|'+n.toUpperCase(),n:n.toUpperCase(),cab:c,j,on:!off,k,c:q,gc:n==='Raka'?2:0,lalu:l,jual:Array.from({length:k+q},(_,i)=>({t:B.iso.slice(0,8)+String(1+(i*3)%19).padStart(2,'0'),m:T[(i+k)%5],b:i<k?'kredit':'cash'})).sort((a,b)=>a.t<b.t?-1:1)}))}
 function gjData(B){if(DB.demo)return{L:gjContoh(B),lain:[{n:'SALES BARU',cab:'NSK',q:2}]};
  const o={},lain={},rumah={};Object.entries(SDM.k).forEach(([k,m])=>{const c=k.split('|')[0];if(!/^(SL|TL)$/.test(m.j||''))return;const key=c+'|'+m.n;(rumah[m.n]=rumah[m.n]||new Set()).add(c);if(!o[key])o[key]={key,n:m.n,cab:c,j:m.j,on:m.on,k:0,c:0,gc:0,jual:[]};else if(m.on)o[key].on=true});
- S.D.sales.filter(r=>String(r.tanggal).slice(0,7)===B.iso.slice(0,7)&&r.salesman).forEach(r=>{const m=sdmOf(r.cabang,r.salesman),q=+r.qty||0;if(!m.j){const z=lain[m.n+'|'+r.cabang]=lain[m.n+'|'+r.cabang]||{n:m.n,cab:r.cabang,q:0};z.q+=q;return}if(!/^(SL|TL)$/.test(m.j))return;
+ S.D.sales.filter(r=>String(r.tanggal).slice(0,7)===B.iso.slice(0,7)&&r.salesman).forEach(r=>{const m=sdmOf(r.cabang,r.salesman),q=+r.qty||0;if(!m.j||m.ok===2){const z=lain[m.n+'|'+r.cabang]=lain[m.n+'|'+r.cabang]||{n:m.n,cab:r.cabang,q:0,j:m.j||''};z.q+=q;if(!m.j)return}if(!/^(SL|TL)$/.test(m.j))return;
   const h=rumah[m.n],x=o[r.cabang+'|'+m.n]||(h&&o[[...h][0]+'|'+m.n]);if(!x)return;if(r.gc)x.gc+=q;x[r.bayar==='kredit'?'k':'c']+=q;x.jual.push({t:r.tanggal,m:r.tipe,b:r.bayar,q,gc:!!r.gc})});
  const L=Object.values(o).filter(x=>x.on||x.k+x.c>0),adaL=Object.keys(S.GJ.lalu).some(k=>k.startsWith(gjBln2(B)+'|'));L.forEach(x=>{const lm=S.GJ.lalu[gjBln2(B)+'|'+x.n];x.lalu=lm!=null?lm:adaL?0:null;x.ganda=[...rumah[x.n]].filter(c=>c!==x.cab&&o[c+'|'+x.n].on)});return{L,lain:Object.values(lain)}}
 const gjAdj=a=>sum((a||[]).map(x=>+x.v||0));
@@ -2197,7 +2197,7 @@ function gjBaris(){const f=GF(),B=gjBln(f.bl),A=gjAtur(B),kc=!!A.isi,D=kc?{L:A.i
 const gjUnit=(k,c)=>`${num(k)} kredit, ${num(c)} cash`,gjRb=n=>(n<0?'−':'+')+rp(Math.abs(n));
 /* Pemeriksaan otomatis. Hanya pengingat untuk HRD dan Owner, tidak mengubah hitungan. */
 function gjCek(D){const L=[],{B,A,lain,semua}=D,p=(id,w,t,d,key)=>L.push({id,w,t,d,key,ok:!!A.cek[id]}),nk=x=>`${spT(x.n)}, ${shortCab(x.cab)}`;
- lain.forEach(x=>p('lain|'+x.cab+'|'+x.n,'r',`${x.n}, ${shortCab(x.cab)}`,`Menjual ${num(x.q)} unit tapi belum ada di Data SDM. Unitnya belum dihitung.`));
+ lain.forEach(x=>p('lain|'+x.cab+'|'+x.n,'r',`${x.n}, ${shortCab(x.cab)}`,x.j?`Menjual ${num(x.q)} unit di cabang ini, tapi di Data SDM hanya terdaftar di cabang lain sebagai ${JBT[x.j]||x.j}. ${/^(SL|TL)$/.test(x.j)?'Unitnya dihitung ke cabang asalnya.':'Unitnya belum dihitung.'}`:`Menjual ${num(x.q)} unit tapi belum ada di Data SDM. Unitnya belum dihitung.`));
  semua.forEach(x=>{const n=x.h.n;
   if(x.ganda&&x.ganda.length)p('ganda|'+x.key,'r',nk(x),`Nama yang sama ada di ${x.ganda.map(shortCab).join(', ')}. Kalau orangnya sama, unitnya perlu digabung.`,x.key);
   if(x.lalu!=null&&n>=GJ.target&&n>=x.lalu*2&&n-x.lalu>=5)p('naik|'+x.key,'y',nk(x),`Naik dari ${num(x.lalu)} ke ${num(n)} unit. Cocokkan notanya sebelum reward cair.`,x.key);
