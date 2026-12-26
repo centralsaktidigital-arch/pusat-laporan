@@ -1364,7 +1364,7 @@ function demoDB(){
   async rpc(n,a){if(n!=='lap_periksa_laporan')return null;const l=T.lap_laporan.find(x=>x.id===a.p_laporan),u=T.lap_users.find(x=>x.email===l.email),mu=T.lap_users.find(x=>x.email===me),ho=['dir','ho','sup'].includes(mu.peran),at=u.atasan===me;if(!ho&&!at)throw new Error('Tidak berhak memeriksa laporan ini');if(a.p_hasil==='revisi'&&!(a.p_catatan||'').trim())throw new Error('Tulis apa yang harus diperbaiki');const st=a.p_hasil==='revisi'?'revisi':ho?'ok':'dicek_pic';T.lap_periksa.push({id:++nid,laporan_id:l.id,oleh:me,hasil:a.p_hasil,catatan:a.p_catatan,batas:a.p_batas,at:new Date().toISOString()});l.status=st;if(a.p_hasil==='revisi')T.lap_tiket.push({id:++nid,dari:me,ke:l.email,cabang:null,judul:'Revisi laporan minggu '+fd(l.minggu),isi:a.p_catatan,batas:a.p_batas,status:'buka',sumber:'Pemeriksaan laporan',created_at:new Date().toISOString()});return st},
   async upload(f){return 'demo/'+f.name},async url(){return null}}
 }
-async function demoWa2(b){await new Promise(o=>setTimeout(o,500));if(b.sub==='wng'&&!S.dw2){S.dw2=1;throw new Error('Cakra belum bisa diambil lagi, tunggu 30 menit.')}const C={yos:['YOS','KRA'],pkl:['PKL'],nsk:['NSK','MJ9'],wng:['WNG','BTR','PRT']}[b.sub],rows=[];let d=pd(b.dari),i=0;while(iso(d)<=b.sampai){C.forEach(c=>{for(let j=0;j<4;j++){i++;rows.push({jns:i%9===0?'H3':'H2',k:'h2'+b.sub+i,tg:iso(d),cab:c,tipe:['BEAT CBS','VARIO 125','SCOOPY'][i%3],sales:'SA '+'AB'[i%2],bayar:null,hp:i%13===0?null:'62813000'+String(2000+i),ada:i%26!==0})}});d=addD(d,1)}return{ok:true,rows,gagal:[]}}
+async function demoWa2(b){await new Promise(o=>setTimeout(o,500));if(b.sub==='wng'&&!S.dw2){S.dw2=1;throw new Error('Cakra belum bisa diambil lagi, tunggu 30 menit.')}const C={yos:['YOS','KRA'],pkl:['PKL'],nsk:['NSK','MJ9'],wng:['WNG','BTR','PRT']}[b.sub],rows=[];let d=pd(b.dari),i=0;while(iso(d)<=b.sampai){C.forEach(c=>{for(let j=0;j<4;j++){i++;rows.push({jns:i%9===0?'H3':'H2',k:'h2'+b.sub+iso(d)+c+j,tg:iso(d),cab:c,tipe:['BEAT CBS','VARIO 125','SCOOPY'][i%3],sales:'SA '+'AB'[i%2],bayar:null,hp:i%13===0?null:'62813000'+String(2000+i),ada:i%26!==0})}});d=addD(d,1)}return{ok:true,rows,gagal:[]}}
 function supaDB(){
  const sb=window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY,{auth:{storageKey:'cs-pusat-laporan-auth',persistSession:true,autoRefreshToken:true}});
  const chk=({data,error})=>{if(error)throw new Error(error.message);return data};
@@ -2976,9 +2976,9 @@ const WAL={valid:['Valid','g'],tidak:['Tidak valid','r'],format:['Nomor salah','
 function waSt(r){const x=(S.wa.st||{})[r.k]||{};if(x.bukan)return'bukan';if(!r.hp)return'format';return x.hasil||'belum'}
 function waView(can){
  if(!can)return'';
- const h2=waJ()==='h2',w=S.wa,f=S.waf||'all',d1=(w&&w.sampai)||iso(S.D.ref||TODAY),d0=(w&&w.dari)||(h2&&W()<iso(addD(pd(d1),-6))?iso(addD(pd(d1),-6)):W());
+ const h2=waJ()==='h2',w=S.wa,f=S.waf||'all',d1=(w&&(w.t1||w.sampai))||iso(S.D.ref||TODAY),d0=(w&&(w.t0||w.dari))||(h2&&W()<iso(addD(pd(d1),-2))?iso(addD(pd(d1),-2)):W());
  const head=`<section class="card wa"><div class="sh"><div><h2>Cek nomor WA konsumen ${h2?'H2H3':'H1'}</h2><p class="note">1. Ambil nomor dari Cakra. 2. Unduh file, cek di tools WA. 3. Unggah hasilnya di sini. 4. Tandai yang bukan nomor konsumen. Nomor HP tidak disimpan, hanya hasil ceknya.</p></div></div>
- ${h2?'<p class="note" style="margin:10px 0 0">Data H2H3 dibatasi Cakra: paling banyak 7 hari sekali ambil, dan tiap server hanya bisa diambil sekali dalam 30 menit. Ambil antara pukul 07.00 dan 17.30. Bisa butuh 1 sampai 2 menit. Jangan muat ulang halaman sebelum filenya diunduh.</p>':''}
+ ${h2?'<p class="note" style="margin:10px 0 0">Data H2H3 dibatasi Cakra: paling banyak 3 hari sekali ambil, dan tiap server hanya bisa diambil sekali dalam 30 menit. Ambil antara pukul 07.00 dan 17.30. Keempat server diambil bergantian, bisa butuh 2 sampai 5 menit. Untuk satu minggu, ambil 3 hari dulu, tunggu 30 menit, lalu ambil tanggal sambungannya. Datanya terkumpul sendiri selama halaman ini tidak dimuat ulang.</p>'+(w?`<p class="note"><b>Sudah terkumpul ${fd(w.dari)}–${fd(w.sampai)}.</b> ${w.gagal.length?'Tekan “Ambil yang belum” dulu sebelum pindah tanggal.':'Untuk menambah, pilih tanggal sebelum atau sesudahnya.'}</p>`:''):''}
  <div class="row wa-f"><label class="field"><span>Dari</span><input type="date" class="inp" id="wa-d0" value="${esc(d0)}"></label><label class="field"><span>Sampai</span><input type="date" class="inp" id="wa-d1" value="${esc(d1)}"></label><button class="btn" data-act="waget">${w&&h2&&w.gagal.length?'Ambil yang belum':w?'Ambil ulang':'Ambil nomor'}</button></div><p class="err" id="waerr"></p>`;
  if(!w)return head+'</section>';
  const jn=h2?S.wah||'all':'all',nJ=k=>w.rows.filter(r=>r.jns===k).length,R=jn==='all'?w.rows:w.rows.filter(r=>r.jns===jn),cnt={},cabs=[...new Set(R.map(r=>r.cab))].sort((a,b)=>shortCab(a).localeCompare(shortCab(b)));
@@ -2996,19 +2996,24 @@ function waView(can){
  return head+jp+sumT+btn+fp+lst+'</section>';
 }
 async function waGet(){
- const d0=$id('wa-d0').value,d1=$id('wa-d1').value,j2=waJ()==='h2',mk=j2?7:31;$id('waerr').textContent='';
+ const d0=$id('wa-d0').value,d1=$id('wa-d1').value,j2=waJ()==='h2',mk=j2?3:31;$id('waerr').textContent='';
  if(!d0||!d1||d0>d1){$id('waerr').textContent='Pilih tanggal dari dan sampai.';return}
  if((pd(d1)-pd(d0))/864e5>=mk+(j2?0:1)){$id('waerr').textContent=`Maksimal ${mk} hari sekali ambil.`;return}
  const btn=document.querySelector('[data-act=waget]');if(btn){btn.disabled=true;btn.textContent='Mengambil…'}
- toast(j2?'Mengambil nomor servis dari Cakra. Bisa 1 sampai 2 menit, jangan tutup halaman.':'Mengambil nomor dari Cakra, tunggu sebentar…');
- try{let rows=[],gagal=[],psn={};
-  if(j2){const L=S.wa&&S.wa.dari===d0&&S.wa.sampai===d1&&S.wa.gagal.length?S.wa:null,sb=L?L.gagal:WAS.map(x=>x[0]);if(L)rows=L.rows.slice();
-   (await Promise.all(sb.map(s=>DB.cekWa({jenis:'h2',sub:s,dari:d0,sampai:d1}).then(j=>({s,j}),e=>({s,e:e.message}))))).forEach(x=>{if(x.j)rows=rows.concat(x.j.rows||[]);else{gagal.push(x.s);psn[x.s]=x.e}});
-   if(gagal.length===WAS.length)throw new Error(gagal.map(s=>`${waN(s)}: ${psn[s]}`).join(' · '));rows.sort((a,b)=>a.tg<b.tg?-1:a.tg>b.tg?1:a.cab.localeCompare(b.cab))}
+ toast(j2?'Mengambil nomor servis dari Cakra. Bisa 2 sampai 5 menit, jangan tutup halaman.':'Mengambil nomor dari Cakra, tunggu sebentar…');
+ try{let rows=[],gagal=[],psn={},a0=d0,a1=d1;
+  if(j2){const P=S.wa,L=P&&P.t0===d0&&P.t1===d1&&P.gagal.length?P:null,sb=L?L.gagal:WAS.map(x=>x[0]);let baru=[];
+   /* Satu per satu, bukan sekaligus: server Cakra memutus sambungan kalau lebih dari 1 menit (26 Des). */
+   for(const s of sb){const b=document.querySelector('[data-act=waget]');if(b&&waJ()==='h2'){b.disabled=true;b.textContent=`Mengambil ${sb.indexOf(s)+1} dari ${sb.length}…`}try{baru=baru.concat((await DB.cekWa({jenis:'h2',sub:s,dari:d0,sampai:d1})).rows||[])}catch(e){gagal.push(s);psn[s]=e.message}}
+   /* Tanggal yang bersambung dikumpulkan, supaya angka satu minggu tetap utuh. */
+   const nyambung=L||(P&&!P.gagal.length&&d0<=iso(addD(pd(P.sampai),1))&&d1>=iso(addD(pd(P.dari),-1))&&gagal.length<sb.length);
+   if(nyambung){const kn=new Set(baru.map(r=>r.k));rows=P.rows.filter(r=>!kn.has(r.k));if(P.dari<a0)a0=P.dari;if(P.sampai>a1)a1=P.sampai}
+   rows=rows.concat(baru);
+   if(gagal.length===sb.length)throw new Error(gagal.map(s=>`${waN(s)}: ${psn[s]}`).join(' · '));rows.sort((a,b)=>a.tg<b.tg?-1:a.tg>b.tg?1:a.cab.localeCompare(b.cab))}
   else{const j=await DB.cekWa({dari:d0,sampai:d1});rows=j.rows||[];gagal=j.gagal||[]}
-  const st={};(await DB.all('lap_wa_cek',{gte:{tanggal:d0},lte:{tanggal:d1}})).forEach(x=>st[x.k]=x);
-  if((j2?'h2':'h1')!==waJ()){(S.waB=S.waB||{})[j2?'h2':'h1']={dari:d0,sampai:d1,rows,gagal,psn,st};return}
-  S.wa={dari:d0,sampai:d1,rows,gagal,psn,st};S.waf='all';await render(false);toast(`${num(rows.length)} transaksi masuk.${gagal.length?' Sebagian belum terambil.':''}`)}
+  const st={};(await DB.all('lap_wa_cek',{gte:{tanggal:a0},lte:{tanggal:a1}})).forEach(x=>st[x.k]=x);
+  if((j2?'h2':'h1')!==waJ()){(S.waB=S.waB||{})[j2?'h2':'h1']={dari:a0,sampai:a1,t0:d0,t1:d1,rows,gagal,psn,st};return}
+  S.wa={dari:a0,sampai:a1,t0:d0,t1:d1,rows,gagal,psn,st};S.waf='all';await render(false);toast(`${num(rows.length)} transaksi masuk.${gagal.length?' Sebagian belum terambil.':''}`)}
  catch(e){if(btn){btn.disabled=false;btn.textContent='Ambil nomor'}const el=$id('waerr');if(el)el.textContent=e.message;else toast(e.message)}
 }
 async function waGanti(j){if(j===waJ())return;S.waB=S.waB||{};S.waB[waJ()]=S.wa;S.waj=j;S.wa=S.waB[j]||null;S.waf='all';S.wah='all';await render(false)}
