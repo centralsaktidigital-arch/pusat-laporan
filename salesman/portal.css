@@ -115,3 +115,6 @@ dialog{border:0;padding:0;width:min(calc(100% - 36px),420px);max-height:calc(100
 .pg span{white-space:nowrap}
 
 .ctb{text-align:left!important;line-height:1.35}
+
+/* tulisan kurang dan batas ambil berwarna merah (Benz 26 Des); mrg untuk di atas panel hitam */
+#app .mrh,dialog .mrh{color:#C0000F;font-weight:600}#app .kar .mrg{color:#FF5A64;font-weight:600}
